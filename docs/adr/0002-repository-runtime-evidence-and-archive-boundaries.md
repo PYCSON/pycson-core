@@ -232,7 +232,8 @@ which remains closed.
 - Publishing anything about PYCSON outside the private canonical
   repository requires an explicit, separate human decision; no AI in this
   project may cross that boundary autonomously.
-- R1 (data contracts) may begin only after this ADR and
+- R1 implementation may begin only after this ADR and
   `docs/CURRENT_STATE.md` exist as committed, canonical-recording-status
   assets in `pycson-core` — a governance decision that is only agreed in
-  conversation is not yet canonical.
+  conversation is not yet canonical. (R1 design/discussion is already
+  underway; only R1 implementation code is gated by this commit.)
