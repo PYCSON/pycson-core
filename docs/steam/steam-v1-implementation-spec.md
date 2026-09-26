@@ -1880,3 +1880,504 @@ real Steam data
 → decision
 
 with corresponding code, tests, and runtime evidence all present.
+
+---
+
+## 43. R1 ItemIdentity compatibility amendment
+
+**Scope:** narrow compatibility clarification only
+
+This amendment does **not** modify the accepted Steam V1 Contract.
+
+It does **not** modify R1.
+
+It does **not** change:
+
+* Steam request structural-validation semantics;
+* Steam request identity semantics;
+* the accepted Steam semantic descriptor;
+* the accepted distinction between structural hashability and policy supportability.
+
+Its purpose is to resolve the discovered compatibility gap between otherwise
+structurally accepted Steam V1 request values and the already-accepted R1
+`ItemIdentity` representation requirements.
+
+---
+
+### 43.1 Request-object construction boundary
+
+`SteamPriceOverviewRequest` retains four required fields:
+
+```text
+canonical_item_key
+market_hash_name
+appid
+currency_id
+```
+
+The current connector public entrypoint accepts an already-constructed
+`SteamPriceOverviewRequest`.
+
+Failure to supply a required constructor argument means the request object
+cannot be constructed and therefore does not enter the connector
+`FailureResult` lifecycle.
+
+This is distinct from passing an already-constructed but structurally invalid
+request object to the connector.
+
+No rule in this amendment authorizes the connector to invent a missing
+`canonical_item_key`.
+
+---
+
+### 43.2 Invalid timeout classification
+
+Invalid timeout configuration, including:
+
+```text
+non-accepted timeout type
+zero
+negative
+NaN
+infinity
+```
+
+produces:
+
+```text
+stage = PRE_REQUEST_FAILURE
+code = INVALID_TIMEOUT
+attempt_count = 0
+```
+
+Because timeout validation occurs after request identity construction:
+
+```text
+request_identity_hash = the hash computed earlier in the pre-request sequence
+```
+
+No network attempt occurs.
+
+`timeout_seconds` remains excluded from request identity.
+
+`INVALID_TIMEOUT` is a connector failure classification for invalid local
+transport configuration. It does not imply any Steam-side rejection.
+
+---
+
+### 43.3 R1 ItemIdentity representability preflight
+
+After:
+
+```text
+1. structural validation
+2. request_identity_hash construction
+3. appid allowlist validation
+4. currency allowlist validation
+5. timeout validation
+```
+
+and before any HTTP transport attempt, the connector must verify that the exact
+caller-provided identity values required for future R1 `ItemIdentity`
+construction can be represented by the accepted R1 model without mutation.
+
+The checked mappings are:
+
+```text
+request.canonical_item_key
+→ ItemIdentity.canonical_item_key
+```
+
+and:
+
+```text
+request.market_hash_name
+→ ItemIdentity.source_item_name
+```
+
+Steam V1 uses:
+
+```text
+ItemIdentity.source_item_id = None
+```
+
+so no caller-input representability check is required for
+`source_item_id` in V1.
+
+The representability preflight must operate on the exact caller-provided values.
+
+It must not make a value representable by:
+
+```text
+trimming
+normalizing
+Unicode compatibility normalization
+replacement
+substitution
+other mutation
+```
+
+A value may therefore:
+
+```text
+pass Steam structural validation
+→ participate in request identity hashing where applicable
+→ pass Steam policy validation
+→ still fail R1 ItemIdentity representability
+```
+
+A whitespace-only non-empty string is the known compatibility case motivating
+this amendment:
+
+```text
+" "
+```
+
+remains structurally accepted under the existing Steam structural-validation
+rule, while accepted R1 `ItemIdentity` rejects it as an empty-after-strip
+identity string.
+
+Such a failure produces:
+
+```text
+stage = PRE_REQUEST_FAILURE
+code = UNREPRESENTABLE_ITEM_IDENTITY
+attempt_count = 0
+request_identity_hash = the hash computed in step 2 of the pre-request order
+```
+
+No HTTP request is attempted.
+
+The connector must detect this incompatibility during the pre-request
+representability gate rather than allowing it to surface later as an uncaught
+`ItemIdentity` construction exception.
+
+---
+
+### 43.4 Meaning and boundaries of UNREPRESENTABLE_ITEM_IDENTITY
+
+`UNREPRESENTABLE_ITEM_IDENTITY` must **not** be interpreted as evidence that
+Steam rejected, or would reject, the supplied item identity.
+
+It means only:
+
+> The exact caller-provided identity value cannot be faithfully represented by
+> the already-accepted R1 `ItemIdentity` model without mutation.
+
+This is a local canonical-model compatibility classification.
+
+It is not a Steam source-validity judgment.
+
+#### 43.4.1 Existing Contract §3.4 rules restated here
+
+The connector must not:
+
+```text
+- substitute market_hash_name for canonical_item_key
+  (restated from Contract §3.4)
+
+- invent canonical_item_key
+  (restated from Contract §3.4)
+```
+
+#### 43.4.2 Amendment-specific compatibility constraints
+
+The connector must not:
+
+```text
+- trim or otherwise mutate the value merely to make it R1-representable;
+
+- create a second Steam-specific canonical identity model in order to bypass
+  the accepted R1 ItemIdentity model;
+
+- modify R1 merely to make this Steam V1 input pass;
+
+- defer a known representability incompatibility until QuoteObservation
+  construction.
+```
+
+The representability check must therefore be fail-closed and pre-transport.
+
+---
+
+### 43.5 Pre-request precedence
+
+The accepted Steam V1 pre-request order is:
+
+```text
+structural validation
+→ request identity construction
+→ appid allowlist validation
+→ currency allowlist validation
+→ timeout validation
+→ R1 ItemIdentity representability preflight
+→ HTTP transport
+```
+
+When multiple pre-request failures coexist, the first applicable failure in
+this order is primary.
+
+Therefore:
+
+```text
+unsupported appid
++ unrepresentable identity
+→ UNSUPPORTED_APP_ID
+```
+
+```text
+supported appid
++ unsupported currency_id
++ unrepresentable identity
+→ UNSUPPORTED_CURRENCY_ID
+```
+
+```text
+supported appid/currency
++ invalid timeout
++ unrepresentable identity
+→ INVALID_TIMEOUT
+```
+
+```text
+otherwise valid pre-request state
++ unrepresentable identity
+→ UNREPRESENTABLE_ITEM_IDENTITY
+```
+
+This ordering preserves the already-established structural → identity-hash →
+policy sequence and adds the new representability gate only after the existing
+appid, currency, and timeout checks and before transport.
+
+---
+
+### 43.6 Required mechanical tests
+
+The mechanical Steam V1 test suite must include explicit regression coverage
+for the compatibility behavior introduced by this amendment.
+
+No test in this section may perform a live Steam request.
+
+An injected or fake transport must be used so that the suite can mechanically
+prove whether transport was or was not reached.
+
+#### 43.6.1 Whitespace-only market_hash_name
+
+Given:
+
+```text
+market_hash_name = whitespace-only non-empty string
+canonical_item_key = otherwise representable
+appid = supported
+currency_id = supported
+timeout = valid
+```
+
+expected:
+
+```text
+stage = PRE_REQUEST_FAILURE
+code = UNREPRESENTABLE_ITEM_IDENTITY
+attempt_count = 0
+HTTP transport calls = 0
+```
+
+---
+
+#### 43.6.2 Whitespace-only canonical_item_key
+
+Given:
+
+```text
+canonical_item_key = whitespace-only non-empty string
+market_hash_name = otherwise representable
+appid = supported
+currency_id = supported
+timeout = valid
+```
+
+expected:
+
+```text
+stage = PRE_REQUEST_FAILURE
+code = UNREPRESENTABLE_ITEM_IDENTITY
+attempt_count = 0
+HTTP transport calls = 0
+```
+
+---
+
+#### 43.6.3 Both identity values whitespace-only
+
+Given:
+
+```text
+canonical_item_key = whitespace-only non-empty string
+market_hash_name = whitespace-only non-empty string
+```
+
+with otherwise valid pre-request inputs, expected:
+
+```text
+one FailureResult
+code = UNREPRESENTABLE_ITEM_IDENTITY
+attempt_count = 0
+HTTP transport calls = 0
+```
+
+The connector must not emit two independent primary failures for the two
+unrepresentable fields.
+
+---
+
+#### 43.6.4 Appid precedence over representability
+
+Given simultaneously:
+
+```text
+appid = unsupported
+identity field(s) = whitespace-only
+```
+
+expected:
+
+```text
+code = UNSUPPORTED_APP_ID
+attempt_count = 0
+HTTP transport calls = 0
+```
+
+This proves the precedence defined in Section 43.5.
+
+---
+
+#### 43.6.5 Currency precedence over representability
+
+Given:
+
+```text
+appid = supported
+currency_id = unsupported
+identity field(s) = whitespace-only
+```
+
+expected:
+
+```text
+code = UNSUPPORTED_CURRENCY_ID
+attempt_count = 0
+HTTP transport calls = 0
+```
+
+---
+
+#### 43.6.6 Timeout precedence over representability
+
+Given:
+
+```text
+appid = supported
+currency_id = supported
+timeout = invalid
+identity field(s) = whitespace-only
+```
+
+expected:
+
+```text
+code = INVALID_TIMEOUT
+attempt_count = 0
+HTTP transport calls = 0
+```
+
+---
+
+#### 43.6.7 request_identity_hash preservation
+
+For an `UNREPRESENTABLE_ITEM_IDENTITY` failure, the returned
+`request_identity_hash` must equal an independently computed R1
+`compute_request_identity_hash(...)` result for the same accepted Steam semantic
+descriptor:
+
+```python
+{
+    "endpoint_id": "steam.market.priceoverview",
+    "appid": request.appid,
+    "currency_id": request.currency_id,
+    "market_hash_name": request.market_hash_name,
+}
+```
+
+The test must not obtain its expected value by calling the same connector helper
+whose result is under test.
+
+This guards against accidentally omitting or recomputing the request identity
+after representability failure.
+
+---
+
+#### 43.6.8 No silent identity mutation
+
+For non-whitespace, representable caller values, mechanical tests must prove
+that the representability preflight does not:
+
+```text
+trim
+normalize
+replace
+rewrite
+substitute
+```
+
+either:
+
+```text
+canonical_item_key
+```
+
+or:
+
+```text
+market_hash_name
+```
+
+The exact caller-provided values must remain the values later supplied to:
+
+```text
+ItemIdentity.canonical_item_key
+ItemIdentity.source_item_name
+```
+
+respectively.
+
+This is a regression guard against solving representability failures through
+silent mutation.
+
+---
+
+### 43.7 Amendment non-goals
+
+This amendment does not authorize:
+
+```text
+R1 modification
+Steam Contract modification
+new Steam source assumptions
+live characterization
+Repository implementation
+EV implementation
+decision logic
+scheduler work
+BUFF integration
+commit
+push
+live Steam requests
+```
+
+It also does not resolve the separate non-blocking R1 documentation issue
+concerning the historical statement that equality between
+`canonical_item_key` and `source_item_name` is a Steam V1 convention.
+
+That documentation issue remains outside this amendment.
+
+---
