@@ -1,46 +1,87 @@
 # PYCSON Core
 
-Canonical reconstruction repository for PYCSON.
+> **Status: work in progress.** Personal project, under active development.
 
-## Status
+PYCSON is a Python data pipeline for the CS2 (Counter-Strike 2) skin market.
+The long-term goal is a decision-support tool. It fetches market prices,
+validates and normalises them, and calculates the expected value (EV) of
+trade-up contracts.
 
-- Historical Audit: CLOSED
-- Baseline v1.1: FROZEN
-- A0: CLOSED
-- Pre-Debate Gate: COMPLETE
-- ADR-0001: ACCEPTED
-- Architecture Round 1: CLOSED
-- Current engineering phase: R0 Bootstrap
+This repository is a clean rebuild of an earlier prototype. The rebuild is
+contract-first: each data source gets a written contract and specification
+before any code. Nothing moves to the next stage until the current one has
+passing tests.
 
-## Repository Boundary
+## What works today
 
-This repository is the new canonical implementation workspace.
+**Steam Community Market price connector** (`src/pycson/connectors/steam/`)
 
-The historical PYCSON tree is a frozen evidence/source pool and must not
-be edited as part of normal Reconstruction development.
+- Fetches one item's `priceoverview` quote (lowest price, median price, volume)
+  for CS2 (`appid 730`) in USD, EUR or CNY.
+- Parses prices and volumes strictly. Each currency has an exact format, and
+  malformed values are rejected rather than guessed.
+- Never raises on bad data. It returns a typed success or failure result that
+  records the failure stage and reason (HTTP error, bad content type, invalid
+  JSON, currency mismatch, and so on).
+- Records provenance for every observation: when it was fetched, which
+  parser and normaliser version handled it, and a request-identity hash.
+- Uses anonymous requests only. No cookies, tokens or credentials are sent or
+  stored.
 
-Legacy code is never migrated merely because it exists or previously ran.
-Characterization precedes any MIGRATE decision.
+**Typed data contracts** (`src/pycson/contracts.py`)
 
-## V1 Operating Mode
+- Immutable dataclasses for item identity, quote and market-depth
+  observations, provenance and freshness checks.
+- Validation is built into the constructors (UTC-aware timestamps,
+  non-negative prices and volumes, currency codes).
 
-Manual one-shot only:
+**Engineering practices**
 
-user trigger
-→ fetch
-→ validate
-→ calculate
-→ persist
-→ exit
+- 81 tests (plus 142 subtests), run with `pytest`
+- Standard library only at runtime (no third-party dependencies)
+- A pre-commit hook runs a secret scanner (`scripts/secret_scan.py`) so that
+  credentials cannot enter Git history
+- Architecture decisions are recorded as ADRs in `docs/adr/`
 
-No daemon.
-No scheduler.
-No background polling.
-No automatic next run.
+## Roadmap
 
-## Governance
+- [x] Data contracts
+- [x] Steam price connector
+- [ ] Local persistence of observations
+- [ ] Second market source (BUFF)
+- [ ] Trade-up expected-value engine
+- [ ] Simple command-line interface
 
-NO REAL OUTPUT → NO SELF-GENERATED NEXT STAGE.
+V1 runs one shot at a time. The user triggers a run, and it fetches,
+validates, calculates, saves and exits. There is no background polling and
+no automated trading.
 
-AI discussion itself is not a project artifact.
-Only accepted architecture decisions become bounded ADRs.
+## Run the tests
+
+Requires Python 3.12+.
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+## How it was built
+
+AI-assisted development. AI tools were used to draft specifications and
+generate code. I review and test every change, and a change is only accepted
+once its behaviour is verified against the written contract and the test
+suite.
+
+## Repository layout
+
+```
+src/pycson/            package source
+  contracts.py         typed data contracts
+  connectors/steam/    Steam price connector
+tests/                 test suite
+docs/                  current state, ADRs, Steam contract and spec
+scripts/secret_scan.py pre-commit secret scanner
+```
+
+See `docs/CURRENT_STATE.md` for detailed milestone status and
+`SECURITY.md` for the secret-handling rules.

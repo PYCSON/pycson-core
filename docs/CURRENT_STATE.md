@@ -1,6 +1,8 @@
 # PYCSON Reconstruction — Current State
 
-Current milestone: Steam V1 Connector Contract (Steam Characterization Round 2 and Contract Rounds 3A–3E) — CLOSED / PASS
+Last updated: 2026-12-13
+
+Current milestone: Steam V1 Connector Implementation — LANDED (commit cec655e), offline test suite PASS
 
 Validated capabilities:
 - R0 Bootstrap — CLOSED
@@ -10,7 +12,7 @@ Validated capabilities:
 - Steam-first product decision — LOCKED
 - R1 Data Contracts — CLOSED / PASS
   (canonical implementation commit: 466eb16024d23763ef2ef5476c062557a664f449)
-- Steam connector implementation — NOT STARTED
+- Steam V1 connector implementation — LANDED (commit cec655e; 81 tests + 142 subtests pass offline)
 - BUFF integration — NOT STARTED
 - Persistence — NOT STARTED
 - EV migration — NOT STARTED
@@ -18,12 +20,9 @@ Validated capabilities:
 
 Current blocker: None
 
-Next human-approved task: Complete Documentation Gate 2 verification of the
-landed Steam V1 connector contract (docs/steam/steam-v1-connector-contract.md
-and the "Steam V1 Connector" section below), then approve commit and push.
-Steam connector implementation remains NOT STARTED and is not authorized by
-this documentation step; a separate Steam V1 implementation specification
-must be reviewed and approved before connector implementation is authorized.
+Next human-approved task: not yet set. Candidates are a recorded live
+real-run of the Steam V1 connector, then repository persistence. Neither is
+authorized until the owner approves it.
 
 Latest relevant Anchor: Legacy A0 remains the historical baseline. No
 Reconstruction Anchor exists yet.
@@ -46,15 +45,16 @@ excluded from canonical closure evidence.
 
 ### Implementation status
 
-- Steam V1 connector implementation: NOT STARTED
-- Steam normalization implementation: NOT STARTED
+- Steam V1 connector implementation: LANDED (commit cec655e)
+- Steam normalization implementation: LANDED (commit cec655e)
 - normalization diagnostics persistence: NOT STARTED
 - Repository persistence implementation for this connector: NOT STARTED
 - EV integration from the canonical Steam connector: NOT STARTED
 - scheduler/background polling: OUT OF V1
 
-No implementation, test-pass, real-run, or production-readiness claim is made by
-the completion of the design contract.
+The connector passes its offline test suite (mocked transport). No live
+real-run is recorded in this repository yet, and no production-readiness
+claim is made.
 
 ### V1 design boundary
 
@@ -95,16 +95,8 @@ None at the design-contract level.
 
 ### Next human-approved task
 
-Persist the reviewed Round 2 / Round 3 Steam V1 contract into the canonical
-repository and update this CURRENT_STATE entry.
-
-This documentation step does NOT include Steam connector implementation.
-
-After the documentation diff is independently reviewed and accepted:
-
-1. commit and push the documentation/state update;
-2. prepare a separate Steam V1 implementation specification;
-3. only then authorize connector implementation.
+Not yet set (see top of this file). The contract, implementation
+specification and connector implementation steps are complete.
 
 ### Reconstruction Anchor
 
