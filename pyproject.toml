@@ -14,6 +14,9 @@ dev = [
     "pytest>=8,<9",
 ]
 
+[project.scripts]
+pycson-demo = "pycson.cli.demo:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
