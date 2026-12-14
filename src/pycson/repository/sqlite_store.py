@@ -489,7 +489,9 @@ class SqliteObservationStore:
         diagnostic_rows = self._diagnostic_rows(diagnostics)
         columns = ", ".join(row)
         placeholders = ", ".join(f":{name}" for name in row)
-        with self._guarded_transaction("observation", base.observation_id):
+        with self._guarded_transaction(
+            "observation", base.observation_id, "quote_observations.observation_id"
+        ):
             self._connection.execute(
                 f"INSERT INTO quote_observations ({columns}) VALUES ({placeholders})", row
             )
@@ -521,7 +523,7 @@ class SqliteObservationStore:
         diagnostic_rows = self._diagnostic_rows(failure.normalization_diagnostics or ())
         columns = ", ".join(row)
         placeholders = ", ".join(f":{name}" for name in row)
-        with self._guarded_transaction("failure", failure_id):
+        with self._guarded_transaction("failure", failure_id, "fetch_failures.failure_id"):
             self._connection.execute(
                 f"INSERT INTO fetch_failures ({columns}) VALUES ({placeholders})", row
             )
@@ -549,7 +551,7 @@ class SqliteObservationStore:
         }
         columns = ", ".join(row)
         placeholders = ", ".join(f":{name}" for name in row)
-        with self._guarded_transaction("analysis run", run.run_id):
+        with self._guarded_transaction("analysis run", run.run_id, "analysis_runs.run_id"):
             self._connection.execute(
                 f"INSERT INTO analysis_runs ({columns}) VALUES ({placeholders})", row
             )
@@ -565,13 +567,15 @@ class SqliteObservationStore:
             )
 
     @contextmanager
-    def _guarded_transaction(self, kind: str, identifier: str) -> Iterator[None]:
+    def _guarded_transaction(
+        self, kind: str, identifier: str, identity_column: str
+    ) -> Iterator[None]:
         try:
             with self._transaction():
                 yield
         except sqlite3.IntegrityError as exc:
             message = str(exc)
-            if "UNIQUE constraint failed" in message and "position" not in message:
+            if message == f"UNIQUE constraint failed: {identity_column}":
                 raise DuplicateRecordError(f"{kind} {identifier!r} is already stored") from exc
             raise RepositoryError(f"{kind} {identifier!r} was rejected: {message}") from exc
         except sqlite3.Error as exc:
