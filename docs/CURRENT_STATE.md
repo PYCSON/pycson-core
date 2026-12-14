@@ -1,8 +1,9 @@
 # PYCSON Reconstruction — Current State
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
-Current milestone: Steam V1 Connector Implementation — LANDED (commit cec655e), offline test suite PASS
+Current milestone: Offline closed loop — LANDED. Connector → Observation → SQLite evidence store →
+trade-up engine → AnalysisRun replay, on sample responses. Mechanical tests PASS; no live run is recorded.
 
 Validated capabilities:
 - R0 Bootstrap — CLOSED
@@ -12,16 +13,29 @@ Validated capabilities:
 - Steam-first product decision — LOCKED
 - R1 Data Contracts — CLOSED / PASS
   (canonical implementation commit: 466eb16024d23763ef2ef5476c062557a664f449)
-- Steam V1 connector implementation — LANDED (commit cec655e; 81 tests + 142 subtests pass offline)
+- Steam V1 connector implementation — LANDED (commit cec655e)
+- ADR-0003 (SQLite evidence store) — ACCEPTED
+- Repository persistence — LANDED (`repository/sqlite_store.py`): observations, normalization
+  diagnostics, classified failures and analysis runs; append-only
+- Trade-up engine — LANDED (`engine/tradeup.py`) as a new implementation for ten-input contracts under
+  the current rules; cross-checked against the research reference model. No legacy code was migrated.
+- One-shot offline demo — LANDED (`python -m pycson.cli.demo`)
+- Core test suite — PASS offline; CI runs it with the secret scanner and the demo
+- Live real-run of the Steam connector — NOT DONE
 - BUFF integration — NOT STARTED
-- Persistence — NOT STARTED
-- EV migration — NOT STARTED
 - Scheduler / background polling — OUT OF V1
+
+Human Gate decisions:
+- 2026-12-14 — the owner made this repository public (ADR-0002 section 4).
+- 2026-12-14 — the owner approved the Repository phase, the engine and the offline demo.
+
+Outside the canonical pipeline: `research/pycson-scan/` is a research prototype. It is not governed by
+the contract-first process and nothing in `src/pycson` imports it.
 
 Current blocker: None
 
-Next human-approved task: not yet set. Candidates are a recorded live
-real-run of the Steam V1 connector, then repository persistence. Neither is
+Next human-approved task: not yet set. The candidate is a recorded live
+real-run of the Steam V1 connector through the store and the engine. It is not
 authorized until the owner approves it.
 
 Latest relevant Anchor: Legacy A0 remains the historical baseline. No
@@ -47,9 +61,9 @@ excluded from canonical closure evidence.
 
 - Steam V1 connector implementation: LANDED (commit cec655e)
 - Steam normalization implementation: LANDED (commit cec655e)
-- normalization diagnostics persistence: NOT STARTED
-- Repository persistence implementation for this connector: NOT STARTED
-- EV integration from the canonical Steam connector: NOT STARTED
+- normalization diagnostics persistence: LANDED (stored with the observation or the failure)
+- Repository persistence implementation for this connector: LANDED
+- EV integration from the canonical Steam connector: LANDED offline, on sample responses only
 - scheduler/background polling: OUT OF V1
 
 The connector passes its offline test suite (mocked transport). No live
@@ -96,10 +110,11 @@ None at the design-contract level.
 ### Next human-approved task
 
 Not yet set (see top of this file). The contract, implementation
-specification and connector implementation steps are complete.
+specification, connector implementation and persistence steps are complete.
 
 ### Reconstruction Anchor
 
 No reconstruction Anchor has been triggered yet.
 
-Design-contract completion alone does not satisfy the Anchor trigger.
+The offline closed loop does not satisfy the Anchor trigger: A1 needs real
+Steam data and runtime evidence (ADR-0002 section 9).
