@@ -20,8 +20,8 @@ a year of history and against live listings.
 | Problem size | 16,877 skin / wear / quality combinations from 93 collections, quoted on 3 marketplaces |
 | Core algorithm | Contract selection reformulated as a bounded knapsack and solved exactly |
 | Speed | Whole-market solve 114 s → 18.7 s on one core (33,804 offers) with identical output |
-| Validation | 79 automated tests, including equivalence with brute force; 351-day backtest; live-market check |
-| Code | About 5,000 lines of Python in 20 modules + 1,400 lines of tests. Standard library only (one optional module uses NumPy) |
+| Validation | 89 automated tests, including equivalence with brute force; 351-day backtest; live-market check |
+| Code | About 5,200 lines of Python in 21 modules + 1,500 lines of tests. Standard library only (one optional module uses NumPy) |
 | Result | Everyday edges are small (under ¥20 a contract, 5–8% return); float thresholds are already priced at about 1.2× the model's value; the one large opportunity was a short window after a rule change |
 
 ![Live board](docs/board.png)
@@ -61,6 +61,14 @@ flowchart LR
 
 Full write-up with tables and raw files: [docs/FINDINGS.md](docs/FINDINGS.md). Data: [`results/`](results).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/opportunities_per_day_dark.svg">
+  <img alt="Daily count of contract families that cleared the profit hurdle in a one-year backtest. The 7-day average jumps to about 18 a day after a rule change on 21 May 2026 and falls to under one a day by November." src="docs/opportunities_per_day_light.svg">
+</picture>
+
+*Drawn from [`results/backtest_351_days/by_day.csv`](results/backtest_351_days/by_day.csv) by
+`python3 -m pycson_scan.figures`.*
+
 | Question | What the data says |
 |---|---|
 | Do profitable "blind" contracts exist (any float in a wear band)? | On paper, yes: on 87–96% of 351 backtested days at least one cleared ¥20 and 5%, fading to under one a day by November 2026. With realistic exit prices, 4 live snapshots found 61–71 positive contracts each and none above ¥20 |
@@ -88,6 +96,11 @@ most of the engineering effort went into proving the code right:
 - **Checking assumptions against the market.** A real order book showed only 3 of 33 listings near the
   floor price, so "ten units at the lowest price" was replaced by a depth ladder. The float hypothesis was
   tested on live listings and rejected.
+- **Testing the write-up.** `tests/test_results_consistency.py` recomputes the headline numbers of this
+  README from the files in `results/` and regenerates the figure, so the text and the picture cannot drift
+  away from the data.
+- **A second implementation.** The core pipeline's exact engine (`src/pycson/engine/tradeup.py`) is
+  compared with this prototype's floating-point reference model on 300 random contracts.
 
 ## Layout of this folder
 
@@ -99,7 +112,8 @@ most of the engineering effort went into proving the code right:
 | `pycson_scan/backtest.py`, `calibrate.py` | 351-day backtest, risk calibration |
 | `pycson_scan/solve.py`, `targets.py`, `fodder.py`, `predict.py` | Nightly solve with user filters, float checklist, fodder price table, exact prediction of one contract |
 | `pycson_scan/ledger.py`, `watch.py` | Paper-trade ledger, round-the-clock watcher and HTML board |
-| `tests/` | 79 tests (pytest) |
+| `pycson_scan/figures.py` | Draws the figure above from the result files |
+| `tests/` | 89 tests (pytest) |
 | `results/` | Backtest output, a solved snapshot, the live market check, scenario simulation, benchmarks |
 | `docs/` | [Algorithm](docs/ALGORITHM.md), [findings](docs/FINDINGS.md), [version history in Chinese](docs/CHANGELOG.zh.md) |
 | `scripts/` | Shell wrappers for long, resumable runs |
@@ -109,7 +123,7 @@ most of the engineering effort went into proving the code right:
 
 ```bash
 python3 -m pip install -r requirements-dev.txt     # pytest, numpy
-python3 -m pytest -q tests                         # 79 tests, about a minute, no network
+python3 -m pytest -q tests                         # 89 tests, about a minute, no network
 
 # Predict one contract exactly (10 inputs as "name:float"); needs no price data
 python3 -m pycson_scan.predict "UMP-45 | Grand Prix:0.2510" "UMP-45 | Grand Prix:0.2530" \
