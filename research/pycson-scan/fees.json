@@ -1,0 +1,123 @@
+{
+ "_note": "Fee ledger v2 (2026-10-30). Rates are fractions. See PYCSON_RULES_AND_FEES_LEDGER_v2. buyer_fee 0 means no buyer fee is published; it is NOT verified to be zero (status shown per field). v0.4 (2026-10-31): input_protection_days per platform, steam_cny buy route (SteamDT STEAM prices, assumed CNY - verify with `steamdt sample`), hold_model replaces the fixed haircut. v0.4.1 (2026-11-26): output hold per route (user-confirmed), consumer tier on by default.",
+ "platforms": {
+  "buff163": {
+   "currency": "CNY",
+   "buyer_fee": "0",
+   "buyer_fee_status": "UNKNOWN_NOT_PUBLISHED",
+   "seller_fee": "0.015",
+   "seller_fee_status": "B: 2.5%->1.5% from 2026-04-14 (xmlans, bilibili, smzdm, X); official notice buff.163.com/news/87397 unreadable by tool",
+   "input_protection_days": 7,
+   "input_protection_status": "A: items received by trade get 7-day Trade Protection and cannot be consumed (trade-up) during it"
+  },
+  "youpin": {
+   "currency": "CNY",
+   "buyer_fee": "0",
+   "buyer_fee_status": "UNKNOWN_NOT_PUBLISHED",
+   "seller_fee": "0",
+   "seller_fee_status": "A: official h5.youpin898.com/pc/chargeStandard.html (CS:GO 0%), page undated",
+   "input_protection_days": 7,
+   "input_protection_status": "A: items received by trade get 7-day Trade Protection and cannot be consumed (trade-up) during it"
+  },
+  "c5game": {
+   "currency": "CNY",
+   "buyer_fee": "0",
+   "buyer_fee_status": "UNKNOWN_NOT_PUBLISHED",
+   "seller_fee": "0.01",
+   "seller_fee_status": "A: official notice 2026-04-03, 1% from 2026-04-09 10:00 (VIP 0.5%, SVIP 0% are paid memberships, not used here)",
+   "input_protection_days": 7,
+   "input_protection_status": "A: items received by trade get 7-day Trade Protection and cannot be consumed (trade-up) during it"
+  },
+  "igxe": {
+   "currency": "CNY",
+   "buyer_fee": "0",
+   "buyer_fee_status": "UNKNOWN_NOT_PUBLISHED",
+   "seller_fee": "0.006",
+   "seller_fee_status": "A: official igxe.cn/help/210 (CS2 0.6%; Seller Assistant needs auto-delivery ratio)",
+   "input_protection_days": 7,
+   "input_protection_status": "A: items received by trade get 7-day Trade Protection and cannot be consumed (trade-up) during it"
+  },
+  "steam": {
+   "currency": "USD",
+   "buyer_fee": "0",
+   "buyer_fee_status": "fees are inside the buyer price",
+   "seller_fee": "0.1304",
+   "seller_fee_status": "A: Steam FAQ 5% + 10% CS2 on top of seller amount -> seller keeps ~1/1.15 of buyer price; per-fee $0.01 minimum and rounding not modelled",
+   "input_protection_days": 0
+  },
+  "steam_cny": {
+   "currency": "CNY",
+   "buyer_fee": "0",
+   "buyer_fee_status": "fees are inside the Steam buyer price",
+   "cash_per_price_unit": "0.80",
+   "cash_per_price_unit_status": "USER SETS: cash CNY paid per 1 CNY of Steam Wallet (挂刀比例). Research range 0.68-0.88; 0.80 is a placeholder. Override with --wallet-ratio",
+   "seller_fee": "0.1304",
+   "seller_fee_status": "A: same as steam",
+   "input_protection_days": 0,
+   "input_protection_status": "A+USER: Steam-Market purchases are trade/market-restricted 7 days but can be used in a trade-up immediately (user practice)",
+   "price_currency_status": "ASSUMED CNY: SteamDT is a CN site; unit not stated in docs. Verify with `python3 -m pycson_scan.steamdt sample`"
+  }
+ },
+ "withdrawal": {
+  "buff163": {
+   "rate": "0.01",
+   "min_cny": "2",
+   "status": "B rate (1%, no cap since 2026-04-14, single limit 50000); C minimum"
+  },
+  "youpin": {
+   "rate": "0.01",
+   "min_cny": "2",
+   "status": "A: official, rounded up to whole yuan"
+  },
+  "c5game": {
+   "rate": "0.01",
+   "min_cny": "1",
+   "status": "A (official help page c5game.com/help/542383255, read by GPT 2026-10-30): rounded up, no cap, single limit 50000"
+  },
+  "igxe": {
+   "rate": "0.008",
+   "min_cny": "2",
+   "status": "A: official, Alipay only, rounded up, single limit 10000"
+  },
+  "steam": {
+   "rate": null,
+   "status": "Steam Wallet is not withdrawable (A)"
+  },
+  "steam_cny": {
+   "rate": null,
+   "status": "Steam Wallet is not withdrawable (A)"
+  }
+ },
+ "assumptions": {
+  "hold_haircut": {
+   "value": "0.05",
+   "meaning": "fraction knocked off output sale value for ~7-day protection + selling time price risk; placeholder until the prediction module exists | v0.4: used only when --haircut is given; otherwise hold_model below"
+  },
+  "hold_model": {
+   "drift_per_day": "-0.000617",
+   "drift_status": "calibrated 2026-11-28 (median 7-day log return / 7)",
+   "vol_per_day": "0.031523",
+   "vol_status": "calibrated 2026-11-28 (robust sd of 7-day log returns / sqrt(7), all items)",
+   "k": "0.0",
+   "k_meaning": "v0.6 (2026-11-28): 0 = expected value uses the drift only. Volatility is a RISK, not an expected loss: it is reported in separate columns (solve.py) instead of being subtracted from every contract. Was 1.0 (a 1-sigma buffer, ~4.7% over 10 days), which hid every contract below ~6% ROI.",
+   "sell_days": {
+    "patient": 3,
+    "instant": 0
+   },
+   "formula": "haircut = max(0, -drift*days) + k*vol*sqrt(days), capped at 0.5; days = input_protection_days(route) + output_hold_days_by_route[route] + sell_days(mode)",
+   "output_hold_days_by_route": {
+    "7": 0,
+    "0": 7
+   },
+   "output_hold_status": "USER 2026-11-26: inputs bought on trading sites wait 7 days (trade protection), then the trade-up output can be sold at once; Steam-Market inputs can be traded up at once but the output is then held 7 days. Override for all routes with --output-hold-days",
+   "status": "v0.6.2 (2026-11-28): CALIBRATED from SteamDT BUFF daily K-lines, 12,162 items, last 180 days (calibrate.py on the user's machine; 2,016,207 seven-day windows). k stays 0: volatility is reported as risk, not subtracted.",
+   "sd_7d_by_price_cny": {
+    "0-10": "0.1198",
+    "10-100": "0.0769",
+    "100-1000": "0.0483",
+    "1000-inf": "0.0331"
+   },
+   "sd_7d_by_price_meaning": "robust standard deviation of 7-day log returns by item price; scaled by sqrt(days/7) for other horizons"
+  }
+ }
+}

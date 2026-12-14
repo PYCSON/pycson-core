@@ -1,0 +1,48 @@
+{
+ "threshold": {
+  "min_profit": 20.0,
+  "min_roi": 0.05,
+  "min_snr": 0.0
+ },
+ "plan": {
+  "first": 20425,
+  "last": 20785,
+  "step": 1,
+  "forward": 10,
+  "jobs": 702,
+  "items": 12271,
+  "scenarios": [
+   "floor",
+   "ladder3"
+  ],
+  "souvenir_from": "2026-05-22"
+ },
+ "scenarios": {
+  "floor": {
+   "days_computed": 351,
+   "days_with_a_qualifying_family": 337,
+   "share_of_days": 0.96,
+   "family_days_total": 1837,
+   "distinct_families": 264,
+   "episodes": 988,
+   "episode_length_days_median": 1,
+   "episodes_3_days_or_more": 183,
+   "episodes_7_days_or_more": 25,
+   "realised_profit_median": 41.34,
+   "realised_share_positive": 0.809
+  },
+  "ladder3": {
+   "days_computed": 351,
+   "days_with_a_qualifying_family": 305,
+   "share_of_days": 0.869,
+   "family_days_total": 1705,
+   "distinct_families": 262,
+   "episodes": 877,
+   "episode_length_days_median": 1,
+   "episodes_3_days_or_more": 163,
+   "episodes_7_days_or_more": 32,
+   "realised_profit_median": 41.39,
+   "realised_share_positive": 0.808
+  }
+ }
+}

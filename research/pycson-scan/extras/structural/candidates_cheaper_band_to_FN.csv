@@ -1,0 +1,23 @@
+input_tier,collection,k_outputs,outputs,input,outputs_norm,outputs_raw,robust_both_models
+Cla,The Arms Deal Collection,1,AWP | Lightning Strike [0.00-0.08],"AK-47 | Case Hardened (WW, range 0.00-1.00, worst float 0.45)",FN,FN,True
+Cla,The Chroma 2 Collection,2,M4A1-S | Hyper Beast [0.00-1.00] | MAC-10 | Neon Rider [0.00-0.45],"Five-SeveN | Monkey Business (MW, range 0.10-0.90, worst float 0.15)",FN/FN,MW/FN,False
+Cla,The Chroma 3 Collection,2,PP-Bizon | Judgement of Anubis [0.00-0.50] | M4A1-S | Chantico's Fire [0.00-0.99],"P250 | Asiimov (MW, range 0.10-1.00, worst float 0.15)",FN/FN,MW/MW,False
+Cla,The Control Collection,1,AWP | Fade [0.00-0.08],"USP-S | Target Acquired (FT, range 0.00-0.50, worst float 0.38)",FN,FN,True
+Cla,The Prisma Collection,2,Five-SeveN | Angry Mob [0.00-0.70] | M4A4 | The Emperor [0.00-0.80],"XM1014 | Incinegator (MW, range 0.14-0.65, worst float 0.15)",FN/FN,MW/MW,False
+Cla,The Revolver Case Collection,2,M4A4 | Royal Paladin [0.00-0.80] | R8 Revolver | Fade [0.00-0.40],"G3SG1 | The Executioner (MW, range 0.14-0.85, worst float 0.15)",FN/FN,MW/FN,False
+Cla,The Shattered Web Collection,2,AWP | Containment Breach [0.00-1.00] | MAC-10 | Stalker [0.00-1.00],"SSG 08 | Bloodshot (MW, range 0.14-0.60, worst float 0.15)",FN/FN,MW/MW,False
+Cla,The Sport & Field Collection,1,M4A1-S | Fade [0.00-0.08],"Galil AR | Rainbow Spoon (WW, range 0.00-0.55, worst float 0.45)",FN,FN,True
+Ind,The Assault Collection,2,AUG | Hot Rod [0.00-0.08] | Negev | Anodized Navy [0.00-0.08],"Five-SeveN | Candy Apple (MW, range 0.00-0.30, worst float 0.15)",FN/FN,FN/FN,True
+Ind,The Aztec Collection,1,Tec-9 | Ossified [0.00-0.08],"AK-47 | Jungle Spray (WW, range 0.06-0.80, worst float 0.45)",FN,FN,True
+Ind,The Cobblestone Collection,2,P2000 | Chainmail [0.00-0.22] | MP9 | Dark Age [0.00-0.22],"Sawed-Off | Rust Coat (MW, range 0.00-0.80, worst float 0.15)",FN/FN,FN/FN,True
+Ind,The Gods and Monsters Collection,2,MP9 | Pandora's Box [0.00-0.30] | UMP-45 | Minotaur's Labyrinth [0.00-0.39],"Tec-9 | Hades (MW, range 0.00-1.00, worst float 0.15)",FN/FN,FN/FN,True
+Ind,The Mirage Collection,3,MAC-10 | Amber Fade [0.00-0.40] | MP9 | Hot Rod [0.00-0.08] | UMP-45 | Blaze [0.00-0.08],"Glock-18 | Groundwater (MW, range 0.06-0.80, worst float 0.15)",FN/FN/FN,FN/FN/FN,True
+Ind,The Train Collection,2,Desert Eagle | Urban Rubble [0.00-0.50] | Sawed-Off | Amber Fade [0.00-0.40],"M4A4 | Urban DDPAT (MW, range 0.06-0.80, worst float 0.15)",FN/FN,MW/FN,False
+Mil,The Danger Zone Collection,5,G3SG1 | Scavenger [0.00-0.65] | Galil AR | Signal [0.00-0.50] | MAC-10 | Pipe Down [0.00-0.90] | P250 | Nevermore [0.00-0.40] | USP-S | Flashback [0.00-0.50],"Tec-9 | Fubar (MW, range 0.14-1.00, worst float 0.15)",FN/FN/FN/FN/FN,MW/MW/MW/FN/MW,False
+Mil,The Dust 2 Collection,1,P2000 | Amber Fade [0.00-0.40],"PP-Bizon | Brass (MW, range 0.00-1.00, worst float 0.15)",FN,FN,True
+Mil,The Prisma Collection,5,AWP | Atheris [0.00-1.00] | Desert Eagle | Light Rail [0.00-0.90] | MP5-SD | Gauss [0.00-1.00] | Tec-9 | Bamboozle [0.00-0.80] | UMP-45 | Moonrise [0.00-0.40],"MP7 | Mischief (MW, range 0.10-1.00, worst float 0.15)",FN/FN/FN/FN/FN,MW/MW/MW/MW/FN,False
+Res,The Arms Deal 2 Collection,2,P90 | Cold Blooded [0.00-0.08] | USP-S | Serum [0.00-0.25],"Five-SeveN | Case Hardened (MW, range 0.00-1.00, worst float 0.15)",FN/FN,FN/FN,True
+Res,The Bank Collection,1,P250 | Franklin [0.00-0.40],"AK-47 | Emerald Pinstripe (MW, range 0.00-1.00, worst float 0.15)",FN,FN,True
+Res,The Chop Shop Collection,2,Glock-18 | Twilight Galaxy [0.00-0.20] | M4A1-S | Hot Rod [0.00-0.08],"Dual Berettas | Duelist (MW, range 0.00-1.00, worst float 0.15)",FN/FN,FN/FN,True
+Res,The Cobblestone Collection,1,M4A1-S | Knight [0.00-0.10],"Desert Eagle | Hand Cannon (WW, range 0.01-0.70, worst float 0.45)",FN,FN,True
+Res,The Falchion Collection,3,CZ75-Auto | Yellow Jacket [0.00-1.00] | MP7 | Nemesis [0.00-0.32] | SG 553 | Cyrex [0.00-1.00],"Negev | Loudmouth (MW, range 0.14-0.65, worst float 0.15)",FN/FN/FN,MW/FN/MW,False

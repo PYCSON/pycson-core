@@ -12,6 +12,26 @@ contract-first: each data source gets a written contract and specification
 before any code. Nothing moves to the next stage until the current one has
 passing tests.
 
+## Research prototype and results (November 2026)
+
+[![research tests](https://github.com/PYCSON/pycson-core/actions/workflows/research-pycson-scan.yml/badge.svg)](https://github.com/PYCSON/pycson-core/actions/workflows/research-pycson-scan.yml)
+
+[`research/pycson-scan/`](research/pycson-scan) holds the most recent work in this project: a whole-market
+optimiser, backtester and monitor for CS2 trade-up contracts. It is a research prototype (paper results only,
+no trades were made), kept separate from the stricter rebuild in the rest of this repository.
+
+![Monitoring board](research/pycson-scan/docs/board.png)
+
+| | |
+|---|---|
+| Scale | 16,877 skin / wear / quality combinations on 3 marketplaces; 351-day backtest |
+| Algorithm | Contract selection as a bounded knapsack, solved exactly. Whole-market solve 114 s → 18.7 s on one core with identical output |
+| Validation | 79 automated tests, including equivalence with brute force; a manual check against live listings |
+| Result | Mostly negative: everyday edges are under ¥20 a contract, and float thresholds are already priced at about 1.2× the model's value |
+
+More: [overview](research/pycson-scan/README.md) · [findings](research/pycson-scan/docs/FINDINGS.md) ·
+[algorithm](research/pycson-scan/docs/ALGORITHM.md) · [result files](research/pycson-scan/results)
+
 ## What works today
 
 **Steam Community Market price connector** (`src/pycson/connectors/steam/`)

@@ -1,0 +1,23 @@
+{
+ "signals": 56,
+ "marked": 37,
+ "all": {
+  "signals": 37,
+  "predicted_mean": 5.33,
+  "held_mean": 6.82,
+  "held_positive_share": 1.0,
+  "kept_share_of_prediction": 1.28,
+  "still_open_share": 0.378
+ },
+ "by_age": {
+  "0-3天": {
+   "signals": 37,
+   "predicted_mean": 5.33,
+   "held_mean": 6.82,
+   "held_positive_share": 1.0,
+   "kept_share_of_prediction": 1.28,
+   "still_open_share": 0.378
+  }
+ },
+ "families": 22
+}

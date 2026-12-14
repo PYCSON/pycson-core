@@ -1,0 +1,37 @@
+item,quality,wear_band,float_threshold,record_type,price_cny,float,qualifies,note
+MAG-7 | Petroglyph,normal,Factory New,0.0308,band_floor,8.94,,,cheapest listing of the whole wear band (249 listed)
+MAG-7 | Petroglyph,normal,Factory New,0.0308,listing,16.81,0.030158,yes,cheapest listing under the threshold
+MAG-7 | Petroglyph,normal,Factory New,0.0308,listing,16.82,0.030760,yes,
+MAG-7 | Petroglyph,normal,Factory New,0.0308,listing,19.99,0.030503,yes,
+MAG-7 | Petroglyph,normal,Factory New,0.0308,listing,20.00,0.029995,yes,
+MAG-7 | Petroglyph,normal,Factory New,0.0308,sale,19.94,0.027308,yes,sold 2026-11-29
+MAG-7 | Petroglyph,normal,Factory New,0.0308,sale,19.88,0.026620,yes,sold 2026-11-29
+MAG-7 | Petroglyph,normal,Factory New,0.0308,sale,19.70,0.029830,yes,sold 2026-11-29
+MAG-7 | Petroglyph,normal,Factory New,0.0308,sale,30.98,0.011574,yes,sold 2026-11-29 (very low float)
+MAG-7 | Petroglyph,normal,Factory New,0.0308,sale,9.40,0.043162,no,sold 2026-11-29 to a buy order
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,band_floor,7.99,,,cheapest listing of the whole wear band (159 listed)
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,listing,50.00,0.253977,yes,cheapest listing under the threshold
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,listing,74.99,0.251282,yes,
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,listing,74.99,0.253264,yes,
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,listing,80.00,0.253241,yes,
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,listing,89.00,0.250944,yes,
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,29.58,0.250186,yes,sold 2026-11-28 (the only qualifying sale in the record)
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,8.20,0.258552,no,sold 2026-11-28 - 0.0024 above the threshold
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,9.65,0.264668,no,sold 2026-11-29 (has a sticker)
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,8.20,0.270367,no,sold 2026-11-29
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,8.20,0.274341,no,sold 2026-11-29
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,6.90,0.282395,no,sold 2026-11-29 to a buy order
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,8.20,0.294224,no,sold 2026-11-28
+UMP-45 | Grand Prix,StatTrak,Field-Tested,0.2562,sale,7.50,0.294018,no,sold 2026-11-28 to a buy order
+XM1014 | Incinegator,StatTrak,Field-Tested,0.1846,band_floor,34.11,,,cheapest listing of the whole wear band (111 listed)
+XM1014 | Incinegator,StatTrak,Field-Tested,0.1846,listing,144.28,0.183667,yes,cheapest listing under the threshold
+XM1014 | Incinegator,StatTrak,Field-Tested,0.1846,listing,196.36,0.179595,yes,
+XM1014 | Incinegator,StatTrak,Field-Tested,0.1846,listing,196.37,0.161839,yes,
+XM1014 | Incinegator,StatTrak,Field-Tested,0.1846,listing,196.40,0.169209,yes,
+XM1014 | Incinegator,StatTrak,Field-Tested,0.1846,listing,200.00,0.177005,yes,
+UMP-45 | Grand Prix,normal,Field-Tested,0.2562,band_floor,7.12,,,cheapest listing of the whole wear band (154 listed)
+UMP-45 | Grand Prix,normal,Field-Tested,0.2562,listing,50.00,0.254168,yes,cheapest listing under the threshold
+UMP-45 | Grand Prix,normal,Field-Tested,0.2562,listing,59.98,0.255398,yes,
+UMP-45 | Grand Prix,normal,Field-Tested,0.2562,listing,79.99,0.255813,yes,
+UMP-45 | Grand Prix,normal,Field-Tested,0.2562,listing,79.99,0.255955,yes,
+UMP-45 | Grand Prix,normal,Field-Tested,0.2562,listing,80.00,0.252929,yes,

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# local data and credentials never belong in the repository
+*.key
+.env
+runtime/
+pycson_prices/

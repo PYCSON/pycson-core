@@ -1,0 +1,1 @@
+{"contracts": 71, "profit_ge_20": 0, "roi_ge_5pct_cost_ge_50": 38, "all_outcomes_win": 6, "built_from_exact_listings": 0, "no_estimated_prices": 71, "out": "results/snapshot_2026-11-27/contracts.csv", "source": "steamdt:snap3+steamdt:snap3_refresh", "days": 10, "drift_haircut": 0.00617, "sigma_hold": 0.09968447868148783, "groups": 8, "offers": 33804, "workers": 2, "listings": 0}

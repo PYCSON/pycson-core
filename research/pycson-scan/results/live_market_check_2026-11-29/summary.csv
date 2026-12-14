@@ -1,0 +1,5 @@
+item,quality,float_threshold,band_floor_cny,cheapest_qualifying_ask_cny,model_break_even_per_input_cny,ask_over_break_even,qualifying_sales_seen
+MAG-7 | Petroglyph (Factory New),normal,0.0308,8.94,16.81,13.86,1.21,"4 on 2026-11-29 at 19.70-19.94, one very low float at 30.98"
+UMP-45 | Grand Prix (Field-Tested),StatTrak,0.2562,7.99,50.00,40.65,1.23,"1 on 2026-11-28 at 29.58"
+XM1014 | Incinegator (Field-Tested),StatTrak,0.1846,34.11,144.28,117.85,1.22,not checked
+UMP-45 | Grand Prix (Field-Tested),normal,0.2562,7.12,50.00,23.51,2.13,not checked

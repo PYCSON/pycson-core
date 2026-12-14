@@ -1,0 +1,8 @@
+task,input_size,before_s,after_s,speed_up,machine,note
+Full-market solve (3 hurdle rates),"33,804 offers in 8 rarity groups",114,18.7,6.1x,2 vCPU cloud sandbox (1 worker),"identical output file, compared byte for byte"
+Full-market solve (3 hurdle rates),"33,804 offers in 8 rarity groups",,10,,2 vCPU cloud sandbox (2 workers),parallel by rarity group
+Solve with listing-level offers (1 hurdle rate),"about 13,000 extra exact-float offers",380,12.7,30x,2 vCPU cloud sandbox (1 worker),same best contract in every group
+Solve with listing-level offers (3 hurdle rates),"92,909 exact-float offers",,40,,2 vCPU cloud sandbox (2 workers),
+Target list (two full solves under different float assumptions),449 items selected,420,47,8.9x,2 vCPU cloud sandbox,same 449 names
+Post-snapshot pipeline (solve + ledger + targets + checklist),one snapshot of about 20000 items,,40,,24-thread desktop (WSL),measured on the owner's machine 2026-11-29
+Watcher round (load book + solve + diff + board),"about 16,900 names, 300 hot",,6,,2 vCPU cloud sandbox,replay of a stored snapshot

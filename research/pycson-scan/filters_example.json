@@ -1,0 +1,18 @@
+{
+ "_comment": "把这个文件复制一份改名（比如 my_filters.json），只留下你想改的行，然后在命令后面加 --filters my_filters.json。null 表示不限制。",
+ "min_cost": 100,
+ "max_cost": 1000,
+ "min_profit": 0,
+ "tiers": null,
+ "allow_stattrak": true,
+ "allow_normal": true,
+ "allow_souvenir": true,
+ "include_collections": null,
+ "exclude_collections": [],
+ "max_collections": null,
+ "max_markets": null,
+ "min_p_win": null,
+ "min_worst": null,
+ "min_score": null,
+ "only_exact": false
+}
