@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.14.2 market research
+# PYCSON · 2.0–3.14.3 market research
+
+[3.14.3 第十件反算与八组库存的独立路线筛选](milestones/2026-12-23-pycson-3.14.3/README.md) · [反算使用说明](app/README3143.txt)
 
 [3.14.2 补料、逐件剔除与第三笔压力](milestones/2026-12-23-pycson-3.14.2/README.md) · [扩展复算说明](app/README3142.txt)
 

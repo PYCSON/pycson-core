@@ -31,7 +31,7 @@ DEPTH_MODES = ['离线 · 导入原始 check314 JSON，扩展复算（已有报�
 DEPTH_CODES = (8,7,9,6)
 
 
-def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS):
+def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None):
     stamp = time.strftime('%Y%m%d_%H%M%S')+'_'+str(time.time_ns()%1000000).zfill(6)
     saved = ''
     def tell(t):
@@ -48,6 +48,12 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                         raise wx.Problem('STOPPED')
                     tell(f'离线扩展复算 {index}/{len(runs)}')
                     attach(item,fx,extra)
+            if mode==8 and query:
+                from price314 import attach as price_check
+                if stop.is_set():
+                    raise wx.Problem('STOPPED')
+                tell('正在按最后一轮的有效买单和材料，反算指定第十件的价格。')
+                price_check(runs[-1],fx,extra,query)
             saved = write(folder,stamp,runs,fx,extra,True).name
             emit('saved',saved)
         else:
@@ -125,8 +131,9 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
         emit('done',saved)
 
 
-def main(speed=False,deep=False):
-    version = "3.14.2" if deep else "3.14.1" if speed else "3.14"
+def main(speed=False,deep=False,price=False):
+    deep=deep or price
+    version = "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
     codes = DEPTH_CODES if deep else SPEED_CODES if speed else (0,1,2,3)
     root = tk.Tk()
     root.title(f'PYCSON {version} · 只读同步观测')
@@ -141,6 +148,8 @@ def main(speed=False,deep=False):
     line(f'六系列补料与第三笔买单　/　{version}',0,font=('Microsoft YaHei UI',15,'bold'))
     line('只读。默认仅访问 api.waxpeer.com，启用 C5 后另访问 openapi.c5game.com。\n不会交易。密钥仅在本次运行使用，启动后清空输入框。',1)
     mode = ttk.Combobox(box,state='readonly',values=DEPTH_MODES if deep else SPEED_MODES if speed else MODES,width=60)
+    if price:
+        mode.configure(values=['离线 · 最新轮反算第十件，导入 check314 JSON']+DEPTH_MODES[1:])
     mode.current(0)
     mode.grid(row=2,column=0,columnspan=3,sticky='ew',pady=7)
     def entry(text,row,hidden=False,default=''):
@@ -158,6 +167,12 @@ def main(speed=False,deep=False):
     ck = entry('C5 App Key',7,True)
     idbox = entry('C5 商品 ID',8)
     line('仅授权用户填写，如 F=商品号,M=商品号。F 吞天巨蛇战痕，M 爆裂食物链久经，P 为破损，Z 奥林匹斯久经，其余见说明。',9)
+    if price:
+        merchants=[v for row in range(6,10) for v in box.grid_slaves(row=row)]
+        target=entry('反算目标　品种,磨损,平台',7,default='F,0.60,X')
+        line('例　F,0.60,X 或 Z,0.23,UU。用完整磨损减少重复。只复算最后一轮。',8)
+        line('品种 F M P Z A S K H　平台 W BUFF UU C5 X。只计算假设价格，不自动读取国内平台。',9)
+        price_fields=[v for row in range(7,10) for v in box.grid_slaves(row=row) if v not in merchants]
     bar = ttk.Frame(box)
     bar.grid(row=10,column=0,columnspan=3,sticky='ew',pady=8)
     status = line('已有报告选第一项。联网测试选第二项。' if deep else '先试一轮。离线模式无需密钥。',11,foreground='#086258')
@@ -168,6 +183,12 @@ def main(speed=False,deep=False):
     busy = False
     def controls(*_):
         off = codes[mode.current()] in (3,8)
+        if price:
+            for widget in merchants:
+                widget.grid_remove() if off else widget.grid()
+            for widget in price_fields:
+                widget.grid() if off else widget.grid_remove()
+            target.configure(state='disabled' if busy else 'normal')
         mode.configure(state='disabled' if busy else 'readonly')
         for x in [fx,extra,start]:
             x.configure(state='disabled' if busy else 'normal')
@@ -186,6 +207,15 @@ def main(speed=False,deep=False):
         except ValueError:
             status.configure(text='请检查汇率和额外成本。')
             return
+        query=None
+        if price and choice==8:
+            from price314 import parse
+            query=target.get()
+            try:
+                parse(query)
+            except (ValueError,OverflowError):
+                status.configure(text='请检查品种代码、磨损区间与平台，例如 F,0.60,X。')
+                return
         src = manual = None
         k = key.get().strip() if choice not in (3,8) else ''
         c = ''
@@ -217,7 +247,7 @@ def main(speed=False,deep=False):
         saved.configure(text='本次尚未写入新一轮。')
         def emit(a,b):
             messages.put((a,b))
-        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),daemon=True).start()
+        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=({'query':query} if query else {}),daemon=True).start()
     def pump():
         nonlocal busy
         while not messages.empty():
@@ -247,4 +277,4 @@ def main(speed=False,deep=False):
 
 if __name__=='__main__':
     import sys
-    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:])
+    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:],'--price' in sys.argv[1:])

@@ -156,7 +156,7 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
              f'<p>单位美元，北京时间。人民币换算 {fx:.6f}，每炉另加 {extra:.3f}。普通保密，F 吞天巨蛇战痕，M 爆裂食物链久经或破损，Z 奥林匹斯久经，A 为 Clutch 系列（AUG 或 S 代表的 USP 消音版），K 为 K.O. Factory，H 为 Entombed。只评估全久经出口。最多六件同系列。</p>',
              '<small>按订单编号配对后按价格从高到低排序，匿名也计入，另列具名不同买家压力。通过模型要求第三笔为正、第二笔至少 1、最大单产物回款占比 ≤45% 及最低回款门槛。两次可见不保证交货或成交。余额、手续费和持有期均为情景假设。仅供研究。</small>']
     if rounds and 'depthcheck' in rounds[-1]:
-        parts[0] = parts[0].replace('3.14','3.14.2')
+        parts[0] = parts[0].replace('3.14','3.14.3' if 'reverse_price' in rounds[-1] else '3.14.2')
         parts[1] = parts[1].replace('<b>','<b>原版统计　')
         passes=sum(bool(r['depthcheck']['trial']['passing']) for r in rounds)
         available=sum(bool(r['depthcheck']['patterns']) for r in rounds)
@@ -169,6 +169,9 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
         parts.append(f"<section><h2>第 {j} 轮　{label(r['clock'][0])} – {label(r['clock'][-1])[11:]}</h2>")
         parts.append('<p>平台双读挂牌　'+('　'.join(f'{k} {n}' for k,n in sources.items()) or '未见合格材料')
                      +('　含手动复核' if r['manual'] else '')+'</p>')
+        if 'reverse_price' in r:
+            from price314 import card as price_card
+            parts.append(price_card(r))
         parts.append(timing_card(r))
         if 'depthcheck' in r:
             from depthcheck314 import card
