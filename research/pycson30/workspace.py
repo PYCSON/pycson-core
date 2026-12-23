@@ -36,6 +36,8 @@ def build(destination, windows=None, replay=None):
         if f.is_file() and f.suffix in (".py", ".css", ".json", ".txt", ".cmd"):
             shutil.copyfile(f, app / f.name)
     shutil.copyfile(ROOT / "reports/PYCSON_38.html", app / "PYCSON_38.html")
+    shutil.copyfile(ROOT / "reports/PYCSON_39.html", app / "PYCSON_39.html")
+    shutil.copyfile(ROOT / "milestones/2026-12-23-pycson-3.9/aggregate39.json", folder / "aggregate39.json")
     if windows:
         with ZipFile(windows) as src:
             for n in GZ:
@@ -58,7 +60,7 @@ def build(destination, windows=None, replay=None):
                     (lab / n).write_bytes(src.read(n))
     print("Workspace", folder)
     print("Mode", "original seed pools" if windows else "offline fixtures")
-    print("Test from the app directory with python -m unittest test38 testfull38 test37" + (" test36" if windows else ""))
+    print("Test from the app directory with python -m unittest test39 test381 test38 testfull38 test37" + (" test36" if windows else ""))
 
 
 if __name__ == "__main__":
