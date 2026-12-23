@@ -102,6 +102,30 @@ most of the engineering effort went into proving the code right:
 - **A second implementation.** The core pipeline's exact engine (`src/pycson/engine/tradeup.py`) is
   compared with this prototype's floating-point reference model on 300 random contracts.
 
+## Snapshot integrity
+
+Each item and platform gets its ask, bid and counts from the same newest recorded batch
+(`fetched_at` in Unix seconds). Explicit zero stock removes the old quote. A missing
+market or failed batch is not a delisting. Conflicting observations with the same timestamp
+are excluded until a newer observation is available. Undated legacy batches are a fallback,
+with the old input order used only between undated batches. Collection time alone cannot
+prove how recently a platform updated a particular price.
+
+Resume only with the original ordered list. A different universe, misnumbered file, failed
+cached response or wrong batch membership requires a clean output directory.
+The watcher labels replay-only rounds and failed refreshes, including empty responses.
+These rounds do not emit signal events or write to the paper ledger. Prices from other
+batches may still appear on the board. No live execution is performed.
+
+## Listing identity
+
+The solver and fodder table count each `c5#ID` or `csfloat#ID` once, including overlapping
+pages, multiple snapshots and combined CSV + directory inputs. Missing collector IDs are skipped
+with a warning. If a repeated ID disagrees on skin, variant, float or price, the run stops with
+the conflicting ID. Select one consistent snapshot or regenerate an old, rounded CSV with
+`listings export` before retrying. Other CSV source labels are free text and count as separate
+units. Band-level estimates are still estimates and do not establish distinct physical inventory.
+
 ## Layout of this folder
 
 | Path | Contents |
@@ -113,7 +137,7 @@ most of the engineering effort went into proving the code right:
 | `pycson_scan/solve.py`, `targets.py`, `fodder.py`, `predict.py` | Nightly solve with user filters, float checklist, fodder price table, exact prediction of one contract |
 | `pycson_scan/ledger.py`, `watch.py` | Paper-trade ledger, round-the-clock watcher and HTML board |
 | `pycson_scan/figures.py` | Draws the figure above from the result files |
-| `tests/` | 89 tests (pytest) |
+| `tests/` | 106 tests (pytest) |
 | `results/` | Backtest output, a solved snapshot, the live market check, scenario simulation, benchmarks |
 | `docs/` | [Algorithm](docs/ALGORITHM.md), [findings](docs/FINDINGS.md), [version history in Chinese](docs/CHANGELOG.zh.md) |
 | `scripts/` | Shell wrappers for long, resumable runs |
@@ -123,7 +147,7 @@ most of the engineering effort went into proving the code right:
 
 ```bash
 python3 -m pip install -r requirements-dev.txt     # pytest, numpy
-python3 -m pytest -q tests                         # 89 tests, about a minute, no network
+python3 -m pytest -q tests                         # 106 tests, about a minute, no network
 
 # Predict one contract exactly (10 inputs as "name:float"); needs no price data
 python3 -m pycson_scan.predict "UMP-45 | Grand Prix:0.2510" "UMP-45 | Grand Prix:0.2530" \

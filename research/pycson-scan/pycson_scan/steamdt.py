@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import shutil
 import sys
 import time
@@ -69,11 +70,26 @@ def _post(key: str, names: list[str], timeout: int = 60, opener=urllib.request.u
 
 def collect(out_dir: Path, key: str, names: list[str], opener=urllib.request.urlopen, sleep=time.sleep,
             interval: int = INTERVAL_S, max_batches: int | None = None) -> dict:
-    """Resumable: batch i is written to batches/<i>.json; existing files are skipped."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "batches").mkdir(exist_ok=True)
-    (out_dir / "universe.json").write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
+    """Resume only a matching ordered universe with successful, correctly numbered batches."""
+    directory = out_dir / "batches"
+    directory.mkdir(parents=True, exist_ok=True)
+    manifest = out_dir / "universe.json"
+    if manifest.exists() and json.loads(manifest.read_text(encoding="utf-8")) != names:
+        raise ValueError("different universe: use a new output directory")
     batches = [names[i:i + BATCH_SIZE] for i in range(0, len(names), BATCH_SIZE)]
+    expected = {f"{i:05d}.json": chunk for i, chunk in enumerate(batches)}
+    existing = list(directory.glob("*.json"))
+    for f in existing:
+        cached = json.loads(f.read_bytes())
+        if (f.name not in expected or cached.get("names") != expected[f.name]
+                or cached.get("response", {}).get("success") is not True):
+            raise ValueError(f"incompatible cached batch {f.name}: use a new output directory")
+    if len(existing) != len(batches):
+        (out_dir / "DONE.txt").unlink(missing_ok=True)
+    if not manifest.exists():
+        temp = manifest.with_suffix(".tmp")
+        temp.write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
+        temp.replace(manifest)
     done = errors = new = 0
     for i, chunk in enumerate(batches):
         f = out_dir / "batches" / f"{i:05d}.json"
@@ -120,66 +136,75 @@ def _status(out_dir: Path, total: int) -> dict:
 
 
 def load(out_dir: str | Path) -> PriceBook:
-    out_dir = Path(out_dir)
-    prices, bids, sc, bc = {}, {}, {}, {}
-    dropped = 0
-    h = hashlib.sha256()
-    for f in sorted((out_dir / "batches").glob("*.json")):
-        raw = f.read_bytes(); h.update(raw)
-        doc = json.loads(raw)["response"]
-        for item in doc.get("data") or []:
-            mhn = item.get("marketHashName")
-            for e in item.get("dataList") or []:
-                raw_p = str(e.get("platform", "")).strip()
-                m = PLATFORM_MAP.get(raw_p.upper()) or (f"raw_{raw_p.lower()}" if raw_p else None)
-                if not m or not mhn:
-                    continue
-                a, b = _dec(e.get("sellPrice")), _dec(e.get("biddingPrice"))
-                if a is not None:
-                    prices.setdefault(mhn, {})[m] = a
-                    if isinstance(e.get("sellCount"), int):
-                        sc.setdefault(mhn, {})[m] = e["sellCount"]
-                # Real data (2026-11-26 sample): C5/YOUPIN "highest buy order" is often far ABOVE the lowest ask
-                # (e.g. AK Redline FT ask 145, bid 293) -> conditional orders for a specific float/pattern/phase,
-                # not a price anyone pays for an ordinary copy. Keep a bid only if it is <= the same market's ask.
-                if b is not None and (a is None or b > a):
-                    dropped += 1
-                    b = None
-                if b is not None:
-                    bids.setdefault(mhn, {})[m] = b
-                    if isinstance(e.get("biddingCount"), int):
-                        bc.setdefault(mhn, {})[m] = e["biddingCount"]
-    book = PriceBook(prices, f"steamdt:{out_dir.name}", h.hexdigest(), mock=False, bids=bids, sell_counts=sc,
-                     bid_counts=bc)
-    book.dropped_bids = dropped
-    return book
+    return _load([Path(out_dir).expanduser()], single=True)
 
 
 def load_many(dirs) -> PriceBook:
-    """Merge several collector folders; a later folder replaces ALL fields of an (item, market) it contains
-    (ask, bid, counts), so a fresh `refresh` folder overrides the older full snapshot for those items."""
-    dirs = [Path(d).expanduser() for d in dirs]
-    base = load(dirs[0])
-    srcs, dropped = [base.source], getattr(base, "dropped_bids", 0)
-    for d in dirs[1:]:
-        nb = load(d)
-        srcs.append(nb.source)
-        dropped += getattr(nb, "dropped_bids", 0)
-        for mhn, per in nb.prices.items():
-            for m, a in per.items():
-                base.prices.setdefault(mhn, {})[m] = a
-                for tgt, src in ((base.bids, nb.bids), (base.sell_counts, nb.sell_counts),
-                                 (base.bid_counts, nb.bid_counts)):
-                    tgt.setdefault(mhn, {}).pop(m, None)
-                    if m in src.get(mhn, {}):
-                        tgt[mhn][m] = src[mhn][m]
-    h = hashlib.sha256("|".join(srcs).encode())
-    for d in dirs:
-        for f in sorted((d / "batches").glob("*.json")):
-            h.update(f.read_bytes())
-    book = PriceBook(base.prices, "+".join(srcs), h.hexdigest(), mock=False, bids=base.bids,
-                     sell_counts=base.sell_counts, bid_counts=base.bid_counts)
+    """Resolve each item/market by collector time, including explicit zero-stock observations."""
+    return _load([Path(d).expanduser() for d in dirs], single=False)
+
+
+def _count(value):
+    return value if type(value) is int and value >= 0 else None
+
+
+def _load(dirs: list[Path], single: bool) -> PriceBook:
+    if not dirs:
+        raise ValueError("no price directories")
+    sources = [f"steamdt:{d.name}" for d in dirs]
+    h = hashlib.sha256(b"" if single else "|".join(sources).encode())
+    latest = {}
+    dropped = 0
+    for folder in dirs:
+        for f in sorted((folder / "batches").glob("*.json")):
+            raw = f.read_bytes()
+            h.update(raw)
+            batch = json.loads(raw)
+            doc = batch["response"]
+            if doc.get("success") is not True:
+                continue
+            # Our collector records Unix seconds. Legacy, undated batches are a fallback only.
+            stamp = batch.get("fetched_at")
+            if type(stamp) not in (int, float) or not math.isfinite(stamp) or stamp < 0:
+                stamp = -1
+            for item in doc.get("data") or []:
+                name = item.get("marketHashName")
+                for e in item.get("dataList") or []:
+                    platform = str(e.get("platform") or "").strip()
+                    if not name or not platform:
+                        continue
+                    market = PLATFORM_MAP.get(platform.upper(), f"raw_{platform.lower()}")
+                    key = name, market
+                    sc, bc = _count(e.get("sellCount")), _count(e.get("biddingCount"))
+                    ask = None if sc == 0 else _dec(e.get("sellPrice"))
+                    if ask is None and sc != 0:
+                        continue  # No usable quote or explicit zero stock was reported.
+                    bid = None if bc == 0 else _dec(e.get("biddingPrice"))
+                    # Above-ask bids may target a particular float or pattern.
+                    if bid is not None and (ask is None or bid > ask):
+                        dropped += 1
+                        bid = None
+                    quote = (ask, bid, sc, bc if bid is not None else None)
+                    prev = latest.get(key)
+                    if prev is None or stamp > prev[0] or stamp == prev[0] == -1:
+                        latest[key] = stamp, quote
+                    elif stamp == prev[0] and quote != prev[1]:
+                        # Equally recent but conflicting records have no defensible winner.
+                        latest[key] = stamp, None
+
+    prices, bids, sell_counts, bid_counts = {}, {}, {}, {}
+    conflicts = 0
+    for (name, market), (_, quote) in latest.items():
+        if quote is None:
+            conflicts += 1
+            continue
+        for field, value in zip((prices, bids, sell_counts, bid_counts), quote):
+            if value is not None:
+                field.setdefault(name, {})[market] = value
+    book = PriceBook(prices, "+".join(sources), h.hexdigest(), mock=False, bids=bids,
+                     sell_counts=sell_counts, bid_counts=bid_counts)
     book.dropped_bids = dropped
+    book.quote_conflicts = conflicts
     return book
 
 

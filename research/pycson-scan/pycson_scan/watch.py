@@ -9,7 +9,7 @@ SteamDT allows one batch call (100 names) per minute. The watcher spends that bu
     ~9 hours old, and new candidates enter the hot list by themselves.
 After every hot round it solves again on (base snapshot + sweep + hot) and prints what CHANGED:
   强 / 中 / 弱 signals (thresholds are display settings, not pass/fail lines), new, stronger, weaker, gone.
-Every signal goes into the ledger automatically, so the record of predictions builds itself.
+Only successful refresh rounds publish new signals and update the paper ledger.
 The hot list learns: names that keep showing up in good contracts earn weight (hits.json) and stay hot.
 
 It reads prices only. It never buys or sells. Stop it with Ctrl+C (or `touch <dir>/STOP`); start it again any time.
@@ -88,10 +88,10 @@ def _fetch(key, names, f: Path, opener, log: Path) -> str:
             lg.write(f"{int(time.time())} {f.parent.parent.name}/{f.name}: {doc.get('errorCode')} {doc.get('errorMsg', '')}\n")
         return "error"
     tmp = f.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"fetched_at": int(time.time()), "names": names, "response": doc}, ensure_ascii=False),
+    tmp.write_text(json.dumps({"fetched_at": time.time(), "names": names, "response": doc}, ensure_ascii=False),
                    encoding="utf-8")
     tmp.replace(f)
-    return "ok"
+    return "ok" if doc.get("data") else "error"
 
 
 def diff(prev: dict, cur: dict) -> list[tuple[str, str, dict]]:
@@ -127,6 +127,8 @@ def board(cur: dict, first_seen: dict, zh: dict, info: dict) -> str:
            f"热点 {info['hot']} 个名字  全市场已轮到 {info['sweep_pos']}/{info['sweep_total']} 批",
            f"当前信号：强 {sum(r['grade'] == '强' for r in rows)}  中 {sum(r['grade'] == '中' for r in rows)}  "
            f"弱 {sum(r['grade'] == '弱' for r in rows)}", ""]
+    if info.get("notice"):
+        out.insert(1, info["notice"])
     for r in rows:
         fam = r["family"]
         mins = int((time.time() - first_seen.get(fam, time.time())) / 60)
@@ -166,6 +168,7 @@ th,td{{border-color:#333}}.o,ul{{color:#9aa0a6}}}}</style></head><body>
 <h2>PYCSON 实时看板</h2><p>更新于 {time.strftime('%Y-%m-%d %H:%M:%S')}　第 {info['round']} 轮　热点 {info['hot']} 个名字　
 全市场已轮到 {info['sweep_pos']}/{info['sweep_total']} 批　当前信号：强 {sum(r['grade'] == '强' for r in rows)}　
 中 {sum(r['grade'] == '中' for r in rows)}　弱 {sum(r['grade'] == '弱' for r in rows)}　（本页每 30 秒自动刷新；只读价格，不买不卖）</p>
+{esc(info.get("notice", ""))}
 <table><tr><th>档</th><th>主材料</th><th>期望利润</th><th>成本</th><th>回报</th><th>评分</th><th>赚钱概率</th><th>最坏</th><th>已持续</th>
 <th>材料 / 产物</th></tr>{''.join(tr) or '<tr><td colspan=10>现在没有期望为正的合同</td></tr>'}</table>
 <h3>最近的变化</h3><ul>{ev or '<li>还没有</li>'}</ul></body></html>"""
@@ -219,11 +222,15 @@ def watch(out: Path, key: str, base: list[str], catalog, fees: dict, buy, sell, 
         if (out / "STOP").exists():
             say("看到 STOP 文件，停止。")
             break
+        calls_before = calls
+        refresh_errors = 0
         # 1) refresh the hot list (after the first solve; the first round only solves on what is on disk)
         for i in range(0, len(hot), BATCH_SIZE):
             pace()
-            if _fetch(key, hot[i:i + BATCH_SIZE], out / "hot" / "batches" / f"{i // BATCH_SIZE:05d}.json", opener,
-                      out / "errors.log") == "auth":
+            status = _fetch(key, hot[i:i + BATCH_SIZE], out / "hot" / "batches" / f"{i // BATCH_SIZE:05d}.json",
+                            opener, out / "errors.log")
+            refresh_errors += status == "error"
+            if status == "auth":
                 (out / "STOPPED_auth.txt").write_text("key rejected\n")
                 return {"stopped": "auth", **state}
             calls += 1
@@ -234,7 +241,9 @@ def watch(out: Path, key: str, base: list[str], catalog, fees: dict, buy, sell, 
         for _ in range(sweep_per_round if sweep else 0):
             i = state["sweep_pos"] % len(sweep)
             pace()
-            if _fetch(key, sweep[i], out / "sweep" / "batches" / f"{i:05d}.json", opener, out / "errors.log") == "auth":
+            status = _fetch(key, sweep[i], out / "sweep" / "batches" / f"{i:05d}.json", opener, out / "errors.log")
+            refresh_errors += status == "error"
+            if status == "auth":
                 (out / "STOPPED_auth.txt").write_text("key rejected\n")
                 return {"stopped": "auth", **state}
             state["sweep_pos"] += 1
@@ -254,6 +263,13 @@ def watch(out: Path, key: str, base: list[str], catalog, fees: dict, buy, sell, 
             state["round"] += 1
             state_f.write_text(json.dumps(state))
             continue
+        notice = ""
+        if refresh_errors:
+            notice = f"本轮 {refresh_errors} 批刷新失败，报价可能来自缓存。暂停发布新信号和写入纸面账本。"
+        elif calls_before == calls:
+            notice = "本轮未请求行情，仅回放本地快照。暂停发布新信号和写入纸面账本。"
+        if notice:
+            say(notice)
         cur = {}
         for r in sorted(recs, key=lambda r: -r["score"]):
             if r["profit"] > 0:
@@ -263,14 +279,14 @@ def watch(out: Path, key: str, base: list[str], catalog, fees: dict, buy, sell, 
         for fam in list(first_seen):
             if fam not in cur:
                 first_seen.pop(fam)
-        events = diff(prev, cur) if state["round"] or prev else [("新", f, r) for f, r in cur.items()]
+        events = [] if notice else diff(prev, cur)
         for kind, fam, r in events:
             say(_line(kind, fam, r, zh))
         if events:
             with open(out / "events.log", "a", encoding="utf-8") as fh:
                 fh.writelines(_line(k, f, r, zh) + "\n" for k, f, r in events)
         for r in cur.values():
-            if r["grade"] in ("强", "中"):
+            if not notice and r["grade"] in ("强", "中"):
                 for nm in names_of(r, by_name):
                     hits[nm] = hits.get(nm, 0) + 1
         if ledger is not None and events:
@@ -282,17 +298,17 @@ def watch(out: Path, key: str, base: list[str], catalog, fees: dict, buy, sell, 
                 ledger_mod.record(ledger, {"data_time": int(now()), "contracts": fresh}, note="watch")
             if up:
                 ledger_mod.record(ledger, {"data_time": int(now()), "contracts": up}, note="watch 变强", min_gap_hours=0)
-        prev = cur
+        if not notice:
+            prev = cur
         hot = pick_hot(recs, by_name, hits, hot_n)
         state["round"] += 1
-        txt = board(cur, first_seen, zh, {"round": state["round"], "hot": len(hot), "sweep_pos": state["sweep_pos"] % max(1, len(sweep)),
-                                          "sweep_total": len(sweep)})
+        info = {"round": state["round"], "hot": len(hot), "sweep_pos": state["sweep_pos"] % max(1, len(sweep)),
+                "sweep_total": len(sweep), "notice": notice}
+        txt = board(cur, first_seen, zh, info)
         (out / "LIVE.txt").write_text(txt, encoding="utf-8")
         recent += [_line(k, f, r, zh) for k, f, r in events]
         del recent[:-200]
-        page = board_html(cur, first_seen, zh, {"round": state["round"], "hot": len(hot),
-                                                "sweep_pos": state["sweep_pos"] % max(1, len(sweep)),
-                                                "sweep_total": len(sweep)}, recent)
+        page = board_html(cur, first_seen, zh, info, recent)
         (out / "LIVE.html").write_text(page, encoding="utf-8")
         if mirror is not None:
             try:

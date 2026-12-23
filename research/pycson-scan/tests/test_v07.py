@@ -481,3 +481,133 @@ def test_watcher_drops_stale_batches_and_survives_failing_rounds(tmp_path, monke
                     names=names, max_rounds=50, say=said.append)
     assert r["stopped"] == "errors" and r["round"] == 4 and (out / "STOPPED_errors.txt").exists()
     assert sum("求解出错" in x for x in said) == 5 and "ValueError" in (out / "errors.log").read_text()
+
+
+def _listing_snapshot(folder, ids):
+    name = "In | A (Field-Tested)"
+    d = folder / "items"
+    d.mkdir(exist_ok=True)
+    rows = [{"id": i, "float": 0.2000000001, "price": 5, "name": name} for i in ids]
+    doc = {"name": name, "source": "c5", "fetched_at": 100, "listings": rows, "meta": {"total": len(ids)}}
+    (d / "a.json").write_text(json.dumps(doc), encoding="utf-8")
+    return listings.load(folder)
+
+
+def _listing_group(rows):
+    cat, book = _fixture()
+    return build_groups(cat, book, ["c5game"], ["buff163"], FEES, listings=rows, band_offers=False)[0]
+
+
+def test_overlapping_pages_cannot_manufacture_a_tenth_unit(tmp_path):
+    rows = _listing_snapshot(tmp_path, [*range(9), "0"])
+    assert not _listing_group(rows).solve()
+    assert len(rows) == 9
+    assert all(r["covers"] is None for r in rows)  # ten entries did not establish full market coverage
+    assert _listing_group(_listing_snapshot(tmp_path, range(10))).solve()
+
+
+def test_export_reimport_plus_folder_preserves_depth_and_coverage(tmp_path):
+    from pycson_scan.solve import read_listings
+    rows = _listing_snapshot(tmp_path, range(9))
+    csv_path = tmp_path / "listings.csv"
+    assert listings.export_csv(tmp_path, csv_path) == 9
+    imported = read_listings(csv_path)
+    for merged in (imported + rows, rows + imported):
+        assert not _listing_group(merged).solve()
+        cat, book = _fixture()
+        g = build_groups(cat, book, ["c5game"], ["buff163"], FEES, listings=merged)[0]
+        assert not any(o.skin == "In | A" and o.label == "FT 档@c5game" for o in g.offers)
+
+
+def test_different_platforms_and_free_text_are_independent(tmp_path):
+    rows = _listing_snapshot(tmp_path, range(9))
+    assert _listing_group(rows + [dict(rows[0], src="csfloat#0")]).solve()
+    assert _listing_group([dict(rows[0], src="manual") for _ in range(10)]).solve()
+    assert not _listing_group(rows + [dict(rows[0], src=" C5#0 ")]).solve()
+
+
+def test_missing_market_identity_does_not_count_as_stock(tmp_path):
+    import pytest
+    with pytest.warns(UserWarning, match="missing listing ID"):
+        rows = _listing_snapshot(tmp_path, [*range(9), None, "", "None", "  ", "null"])
+    assert len(rows) == 9
+    with pytest.warns(UserWarning, match="missing listing ID"):
+        assert not _listing_group(rows + [dict(rows[0], src="csfloat#None")]).solve()
+
+
+def test_conflicting_listing_fails_before_optimisation(tmp_path):
+    import pytest
+    rows = _listing_snapshot(tmp_path, range(9))
+    for change in ({"price": 4}, {"float": 0.22}, {"stattrak": True}, {"souvenir": True}, {"skin": "In | B"}):
+        conflict = dict(rows[0], **change)
+        for merged in (rows + [conflict], [conflict] + rows):
+            with pytest.raises(ValueError, match="conflicting listing c5#0"):
+                _listing_group(merged)
+
+
+def test_snapshot_files_share_one_listing_namespace(tmp_path):
+    import pytest
+    _listing_snapshot(tmp_path, range(9))
+    item = tmp_path / "items" / "a.json"
+    doc = json.loads(item.read_text(encoding="utf-8"))
+    doc["fetched_at"] = 200
+    other = item.with_name("b.json")
+    other.write_text(json.dumps(doc), encoding="utf-8")
+    merged = listings.load(tmp_path)
+    assert len(merged) == 9 and all(r["fetched_at"] == 200 for r in merged)
+    doc["listings"][0]["price"] = 4
+    other.write_text(json.dumps(doc), encoding="utf-8")
+    with pytest.raises(ValueError, match="conflicting listing c5#0"):
+        listings.load(tmp_path)
+    assert len(listings.load(tmp_path, max_age_s=50, now=lambda: 210)) == 9
+
+
+def test_watch_failed_refresh_is_visible_and_not_a_new_signal(tmp_path):
+    cat, book = _fixture(in_a_ft=4)
+    names = sorted(book.prices)
+    base = tmp_path / "base" / "batches"
+    base.mkdir(parents=True)
+    data = [{"marketHashName": n, "dataList": [{"platform": "BUFF", "sellPrice": float(book.ask(n, "buff163")),
+                                                "sellCount": 50}]} for n in names]
+    (base / "0.json").write_text(json.dumps({"fetched_at": 1, "names": names,
+                                            "response": {"success": True, "data": data}}), encoding="utf-8")
+    out, led = tmp_path / "watch", tmp_path / "ledger"
+    def fail(req, timeout=60):
+        raise TimeoutError()
+    watch.watch(out, "offline", [str(base.parent)], cat, FEES, ["buff163"], ["buff163"], max_rounds=1,
+                sweep_per_round=1, interval=0, workers=1, opener=fail, ledger=led, names=names,
+                filters={"min_cost": 0, "allow_stattrak": False})
+    for file in ("LIVE.txt", "LIVE.html"):
+        assert "刷新失败" in (out / file).read_text(encoding="utf-8")
+    assert not (out / "events.log").exists()
+    assert not ledger._read(led / "signals.jsonl")
+
+
+def test_watch_ignores_old_cheap_hot_quote_and_reacts_to_new_drop(tmp_path):
+    """A stale price of 4 cannot create a signal. A fresh 4 can. Zero stock removes it."""
+    cat, book = _fixture()
+    x = "In | A (Field-Tested)"
+    names = sorted(book.prices)
+    base, out = tmp_path / "base", tmp_path / "watch"
+
+    def snapshot(folder, stamp, prices):
+        batches = folder / "batches"
+        batches.mkdir(parents=True, exist_ok=True)
+        data = [{"marketHashName": name, "dataList": [
+            {"platform": "BUFF", "sellPrice": price, "sellCount": 50 if price else 0,
+             "biddingPrice": round(0.97 * price, 2) if price else 0, "biddingCount": 5 if price else 0}]}
+                for name, price in prices.items()]
+        doc = {"fetched_at": stamp, "names": list(prices), "response": {"success": True, "data": data}}
+        (batches / "00000.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    snapshot(base, 100, {n: float(book.ask(n, "buff163")) for n in names})
+    snapshot(out / "hot", 200, {x: 4})
+    for i, (price, expected) in enumerate([(10, False), (4, True), (None, False)], 1):
+        snapshot(out / "sweep", 300 + i, {x: price})
+        watch.watch(out, "offline", [str(base)], cat, FEES, ["buff163"], ["buff163"],
+                    sweep_per_round=0, workers=1, max_rounds=i, names=[], say=lambda s: None,
+                    filters={"min_cost": 0, "allow_stattrak": False})
+        text = (out / "LIVE.txt").read_text(encoding="utf-8")
+        assert "仅回放本地快照" in text and not (out / "events.log").exists()
+        print(f"sweep={price}, stale hot=4, In | A FT on board={('In | A [FT 档@' in text)}")
+        assert ("In | A [FT 档@" in text) == expected

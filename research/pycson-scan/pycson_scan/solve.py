@@ -8,7 +8,7 @@ reported as separate risk columns (it is a risk, not an expected loss). Band quo
 WORST float of their band, so a "blind" contract works with any listing of that band.
 
 --listings CSV columns: skin (English base name, e.g. "AUG | Fleet Flock"), float, price (cash CNY, all-in),
-optional stattrak (1/0), souvenir (1/0), src (free text).
+optional stattrak (1/0), souvenir (1/0), src (c5#ID or csfloat#ID for deduplication, otherwise free text).
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .catalog import TIERS, WEAR_NAMES, load_catalog
+from .listings import unique_listings
 from .search import hold_days, output_values
 from .solver import build_groups, risk_stats
 
@@ -294,6 +295,7 @@ def main(argv=None):
     if a.listings_dir:
         from .listings import load as load_listings
         listings += load_listings(Path(a.listings_dir).expanduser(), a.listings_max_age_hours * 3600)
+    listings = unique_listings(listings)
     res, info = run(cat, book, [m for m in a.buy.split(",") if m], [m for m in a.sell.split(",") if m], fees,
                     valuation=a.valuation, listings=listings or None,
                     min_cost=a.min_cost, max_cost=a.max_cost, min_profit=a.min_profit,

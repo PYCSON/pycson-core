@@ -33,7 +33,7 @@ corrects. Data: [`by_day.csv`](research/pycson-scan/results/backtest_351_days/by
 |---|---|
 | Scale | 16,877 skin / wear / quality combinations on 3 marketplaces; 351-day backtest |
 | Algorithm | Contract selection as a bounded knapsack, solved exactly. Whole-market solve 114 s → 18.7 s on one core with identical output |
-| Validation | 178 core tests and 89 research tests, run on every push. The fast solver is checked against brute force, the two engines against each other, and the numbers in this README against the shipped result files |
+| Validation | 178 core tests and 106 research tests, run on every push. The fast solver is checked against brute force, the two engines against each other, and the numbers in this README against the shipped result files |
 | Result | Mostly negative: everyday edges are under ¥20 a contract, and float thresholds are already priced at about 1.2× the model's value. The one large opportunity was a short window after a rule change |
 
 More: [research overview](research/pycson-scan/README.md) · [findings](research/pycson-scan/docs/FINDINGS.md) ·
@@ -138,7 +138,7 @@ pip install -e ".[dev]"
 pytest                                             # core: 178 tests, under a second
 cd research/pycson-scan
 pip install -r requirements-dev.txt
-python -m pytest -q                                # research: 89 tests, about a minute
+python -m pytest -q                                # research: 106 tests, about a minute
 ```
 
 ## How it was built

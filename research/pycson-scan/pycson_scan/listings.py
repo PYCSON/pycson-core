@@ -40,6 +40,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import warnings
 from pathlib import Path
 
 WEAR_BY_NAME = {"Factory New": "FN", "Minimal Wear": "MW", "Field-Tested": "FT", "Well-Worn": "WW",
@@ -251,6 +252,41 @@ def _log(out: Path, msg: str) -> None:
 COVERS = {"c5": "c5game"}     # these listings replace the band quote of that market in the solver
 
 
+def _evidence_rank(row: dict) -> tuple:
+    """Prefer coverage evidence, then the most recent copy of identical terms."""
+    covers = row.get("covers")
+    return covers == "*", bool(covers), row.get("fetched_at") or 0
+
+
+def unique_listings(rows: list[dict]) -> list[dict]:
+    """One unit per collector platform and listing ID. Manual CSV labels are not identifiers."""
+    result = []
+    positions = {}
+    for row in rows:
+        market, sep, ident = (row.get("src") or "").partition("#")
+        market, ident = market.strip().lower(), ident.strip()
+        if not sep or market not in KEY_FILES:
+            result.append(row)
+            continue
+        if ident.lower() in ("", "none", "null"):
+            warnings.warn(f"{market}: missing listing ID, skipping row", stacklevel=2)
+            continue
+        src = f"{market}#{ident}"
+        if src not in positions:
+            positions[src] = len(result)
+            result.append(row if row["src"] == src else dict(row, src=src))
+            continue
+        prev = result[positions[src]]
+        if (prev["skin"] != row["skin"] or float(prev["float"]) != float(row["float"])
+                or float(prev["price"]) != float(row["price"])
+                or any(bool(prev.get(k)) != bool(row.get(k)) for k in ("stattrak", "souvenir"))):
+            raise ValueError(f"conflicting listing {src}: check snapshot and CSV inputs")
+        # A CSV export has no market coverage or timestamp. Keep the collector's evidence.
+        if _evidence_rank(row) > _evidence_rank(prev):
+            result[positions[src]] = dict(row, src=src)
+    return result
+
+
 def load(out: Path, max_age_s: float | None = None, now=time.time) -> list[dict]:
     """All stored listings in the solver's format: {skin, float, price, stattrak, souvenir, src}."""
     res = []
@@ -262,24 +298,29 @@ def load(out: Path, max_age_s: float | None = None, now=time.time) -> list[dict]
         p = parse_name(doc["name"])
         if not p:
             continue
-        rows = doc.get("listings") or []
+        source = (doc.get("source") or "").strip().lower()
+        if source not in KEY_FILES:
+            warnings.warn("unknown listing platform, skipping snapshot", stacklevel=2)
+            continue
+        rows = unique_listings([
+            {"skin": p["skin"], "float": r["float"], "price": r["price"], "stattrak": p["stattrak"],
+             "souvenir": p["souvenir"], "src": f"{source}#{r.get('id')}", "fetched_at": doc.get("fetched_at")}
+            for r in doc.get("listings") or []
+        ])
         # "covers": these listings replace the band quote of that market in the solver - but only when the fetched
         # list really contains the cheapest listing (C5's sort order is undocumented): everything on sale was
         # fetched, or the cheapest fetched price matches the quoted floor.
         meta, covers = doc.get("meta") or {}, None
-        if rows and COVERS.get(doc.get("source")):
+        if rows and source in COVERS:
             lo = min(r["price"] for r in rows)
             try:
                 floor_ok = lo <= float(meta.get("sellPrice")) * 1.005
             except (TypeError, ValueError):
                 floor_ok = False
             if floor_ok or (isinstance(meta.get("total"), int) and meta["total"] <= len(rows)):
-                covers = COVERS[doc["source"]]
-        for r in rows:
-            res.append({"skin": p["skin"], "float": r["float"], "price": r["price"], "stattrak": p["stattrak"],
-                        "souvenir": p["souvenir"], "src": f"{doc.get('source', '?')}#{r.get('id')}",
-                        "fetched_at": doc.get("fetched_at"), "covers": covers})
-    return res
+                covers = COVERS[source]
+        res.extend(dict(row, covers=covers) for row in rows)
+    return unique_listings(res)
 
 
 def export_csv(out: Path, path: Path) -> int:
@@ -288,7 +329,7 @@ def export_csv(out: Path, path: Path) -> int:
         w = csv.writer(fh)
         w.writerow(["skin", "float", "price", "stattrak", "souvenir", "src"])
         for r in rows:
-            w.writerow([r["skin"], f"{r['float']:.8f}", f"{r['price']:.2f}", int(r["stattrak"]), int(r["souvenir"]),
+            w.writerow([r["skin"], r["float"], r["price"], int(r["stattrak"]), int(r["souvenir"]),
                         r["src"]])
     return len(rows)
 

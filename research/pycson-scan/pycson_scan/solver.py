@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from .catalog import TIERS, WEAR_BANDS
+from .listings import unique_listings
 from .search import output_values, rep_float
 
 BAND_LO = {c: lo for c, lo, _hi in WEAR_BANDS}
@@ -409,8 +410,9 @@ def build_groups(catalog, book, buy_markets, sell_markets, fees: dict, valuation
     by_name = {s.name: s for s in catalog.skins}
     # a listing with "covers": "<market>" (or "*") says: for this item the real cheapest listings of that market
     # are in hand, so the band quote / estimated ladder of that market is dropped (no double counting of depth)
+    listings = unique_listings(listings or [])
     covered = set()
-    for L in listings or []:
+    for L in listings:
         s = by_name.get(L["skin"])
         if s is not None and L.get("covers") and s.min_float <= float(L["float"]) <= s.max_float:
             covered.add((s.market_hash_name(wear_at(float(L["float"])), bool(L.get("stattrak")),
@@ -473,7 +475,7 @@ def build_groups(catalog, book, buy_markets, sell_markets, fees: dict, valuation
                             if have < 10:
                                 g.offers.append(Offer(col, s.name, a_pos, floor * (1 + depth_step), 10,
                                                       tag + "估计第二档", f, is_souv, est=True, floor=floor))
-            for L in listings or []:
+            for L in listings:
                 s = by_name.get(L["skin"])
                 if s is None or s.tier != tier or bool(L.get("stattrak")) != st or s.collection not in g.pools:
                     continue

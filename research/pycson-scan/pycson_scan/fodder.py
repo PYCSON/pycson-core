@@ -26,6 +26,7 @@ import statistics
 from pathlib import Path
 
 from .catalog import WEAR_BANDS, load_catalog
+from .listings import unique_listings
 from .solver import build_groups, pool_breakpoints, wear_at
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +37,7 @@ def table(catalog, book, buy, sell, fees, listings: list[dict], sell_fee: float 
     if sell_fee is None:
         sell_fee = float(fees.get("platforms", {}).get("buff163", {}).get("seller_fee", "0.025"))
     by = {}
-    for L in listings:
+    for L in unique_listings(listings):
         by.setdefault((L["skin"], bool(L.get("stattrak")), bool(L.get("souvenir"))), []).append(L)
     idx = catalog.by_collection_tier()
     band = {c: (lo, hi) for c, lo, hi in WEAR_BANDS}
