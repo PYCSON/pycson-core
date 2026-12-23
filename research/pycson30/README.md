@@ -1,0 +1,47 @@
+# PYCSON · 2.0–3.8 market research
+
+[3.8 results](milestones/2026-12-23-pycson-3.8/README.md) · [中文离线报告](reports/PYCSON_38.html) · [历史版本与证据](HISTORY.md) · [Repository decision](../../docs/adr/0004-december-research-in-core.md)
+
+**主库为 pycson-core。** 这里维护公开研究源代码、测试、方法和结果。下一轮先更新此目录及当前进度。前期 Steam 管线和 351 天历史研究保留各自的校验范围。
+
+## 先看结论
+
+在 12 月 23 日的单轮逐笔观测中，去掉原来那件 Falak 后，平台余额期望仍有 +$5.28。去掉所有 Falak 后为 −$1.37。把采购、回款、入金、提现、换汇和占资一起考虑后，去掉原件并重新选十件的期望约为 −$3.04。短时间内没有验证到可持续的独立利润。详细对照见上方 3.8 结果。
+
+## 离线运行
+
+在此目录使用 Python 3.10 以上版本。示例中的目标目录位于仓库外且需要尚不存在。Windows 可把 python 改为 py -3，并使用自己的空闲路径。
+
+    python workspace.py ~/pycson-lab38
+    cd ~/pycson-lab38/app
+    python -m unittest test38 testfull38 test37
+    cd ../lab
+    python report38.py --summary reproduced.html
+
+默认使用替换过编号的输入样本，禁用实际 HTTP。19 项测试覆盖上限、跨轮预留、重复编号、双件补料、不同档位和模拟查询。汇总模式重建报告，适用于核对结果与交互计算器。重新求解完整市场需要下方资料。HTML 应下载后在本机浏览器打开。
+
+## 原版数据与完整重放
+
+    python workspace.py ~/pycson-full38 --windows /path/PYCSON_3_8_Windows.zip --replay /path/PYCSON_38_replay.zip
+    cd ~/pycson-full38/app
+    python -m unittest test38 testfull38 test37 test36
+    cd ../lab
+    python report38.py reproduced.html
+
+两个参数可独立使用。加载前先检查整包 SHA-256。原始输入池仅在提供 Windows 压缩包时启用。单独提供 replay 也可完成市场研究重放。原版 37 项测试包括前述 19 项。全池搜索顺序见 [重放说明](lab/REPLAY.md)，在生成的 lab 目录运行其中的研究脚本。verify38.py 和随包 SHA256SUMS 在单独解压的原重放包内运行。容量优化另需 SciPy 和 NumPy。原始挂单映射和个人采集不进入 Git。
+
+- [app](app) 包含只读采集、磨损分区、逆向预算、费用拆解、窗口和测试。请在外部工作区运行。使用原始 Windows 包时从 Start38.cmd 启动。第 1 项离线导入单个累计报告。第 3、6、9 项分别试采普通保密、军规、受限。不要同时运行多个采集器。
+- [lab](lab) 包含公开报价实验、双件补位、缺口证明与多炉上界，另保留早期 3.7.1 辅助模块。源码中的旧独立入口可能依赖旧版本输入，仅按对应版本说明使用。
+- [history](history) 收纳 44 个开发包的代码、测试及配套说明，提供 81 份原始交付物的 [摘要清单](history/deliverables.sha256)。大体积快照、账户采集、终端日志和密钥不随代码发布。
+- [第一轮修复](../pycson-scan/pycson_scan/listings.py) 和 [第二轮修复](../pycson-scan/pycson_scan/steamdt.py) 已合入 pycson-scan，不要重复应用历史补丁。
+
+### 取回旧版实现
+
+    python history/restore.py
+    python history/restore.py PYCSON_2_5_3_Windows.zip ~/pycson-history-253
+
+第一条核验归档并列出可选名称。第二条按历史路径恢复源码，不运行旧程序。需要复原当时行情或原版运行数据时，用对应私有包和摘要表核对。不要把旧包或 Reports 复制到仓库中。
+
+## 研究口径
+
+本项目仅做纸面估算。平台余额、可提现净期望、跨轮确认和实际成交分别记录。公开最高报价缺少逐笔条件。匿名买单无法证明不同买家。候选窗口有重复材料，不能汇总为独立交易。回款时间与真实手续费必须在后续观测中独立验证。

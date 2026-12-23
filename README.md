@@ -10,13 +10,20 @@ PYCSON is a Python data pipeline and research toolkit for the CS2 (Counter-Strik
 question and answers it with data: can "trade-up contracts" (ten skins in, one random skin out) be priced well
 enough to find repeatable profit, or is the market already efficient?
 
-The repository has two parts:
+## December research update · PYCSON 3.8
+
+[Market lab and offline reproduction](research/pycson30/README.md) · [Findings](research/pycson30/milestones/2026-12-23-pycson-3.8/README.md) · [Version history](research/pycson30/HISTORY.md)
+
+In one order-level sample, removing a scarce input left a platform balance estimate of +$5.28. After re-optimising with the illustrative funding and exit costs, the best estimate was −$3.04. Four short public-market panels also failed the net hurdle. These observations do not establish long-run returns.
+
+## Project components
 
 - **Core pipeline** ([`src/pycson`](src/pycson)): a strict, contract-first rebuild. A typed Steam price
   connector feeds validated observations into an append-only SQLite store; an exact expected-value engine
   reads them back; every run is recorded so it can be replayed.
 - **Research prototype** ([`research/pycson-scan`](research/pycson-scan)): a whole-market optimiser, a
-  351-day backtest and a check against live listings. The results below come from it.
+  351-day backtest and a check against live listings. The historical results below come from this prototype.
+- **Order-level market lab** ([`research/pycson30`](research/pycson30/README.md)) examines replacement materials, bid depth and cost sensitivity. It has its own offline tests.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="research/pycson-scan/docs/opportunities_per_day_dark.svg">
@@ -165,6 +172,7 @@ src/pycson/
   cli/demo.py               offline one-shot demo
 tests/                      core test suite
 research/pycson-scan/       research prototype: optimiser, backtest, results
+research/pycson30/          read-only market experiments, tests and archive
 docs/                       current state, ADRs, Steam contract and spec
 scripts/secret_scan.py      pre-commit secret scanner
 ```

@@ -1,6 +1,16 @@
 # PYCSON Reconstruction — Current State
 
-Last updated: 2026-12-14
+Last updated 23 December 2026
+
+## Market research and code recovery
+
+[The 3.8 market lab](../research/pycson30/README.md) is now maintained in core. The [history index](../research/pycson30/HISTORY.md) maps the sixteen earlier December research updates to their final documents. The original collector releases are identified by digest. Rebuild into a separate runtime directory as described in [ADR-0004](adr/0004-december-research-in-core.md).
+
+The research prototype now deduplicates cross-snapshot listings, handles stale and conflicting prices, and pauses paper publication after incomplete collection. The 3.8 lab tests single and joint input price thresholds and hardware-independent offline replay. The [latest study](../research/pycson30/milestones/2026-12-23-pycson-3.8/README.md) found a positive platform estimate after removing one scarce input. It did not demonstrate a positive funded exit. Next, measure repeated eligible demand and replenishment in alternative collections, then reprice after actual settlement delays. No execution is enabled.
+
+## Steam reconstruction as of 14 December 2026
+
+The market lab uses a separate dataset. The following status and remaining decision apply specifically to the Steam-first pipeline.
 
 Current milestone: Offline closed loop — LANDED. Connector → Observation → SQLite evidence store →
 trade-up engine → AnalysisRun replay, on sample responses. Mechanical tests PASS; no live run is recorded.
