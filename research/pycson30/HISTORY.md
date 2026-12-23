@@ -1,5 +1,7 @@
 # 版本记录与复核入口
 
+[3.13 第三笔重配、七天积料和跨平台补位](milestones/2026-12-23-pycson-3.13/README.md) · [离线比价页](reports/PYCSON_313.html) · [使用说明](app/README313.txt)
+
 [3.12 跨平台同件比价与分批库存](milestones/2026-12-23-pycson-3.12/README.md) · [交互报告](reports/PYCSON_312.html) · [离线说明](app/README312.txt)
 
 [3.11 移除 Prisma 2、跨系列补料与合并费用](milestones/2026-12-23-pycson-3.11/README.md) · [交互报告](reports/PYCSON_311.html) · [离线说明](app/README311.txt)

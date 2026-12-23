@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PYCSON 3.13 · 七天积料与跨市场比价</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153345;background:#eef3f4;font:15px/1.72 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}header{color:white;background:#092f3c;border-top:5px solid #49ceb5}main,header div,nav div{width:min(1140px,94%);margin:auto}header div{padding:30px 0 38px}small, .light{color:#c4e5e5}strong{font-weight:670}h1,h2,h3{line-height:1.32;margin:14px 0}h1{font-size:clamp(24px,4vw,38px)}h2{font-size:23px}nav{background:white;border-bottom:1px solid #d9e4e6}nav a{display:inline-block;padding:12px 17px 12px 0}a{color:#066c69;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}section{margin:20px 0;background:white;padding:24px;border:1px solid #dce6e7;border-radius:12px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.row div{background:#f2f7f7;padding:16px;border-radius:10px}.row b{display:block;font-size:25px}p{margin:12px 0}.sub,details,footer{font-size:14px;color:#4c6674}.tag,.ok{color:#006e5c}.tag{font-weight:750;font-size:13px;letter-spacing:1px}.bad{color:#a33523}.note{border-left:4px solid #148777;background:#eff9f5;padding:14px 18px;margin:12px 0}.warn{border-color:#b5772c;background:#fff7e9}.scroll{overflow-x:auto}table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid #e5eeee}th{background:#eef5f6;color:#4d6371}tr:last-child td{border-bottom:none}select,input,button{font:inherit;font-size:14px;border:1px solid #abc2c7;border-radius:6px;padding:7px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,button.main{color:white;background:#075b5b}summary{cursor:pointer;color:#09665c;font-weight:650}.tools{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:13px 0}label{font-size:13px}label input{display:block;width:120px}.basket td{padding:5px}.basket select{width:105px}.basket input{width:94px}.basket .wear{width:125px}.basket .day{width:65px}.basket tr.changed{background:#fff7e8}.basket .n{font-weight:550}.basket .n span{color:#64808d;font-size:12px}.track{display:flex;align-items:center;width:100%;margin:5px 0;font-size:14px}.track label{width:8em}.track div{height:11px;border-radius:3px;background:#148977;max-width:65%}.track b{margin-left:10px}.strip{border:1px solid #d2e6e6;border-radius:8px;padding:12px;margin:10px 0;font-weight:600;background:#f0f7f6}footer{padding:8px 5px 45px}.gap{padding-top:8px}details{margin:10px 0}@media(max-width:720px){section{padding:15px}.row{grid-template-columns:1fr}.row div{padding:8px 13px}.row b{display:inline-block;margin-right:8px;font-size:20px}header div{padding:20px 0}h2{font-size:21px}nav a{font-size:14px}}@media print{body{background:white;font-size:11px}section{break-inside:avoid;padding:6px}.scroll{overflow:visible}td,th{font-size:10px;padding:3px}nav,button{display:none}.basket input,.basket select{font-size:9px;width:65px}}
+</style>
+<header><div><small>PYCSON　 /　 3.13　　 2026.12.23　 ·　 离线研究</small><h1>等七天再配料，能多赚多少？</h1>
+<span class="light">按历史第三笔买单测算，旧配方距保本仅差 0.057 美元。低磨损材料消失后，重新选十件仍差 2.396 美元。没有成交。</span></div></header>
+<nav><div><a href="#study">实测对照</a><a href="#week">七天积料</a><a href="#calc">手动比价</a><a href="#markets">各地平台</a><a href="#model">数据与费用</a></div></nav>
+<main><section id="study"><span class="tag">01　同日的两次观察</span><h2>便宜的 Falak 还在，磨损合适的六件却没再出现</h2>
+<div class="row"><div><b>1,190,110</b>新一组双平台去重件数</div><div><b>0 / 6</b>旧配方六件 Falak 再次匹配</div><div><b>0 / 8</b>扩容后独立组上界为正</div></div>
+<p>C 组和 D 组相隔约 28 分钟。Market.CSGO 评分至少 90 且不高于 15 美元的 Falak 从 56 件降到 50 件，最低磨损由 0.45383 升到 0.53615。六件按全名及完整磨损匹配失败，无法判断是成交、下架还是采集差异。</p>
+<div class="scroll"><table><thead><tr><th>按第三笔重选的材料</th><th>标价合计</th><th>第一笔</th><th>第二笔</th><th>第三笔</th><th>亏损概率</th><th>最大回款占比</th></tr></thead><tbody id="comp"></tbody></table></div>
+<p class="sub">全页默认美元。订单是当日 11:33 留存的无附加磨损条件样本，每款以当组公开最高买价封顶。覆盖仅限普通保密级四个系列。每行固定同十件再换买价，列间没有重新挑料。买单不等于独立买家。</p>
+<div class="note">模拟提前保留旧六件，按新组补齐其余四件，第三笔为 −0.511 美元，尚未计入提前约半小时的额外持有成本。提前锁料能缓冲缺货，却不能锁定回款。</div>
+<details><summary>看配方、产物与回款集中度</summary><div id="out"></div></details></section>
+<section id="week"><span class="tag">02　七天价格回放</span><h2>等低价能省钱，但产物也可能跌价</h2>
+<p>用 123 款的 482,611 条历史成交记录建样本。观察 10 月 28 日至 12 月 22 日的八个互不重叠的采购周。历史成交缺少逐件磨损，下表只反映数量与价格条件。</p>
+<div class="tools"><select id="route"></select><select id="policy"><option value="q25">等七天 · 前周第 25 百分位</option><option value="median">等七天 · 前周中位数</option><option value="first">只看首日 · 不限价</option></select></div>
+<div id="weekstat"></div><div id="weekrows" class="scroll"></div>
+<p class="sub">每款以前 7 天至少 7 条成交定价，同款每小时最多取第一条达标记录。以周末为统一持有起点，早买计息。到期对照在采购周结束 14 天后，取此前 72 小时每种产物至少三笔成交的中位价，和归档第三笔取低。缺记录留空。此对照不能代替真实买单。配方是在事后挑选的，未验证未来收益。</p>
+<details><summary>另外八组无核心系列配方的价格回放</summary><div class="scroll" id="weekly"></div><p>每组取 C 组的一套独立候选。出口仅采用 C 组公开价上限。记录缺失的窗口不算作亏损或成功。各组共享市场环境，不能加总为交易次数。</p></details></section>
+<section id="calc"><span class="tag">03　手动比价 · 仅在本页计算</span><h2>把国内报价填进同一个材料位</h2>
+<p>先试 C 组最后三行的普通 MP9 | 食物链（久经沙场）。整组换到同一个新平台，其他七件不动，三件合计要低于约 ¥71.70，磨损和要低于 0.55980。这里只比较当时点的补位成本，旧六件尚未找回。</p>
+<div class="tools"><select id="pick"></select><button id="reset">恢复示例</button><button id="trio">三件 MP9 改用人民币</button><button id="lis">模拟同款都买到 LIS 最低价</button></div>
+<div class="tools"><label>每美元人民币<input type="number" id="cn" step="any" value="6.70726"></label><label>每澳元美元<input type="number" id="au" step="any" value="0.6487"></label><label>每美元日元<input type="number" id="jp" step="any" value="161.64637"></label><label>每美元欧元<input type="number" id="eu" step="any" value="0.936334"></label><label>额外总成本 USD<input type="number" id="fee" step="any" min="0" value="0"></label><label>回款再跌 %<input type="number" id="fall" step="any" value="0" min="0" max="100"></label></div>
+<p class="sub">改来源后填该币种的单价和实际磨损，小数点用英文。到货日 1 至 7 表示七天内的预计收货日，示例默认第 7 天。若无法在七天内收货，别把它算作本周可用库存。相同品名和磨损按疑似重复拦截。给同平台资金收一次固定费用，额外成本只填模型以外的部分。</p>
+<div id="score" class="strip" aria-live="polite"></div>
+<div class="scroll"><table class="basket"><thead><tr><th>材料与外观</th><th>来源</th><th>币种</th><th>标价</th><th>磨损</th><th>到货日</th><th>美元</th></tr></thead><tbody id="items"></tbody></table></div>
+<div class="tools"><button id="save" class="main">导出本页比价 JSON</button><button id="load">读回比价 JSON</button><input id="file" type="file" hidden accept=".json"><span class="sub" id="msg"></span></div>
+<div class="note warn">输入不会上传或自动保存。导出的比价表仅含所选配方及输入值，不接受密钥、账户、交易链接或 check39 报告。示例材料来自旧样本，修改后仍需逐件确认可用性和实际费用。</div></section>
+<section id="markets"><span class="tag">04　平台地图</span><h2>先看同件价格，再看新增库存</h2>
+<p class="note warn">只用下表核对域名。Skinport 官方为 skinport.com。遇到拼写不同的域名，直接离开。入驻 CSFloat 要求的 Steam 交易链接与只读研究无关。无需在本页登录或充值。</p>
+<div class="scroll"><table><thead><tr><th>市场</th><th>平台与域名</th><th>在 3.13 中怎么用</th></tr></thead><tbody>
+<tr><td>中国大陆</td><td>网易 BUFF · buff.163.com<br>悠悠有品 · youpin898.com<br>C5GAME · c5game.com</td><td>优先手录人民币出售挂单，排除租金和求购价。<br>C5 在售接口文档标明内测、白名单及授权要求。</td></tr>
+<tr><td>全球</td><td>Waxpeer · waxpeer.com<br>Market.CSGO · market.csgo.com</td><td>本次双读逐件报价。后者另有历史成交。<br>本页不主动联网。</td></tr>
+<tr><td>全球</td><td>LIS-SKINS · lis-skins.com<br>CS.TRADE · cs.trade</td><td>8,811 个已映射名称有解锁底价。<br>另有 1,062 条单件库存线索，未确认交付及唯一性。</td></tr>
+<tr><td>美国背景 / 国际</td><td>CSFloat · csfloat.com<br>Steam · steamcommunity.com</td><td>CSFloat 暂用手录。Steam 买家含费价仅作参照，<br>钱包余额不作现金。12 条战痕样本最低 A$29.23。</td></tr>
+<tr><td>澳大利亚</td><td>SkinThunder · skinthunder.com</td><td>澳洲本土候选，先查库存、可访问性和到手价。</td></tr>
+<tr><td>日本语界面</td><td>CS.MONEY · cs.money/jp/<br>Skin.Land · skin.land/ja/</td><td>国际平台，不另计作日本独有的货源。</td></tr>
+<tr><td>德国 / 欧洲</td><td>SkinBaron · skinbaron.de<br>Skinport · skinport.com</td><td>比较含费总价和交付等待期。第二梯队。</td></tr>
+<tr><td>巴西</td><td>DashSkins · dashskins.com.br</td><td>当地支付条件待确认。暂不按汇率直接判定可买。</td></tr>
+<tr><td>全球备选</td><td>DMarket · dmarket.com<br>CS.Deals · cs.deals</td><td>授权条件待核实。未进入逐件样本。</td></tr>
+</tbody></table></div><p class="sub">地区表示平台背景或主要服务场景。平台列名不保证开户、支付、提现或当前有货。支持美元、人民币、澳元、日元、欧元。其他币种按实际支付折算为美元输入。</p>
+<h3>严格筛选与错误套价的差异</h3><div class="scroll" id="screen"></div>
+<p class="sub">独立组排除 Arabesque、Prisma 2 和可能产出 Tec-9 的系列。保留最高买价上限、单系列至多六件和最低回款门槛。右栏故意让所有相同外观都享受最低价，无限复制且免新增平台费，只用于演示误判。上界即使为正，也不能当作某个配方的利润。</p></section>
+<section id="model"><span class="tag">05　复核条件</span><h2>费用、时间和证据边界</h2>
+<p>每炉采购标价 × 1.03 × 1.039，再加每个采购平台 0.35 美元。按年化 5% 持有 14 天，提取固定成本 0.99 美元。各平台预算不足 5 美元的余额单独折损。回款乘 0.98 × 0.97 × 0.985 × 0.99 × 0.98。费率为研究假设，尚未用个人到账单校准。</p>
+<p>七天记录采购信号，收货后仍要等待交易保护解除。模型将这一等待和产物变现合并为额外 14 天预算。实际日期按库存状态和平台结算规则复核。同名原料须同时满足等级、计数、磨损与唯一性。单一产物回款占比超过 45% 的路线不会通过独立性检验。</p>
+<p>汇率参考 2026-12-23 澳储行牌价，每澳元 0.6487 美元、4.3510 人民币、104.86 日元或 0.6074 欧元。该汇率不代表个人实际换汇价。比价器采用 7 位磨损近似值并留边界，边界附近需要原始精度复算。</p>
+<details><summary>可核对的来源 · 仅手动打开</summary>
+<p><a href="https://help.steampowered.com/en/faqs/view/365F-4BEE-2AE2-7BDD">Steam 交易保护</a>　<a href="https://api.waxpeer.com/">Waxpeer</a>　<a href="https://market.csgo.com/en/api/content/start">Market.CSGO 成交与挂单</a>　<a href="https://cs.trade/developers">CS.TRADE</a>　<a href="https://lis-skins.com/market_export_json/csgo.json">LIS 价格文件</a>　<a href="https://www.rba.gov.au/statistics/frequency/exchange-rates.html">RBA</a>　<a href="https://opendoc.c5game.com/api-414956575">C5 文档</a>　<a href="https://skinport.com/blog/protect-yourself-from-phishing-scams">Skinport 安全说明</a></p></details>
+</section><footer>PYCSON　·　3.13　 /　 所有情景互斥。历史报价无法保证成交，未验证长期盈利。</footer></main>
+<script>
+'use strict';
+const d=@@DATA@@,P=d.profiles,$=s=>document.getElementById(s),fmt=(n,k=3)=>n==null?'—':Number(n).toFixed(k),pct=n=>fmt(100*n,1)+'%',price=n=>n==null?'—':Math.abs(n)<.0005?'≈0.000':'<strong class="'+(n>0?'ok':'bad')+'">'+(n>0?'+':'')+fmt(n)+'</strong>',tr=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>',tbl=(h,b)=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+b.map(tr).join('')+'</tbody></table>';
+const titles=['C · 旧六件 Falak','D · 新四件 Falak','D · 无 Falak'],codes=['C3None6','D3None6','D3None6z'],labels={Cla_Normal:'普通保密',Mil_Normal:'普通军规',Res_Normal:'普通受限',Cla_ST:'StatTrak 保密',Mil_ST:'StatTrak 军规',Res_ST:'StatTrak 受限',Ind_Normal:'普通工业',Con_Normal:'普通消费'};
+$('comp').innerHTML=P.map((p,i)=>tr([titles[i],fmt(p.ask),...p.profits.map(x=>price(x)),pct(p.risk),pct(p.peak)])).join('');
+$('out').innerHTML=P.map((p,i)=>'<h3>'+titles[i]+'　'+p.label+'</h3><div class="scroll">'+tbl(['产物','概率','第三笔 / USD','回款占比'],p.outs.map(([n,x,q])=>[n,pct(x),fmt(q/1000),pct(q*x*.0009084380382/p.receipts[2])]))+'</div>').join('');
+const statistics=d.history.statistics;
+$('screen').innerHTML=tbl(['独立组','双平台上界','新增单件线索','扩容上界','错误套价上界（无效）'],Object.entries(d.screens).map(([k,v])=>[labels[k],fmt(v.old),v.count,fmt(v.ub),fmt(v.fantasy)]));
+$('weekly').innerHTML=tbl(['候选组','可估周','凑齐','固定上限为正','最优差额','到期有价','到期为正'],Object.keys(labels).map(k=>{let s=statistics[k].q25;return [labels[k],s.tested,s.filled,s.pos,fmt(s.best),s.capped,s.survived]}));
+const options=(a,s)=>a.map((x,j)=>'<option value="'+j+'" '+(j===s?'selected':'')+'>'+x+'</option>').join('');
+$('route').innerHTML=$('pick').innerHTML=options(titles,0);
+function weeks(){
+ const code=codes[+$('route').value],m=$('policy').value,v=statistics[code][m],b=statistics[code].paired;
+ $('weekstat').innerHTML='<div class="row"><div><b>'+v.filled+' / '+v.tested+'</b>按成交记录凑齐十件</div><div><b>'+v.pos+' / '+v.filled+'</b>套用固定第三笔为正</div><div><b>'+v.survived+' / '+v.capped+'</b>到期为正 / 到期有价</div></div><p>'+(m==='q25'?'与首日都凑齐的 '+b[0]+' 周里，等低价的标价节省中位数为 $'+fmt(b[2])+'。下表只对凑齐的窗口显示估值。':'所选策略仅展示汇总。切回前周第 25 百分位可看逐周记录。')+'</p>';
+ $('weekrows').innerHTML=m!=='q25'?'':tbl(['采购周起始','已见数量','标价合计','额外持有','套用第三笔','到期限制后'],d.history.by_week[code].map(w=>w?[w.start,w.count+' / 10',fmt(w.ask),fmt(w.carry),price(w.fixed),price(w.capped)]:['缺记录','—','—','—','—','—']));
+}
+$('route').onchange=$('policy').onchange=weeks;weeks();
+const markets=['Waxpeer','Market.CSGO','BUFF','悠悠有品','C5GAME','CSFloat','Skinport','LIS-SKINS','CS.TRADE','SkinThunder','SkinBaron','CS.MONEY','Skin.Land','DashSkins','DMarket','CS.Deals','其他'],units=['USD','CNY','AUD','JPY','EUR'],fields=['cn','au','fee','fall','jp','eu'];
+let mode=0,indicative=false;
+function readRows(){return [...$('items').rows].map(r=>[...r.querySelectorAll('select,input')].map(x=>x.value===''?null:Number(x.value)))}
+function validate(rows,terms){
+ const ok=(v,l,h)=>Number.isFinite(v)&&v>=l&&v<=h,num=(v,h)=>Number.isInteger(v)&&ok(v,0,h);
+ if(!Array.isArray(rows)||rows.length!==10||!Array.isArray(terms)||terms.length!==6||!ok(terms[4],1,10000)||!ok(terms[5],.001,100)||!ok(terms[0],.01,1000)||!ok(terms[1],.01,100)||!ok(terms[2],0,1e6)||!ok(terms[3],0,100))throw Error('请检查汇率和额外费用。');
+ for(const r of rows)if(!Array.isArray(r)||r.length!==5||!num(r[0],markets.length-1)||!num(r[1],4)||!ok(r[2],.00001,1e7)||!ok(r[3],0,1)||!num(r[4],7)||r[4]<1)throw Error('请补齐每一行的标价、磨损和到货日。');
+}
+function render(rows){
+ const a=P[mode];$('pick').value=mode;$('msg').textContent='';
+ $('items').innerHTML=a.rows.map(([name,w,p,m],i)=>{
+ let [place,unit,value,f,day]=rows?rows[i]:[m==='W'?0:1,0,p,w,7];
+ return tr(['<span class="n">'+name.replace(' (','<br><span>(')+'</span></span>','<select aria-label="平台">'+options(markets,place)+'</select>','<select aria-label="币种">'+options(units,unit)+'</select>',...[[value,'标价',''],[f,'磨损','wear'],[day,'到货日','day']].map(([x,n,c])=>'<input type="number" step="any" aria-label="'+n+'" class="'+c+'" value="'+x+'">'),'—']);}).join('');
+ score()
+}
+function terms(){return fields.map(k=>$(k).value===''?null:Number($(k).value))}
+function score(){
+ let p=P[mode],rows=readRows(),[cn,au,fee,fall,jp,eu]=terms(),el=$('score');
+ for(let r of $('items').rows)r.cells[6].textContent='—';
+ try{
+ validate(rows,terms());let total=0,paid=new Map(),first=new Map(),holding=0,seen=new Set(),wear=0;
+ rows.forEach(([v,u,pr,w,day],i)=>{
+ let [name,old,price0,site,l,h]=p.rows[i],usd=pr*[1,1/cn,au,1/jp,1/eu][u],id=name+'|'+w.toFixed(7);
+ const grade=f=>[.07,.15,.38,.45].filter(x=>f>=x).length;
+ if(w<l||w>h||grade(w)!==grade(old))throw Error('第 '+(i+1)+' 行磨损与示例外观或物品范围不符。');
+ if(seen.has(id))throw Error('第 '+(i+1)+' 行和之前的材料可能是同一件，请核对。');seen.add(id);
+ wear+=(w-l)/(h-l);paid.set(v,(paid.get(v)||0)+usd);first.set(v,Math.min(first.get(v)??7,day));
+ total+=usd;holding+=usd*1.07017*(7-day)*.05/365;
+ let row=$('items').rows[i];row.cells[6].textContent=fmt(usd);row.className=(usd!==price0||w!==old||v!==(site==='W'?0:1)||day!==7)?'changed':'';
+ });
+ if(!(wear>p.bounds[0]+.000003&&wear<p.bounds[1]-.000003))throw Error('平均归一化磨损 '+fmt(wear/10,6)+' 已越过或贴近原产物区间（'+fmt(p.bounds[0]/10,6)+' 至 '+fmt(p.bounds[1]/10,6)+'），停止沿用旧买价。');
+ let gap=0;for(let [v,x] of paid){gap+=Math.max(0,5-x*1.03);holding+=.35*(7-first.get(v))*.05/365}
+ let cost=(total*1.07017+paid.size*.35)*(1+.05*14/365)+.99+.06584260273972603*gap+holding+fee;
+ let net=p.receipts.map(q=>q*(1-fall/100)-cost),risk=p.outs.reduce((s,[,a,b])=>s+a*(b*.0009084380382*(1-fall/100)<cost),0);
+ el.innerHTML=(indicative?'【最低价假设，未核库存】 ':'【纸面估值】 ')+'第三笔 '+price(net[2])+'　第二笔 '+price(net[1])+'　总成本 $'+fmt(cost)+'　标价 $'+fmt(total)+'　亏损概率 '+pct(risk)+'<br>平均归一化磨损 '+fmt(wear/10,6)+'　'+paid.size+' 个平台　额外持有 $'+fmt(holding,4)+'　'+(p.peak>.45?'单一产物占比过高，未通过 45% 限制。':'仍需验证到货及买单。');
+ }catch(e){el.textContent=e.message}
+}
+$('items').oninput=score;fields.forEach(k=>$(k).oninput=score);
+function reset(){mode=+$('pick').value;indicative=false;fields.forEach(k=>$(k).value=$(k).defaultValue);render()}
+$('pick').onchange=$('reset').onclick=reset;
+$('lis').onclick=()=>{if(P[mode].rows.some(x=>!x[6]))return;indicative=true;render(P[mode].rows.map(x=>[7,0,x[6],x[1],7]))};
+$('trio').onclick=()=>{mode=0;indicative=false;render(P[0].rows.map(x=>x[0].startsWith('MP9')?[2,1,'','',7]:[x[3]==='W'?0:1,0,x[2],x[1],7]))};
+$('save').onclick=()=>{try{const rows=readRows(),rates=terms();validate(rows,rates);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({kind:'paper313',mode,rows,rates,indicative})],{type:'application/json'}));a.download='paper313.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('msg').textContent='已导出手录值，读回时会重算。'}catch(e){$('msg').textContent=e.message}};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>8192)throw Error();let a=JSON.parse(await f.text());if(a.kind!=='paper313'||![0,1,2].includes(a.mode)||typeof a.indicative!=='boolean')throw Error();validate(a.rows,a.rates);mode=a.mode;indicative=a.indicative;fields.forEach((k,i)=>$(k).value=a.rates[i]);render(a.rows)}catch{$('msg').textContent='只能读回本页导出的 paper313.json。'}finally{e.target.value=''}};
+render();
+</script></html>

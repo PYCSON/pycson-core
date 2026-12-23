@@ -1,0 +1,1243 @@
+{
+ "version": "3.13",
+ "panels": {
+  "C": {
+   "start": 1798008256,
+   "end": 1798008456,
+   "cheap": 56,
+   "minwear": 0.45383352041244507,
+   "same6": 6,
+   "count": {
+    "dual": 366406,
+    "assets": 1198349,
+    "m90": 523188,
+    "cheaper": 91963,
+    "cheaper90": 74604,
+    "wax": 573736,
+    "market": 258207,
+    "dearer": 185124,
+    "equal": 89319
+   }
+  },
+  "D": {
+   "start": 1798009903,
+   "end": 1798010128,
+   "cheap": 50,
+   "minwear": 0.5361533761024475,
+   "same6": 0,
+   "count": {
+    "dual": 366973,
+    "assets": 1190110,
+    "m90": 525738,
+    "cheaper": 91433,
+    "cheaper90": 74406,
+    "wax": 563918,
+    "market": 259219,
+    "dearer": 185893,
+    "equal": 89647
+   }
+  }
+ },
+ "profiles": [
+  {
+   "label": "Arabesque ×6 + Kilowatt ×1 + Snakebite ×3",
+   "rows": [
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.4852325,
+     14.974,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.4920124,
+     14.974,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.534502,
+     14.974,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.5105167,
+     14.974,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.5322336,
+     14.974,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.4538335,
+     14.974,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.1519984,
+     3.087,
+     "W",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "MP9 | Food Chain (Field-Tested)",
+     0.1812427,
+     3.738,
+     "W",
+     0.0,
+     1.0,
+     3.34
+    ],
+    [
+     "MP9 | Food Chain (Field-Tested)",
+     0.2000778,
+     3.668,
+     "W",
+     0.0,
+     1.0,
+     3.34
+    ],
+    [
+     "MP9 | Food Chain (Field-Tested)",
+     0.1769416,
+     3.776,
+     "W",
+     0.0,
+     1.0,
+     3.34
+    ]
+   ],
+   "profits": [
+    5.9923013472929085,
+    3.4710224160726284,
+    -0.05698754908090109
+   ],
+   "receipts": [
+    119.31593254755867,
+    116.7946536163384,
+    113.26664365118486
+   ],
+   "peak": 0.5225915192025207,
+   "risk": 0.4,
+   "ask": 104.113,
+   "bounds": [
+    1.9050632911392404,
+    3.795
+   ],
+   "outs": [
+    [
+     "AK-47 | Consequence of the Jinn (Field-Tested)",
+     0.3,
+     217194
+    ],
+    [
+     "AWP | Sovereign Flame (Field-Tested)",
+     0.3,
+     159879
+    ],
+    [
+     "AK-47 | Inheritance (Field-Tested)",
+     0.05,
+     28808
+    ],
+    [
+     "AWP | Chrome Cannon (Field-Tested)",
+     0.05,
+     23227
+    ],
+    [
+     "M4A4 | In Living Color (Field-Tested)",
+     0.15,
+     29713
+    ],
+    [
+     "USP-S | The Traitor (Field-Tested)",
+     0.15,
+     30015
+    ]
+   ],
+   "maxask": 104.05985099835614
+  },
+  {
+   "label": "Arabesque ×4 + Kilowatt ×5 + Snakebite ×1",
+   "rows": [
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.5695588,
+     14.947,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.562764,
+     14.947,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.5531913,
+     14.947,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "M4A4 | Falak (Battle-Scarred)",
+     0.5361534,
+     14.947,
+     "M",
+     0.0,
+     1.0,
+     14.91
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.2114459,
+     2.882,
+     "M",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.1519984,
+     3.087,
+     "W",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.1645155,
+     3.024,
+     "W",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.1628998,
+     3.024,
+     "W",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.1566461,
+     3.024,
+     "W",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "XM1014 | XOXO (Field-Tested)",
+     0.2730202,
+     3.275,
+     "M",
+     0.0,
+     0.9,
+     3.35
+    ]
+   ],
+   "profits": [
+    1.6666112593219964,
+    -0.059966076080911535,
+    -2.3961053351160473
+   ],
+   "receipts": [
+    87.10281055679049,
+    85.37623322138758,
+    83.04009396235244
+   ],
+   "peak": 0.4752097013721184,
+   "risk": 0.6,
+   "ask": 78.104,
+   "bounds": [
+    1.9050632911392404,
+    3.795
+   ],
+   "outs": [
+    [
+     "AK-47 | Consequence of the Jinn (Field-Tested)",
+     0.2,
+     217194
+    ],
+    [
+     "AWP | Sovereign Flame (Field-Tested)",
+     0.2,
+     159879
+    ],
+    [
+     "AK-47 | Inheritance (Field-Tested)",
+     0.25,
+     28808
+    ],
+    [
+     "AWP | Chrome Cannon (Field-Tested)",
+     0.25,
+     23227
+    ],
+    [
+     "M4A4 | In Living Color (Field-Tested)",
+     0.05,
+     29713
+    ],
+    [
+     "USP-S | The Traitor (Field-Tested)",
+     0.05,
+     30015
+    ]
+   ],
+   "maxask": 75.86929069158275
+  },
+  {
+   "label": "Kilowatt ×4 + Snakebite ×6",
+   "rows": [
+    [
+     "USP-S | Jawbreaker (Well-Worn)",
+     0.3952556,
+     2.814,
+     "W",
+     0.0,
+     1.0,
+     2.65
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.2125822,
+     2.887,
+     "W",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "USP-S | Jawbreaker (Well-Worn)",
+     0.3953467,
+     2.814,
+     "W",
+     0.0,
+     1.0,
+     2.65
+    ],
+    [
+     "Zeus x27 | Olympus (Field-Tested)",
+     0.1566461,
+     3.024,
+     "W",
+     0.0,
+     0.67,
+     2.88
+    ],
+    [
+     "MP9 | Food Chain (Battle-Scarred)",
+     0.5135221,
+     2.804,
+     "W",
+     0.0,
+     1.0,
+     2.65
+    ],
+    [
+     "XM1014 | XOXO (Battle-Scarred)",
+     0.4594914,
+     2.804,
+     "W",
+     0.0,
+     0.9,
+     2.67
+    ],
+    [
+     "MP9 | Food Chain (Battle-Scarred)",
+     0.5767568,
+     2.772,
+     "W",
+     0.0,
+     1.0,
+     2.65
+    ],
+    [
+     "XM1014 | XOXO (Battle-Scarred)",
+     0.4584679,
+     2.804,
+     "W",
+     0.0,
+     0.9,
+     2.67
+    ],
+    [
+     "XM1014 | XOXO (Battle-Scarred)",
+     0.4714871,
+     2.804,
+     "W",
+     0.0,
+     0.9,
+     2.67
+    ],
+    [
+     "MP9 | Food Chain (Battle-Scarred)",
+     0.5169864,
+     2.804,
+     "W",
+     0.0,
+     1.0,
+     2.65
+    ]
+   ],
+   "profits": [
+    -6.4931136534392415,
+    -6.904000178117101,
+    -7.164358519865221
+   ],
+   "receipts": [
+    25.224689850503218,
+    24.813803325825358,
+    24.553444984077238
+   ],
+   "peak": 0.3297999866805781,
+   "risk": 1.0,
+   "ask": 28.331,
+   "bounds": [
+    3.805,
+    4.495
+   ],
+   "outs": [
+    [
+     "AK-47 | Inheritance (Field-Tested)",
+     0.2,
+     28808
+    ],
+    [
+     "AWP | Chrome Cannon (Well-Worn)",
+     0.2,
+     19909
+    ],
+    [
+     "M4A4 | In Living Color (Field-Tested)",
+     0.3,
+     29713
+    ],
+    [
+     "USP-S | The Traitor (Well-Worn)",
+     0.3,
+     27903
+    ]
+   ],
+   "maxask": 21.649215840287393
+  }
+ ],
+ "third": {
+  "C3None6": [
+   -0.05698754908088577,
+   -0.05698754908090109,
+   2
+  ],
+  "D3None6": [
+   -2.39610533511604,
+   -2.3961053351160473,
+   2
+  ],
+  "D3hold6": [
+   -0.511417389529264,
+   -0.5114173895292708,
+   2
+  ],
+  "D3store6": [
+   -1.1237109955142381,
+   null,
+   0
+  ],
+  "C3store6": [
+   -0.4076587819575894,
+   null,
+   2
+  ],
+  "C3None10": [
+   -0.05698754908088843,
+   -0.05698754908090109,
+   2
+  ],
+  "D3None10": [
+   -0.4719546718900285,
+   null,
+   0
+  ],
+  "D3None6noF": [
+   -7.164358519865146,
+   -7.164358519865221,
+   6
+  ],
+  "C3None6noF": [
+   -7.0314029446432755,
+   -7.0314029446433,
+   8
+  ],
+  "D3None6z": [
+   -7.164358519865146,
+   -7.164358519865221,
+   6
+  ],
+  "D3store6z": [
+   -6.071174553260966,
+   null,
+   0
+  ],
+  "C3None6z": [
+   -7.0314029446432755,
+   -7.0314029446433,
+   8
+  ],
+  "D2None6": [
+   0.2863800327280144,
+   0.2863800327279904,
+   2
+  ],
+  "D2hold6": [
+   3.241853995649901,
+   3.2418539956498904,
+   2
+  ]
+ },
+ "screens": {
+  "Cla_Normal": {
+   "ub": -5.474611789876712,
+   "count": 96,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 0,
+   "old": -5.474611789876712,
+   "fantasy": 166.0251915361233
+  },
+  "Mil_Normal": {
+   "ub": -10.068382282876712,
+   "count": 225,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 1,
+   "old": -11.620920789876712,
+   "fantasy": 4.694774227123288
+  },
+  "Res_Normal": {
+   "ub": -4.9027874568767125,
+   "count": 206,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 0,
+   "old": -4.9027874568767125,
+   "fantasy": 61.67799882512328
+  },
+  "Cla_ST": {
+   "ub": -4.484179672876713,
+   "count": 82,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 0,
+   "old": -4.484179672876713,
+   "fantasy": 92.00949983912328
+  },
+  "Mil_ST": {
+   "ub": -10.241058058876712,
+   "count": 212,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 0,
+   "old": -10.241058058876712,
+   "fantasy": -7.917865109876712
+  },
+  "Res_ST": {
+   "ub": -3.8802284178767126,
+   "count": 132,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 0,
+   "old": -3.8802284178767126,
+   "fantasy": 18.14147253612329
+  },
+  "Ind_Normal": {
+   "ub": -18.94819013487671,
+   "count": 58,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 0,
+   "old": -18.94819013487671,
+   "fantasy": -15.331519346876712
+  },
+  "Con_Normal": {
+   "ub": -30.02185781187671,
+   "count": 51,
+   "dropped": 0,
+   "dup": 0,
+   "chosen": 1,
+   "old": -30.271588712876714,
+   "fantasy": -20.29165889687671
+  }
+ },
+ "depth": {
+  "legacy": -0.32603672240137493,
+  "example": {
+   "sumWearMax": 0.5598060164179102,
+   "usdMax": 10.69001437556768,
+   "cnyMax": 71.70071303853086,
+   "lis": 0.7184044089561041
+  }
+ },
+ "history": {
+  "names": 123,
+  "records": 482611,
+  "recent": 670,
+  "below": 265,
+  "by_week": {
+   "C3None6": [
+    {
+     "start": "2026-10-28",
+     "count": 10,
+     "ask": 107.169,
+     "carry": 0.10658472923647555,
+     "funded": 116.3562562924173,
+     "complete": true,
+     "fixed": -3.089612641232435,
+     "capped": -43.5126979803312
+    },
+    {
+     "start": "2026-11-04",
+     "count": 10,
+     "ask": 94.907,
+     "carry": 0.09333973126804392,
+     "funded": 103.19542046081051,
+     "complete": true,
+     "fixed": 10.071223190374354,
+     "capped": -33.722280825201196
+    },
+    {
+     "start": "2026-11-11",
+     "count": 10,
+     "ask": 89.41,
+     "carry": 0.08290983813767634,
+     "funded": 97.29098414030206,
+     "complete": true,
+     "fixed": 15.975659510882807
+    },
+    {
+     "start": "2026-11-18",
+     "count": 10,
+     "ask": 98.201,
+     "carry": 0.09819701202263158,
+     "funded": 106.7321782639925,
+     "complete": true,
+     "fixed": 6.53446538719237,
+     "capped": -43.32356657284777
+    },
+    {
+     "start": "2026-11-25",
+     "count": 10,
+     "ask": 89.983,
+     "carry": 0.08601002495677139,
+     "funded": 97.90846775133213,
+     "complete": true,
+     "fixed": 15.35817589985274
+    },
+    {
+     "start": "2026-12-02",
+     "count": 10,
+     "ask": 91.24,
+     "carry": 0.09201487422830014,
+     "funded": 99.26225613329679,
+     "complete": true,
+     "fixed": 14.004387517888077
+    },
+    {
+     "start": "2026-12-09",
+     "count": 10,
+     "ask": 82.68,
+     "carry": 0.08297779241400166,
+     "funded": 90.07499547164689,
+     "complete": true,
+     "fixed": 23.191648179537978
+    },
+    {
+     "start": "2026-12-16",
+     "count": 7,
+     "ask": 64.166,
+     "carry": 0.05432174736386776,
+     "funded": 70.19521426805976,
+     "complete": false
+    }
+   ],
+   "D3None6": [
+    {
+     "start": "2026-10-28",
+     "count": 10,
+     "ask": 80.154,
+     "carry": 0.07855824680299377,
+     "funded": 87.3621421920797,
+     "complete": true,
+     "fixed": -4.322048229727258,
+     "capped": -31.270771789126428
+    },
+    {
+     "start": "2026-11-04",
+     "count": 10,
+     "ask": 71.138,
+     "carry": 0.06635390721364269,
+     "funded": 77.68278086699995,
+     "complete": true,
+     "fixed": 5.357313095352495,
+     "capped": -23.82759882792884
+    },
+    {
+     "start": "2026-11-11",
+     "count": 10,
+     "ask": 68.09,
+     "carry": 0.06367313027985043,
+     "funded": 74.41196627332096,
+     "complete": true,
+     "fixed": 8.628127689031487
+    },
+    {
+     "start": "2026-11-18",
+     "count": 10,
+     "ask": 73.056,
+     "carry": 0.07147209657807928,
+     "funded": 79.74442158278082,
+     "complete": true,
+     "fixed": 3.295672379571627,
+     "capped": -29.96010936954059
+    },
+    {
+     "start": "2026-11-25",
+     "count": 10,
+     "ask": 67.527,
+     "carry": 0.06475393664671754,
+     "funded": 73.80938587928509,
+     "complete": true,
+     "fixed": 9.230708083067356
+    },
+    {
+     "start": "2026-12-02",
+     "count": 10,
+     "ask": 68.16,
+     "carry": 0.066774819307639,
+     "funded": 74.49012352900627,
+     "complete": true,
+     "fixed": 8.549970433346175
+    },
+    {
+     "start": "2026-12-09",
+     "count": 10,
+     "ask": 63.232,
+     "carry": 0.0633794533687909,
+     "funded": 69.20281627037701,
+     "complete": true,
+     "fixed": 13.83727769197543
+    },
+    {
+     "start": "2026-12-16",
+     "count": 6,
+     "ask": 52.041,
+     "carry": 0.045246432549154565,
+     "funded": 57.18544258577929,
+     "complete": false
+    }
+   ],
+   "D3None6z": [
+    {
+     "start": "2026-10-28",
+     "count": 9,
+     "ask": 26.064,
+     "carry": 0.020479152336119435,
+     "funded": 29.307554518955296,
+     "complete": false
+    },
+    {
+     "start": "2026-11-04",
+     "count": 10,
+     "ask": 28.848,
+     "carry": 0.021676626315365176,
+     "funded": 32.293819101142766,
+     "complete": true,
+     "fixed": -7.7403741170655245,
+     "capped": -7.900077524181082
+    },
+    {
+     "start": "2026-11-11",
+     "count": 10,
+     "ask": 29.334,
+     "carry": 0.02969366409188055,
+     "funded": 32.82293621599873,
+     "complete": true,
+     "fixed": -8.269491231921489,
+     "capped": -9.64995367477021
+    },
+    {
+     "start": "2026-11-18",
+     "count": 10,
+     "ask": 28.7,
+     "carry": 0.02433346340704723,
+     "funded": 32.1377870258728,
+     "complete": true,
+     "fixed": -7.584342041795555,
+     "capped": -9.161481319914575
+    },
+    {
+     "start": "2026-11-25",
+     "count": 10,
+     "ask": 27.946,
+     "carry": 0.026887319729350236,
+     "funded": 31.33188520705538,
+     "complete": true,
+     "fixed": -6.778440222978137,
+     "capped": -7.851668921307617
+    },
+    {
+     "start": "2026-12-02",
+     "count": 10,
+     "ask": 26.293,
+     "carry": 0.023780866695022995,
+     "funded": 29.55639515852242,
+     "complete": true,
+     "fixed": -5.0029501744451785,
+     "capped": -5.002950174445175
+    },
+    {
+     "start": "2026-12-09",
+     "count": 10,
+     "ask": 26.134,
+     "carry": 0.02520561727564015,
+     "funded": 29.387336550552355,
+     "complete": true,
+     "fixed": -4.833891566475113
+    },
+    {
+     "start": "2026-12-16",
+     "count": 7,
+     "ask": 18.696,
+     "carry": 0.017084970400792748,
+     "funded": 21.40402583512408,
+     "complete": false
+    }
+   ]
+  },
+  "statistics": {
+   "C3None6": {
+    "q25": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 6,
+     "best": 23.191648179537978,
+     "capped": 3,
+     "survived": 0,
+     "bestc": -33.722280825201196
+    },
+    "median": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 6,
+     "best": 22.81414966652075,
+     "capped": 3,
+     "survived": 0,
+     "bestc": -34.744856971178365
+    },
+    "first": {
+     "tested": 8,
+     "filled": 8,
+     "pos": 7,
+     "best": 22.81414966652075,
+     "capped": 3,
+     "survived": 0,
+     "bestc": -35.17822129375341
+    },
+    "paired": [
+     7,
+     7,
+     1.2469999999999999
+    ]
+   },
+   "D3None6": {
+    "q25": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 6,
+     "best": 13.83727769197543,
+     "capped": 3,
+     "survived": 0,
+     "bestc": -23.82759882792884
+    },
+    "median": {
+     "tested": 8,
+     "filled": 8,
+     "pos": 7,
+     "best": 14.513786571675737,
+     "capped": 3,
+     "survived": 0,
+     "bestc": -24.68401845830674
+    },
+    "first": {
+     "tested": 8,
+     "filled": 4,
+     "pos": 4,
+     "best": 13.429932336121198,
+     "capped": 1,
+     "survived": 0,
+     "bestc": -31.796375311615094
+    },
+    "paired": [
+     4,
+     4,
+     1.1635000000000062
+    ]
+   },
+   "D3None6z": {
+    "q25": {
+     "tested": 8,
+     "filled": 6,
+     "pos": 0,
+     "best": -4.833891566475113,
+     "capped": 5,
+     "survived": 0,
+     "bestc": -5.002950174445175
+    },
+    "median": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 0,
+     "best": -5.018862210911035,
+     "capped": 6,
+     "survived": 0,
+     "bestc": -5.913698765841119
+    },
+    "first": {
+     "tested": 8,
+     "filled": 8,
+     "pos": 0,
+     "best": -5.907263693704174,
+     "capped": 6,
+     "survived": 0,
+     "bestc": -6.041628098754504
+    },
+    "paired": [
+     6,
+     6,
+     0.9819999999999993
+    ]
+   },
+   "Cla_Normal": {
+    "q25": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 0,
+     "best": -2.9199951701129834,
+     "capped": 6,
+     "survived": 0,
+     "bestc": -3.877734832845835
+    },
+    "median": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 0,
+     "best": -3.2752231289213825,
+     "capped": 6,
+     "survived": 0,
+     "bestc": -4.752188469769223
+    },
+    "first": {
+     "tested": 8,
+     "filled": 5,
+     "pos": 0,
+     "best": -4.753871451158933,
+     "capped": 4,
+     "survived": 0,
+     "bestc": -5.26364738000278
+    },
+    "paired": [
+     5,
+     5,
+     1.7040000000000006
+    ]
+   },
+   "Mil_Normal": {
+    "q25": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "median": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "first": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "paired": [
+     0,
+     0,
+     null
+    ]
+   },
+   "Res_Normal": {
+    "q25": {
+     "tested": 5,
+     "filled": 2,
+     "pos": 0,
+     "best": -7.760246039890047,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "median": {
+     "tested": 5,
+     "filled": 2,
+     "pos": 0,
+     "best": -7.760246039890047,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "first": {
+     "tested": 5,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "paired": [
+     0,
+     0,
+     null
+    ]
+   },
+   "Cla_ST": {
+    "q25": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 0,
+     "best": -6.232839829149981,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "median": {
+     "tested": 8,
+     "filled": 7,
+     "pos": 0,
+     "best": -7.266319190540479,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "first": {
+     "tested": 8,
+     "filled": 6,
+     "pos": 0,
+     "best": -10.56881060125918,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "paired": [
+     5,
+     5,
+     1.3470000000000084
+    ]
+   },
+   "Mil_ST": {
+    "q25": {
+     "tested": 8,
+     "filled": 2,
+     "pos": 0,
+     "best": -17.415359415601326,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "median": {
+     "tested": 8,
+     "filled": 5,
+     "pos": 0,
+     "best": -17.75771047224762,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "first": {
+     "tested": 8,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "paired": [
+     0,
+     0,
+     null
+    ]
+   },
+   "Res_ST": {
+    "q25": {
+     "tested": 3,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "median": {
+     "tested": 3,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "first": {
+     "tested": 3,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "paired": [
+     0,
+     0,
+     null
+    ]
+   },
+   "Ind_Normal": {
+    "q25": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "median": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "first": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "paired": [
+     0,
+     0,
+     null
+    ]
+   },
+   "Con_Normal": {
+    "q25": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "median": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "first": {
+     "tested": 0,
+     "filled": 0,
+     "pos": 0,
+     "best": null,
+     "capped": 0,
+     "survived": 0,
+     "bestc": null
+    },
+    "paired": [
+     0,
+     0,
+     null
+    ]
+   }
+  }
+ },
+ "venues": {
+  "lis": 8811,
+  "store": 2812,
+  "steam": 20,
+  "bs": 12,
+  "steamMin": 29.23
+ }
+}
