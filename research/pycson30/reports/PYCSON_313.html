@@ -21,11 +21,11 @@
 <p class="sub">每款以前 7 天至少 7 条成交定价，同款每小时最多取第一条达标记录。以周末为统一持有起点，早买计息。到期对照在采购周结束 14 天后，取此前 72 小时每种产物至少三笔成交的中位价，和归档第三笔取低。缺记录留空。此对照不能代替真实买单。配方是在事后挑选的，未验证未来收益。</p>
 <details><summary>另外八组无核心系列配方的价格回放</summary><div class="scroll" id="weekly"></div><p>每组取 C 组的一套独立候选。出口仅采用 C 组公开价上限。记录缺失的窗口不算作亏损或成功。各组共享市场环境，不能加总为交易次数。</p></details></section>
 <section id="calc"><span class="tag">03　手动比价 · 仅在本页计算</span><h2>把国内报价填进同一个材料位</h2>
-<p>先试 C 组最后三行的普通 MP9 | 食物链（久经沙场）。整组换到同一个新平台，其他七件不动，三件合计要低于约 ¥71.70，磨损和要低于 0.55980。这里只比较当时点的补位成本，旧六件尚未找回。</p>
+<p>先试 C 组最后三行的普通 MP9 | 爆裂食物链（久经沙场）。整组换到同一个新平台，其他七件不动，按默认费用与汇率，三件合计要低于约 ¥71.70，磨损和要低于 0.55980。这里只比较当时点的补位成本，旧六件尚未找回。</p>
 <div class="tools"><select id="pick"></select><button id="reset">恢复示例</button><button id="trio">三件 MP9 改用人民币</button><button id="lis">模拟同款都买到 LIS 最低价</button></div>
 <div class="tools"><label>每美元人民币<input type="number" id="cn" step="any" value="6.70726"></label><label>每澳元美元<input type="number" id="au" step="any" value="0.6487"></label><label>每美元日元<input type="number" id="jp" step="any" value="161.64637"></label><label>每美元欧元<input type="number" id="eu" step="any" value="0.936334"></label><label>额外总成本 USD<input type="number" id="fee" step="any" min="0" value="0"></label><label>回款再跌 %<input type="number" id="fall" step="any" value="0" min="0" max="100"></label></div>
 <p class="sub">改来源后填该币种的单价和实际磨损，小数点用英文。到货日 1 至 7 表示七天内的预计收货日，示例默认第 7 天。若无法在七天内收货，别把它算作本周可用库存。相同品名和磨损按疑似重复拦截。给同平台资金收一次固定费用，额外成本只填模型以外的部分。</p>
-<div id="score" class="strip" aria-live="polite"></div>
+<div id="match" class="sub"></div><div id="score" class="strip" aria-live="polite"></div>
 <div class="scroll"><table class="basket"><thead><tr><th>材料与外观</th><th>来源</th><th>币种</th><th>标价</th><th>磨损</th><th>到货日</th><th>美元</th></tr></thead><tbody id="items"></tbody></table></div>
 <div class="tools"><button id="save" class="main">导出本页比价 JSON</button><button id="load">读回比价 JSON</button><input id="file" type="file" hidden accept=".json"><span class="sub" id="msg"></span></div>
 <div class="note warn">输入不会上传或自动保存。导出的比价表仅含所选配方及输入值，不接受密钥、账户、交易链接或 check39 报告。示例材料来自旧样本，修改后仍需逐件确认可用性和实际费用。</div></section>
@@ -86,6 +86,14 @@ function render(rows){
 function terms(){return fields.map(k=>$(k).value===''?null:Number($(k).value))}
 function score(){
  let p=P[mode],rows=readRows(),[cn,au,fee,fall,jp,eu]=terms(),el=$('score');
+ $('match').textContent='';
+ if(mode===0){
+  const triple=rows.slice(-3),complete=triple.every(r=>r[2]>0&&r[3]!==null);
+  if(complete&&cn>0&&au>0&&jp>0&&eu>0){
+   const raw=triple.reduce((a,r)=>a+r[3],0),amount=triple.reduce((a,r)=>a+r[2]*[1,1/cn,au,1/jp,1/eu][r[1]],0);
+   $('match').textContent='MP9 三件标价合计 ¥'+fmt(amount*cn,2)+'　磨损和 '+fmt(raw,6)+'　采购平台 '+new Set(triple.map(r=>r[0])).size+' 个。若其他材料、平台或费率变化，以整炉重算为准。';
+  }else $('match').textContent='填写最后三行的在售价格与实际磨损，系统将计算三件合计和整炉回款。';
+ }
  for(let r of $('items').rows)r.cells[6].textContent='—';
  try{
  validate(rows,terms());let total=0,paid=new Map(),first=new Map(),holding=0,seen=new Set(),wear=0;
