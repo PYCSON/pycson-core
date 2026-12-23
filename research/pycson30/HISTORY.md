@@ -1,5 +1,7 @@
 # 版本记录与复核入口
 
+[3.10 联合配料与撞款上界](milestones/2026-12-23-pycson-3.10/README.md) · [交互报告](reports/PYCSON_310.html) · [离线说明](app/README310.txt)
+
 [3.9 独立混搭、动态补料与多炉上限](milestones/2026-12-23-pycson-3.9/README.md) · [3.9 离线报告](reports/PYCSON_39.html)
 
 从 12 月 21 日的逐件去重和报价刷新，到 12 月 23 日的跨系列重配与资金循环。原有 16 次提交的最终文档取自 pycson-footprints 的 c8fe7204。保留当时的限定条件与修正记录。3.2.1 的更新写在 3.2 记录内。更早的 V 系列仍可在[旧库历史版本](https://github.com/PYCSON/pycson-footprints/tree/e8e021669071e5bdfff69565ec84c6fbfb83dd4a)回看。

@@ -4,6 +4,8 @@ Last updated 23 December 2026
 
 ## Market research and code recovery
 
+[3.10 joint baskets and repeat-output risk](../research/pycson30/milestones/2026-12-23-pycson-3.10/README.md) found pairs of ten distinct inputs per basket with no overlap under low-fee assumptions. All 88 standard-cost bounds remain negative. All 11 panels still require Prisma 2 in every positive low-cost basket. Even after reoptimization, the combined upper bound falls below zero if repeated Prisma 2 outputs incur a 5% discount on the second unit, conditional on two individually positive baskets. The discount is a scenario. The 3.9 collector remains unchanged. The new offline reader checks actual order capacity in cumulative files.
+
 [3.9 independent mixes](../research/pycson30/milestones/2026-12-23-pycson-3.9/README.md) adds cross-collection inventory refresh, conservative pricing bounds and a disjoint-capital replay. All 64 public panel/grade cases had negative single-turn full-cost bounds without Arabesque or Tec-9 exposure. The optimistic two-panel union cannot fund a profitable positive-increment sequence under the specified stress model. No fill, daily frequency or live P&L claim. The public runner uses reindexed fixtures.
 
 [The 3.8.1 market lab](../research/pycson30/README.md) is now maintained in core. The [history index](../research/pycson30/HISTORY.md) maps the sixteen earlier December research updates to their final documents. The original collector releases are identified by digest. Rebuild into a separate runtime directory as described in [ADR-0004](adr/0004-december-research-in-core.md).

@@ -1,10 +1,14 @@
-# PYCSON · 2.0–3.9 market research
+# PYCSON · 2.0–3.10 market research
+
+[3.10 联合配料与撞款上界](milestones/2026-12-23-pycson-3.10/README.md) · [交互报告](reports/PYCSON_310.html) · [离线说明](app/README310.txt)
 
 [3.9 跨系列材料与现金上限](milestones/2026-12-23-pycson-3.9/README.md) · [3.9 交互报告](reports/PYCSON_39.html) · [3.8.1 资金循环](milestones/2026-12-23-pycson-3.8.1/README.md) · [交互报告](reports/PYCSON_381.html) · [3.8 results](milestones/2026-12-23-pycson-3.8/README.md) · [中文离线报告](reports/PYCSON_38.html) · [历史版本与证据](HISTORY.md) · [Repository decision](../../docs/adr/0004-december-research-in-core.md)
 
 **主库为 pycson-core。** 这里维护公开研究源代码、测试、方法和结果。下一轮先更新此目录及当前进度。前期 Steam 管线和 351 天历史研究保留各自的校验范围。
 
 ## 先看结论
+
+3.10 已能找出两炉不共用材料的低费正期望示例，但仍都依赖 Prisma 2。末组两炉合计低费 +$0.381，标准 −$6.040。撞款时仅第二件降 5% 就可令这组微利转负。3.9 仍为采集入口，3.10 只需离线导入一份累计 JSON。
 
 3.9 从 8 组配对快照重配十件，排除整个 Arabesque 和可能产出 Tec-9 的系列。最新观察的三套 StatTrak 保密级配方可用 30 件不同材料，按平台计算有正增量，加入进出金和时间成本后仍亏。跨批次材料合并和资金循环上限见 3.9 节点。未使用用户仍在采集的 74 轮数据。
 
@@ -18,11 +22,12 @@
 
     python workspace.py ~/pycson-lab38
     cd ~/pycson-lab38/app
-    python -m unittest test39 test381 test38 testfull38 test37
+    python -m unittest test310 test39 test381 test38 testfull38 test37
     cd ../lab
+    python report310.py ../aggregate310.json rebuilt310.html
     python report38.py --summary reproduced.html
 
-3.9 报告也可在 app 目录用 `python report39.py ../aggregate39.json report39.html` 重建。默认使用替换过编号的输入样本，禁用实际 HTTP。35 项测试覆盖上限、跨轮预留、重复编号、双件补料、不同档位和模拟查询。汇总模式重建报告，适用于核对结果与交互计算器。重新求解完整市场需要下方资料。HTML 应下载后在本机浏览器打开。
+3.9 报告也可在 app 目录用 `python report39.py ../aggregate39.json report39.html` 重建。默认使用替换过编号的输入样本，禁用实际 HTTP。43 项测试覆盖上限、跨轮预留、重复编号、双件补料、不同档位和模拟查询。汇总模式重建报告，适用于核对结果与交互计算器。重新求解完整市场需要下方资料。HTML 应下载后在本机浏览器打开。
 
 ## 原版数据与完整重放
 
@@ -30,6 +35,7 @@
     cd ~/pycson-full38/app
     python -m unittest test381 test38 testfull38 test37 test36
     cd ../lab
+    python report310.py ../aggregate310.json rebuilt310.html
     python report38.py reproduced.html
 
 两个参数可独立使用。加载前先检查整包 SHA-256。原始输入池仅在提供 Windows 压缩包时启用。单独提供 replay 也可完成市场研究重放。原版 37 项测试包括前述 19 项。全池搜索顺序见 [重放说明](lab/REPLAY.md)，在生成的 lab 目录运行其中的研究脚本。verify38.py 和随包 SHA256SUMS 在单独解压的原重放包内运行。容量优化另需 SciPy 和 NumPy。原始挂单映射和个人采集不进入 Git。

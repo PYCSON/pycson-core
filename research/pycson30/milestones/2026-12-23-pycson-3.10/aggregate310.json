@@ -1,0 +1,2243 @@
+{
+ "capacity": {
+  "pulse": {
+   "minimum": 4,
+   "observed": 4,
+   "open": 0,
+   "total": 28,
+   "joint": 0.108878569,
+   "maxBreak": 1.2808255049955521,
+   "at5": -0.31615422655,
+   "at10": -0.6792206311
+  },
+  "ahead": {
+   "minimum": 4,
+   "observed": 4,
+   "open": 0,
+   "total": 28,
+   "joint": 0.108878569,
+   "maxBreak": 1.2808255049955521,
+   "at5": -0.31615422655,
+   "at10": -0.6792206311
+  },
+  "final38": {
+   "minimum": 4,
+   "observed": 4,
+   "open": 0,
+   "total": 28,
+   "joint": 0.105158006,
+   "maxBreak": 1.2370575529815724,
+   "at5": -0.31987478955,
+   "at10": -0.6889384121
+  },
+  "hold38": {
+   "minimum": 4,
+   "observed": 4,
+   "open": 0,
+   "total": 28,
+   "joint": 0.105158006,
+   "maxBreak": 1.2370575529815724,
+   "at5": -0.31987478955,
+   "at10": -0.6889384121
+  },
+  "noon": {
+   "minimum": 5,
+   "observed": 5,
+   "open": 0,
+   "total": 21,
+   "joint": 0.155328731,
+   "maxBreak": 1.8272558332704876,
+   "at5": -0.26970406455,
+   "at10": -0.6667012146
+  },
+  "later381": {
+   "minimum": 5,
+   "observed": 5,
+   "open": 0,
+   "total": 21,
+   "joint": 0.173799443,
+   "maxBreak": 2.0445415603177213,
+   "at5": -0.25123335255,
+   "at10": -0.6608326056
+  },
+  "market39": {
+   "minimum": 4,
+   "observed": 4,
+   "open": 0,
+   "total": 28,
+   "joint": 0.194455418,
+   "maxBreak": 2.28753428012974,
+   "at5": -0.23057737755,
+   "at10": -0.6314443141
+  },
+  "future39": {
+   "minimum": 4,
+   "observed": 4,
+   "open": 0,
+   "total": 28,
+   "joint": 0.194455418,
+   "maxBreak": 2.28753428012974,
+   "at5": -0.23057737755,
+   "at10": -0.6314443141
+  },
+  "base310": {
+   "minimum": 3,
+   "observed": 3,
+   "open": 0,
+   "total": 78,
+   "joint": 0.409306258,
+   "maxBreak": 4.814996187180691,
+   "at5": -0.01572653755,
+   "at10": -0.3660329835
+  },
+  "next310": {
+   "minimum": 3,
+   "observed": 3,
+   "open": 0,
+   "total": 78,
+   "joint": 0.409306258,
+   "maxBreak": 4.814996187180691,
+   "at5": -0.01572653755,
+   "at10": -0.3660329835
+  },
+  "last310": {
+   "minimum": 3,
+   "observed": 3,
+   "open": 0,
+   "total": 78,
+   "joint": 0.409306258,
+   "maxBreak": 4.814996187180691,
+   "at5": -0.01572653755,
+   "at10": -0.3660329835
+  }
+ },
+ "refined": [
+  {
+   "s": "ahead",
+   "g": "Cla_Normal",
+   "extra": {
+    "lean": {
+     "result": "none",
+     "steps": 141,
+     "ev": null
+    },
+    "other": {
+     "result": "none",
+     "steps": 29,
+     "ev": null
+    }
+   }
+  },
+  {
+   "s": "final38",
+   "g": "Cla_Normal",
+   "extra": {
+    "lean": {
+     "result": "none",
+     "steps": 91,
+     "ev": null
+    },
+    "cheap1": {
+     "result": "none",
+     "steps": 164,
+     "ev": null
+    }
+   }
+  },
+  {
+   "s": "final38",
+   "g": "Cla_ST",
+   "extra": {
+    "cheap1": {
+     "result": "none",
+     "steps": 582,
+     "ev": null
+    }
+   }
+  },
+  {
+   "s": "later381",
+   "g": "Cla_ST",
+   "extra": {
+    "cheap2": {
+     "result": "positive",
+     "steps": 410821,
+     "ev": 0.01421621925188532,
+     "ask": 44.556,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1",
+     "card": -3.8096256982944148
+    }
+   }
+  },
+  {
+   "s": "last310",
+   "g": "Cla_ST",
+   "extra": {
+    "cheap1": {
+     "result": "none",
+     "steps": 2844,
+     "ev": null
+    }
+   }
+  }
+ ],
+ "panels": [
+  {
+   "meta": {
+    "s": "pulse",
+    "inventory": 919238,
+    "times": [
+     "11:21:03",
+     "11:21:43"
+    ],
+    "quotes": [
+     "11:20:13",
+     "11:21:36"
+    ],
+    "delta": 50.0
+   },
+   "single": 0.2623691483478936,
+   "pair": {
+    "ask": 91.281,
+    "gross": 102.2313,
+    "ev": {
+     "card": -6.3434007620465245,
+     "lean": 0.08533654573955118,
+     "friction": -0.8860888431672294,
+     "bank": -4.082606972391726
+    },
+    "same": 0.205,
+    "exposed": 9.6646186635768,
+    "loss": {
+     "0": 0.3850000000000001,
+     "5": 0.3850000000000001,
+     "10": 0.4750000000000001
+    },
+    "breakPct": 0.8829789225017265,
+    "fallback5": -0.39789438743928884,
+    "fallback10": -0.8811253206181289,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.0075,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.0075,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.005000000000000001,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 3,
+    "ok": 3
+   },
+   "portfolio": [
+    {
+     "ev": 0.04792610091739391,
+     "ask": 46.06,
+     "label": "Gallery ×3 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1007259045520392,
+     "peak": 0.3104800763702796,
+     "single": -3.860234374267595
+    },
+    {
+     "ev": 0.037410444822157274,
+     "ask": 45.221,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.08010052785123042,
+     "peak": 0.3163058063152948,
+     "single": -3.8238376206556417
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.160254009,
+   "simple": 0.2623691483478936,
+   "bound": {
+    "card": -3.547163564876712,
+    "bank": -2.4508957358767125,
+    "lean": 0.266838653,
+    "friction": -0.465627744,
+    "other": -0.251676293
+   },
+   "observed": {
+    "card": -3.9429762404873436,
+    "bank": -3.1321163938539733,
+    "lean": 0.2623691483478936,
+    "friction": -0.4703528481883694,
+    "other": -1.5696058202958945
+   }
+  },
+  {
+   "meta": {
+    "s": "ahead",
+    "inventory": 919484,
+    "times": [
+     "11:24:41",
+     "11:25:41"
+    ],
+    "quotes": [
+     "11:24:18",
+     "11:25:51"
+    ],
+    "delta": 23.0
+   },
+   "single": 0.2623691483478936,
+   "pair": {
+    "ask": 91.281,
+    "gross": 102.2313,
+    "ev": {
+     "card": -6.3434007620465245,
+     "lean": 0.08533654573955118,
+     "friction": -0.8860888431672294,
+     "bank": -4.082606972391726
+    },
+    "same": 0.205,
+    "exposed": 9.6646186635768,
+    "loss": {
+     "0": 0.3850000000000001,
+     "5": 0.3850000000000001,
+     "10": 0.4750000000000001
+    },
+    "breakPct": 0.8829789225017265,
+    "fallback5": -0.39789438743928884,
+    "fallback10": -0.8811253206181289,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.0075,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.0075,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.005000000000000001,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 3,
+    "ok": 3
+   },
+   "portfolio": [
+    {
+     "ev": 0.04792610091739391,
+     "ask": 46.06,
+     "label": "Gallery ×3 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1007259045520392,
+     "peak": 0.3104800763702796,
+     "single": -3.860234374267595
+    },
+    {
+     "ev": 0.037410444822157274,
+     "ask": 45.221,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.08010052785123042,
+     "peak": 0.3163058063152948,
+     "single": -3.8238376206556417
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.160254009,
+   "simple": 0.2623691483478936,
+   "bound": {
+    "card": -3.547163564876712,
+    "bank": -2.4508957358767125,
+    "lean": 0.40072926,
+    "friction": -0.465627744,
+    "other": 0.085652749,
+    "new1": -3.9921046218767122,
+    "cheap1": -0.006995513,
+    "new2": -4.019459116876712,
+    "cheap2": -0.779735592,
+    "new3": -3.9650172468767124,
+    "cheap3": -1.565703814,
+    "new4": -3.9216608118767127,
+    "cheap4": -1.549090485
+   },
+   "observed": {
+    "card": -3.9236762376325487,
+    "bank": -3.1321163938539733,
+    "lean": 0.2623691483478936,
+    "friction": -0.4703528481883694,
+    "other": -1.5510302641315086,
+    "new1": -4.222826281881861,
+    "cheap1": -0.34649630370690687,
+    "new2": -4.025537363810628,
+    "cheap2": -0.9952818011719842,
+    "new3": -3.96870957762707,
+    "cheap3": -1.5943732285150745,
+    "new4": -3.9236762376325487,
+    "cheap4": -1.5510302641315086
+   }
+  },
+  {
+   "meta": {
+    "s": "final38",
+    "inventory": 916645,
+    "times": [
+     "11:29:42",
+     "11:30:48"
+    ],
+    "quotes": [
+     "11:29:13",
+     "11:32:27"
+    ],
+    "delta": 99.0
+   },
+   "single": 0.2623691483478936,
+   "pair": {
+    "ask": 91.281,
+    "gross": 102.22375,
+    "ev": {
+     "card": -6.350259469234938,
+     "lean": 0.0783733912335407,
+     "friction": -0.8930171819007029,
+     "bank": -4.08946567958014
+    },
+    "same": 0.205,
+    "exposed": 9.6646186635768,
+    "loss": {
+     "0": 0.3850000000000001,
+     "5": 0.3850000000000001,
+     "10": 0.4750000000000001
+    },
+    "breakPct": 0.8109310254413631,
+    "fallback5": -0.4048575419452993,
+    "fallback10": -0.8880884751241394,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.0075,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.0075,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.005000000000000001,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 3,
+    "ok": 3
+   },
+   "portfolio": [
+    {
+     "ev": 0.04792610091739391,
+     "ask": 46.06,
+     "label": "Gallery ×3 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1007259045520392,
+     "peak": 0.3104800763702796,
+     "single": -3.860234374267595
+    },
+    {
+     "ev": 0.030447290316161002,
+     "ask": 45.221,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.0652012479149375,
+     "peak": 0.31635297138230006,
+     "single": -3.8306963278440485
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.164086851,
+   "simple": 0.2623691483478936,
+   "bound": {
+    "card": -3.547163564876712,
+    "bank": -2.4508957358767125,
+    "lean": 0.287932305,
+    "friction": -0.465627744,
+    "other": -0.114235187,
+    "new1": -3.779835889876712,
+    "cheap1": 0.135951139,
+    "new2": -4.290377610876712,
+    "cheap2": -0.24733794,
+    "new3": -4.830428471876712,
+    "cheap3": -0.795991675,
+    "new4": -5.1434746568767125,
+    "cheap4": -1.496042905
+   },
+   "observed": {
+    "card": -4.097376263325696,
+    "bank": -3.1321163938539733,
+    "lean": 0.2623691483478936,
+    "friction": -0.4703528481883694,
+    "other": -1.7182102696109602,
+    "new1": -4.2329286195635625,
+    "cheap1": -0.4217562221728812,
+    "new2": -4.301455746990666,
+    "cheap2": -0.7842057028707146,
+    "new3": -4.860798598470904,
+    "cheap3": -1.2434347302679782,
+    "new4": -5.168526421766796,
+    "cheap4": -1.9544657412268833
+   }
+  },
+  {
+   "meta": {
+    "s": "hold38",
+    "inventory": 914155,
+    "times": [
+     "11:32:30",
+     "11:33:17"
+    ],
+    "quotes": [
+     "11:32:27",
+     "11:33:24"
+    ],
+    "delta": 7.0
+   },
+   "single": 0.2623691483478936,
+   "pair": {
+    "ask": 91.281,
+    "gross": 102.22375,
+    "ev": {
+     "card": -6.350259469234938,
+     "lean": 0.0783733912335407,
+     "friction": -0.8930171819007029,
+     "bank": -4.08946567958014
+    },
+    "same": 0.205,
+    "exposed": 9.6646186635768,
+    "loss": {
+     "0": 0.38500000000000006,
+     "5": 0.38500000000000006,
+     "10": 0.4750000000000001
+    },
+    "breakPct": 0.8109310254413631,
+    "fallback5": -0.4048575419452993,
+    "fallback10": -0.8880884751241394,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.0075,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.0075,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.005000000000000001,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 3,
+    "ok": 3
+   },
+   "portfolio": [
+    {
+     "ev": 0.030447290316161002,
+     "ask": 45.221,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.0652012479149375,
+     "peak": 0.31635297138230006,
+     "single": -3.8306963278440485
+    },
+    {
+     "ev": 0.04792610091739391,
+     "ask": 46.06,
+     "label": "Gallery ×3 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1007259045520392,
+     "peak": 0.3104800763702796,
+     "single": -3.860234374267595
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.164086851,
+   "simple": 0.2623691483478936,
+   "bound": {
+    "card": -3.547163564876712,
+    "bank": -2.4508957358767125,
+    "lean": 0.266838653,
+    "friction": -0.465627744,
+    "other": -1.704898804,
+    "new1": -3.6916546958767125,
+    "cheap1": 0.158212737,
+    "new2": -3.911117410876712,
+    "cheap2": -0.087504414,
+    "new3": -4.349109142876713,
+    "cheap3": -0.556607214,
+    "new4": -4.815355296876712,
+    "cheap4": -1.170081819
+   },
+   "observed": {
+    "card": -4.088798484279124,
+    "bank": -3.1321163938539733,
+    "lean": 0.2623691483478936,
+    "friction": -0.4703528481883694,
+    "other": -1.7099544668712348,
+    "new1": -4.2329286195635625,
+    "cheap1": 0.037606347492733505,
+    "new2": -3.9318590497081196,
+    "cheap2": -0.10342896978921345,
+    "new3": -4.419177612742654,
+    "cheap3": -0.5739910693389163,
+    "new4": -4.877768767633423,
+    "cheap4": -1.2227765668039794
+   }
+  },
+  {
+   "meta": {
+    "s": "noon",
+    "inventory": 931386,
+    "times": [
+     "12:03:29",
+     "12:04:03"
+    ],
+    "quotes": [
+     "12:02:26",
+     "12:04:55"
+    ],
+    "delta": 63.0
+   },
+   "single": 0.2520493949232403,
+   "pair": {
+    "ask": 91.56800000000001,
+    "gross": 102.5857,
+    "ev": {
+     "card": -6.329178144604352,
+     "lean": 0.11601286177987902,
+     "friction": -0.8570467933235477,
+     "bank": -4.061276108790633
+    },
+    "same": 0.21,
+    "exposed": 10.021768542046798,
+    "loss": {
+     "0": 0.5750000000000001,
+     "5": 0.5750000000000001,
+     "10": 0.665
+    },
+    "breakPct": 1.1576086724927006,
+    "fallback5": -0.3850755653224609,
+    "fallback10": -0.8861639924248008,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.015,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.015,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 1,
+    "ok": 5
+   },
+   "portfolio": [
+    {
+     "ev": 0.06003878192514378,
+     "ask": 46.52,
+     "label": "Gallery ×3 + Prisma 2 ×6 + Prisma ×1",
+     "loss": 0.5,
+     "limitPct": 0.12490506540481781,
+     "peak": 0.30733557693414637,
+     "single": -3.873937650981812
+    },
+    {
+     "ev": 0.05597407985474234,
+     "ask": 45.048,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1202595386079483,
+     "peak": 0.3173929153844782,
+     "single": -3.795911726499238
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.162092115,
+   "simple": 0.1622675401287168,
+   "bound": {
+    "card": -3.5498879158767123,
+    "bank": -2.4514056588767126,
+    "lean": 0.268913135,
+    "friction": -0.463808861,
+    "other": -1.538929734
+   },
+   "observed": {
+    "card": -3.6854728212745833,
+    "bank": -2.572301658863619,
+    "lean": 0.1622675401287168,
+    "friction": -0.5704544564075462,
+    "other": -1.542774461391783
+   }
+  },
+  {
+   "meta": {
+    "s": "later381",
+    "inventory": 933745,
+    "times": [
+     "12:11:33",
+     "12:13:48"
+    ],
+    "quotes": [
+     "12:11:32",
+     "12:13:52"
+    ],
+    "delta": 4.0
+   },
+   "single": 0.2520493949232403,
+   "pair": {
+    "ask": 91.547,
+    "gross": 102.5857,
+    "ev": {
+     "card": -6.306661474607065,
+     "lean": 0.13768434397167084,
+     "friction": -0.8353753111317559,
+     "bank": -4.039279554365958
+    },
+    "same": 0.215,
+    "exposed": 10.2234717603711,
+    "loss": {
+     "0": 0.5774999999999998,
+     "5": 0.5774999999999998,
+     "10": 0.6674999999999998
+    },
+    "breakPct": 1.3467474376500168,
+    "fallback5": -0.3734892440468841,
+    "fallback10": -0.884662832065439,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.015,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.015,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.0025000000000000005,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.0025000000000000005,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 1,
+    "ok": 5
+   },
+   "portfolio": [
+    {
+     "ev": 0.0660228101775644,
+     "ask": 45.51,
+     "label": "Gallery ×2 + Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1",
+     "loss": 0.5,
+     "limitPct": 0.1403808135765849,
+     "peak": 0.31410757339697365,
+     "single": -3.8117594479750956
+    },
+    {
+     "ev": 0.07166153379410645,
+     "ask": 46.037,
+     "label": "Gallery ×3 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1506104747690458,
+     "peak": 0.3104800763702796,
+     "single": -3.8355732595086884
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.143621403,
+   "simple": 0.1622675401287168,
+   "bound": {
+    "card": -3.5498879158767123,
+    "bank": -2.4514056588767126,
+    "lean": 0.268913135,
+    "friction": -0.463808861,
+    "other": -1.694639599,
+    "new1": -3.5788590348767126,
+    "cheap1": 0.251972499,
+    "new2": -3.7455576188767123,
+    "cheap2": 0.077745586,
+    "new3": -3.948570160876712,
+    "cheap3": -0.10717883,
+    "new4": -4.327918976876712,
+    "cheap4": -0.453895686
+   },
+   "observed": {
+    "card": -3.6854728212745833,
+    "bank": -2.572301658863619,
+    "lean": 0.1622675401287168,
+    "friction": -0.5704544564075462,
+    "other": -1.699634713446578,
+    "new1": -3.6522339274691014,
+    "cheap1": 0.19425877574514772,
+    "new2": -4.187895279569052,
+    "cheap2": -0.378413257789326,
+    "new3": -4.665654125161314,
+    "cheap3": -0.8417515299417531,
+    "new4": -4.805929868118351,
+    "cheap4": -1.1910750109040578
+   }
+  },
+  {
+   "meta": {
+    "s": "market39",
+    "inventory": 946390,
+    "times": [
+     "12:49:28",
+     "12:51:26"
+    ],
+    "quotes": [
+     "12:49:09",
+     "12:50:57"
+    ],
+    "delta": 29.0
+   },
+   "single": 0.2658834767232392,
+   "pair": {
+    "ask": 90.226,
+    "gross": 101.1301,
+    "ev": {
+     "card": -6.212578117945238,
+     "lean": 0.15846447349692028,
+     "friction": -0.807882885117138,
+     "bank": -3.9779139439616635
+    },
+    "same": 0.21,
+    "exposed": 9.815889736699202,
+    "loss": {
+     "0": 0.39500000000000013,
+     "5": 0.39500000000000013,
+     "10": 0.39500000000000013
+    },
+    "breakPct": 1.6143668862177671,
+    "fallback5": -0.3323300133380398,
+    "fallback10": -0.8231245001729999,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.005000000000000001,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.010000000000000002,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.010000000000000002,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "ok": 6
+   },
+   "portfolio": [
+    {
+     "ev": 0.07627260773260502,
+     "ask": 45.19,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1632853472811486,
+     "peak": 0.3162592797346391,
+     "single": -3.783830863465571
+    },
+    {
+     "ev": 0.08219186576432946,
+     "ask": 45.036,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.17653561954877905,
+     "peak": 0.317298606832917,
+     "single": -3.769418487356379
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.136926937,
+   "simple": 0.1761016219287157,
+   "bound": {
+    "card": -3.5329218538767124,
+    "bank": -2.4344395968767123,
+    "lean": 0.283588288,
+    "friction": -0.446680122,
+    "other": -1.688508293
+   },
+   "observed": {
+    "card": -3.671846250701588,
+    "bank": -2.5586750882906237,
+    "lean": 0.1761016219287157,
+    "friction": -0.5566895450165461,
+    "other": -1.6934428613917838
+   }
+  },
+  {
+   "meta": {
+    "s": "future39",
+    "inventory": 948680,
+    "times": [
+     "12:57:20",
+     "12:59:19"
+    ],
+    "quotes": [
+     "12:57:15",
+     "12:57:43"
+    ],
+    "delta": 96.0
+   },
+   "single": 0.2658834767232392,
+   "pair": {
+    "ask": 90.226,
+    "gross": 101.1301,
+    "ev": {
+     "card": -6.212578117945238,
+     "lean": 0.15846447349692028,
+     "friction": -0.807882885117138,
+     "bank": -3.9779139439616635
+    },
+    "same": 0.21,
+    "exposed": 9.815889736699202,
+    "loss": {
+     "0": 0.39500000000000013,
+     "5": 0.39500000000000013,
+     "10": 0.39500000000000013
+    },
+    "breakPct": 1.6143668862177671,
+    "fallback5": -0.3323300133380398,
+    "fallback10": -0.8231245001729999,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.005000000000000001,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.010000000000000002,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.010000000000000002,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "ok": 6
+   },
+   "portfolio": [
+    {
+     "ev": 0.07627260773260502,
+     "ask": 45.19,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.1632853472811486,
+     "peak": 0.3162592797346391,
+     "single": -3.783830863465571
+    },
+    {
+     "ev": 0.08219186576432946,
+     "ask": 45.036,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.17653561954877905,
+     "peak": 0.317298606832917,
+     "single": -3.769418487356379
+    }
+   ],
+   "slots": 20,
+   "remaining": -0.136926937,
+   "simple": 0.1761016219287157,
+   "bound": {
+    "card": -3.5329218538767124,
+    "bank": -2.4344395968767123,
+    "lean": 0.283588288,
+    "friction": -0.446680122,
+    "other": -1.64546806,
+    "new1": -3.6989394088767122,
+    "cheap1": 0.132066994,
+    "new2": -3.986644924876712,
+    "cheap2": -0.134665419,
+    "new3": -4.042217259876712,
+    "cheap3": -0.477622475,
+    "new4": -4.024594162876713,
+    "cheap4": -0.801305017
+   },
+   "observed": {
+    "card": -3.671846250701588,
+    "bank": -2.5586750882906237,
+    "lean": 0.1761016219287157,
+    "friction": -0.5566895450165461,
+    "other": -1.6500998970082215,
+    "new1": -3.7940796021152856,
+    "cheap1": 0.05845643288761693,
+    "new2": -4.077004038090081,
+    "cheap2": -0.15825838903018763,
+    "new3": -4.045909589046246,
+    "cheap3": -0.49745283358947745,
+    "new4": -4.0266095861914515,
+    "cheap4": -0.8025920918474014
+   }
+  },
+  {
+   "meta": {
+    "s": "base310",
+    "inventory": 946667,
+    "times": [
+     "13:19:37",
+     "13:21:35"
+    ],
+    "quotes": [
+     "13:18:14",
+     "13:22:29"
+    ],
+    "delta": 83.0
+   },
+   "single": 0.3463775534355591,
+   "pair": {
+    "ask": 91.055,
+    "gross": 102.299,
+    "ev": {
+     "card": -6.0395772487946395,
+     "lean": 0.38100079566081035,
+     "friction": -0.5907367823585901,
+     "bank": -3.7843808933973655
+    },
+    "same": 0.21,
+    "exposed": 9.918829139372999,
+    "loss": {
+     "0": 0.385,
+     "5": 0.385,
+     "10": 0.475
+    },
+    "breakPct": 3.841187203723671,
+    "fallback5": -0.11494066130783964,
+    "fallback10": -0.6108821182764896,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.010000000000000002,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.010000000000000002,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.005000000000000001,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 3,
+    "ok": 12
+   },
+   "portfolio": [
+    {
+     "ev": 0.19364520275063057,
+     "ask": 44.928,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.41592042621652725,
+     "peak": 0.317298606832917,
+     "single": -3.6536184702276095
+    },
+    {
+     "ev": 0.18735559291018689,
+     "ask": 46.127,
+     "label": "Danger Zone ×1 + Gallery ×2 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.39204521228832023,
+     "peak": 0.3091250151977444,
+     "single": -3.726630011443735
+    }
+   ],
+   "slots": 20,
+   "remaining": 0.016216486000000002,
+   "simple": 0.27207532877802976,
+   "bound": {
+    "card": -3.449135878876712,
+    "bank": -2.3512725888767125,
+    "lean": 0.367236308,
+    "friction": -0.363321391,
+    "other": -1.706962754
+   },
+   "observed": {
+    "card": -3.572129569285142,
+    "bank": -2.4612617758385618,
+    "lean": 0.27207532877802976,
+    "friction": -0.46071583816723205,
+    "other": -1.7120184175561661
+   }
+  },
+  {
+   "meta": {
+    "s": "next310",
+    "inventory": 944086,
+    "times": [
+     "13:23:22",
+     "13:25:28"
+    ],
+    "quotes": [
+     "13:22:55",
+     "13:25:16"
+    ],
+    "delta": 27.0
+   },
+   "single": 0.3463775534355591,
+   "pair": {
+    "ask": 91.055,
+    "gross": 102.299,
+    "ev": {
+     "card": -6.0395772487946395,
+     "lean": 0.38100079566081035,
+     "friction": -0.5907367823585901,
+     "bank": -3.7843808933973655
+    },
+    "same": 0.21,
+    "exposed": 9.918829139372999,
+    "loss": {
+     "0": 0.3850000000000001,
+     "5": 0.3850000000000001,
+     "10": 0.4750000000000001
+    },
+    "breakPct": 3.841187203723671,
+    "fallback5": -0.11494066130783964,
+    "fallback10": -0.6108821182764896,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.010000000000000002,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.010000000000000002,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.005000000000000001,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 3,
+    "ok": 12
+   },
+   "portfolio": [
+    {
+     "ev": 0.18735559291018689,
+     "ask": 46.127,
+     "label": "Danger Zone ×1 + Gallery ×2 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.39204521228832023,
+     "peak": 0.3091250151977444,
+     "single": -3.726630011443735
+    },
+    {
+     "ev": 0.19364520275063057,
+     "ask": 44.928,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.41592042621652725,
+     "peak": 0.317298606832917,
+     "single": -3.6536184702276095
+    }
+   ],
+   "slots": 20,
+   "remaining": 0.016216486000000002,
+   "simple": 0.27207532877802976,
+   "bound": {
+    "card": -3.449135878876712,
+    "bank": -2.3512725888767125,
+    "lean": 0.367236308,
+    "friction": -0.363321391,
+    "other": -1.694639599,
+    "new1": -3.8075669548767124,
+    "cheap1": -0.068724524,
+    "new2": -4.096659128876713,
+    "cheap2": -0.735354552,
+    "new3": -4.080817264876712,
+    "cheap3": -1.474382001,
+    "new4": -4.076060835876712,
+    "cheap4": -1.697694936
+   },
+   "observed": {
+    "card": -3.572129569285142,
+    "bank": -2.4612617758385618,
+    "lean": 0.27207532877802976,
+    "friction": -0.46071583816723205,
+    "other": -1.699634713446578,
+    "new1": -4.021662207471504,
+    "cheap1": -0.21788251882372123,
+    "new2": -4.102737375229811,
+    "cheap2": -0.9464571106045483,
+    "new3": -4.084509594755833,
+    "cheap3": -1.705826565501372,
+    "new4": -4.078076260470901,
+    "cheap4": -1.699634713446578
+   }
+  },
+  {
+   "meta": {
+    "s": "last310",
+    "inventory": 941331,
+    "times": [
+     "13:27:06",
+     "13:29:03"
+    ],
+    "quotes": [
+     "13:25:16",
+     "13:27:53"
+    ],
+    "delta": 110.0
+   },
+   "single": 0.3463775534355591,
+   "pair": {
+    "ask": 91.055,
+    "gross": 102.299,
+    "ev": {
+     "card": -6.0395772487946395,
+     "lean": 0.38100079566081035,
+     "friction": -0.5907367823585901,
+     "bank": -3.7843808933973655
+    },
+    "same": 0.21,
+    "exposed": 9.918829139372999,
+    "loss": {
+     "0": 0.3850000000000001,
+     "5": 0.3850000000000001,
+     "10": 0.4750000000000001
+    },
+    "breakPct": 3.841187203723671,
+    "fallback5": -0.11494066130783964,
+    "fallback10": -0.6108821182764896,
+    "common": {
+     "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 0.010000000000000002,
+     "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.010000000000000002,
+     "StatTrak™ AK-47 | Inheritance (Well-Worn)": 0.005000000000000001,
+     "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.005000000000000001,
+     "StatTrak™ Glock-18 | Bullet Queen (Battle-Scarred)": 0.09,
+     "StatTrak™ M4A1-S | Player Two (Well-Worn)": 0.09
+    }
+   },
+   "proof": {
+    "none": 3,
+    "ok": 12
+   },
+   "portfolio": [
+    {
+     "ev": 0.18735559291018689,
+     "ask": 46.127,
+     "label": "Danger Zone ×1 + Gallery ×2 + Kilowatt ×1 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.39204521228832023,
+     "peak": 0.3091250151977444,
+     "single": -3.726630011443735
+    },
+    {
+     "ev": 0.19364520275063057,
+     "ask": 44.928,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "loss": 0.5,
+     "limitPct": 0.41592042621652725,
+     "peak": 0.317298606832917,
+     "single": -3.6536184702276095
+    }
+   ],
+   "slots": 20,
+   "remaining": 0.016216486000000002,
+   "simple": 0.27207532877802976,
+   "bound": {
+    "card": -3.449135878876712,
+    "bank": -2.3512725888767125,
+    "lean": 0.367236308,
+    "friction": -0.363321391,
+    "other": -1.670053831,
+    "new1": -3.8058190618767123,
+    "cheap1": 0.012343792,
+    "new2": -4.083792460876713,
+    "cheap2": -0.406957021,
+    "new3": -4.061517262876713,
+    "cheap3": -0.896651398,
+    "new4": -4.050327499876713,
+    "cheap4": -1.528102209
+   },
+   "observed": {
+    "card": -3.572129569285142,
+    "bank": -2.4612617758385618,
+    "lean": 0.27207532877802976,
+    "friction": -0.46071583816723205,
+    "other": -1.6748673052274015,
+    "new1": -4.242126284736656,
+    "cheap1": -0.4618681473394517,
+    "new2": -4.089870706659948,
+    "cheap2": -0.4081891827350148,
+    "new3": -4.065209591901041,
+    "cheap3": -0.9660551097107728,
+    "new4": -4.052342923331178,
+    "cheap4": -1.5702069104044938
+   }
+  }
+ ],
+ "changes": [
+  {
+   "start": "pulse",
+   "end": "ahead",
+   "retained": 20,
+   "net": [
+    0.04792610091739391,
+    0.037410444822157274
+   ],
+   "joint": 0.08533654573955118,
+   "fresh": 5491,
+   "cuts": 5093,
+   "selected": 1136,
+   "fixed": {
+    "new1": {
+     "ev": -5.967314004264086,
+     "upper": -4.535562302876713,
+     "changedAsk": 2.569,
+     "cap1": -3.93,
+     "label": "CS20 ×2 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Revolution ×1"
+    },
+    "cheap1": {
+     "ev": -2.175749483129593,
+     "upper": -0.830908264,
+     "changedAsk": 5.221,
+     "cap1": 2.143,
+     "label": "CS20 ×2 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma 2 ×1"
+    },
+    "new2": {
+     "ev": -5.2577819525052725,
+     "upper": -5.138098372876712,
+     "changedAsk": 8.021,
+     "cap1": 2.184,
+     "label": "CS20 ×1 + Danger Zone ×1 + Gallery ×4 + Kilowatt ×3 + Revolution ×1"
+    },
+    "cheap2": {
+     "ev": -1.4721171358053766,
+     "upper": -1.371484799,
+     "changedAsk": 8.021,
+     "cap1": 5.625,
+     "label": "CS20 ×1 + Danger Zone ×1 + Gallery ×4 + Kilowatt ×3 + Revolution ×1"
+    },
+    "new3": {
+     "ev": -5.84467974535443,
+     "upper": -5.829361042876712,
+     "changedAsk": 13.057,
+     "cap1": 6.673,
+     "label": "Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma 2 ×2 + Revolution ×1"
+    },
+    "cheap3": {
+     "ev": -2.0521679503633052,
+     "upper": -2.039278549,
+     "changedAsk": 13.057,
+     "cap1": 10.099,
+     "label": "Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma 2 ×2 + Revolution ×1"
+    },
+    "new4": {
+     "ev": -7.141330491286066,
+     "upper": -6.444006115876712,
+     "changedAsk": 17.477,
+     "cap1": 9.884,
+     "label": "CS20 ×1 + Gallery ×5 + Kilowatt ×2 + Revolution ×1 + Snakebite ×1"
+    },
+    "cheap4": {
+     "ev": -4.154753972863482,
+     "upper": -2.595012747,
+     "changedAsk": 19.116,
+     "cap1": 14.12,
+     "label": "CS20 ×1 + Danger Zone ×1 + Kilowatt ×4 + Prisma 2 ×3 + Revolution ×1"
+    }
+   },
+   "dynamic": {
+    "new1": {
+     "ev": -4.480516884587924,
+     "upper": -3.9921046218767122,
+     "changedAsk": 2.569,
+     "cap1": -2.543,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap1": {
+     "ev": -0.34649630370690687,
+     "upper": -0.338490502,
+     "changedAsk": 5.452,
+     "cap1": 4.147,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new2": {
+     "ev": -4.625502520235354,
+     "upper": -4.618634893876712,
+     "changedAsk": 7.79,
+     "cap1": 2.543,
+     "label": "Kilowatt ×3 + Prisma 2 ×6 + Revolution ×1"
+    },
+    "cheap2": {
+     "ev": -0.9952818011719842,
+     "upper": -0.947773211,
+     "changedAsk": 8.021,
+     "cap1": 6.087,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Revolution ×1"
+    },
+    "new3": {
+     "ev": -5.408214163154394,
+     "upper": -5.311443651876712,
+     "changedAsk": 13.242,
+     "cap1": 7.265,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Revolution ×1"
+    },
+    "cheap3": {
+     "ev": -1.6588419463774642,
+     "upper": -1.565703814,
+     "changedAsk": 13.242,
+     "cap1": 10.665,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Revolution ×1"
+    },
+    "new4": {
+     "ev": -6.103014265926998,
+     "upper": -6.021397404876712,
+     "changedAsk": 18.509,
+     "cap1": 11.884,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Revolution ×1"
+    },
+    "cheap4": {
+     "ev": -2.3275619682952637,
+     "upper": -2.249008678,
+     "changedAsk": 18.509,
+     "cap1": 15.284,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Revolution ×1"
+    }
+   }
+  },
+  {
+   "start": "pulse",
+   "end": "final38",
+   "retained": 20,
+   "net": [
+    0.04792610091739391,
+    0.030447290316161002
+   ],
+   "joint": 0.0783733912335407,
+   "fresh": 2886,
+   "cuts": 8639,
+   "selected": 1127,
+   "fixed": {
+    "new1": {
+     "ev": -5.726584446428131,
+     "upper": -4.516595424876712,
+     "changedAsk": 4.715,
+     "cap1": -1.559,
+     "label": "CS20 ×2 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1"
+    },
+    "cheap1": {
+     "ev": -1.8622340269919206,
+     "upper": -0.720706726,
+     "changedAsk": 4.715,
+     "cap1": 1.941,
+     "label": "CS20 ×2 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1"
+    },
+    "new2": {
+     "ev": -5.568986456256123,
+     "upper": -4.8302504528767125,
+     "changedAsk": 7.284,
+     "cap1": 1.157,
+     "label": "CS20 ×1 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap2": {
+     "ev": -1.7742979488693678,
+     "upper": -1.171146367,
+     "changedAsk": 9.936,
+     "cap1": 7.247,
+     "label": "CS20 ×1 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma 2 ×1 + Prisma ×1"
+    },
+    "new3": {
+     "ev": -5.455455383724267,
+     "upper": -5.3564282398767125,
+     "changedAsk": 11.365,
+     "cap1": 5.344,
+     "label": "Danger Zone ×1 + Fracture ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap3": {
+     "ev": -1.691181628472215,
+     "upper": -1.675065825,
+     "changedAsk": 12.505,
+     "cap1": 9.897,
+     "label": "Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma 2 ×1 + Prisma ×1 + Revolution ×1"
+    },
+    "new4": {
+     "ev": -6.020805986619688,
+     "upper": -5.897876912876712,
+     "changedAsk": 14.358,
+     "cap1": 7.81,
+     "label": "Fracture ×1 + Gallery ×2 + Kilowatt ×4 + Prisma ×1 + Revolution ×2"
+    },
+    "cheap4": {
+     "ev": -2.419397789576138,
+     "upper": -2.176594949,
+     "changedAsk": 17.415,
+     "cap1": 14.101,
+     "label": "Danger Zone ×1 + Fracture ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1 + Revolution ×1"
+    }
+   },
+   "dynamic": {
+    "new1": {
+     "ev": -4.2329286195635625,
+     "upper": -3.779835889876712,
+     "changedAsk": 4.715,
+     "cap1": -0.166,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×2"
+    },
+    "cheap1": {
+     "ev": -0.4217562221728812,
+     "upper": 0.00681611,
+     "changedAsk": 4.715,
+     "cap1": 3.337,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×2"
+    },
+    "new2": {
+     "ev": -4.301455746990666,
+     "upper": -4.290377610876712,
+     "changedAsk": 7.284,
+     "cap1": 2.339,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap2": {
+     "ev": -0.7842057028707146,
+     "upper": -0.606148541,
+     "changedAsk": 7.284,
+     "cap1": 5.555,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "new3": {
+     "ev": -4.946933620245456,
+     "upper": -4.931450980876712,
+     "changedAsk": 12.505,
+     "cap1": 6.958,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap3": {
+     "ev": -1.2434347302679782,
+     "upper": -1.231477736,
+     "changedAsk": 12.505,
+     "cap1": 10.331,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "new4": {
+     "ev": -5.613658545057877,
+     "upper": -5.591168229876712,
+     "changedAsk": 16.586,
+     "cap1": 10.417,
+     "label": "Fracture ×1 + Kilowatt ×3 + Prisma 2 ×4 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap4": {
+     "ev": -1.9544657412268833,
+     "upper": -1.922572334,
+     "changedAsk": 17.772,
+     "cap1": 14.909,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    }
+   }
+  },
+  {
+   "start": "pulse",
+   "end": "hold38",
+   "retained": 20,
+   "net": [
+    0.04792610091739391,
+    0.030447290316161002
+   ],
+   "joint": 0.0783733912335407,
+   "fresh": 3643,
+   "cuts": 10335,
+   "selected": 1288,
+   "fixed": {
+    "new1": {
+     "ev": -5.726584446428131,
+     "upper": -4.516595424876712,
+     "changedAsk": 4.715,
+     "cap1": -1.559,
+     "label": "CS20 ×2 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1"
+    },
+    "cheap1": {
+     "ev": -1.8622340269919206,
+     "upper": -0.720706726,
+     "changedAsk": 4.715,
+     "cap1": 1.941,
+     "label": "CS20 ×2 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1"
+    },
+    "new2": {
+     "ev": -5.568986456256123,
+     "upper": -4.8302504528767125,
+     "changedAsk": 7.284,
+     "cap1": 1.157,
+     "label": "CS20 ×1 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap2": {
+     "ev": -2.0199315566278386,
+     "upper": -1.171146367,
+     "changedAsk": 9.262,
+     "cap1": 6.335,
+     "label": "CS20 ×2 + Danger Zone ×1 + Gallery ×3 + Kilowatt ×2 + Prisma 2 ×1 + Prisma ×1"
+    },
+    "new3": {
+     "ev": -5.455455383724267,
+     "upper": -5.345744279876712,
+     "changedAsk": 11.365,
+     "cap1": 5.344,
+     "label": "Danger Zone ×1 + Fracture ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap3": {
+     "ev": -1.752741718343259,
+     "upper": -1.578930455,
+     "changedAsk": 11.365,
+     "cap1": 8.697,
+     "label": "Danger Zone ×1 + Fracture ×1 + Gallery ×3 + Kilowatt ×3 + Prisma ×1 + Revolution ×1"
+    },
+    "new4": {
+     "ev": -5.610377756204688,
+     "upper": -5.500711956876712,
+     "changedAsk": 15.912,
+     "cap1": 9.746,
+     "label": "Danger Zone ×1 + Fracture ×1 + Gallery ×3 + Kilowatt ×2 + Prisma 2 ×1 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap4": {
+     "ev": -1.8660643082531507,
+     "upper": -1.772191578,
+     "changedAsk": 15.912,
+     "cap1": 13.134,
+     "label": "Danger Zone ×1 + Fracture ×1 + Gallery ×3 + Kilowatt ×2 + Prisma 2 ×1 + Prisma ×1 + Revolution ×1"
+    }
+   },
+   "dynamic": {
+    "new1": {
+     "ev": -4.2329286195635625,
+     "upper": -3.6916546958767125,
+     "changedAsk": 4.715,
+     "cap1": -0.166,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×2"
+    },
+    "cheap1": {
+     "ev": 0.037606347492733505,
+     "upper": 0.158212737,
+     "changedAsk": 4.547,
+     "cap1": 3.614,
+     "label": "Gallery ×3 + Kilowatt ×1 + Prisma 2 ×6"
+    },
+    "new2": {
+     "ev": -3.9318590497081196,
+     "upper": -3.911117410876712,
+     "changedAsk": 9.262,
+     "cap1": 4.662,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1"
+    },
+    "cheap2": {
+     "ev": -0.10342896978921345,
+     "upper": -0.087504414,
+     "changedAsk": 9.262,
+     "cap1": 8.192,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1"
+    },
+    "new3": {
+     "ev": -4.419177612742654,
+     "upper": -4.349109142876713,
+     "changedAsk": 12.632,
+     "cap1": 7.577,
+     "label": "Gallery ×1 + Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1"
+    },
+    "cheap3": {
+     "ev": -0.5739910693389163,
+     "upper": -0.556607214,
+     "changedAsk": 12.632,
+     "cap1": 11.106,
+     "label": "Gallery ×1 + Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1"
+    },
+    "new4": {
+     "ev": -4.877768767633423,
+     "upper": -4.815355296876712,
+     "changedAsk": 15.201,
+     "cap1": 9.719,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1 + Revolution ×1"
+    },
+    "cheap4": {
+     "ev": -1.2227765668039794,
+     "upper": -1.170081819,
+     "changedAsk": 15.201,
+     "cap1": 13.047,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1 + Revolution ×1"
+    }
+   }
+  },
+  {
+   "start": "noon",
+   "end": "later381",
+   "retained": 20,
+   "net": [
+    0.06003878192514378,
+    0.05597407985474234
+   ],
+   "joint": 0.11601286177987902,
+   "fresh": 10057,
+   "cuts": 14136,
+   "selected": 1269,
+   "fixed": {
+    "new1": {
+     "ev": -3.6082728098554036,
+     "upper": -3.608272800876712,
+     "changedAsk": 4.547,
+     "cap1": 0.249,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "cheap1": {
+     "ev": 0.23656976478625324,
+     "upper": 0.236569781,
+     "changedAsk": 4.547,
+     "cap1": 3.807,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new2": {
+     "ev": -4.37222242412491,
+     "upper": -3.7601856518767125,
+     "changedAsk": 7.214,
+     "cap1": 2.203,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "cheap2": {
+     "ev": -0.6902959467063283,
+     "upper": 0.077745586,
+     "changedAsk": 7.214,
+     "cap1": 5.576,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "new3": {
+     "ev": -5.623654841455387,
+     "upper": -3.948570160876712,
+     "changedAsk": 10.968,
+     "cap1": 4.79,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1 + Revolution ×1"
+    },
+    "cheap3": {
+     "ev": -1.8928909754808458,
+     "upper": -0.10717883,
+     "changedAsk": 11.476,
+     "cap1": 8.672,
+     "label": "Dreams & Nightmares ×1 + Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Revolution ×1"
+    },
+    "new4": {
+     "ev": -4.805929868118351,
+     "upper": -4.327918976876712,
+     "changedAsk": 15.091,
+     "cap1": 9.676,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1 + Revolution ×1"
+    },
+    "cheap4": {
+     "ev": -1.1536342188587696,
+     "upper": -0.453895686,
+     "changedAsk": 15.091,
+     "cap1": 13.004,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1 + Revolution ×1"
+    }
+   },
+   "dynamic": {
+    "new1": {
+     "ev": -3.6522339274691014,
+     "upper": -3.5788590348767126,
+     "changedAsk": 4.547,
+     "cap1": 0.208,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "cheap1": {
+     "ev": 0.19425877574514772,
+     "upper": 0.251972499,
+     "changedAsk": 4.547,
+     "cap1": 3.766,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new2": {
+     "ev": -4.187895279569052,
+     "upper": -3.7455576188767123,
+     "changedAsk": 9.241,
+     "cap1": 4.402,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×2"
+    },
+    "cheap2": {
+     "ev": -0.378413257789326,
+     "upper": 0.077745586,
+     "changedAsk": 9.241,
+     "cap1": 7.905,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Prisma ×2"
+    },
+    "new3": {
+     "ev": -5.12935088104312,
+     "upper": -3.948570160876712,
+     "changedAsk": 13.779,
+     "cap1": 8.062,
+     "label": "Danger Zone ×2 + Gallery ×3 + Kilowatt ×4 + Revolution ×1"
+    },
+    "cheap3": {
+     "ev": -0.8417515299417531,
+     "upper": -0.10717883,
+     "changedAsk": 12.571,
+     "cap1": 10.786,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×2 + Recoil ×1"
+    },
+    "new4": {
+     "ev": -4.805929868118351,
+     "upper": -4.327918976876712,
+     "changedAsk": 15.091,
+     "cap1": 9.676,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×1 + Recoil ×1 + Revolution ×1"
+    },
+    "cheap4": {
+     "ev": -1.1910750109040578,
+     "upper": -0.453895686,
+     "changedAsk": 16.308,
+     "cap1": 14.184,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Prisma ×2 + Revolution ×1"
+    }
+   }
+  },
+  {
+   "start": "market39",
+   "end": "future39",
+   "retained": 20,
+   "net": [
+    0.07627260773260502,
+    0.08219186576432946
+   ],
+   "joint": 0.15846447349692028,
+   "fresh": 5205,
+   "cuts": 10421,
+   "selected": 1443,
+   "fixed": {
+    "new1": {
+     "ev": -3.750118484501588,
+     "upper": -3.7501184738767126,
+     "changedAsk": 4.692,
+     "cap1": 0.261,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "cheap1": {
+     "ev": 0.10076742192871535,
+     "upper": 0.100767441,
+     "changedAsk": 4.692,
+     "cap1": 3.82,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new2": {
+     "ev": -4.019246302087883,
+     "upper": -3.994733214876712,
+     "changedAsk": 9.48,
+     "cap1": 4.798,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "cheap2": {
+     "ev": -0.15825838903018763,
+     "upper": -0.134665419,
+     "changedAsk": 9.48,
+     "cap1": 8.357,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new3": {
+     "ev": -4.379521394107929,
+     "upper": -4.247400317876712,
+     "changedAsk": 11.64,
+     "cap1": 6.622,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap3": {
+     "ev": -0.49745283358947745,
+     "upper": -0.477622475,
+     "changedAsk": 12.683,
+     "cap1": 11.231,
+     "label": "Gallery ×2 + Kilowatt ×1 + Prisma 2 ×6 + Recoil ×1"
+    },
+    "new4": {
+     "ev": -4.650630987218005,
+     "upper": -4.516195285876712,
+     "changedAsk": 14.843,
+     "cap1": 9.572,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Recoil ×3"
+    },
+    "cheap4": {
+     "ev": -0.8025920918474014,
+     "upper": -0.801305017,
+     "changedAsk": 15.886,
+     "cap1": 14.139,
+     "label": "Gallery ×2 + Prisma 2 ×6 + Recoil ×2"
+    }
+   },
+   "dynamic": {
+    "new1": {
+     "ev": -3.7940796021152856,
+     "upper": -3.6989394088767122,
+     "changedAsk": 4.692,
+     "cap1": 0.22,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "cheap1": {
+     "ev": 0.05845643288761693,
+     "upper": 0.132066994,
+     "changedAsk": 4.692,
+     "cap1": 3.779,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new2": {
+     "ev": -4.224049148888749,
+     "upper": -3.986644924876712,
+     "changedAsk": 6.948,
+     "cap1": 2.075,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap2": {
+     "ev": -0.15825838903018763,
+     "upper": -0.134665419,
+     "changedAsk": 9.48,
+     "cap1": 8.357,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new3": {
+     "ev": -4.379521394107929,
+     "upper": -4.247400317876712,
+     "changedAsk": 11.64,
+     "cap1": 6.622,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap3": {
+     "ev": -0.49745283358947745,
+     "upper": -0.477622475,
+     "changedAsk": 12.683,
+     "cap1": 11.231,
+     "label": "Gallery ×2 + Kilowatt ×1 + Prisma 2 ×6 + Recoil ×1"
+    },
+    "new4": {
+     "ev": -4.650630987218005,
+     "upper": -4.516195285876712,
+     "changedAsk": 14.843,
+     "cap1": 9.572,
+     "label": "Kilowatt ×1 + Prisma 2 ×6 + Recoil ×3"
+    },
+    "cheap4": {
+     "ev": -0.8025920918474014,
+     "upper": -0.801305017,
+     "changedAsk": 15.886,
+     "cap1": 14.139,
+     "label": "Gallery ×2 + Prisma 2 ×6 + Recoil ×2"
+    }
+   }
+  },
+  {
+   "start": "base310",
+   "end": "next310",
+   "retained": 20,
+   "net": [
+    0.19364520275063057,
+    0.18735559291018689
+   ],
+   "joint": 0.38100079566081035,
+   "fresh": 1107,
+   "cuts": 6308,
+   "selected": 660,
+   "fixed": {
+    "new1": {
+     "ev": -3.8975532478965427,
+     "upper": -3.8975532368767123,
+     "changedAsk": 3.52,
+     "cap1": -1.048,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Recoil ×1"
+    },
+    "cheap1": {
+     "ev": -0.14090397539597888,
+     "upper": -0.140903958,
+     "changedAsk": 3.52,
+     "cap1": 2.414,
+     "label": "Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6 + Recoil ×1"
+    },
+    "new2": {
+     "ev": -4.704404775496965,
+     "upper": -4.528029162876712,
+     "changedAsk": 7.489,
+     "cap1": 2.168,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap2": {
+     "ev": -1.0172402083370997,
+     "upper": -0.783197717,
+     "changedAsk": 7.489,
+     "cap1": 5.534,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "new3": {
+     "ev": -5.428154882551755,
+     "upper": -5.227409673876712,
+     "changedAsk": 12.742,
+     "cap1": 6.746,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap3": {
+     "ev": -1.7458148001179268,
+     "upper": -1.474382001,
+     "changedAsk": 12.742,
+     "cap1": 10.081,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "new4": {
+     "ev": -6.07809156706703,
+     "upper": -6.065160774876712,
+     "changedAsk": 17.341,
+     "cap1": 10.739,
+     "label": "Kilowatt ×3 + Prisma 2 ×5 + Recoil ×2"
+    },
+    "cheap4": {
+     "ev": -2.374789267938162,
+     "upper": -2.348931505,
+     "changedAsk": 17.341,
+     "cap1": 14.07,
+     "label": "Kilowatt ×3 + Prisma 2 ×5 + Recoil ×2"
+    }
+   },
+   "dynamic": {
+    "new1": {
+     "ev": -4.021662207471504,
+     "upper": -3.8075669548767124,
+     "changedAsk": 3.52,
+     "cap1": -1.164,
+     "label": "Danger Zone ×1 + Kilowatt ×2 + Prisma 2 ×6 + Recoil ×1"
+    },
+    "cheap1": {
+     "ev": -0.21788251882372123,
+     "upper": -0.068724524,
+     "changedAsk": 3.52,
+     "cap1": 2.339,
+     "label": "Danger Zone ×1 + Kilowatt ×2 + Prisma 2 ×6 + Recoil ×1"
+    },
+    "new2": {
+     "ev": -4.704404775496965,
+     "upper": -4.492463108876712,
+     "changedAsk": 7.489,
+     "cap1": 2.168,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap2": {
+     "ev": -0.9464571106045483,
+     "upper": -0.735354552,
+     "changedAsk": 8.773,
+     "cap1": 6.886,
+     "label": "Danger Zone ×1 + Kilowatt ×2 + Prisma 2 ×6 + Recoil ×1"
+    },
+    "new3": {
+     "ev": -5.428154882551755,
+     "upper": -5.227409673876712,
+     "changedAsk": 12.742,
+     "cap1": 6.746,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap3": {
+     "ev": -1.7458148001179268,
+     "upper": -1.474382001,
+     "changedAsk": 12.742,
+     "cap1": 10.081,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "new4": {
+     "ev": -6.07809156706703,
+     "upper": -6.029325043876712,
+     "changedAsk": 17.341,
+     "cap1": 10.739,
+     "label": "Kilowatt ×3 + Prisma 2 ×5 + Recoil ×2"
+    },
+    "cheap4": {
+     "ev": -2.3650000055973734,
+     "upper": -2.327509682,
+     "changedAsk": 17.341,
+     "cap1": 14.08,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    }
+   }
+  },
+  {
+   "start": "next310",
+   "end": "last310",
+   "retained": 20,
+   "net": [
+    0.18735559291018689,
+    0.19364520275063057
+   ],
+   "joint": 0.38100079566081035,
+   "fresh": 3883,
+   "cuts": 6643,
+   "selected": 865,
+   "fixed": {
+    "new1": {
+     "ev": -4.631964939485936,
+     "upper": -4.072034735876712,
+     "changedAsk": 5.619,
+     "cap1": 0.366,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "cheap1": {
+     "ev": -0.7677480509515888,
+     "upper": -0.201835702,
+     "changedAsk": 5.619,
+     "cap1": 3.906,
+     "label": "Danger Zone ×1 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new2": {
+     "ev": -5.05861273146353,
+     "upper": -4.554142905876712,
+     "changedAsk": 7.519,
+     "cap1": 1.868,
+     "label": "Kilowatt ×3 + Prisma 2 ×6 + Revolution ×1"
+    },
+    "cheap2": {
+     "ev": -1.37514493515107,
+     "upper": -0.660342363,
+     "changedAsk": 7.519,
+     "cap1": 5.217,
+     "label": "Kilowatt ×3 + Prisma 2 ×6 + Revolution ×1"
+    },
+    "new3": {
+     "ev": -6.043610529143546,
+     "upper": -5.102847498876712,
+     "changedAsk": 12.475,
+     "cap1": 5.905,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "cheap3": {
+     "ev": -2.272122224775458,
+     "upper": -1.177452225,
+     "changedAsk": 12.475,
+     "cap1": 9.304,
+     "label": "Kilowatt ×2 + Prisma 2 ×6 + Recoil ×2"
+    },
+    "new4": {
+     "ev": -5.79823465806567,
+     "upper": -5.727286464876712,
+     "changedAsk": 21.297,
+     "cap1": 14.956,
+     "label": "Danger Zone ×2 + Gallery ×1 + Kilowatt ×3 + Prisma 2 ×4"
+    },
+    "cheap4": {
+     "ev": -1.7534391699710952,
+     "upper": -1.753439154,
+     "changedAsk": 22.38,
+     "cap1": 19.711,
+     "label": "Danger Zone ×3 + Gallery ×1 + Kilowatt ×2 + Prisma 2 ×4"
+    }
+   },
+   "dynamic": {
+    "new1": {
+     "ev": -4.392997512537523,
+     "upper": -3.8058190618767123,
+     "changedAsk": 5.62,
+     "cap1": 0.59,
+     "label": "Danger Zone ×3 + Gallery ×3 + Kilowatt ×4"
+    },
+    "cheap1": {
+     "ev": -0.4618681473394517,
+     "upper": 0.012343792,
+     "changedAsk": 5.62,
+     "cap1": 4.203,
+     "label": "Danger Zone ×3 + Gallery ×4 + Kilowatt ×3"
+    },
+    "new2": {
+     "ev": -4.469042028832337,
+     "upper": -4.292828538876712,
+     "changedAsk": 11.239,
+     "cap1": 6.138,
+     "label": "Danger Zone ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "cheap2": {
+     "ev": -0.4081891827350148,
+     "upper": -0.406957021,
+     "changedAsk": 11.239,
+     "cap1": 9.874,
+     "label": "Danger Zone ×2 + Kilowatt ×2 + Prisma 2 ×6"
+    },
+    "new3": {
+     "ev": -4.883360130624208,
+     "upper": -4.8131693788767125,
+     "changedAsk": 16.859,
+     "cap1": 11.371,
+     "label": "Danger Zone ×3 + Kilowatt ×3 + Prisma 2 ×4"
+    },
+    "cheap3": {
+     "ev": -0.9660551097107728,
+     "upper": -0.896651398,
+     "changedAsk": 16.859,
+     "cap1": 14.953,
+     "label": "Danger Zone ×3 + Kilowatt ×2 + Prisma 2 ×5"
+    },
+    "new4": {
+     "ev": -5.544019038947706,
+     "upper": -5.421825452876712,
+     "changedAsk": 21.396,
+     "cap1": 15.292,
+     "label": "Danger Zone ×3 + Kilowatt ×4 + Prisma 2 ×3"
+    },
+    "cheap4": {
+     "ev": -1.5702069104044938,
+     "upper": -1.528102209,
+     "changedAsk": 21.396,
+     "cap1": 18.905,
+     "label": "Danger Zone ×3 + Gallery ×2 + Kilowatt ×5"
+    }
+   }
+  }
+ ],
+ "tests": {
+  "card": {
+   "cases": 88,
+   "best": -3.572129569285142,
+   "bound": -3.449135878876712,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "bank": {
+   "cases": 88,
+   "best": -2.4612617758385618,
+   "bound": -2.3512725888767125,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "lean": {
+   "cases": 88,
+   "best": 0.27207532877802976,
+   "bound": 0.40072926,
+   "positive": 11,
+   "unresolved": 0,
+   "probePositive": 11
+  },
+  "friction": {
+   "cases": 88,
+   "best": -0.46071583816723205,
+   "bound": -0.363321391,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "other": {
+   "cases": 88,
+   "best": -1.542774461391783,
+   "bound": 0.085652749,
+   "positive": 0,
+   "unresolved": 0,
+   "probePositive": 0
+  },
+  "new1": {
+   "cases": 56,
+   "best": -3.6522339274691014,
+   "bound": -3.5788590348767126,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "cheap1": {
+   "cases": 56,
+   "best": 0.19425877574514772,
+   "bound": 0.251972499,
+   "positive": 3,
+   "unresolved": 0,
+   "probePositive": 3
+  },
+  "new2": {
+   "cases": 56,
+   "best": -3.9318590497081196,
+   "bound": -3.7455576188767123,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "cheap2": {
+   "cases": 56,
+   "best": -0.10342896978921345,
+   "bound": 0.077745586,
+   "positive": 1,
+   "unresolved": 0,
+   "probePositive": 0
+  },
+  "new3": {
+   "cases": 56,
+   "best": -3.96870957762707,
+   "bound": -3.948570160876712,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "cheap3": {
+   "cases": 56,
+   "best": -0.49745283358947745,
+   "bound": -0.10717883,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "new4": {
+   "cases": 56,
+   "best": -3.9236762376325487,
+   "bound": -3.9216608118767127,
+   "positive": 0,
+   "unresolved": 0
+  },
+  "cheap4": {
+   "cases": 56,
+   "best": -0.8025920918474014,
+   "bound": -0.453895686,
+   "positive": 0,
+   "unresolved": 0
+  }
+ },
+ "signatures": 29,
+ "intersection": 15,
+ "last": {
+  "start": "base310",
+  "end": "last310",
+  "retained": 20,
+  "net": [
+   0.19364520275063057,
+   0.18735559291018689
+  ],
+  "joint": 0.38100079566081035
+ }
+}
