@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.13 market research
 
+[3.13 补充实验 · 多平台同件去重、整炉重配与晚一批复验](milestones/2026-12-23-venue-replay/README.md)
+
 [3.13 第三笔重配、七天积料和跨平台补位](milestones/2026-12-23-pycson-3.13/README.md) · [离线比价页](reports/PYCSON_313.html) · [使用说明](app/README313.txt)
 
 [3.12 跨平台同件比价与分批库存](milestones/2026-12-23-pycson-3.12/README.md) · [交互报告](reports/PYCSON_312.html) · [离线说明](app/README312.txt)
