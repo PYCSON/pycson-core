@@ -1,5 +1,7 @@
 # 版本记录与复核入口
 
+[3.11 移除 Prisma 2、跨系列补料与合并费用](milestones/2026-12-23-pycson-3.11/README.md) · [交互报告](reports/PYCSON_311.html) · [离线说明](app/README311.txt)
+
 [3.10 联合配料与撞款上界](milestones/2026-12-23-pycson-3.10/README.md) · [交互报告](reports/PYCSON_310.html) · [离线说明](app/README310.txt)
 
 [3.9 独立混搭、动态补料与多炉上限](milestones/2026-12-23-pycson-3.9/README.md) · [3.9 离线报告](reports/PYCSON_39.html)

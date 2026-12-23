@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.10 market research
+# PYCSON · 2.0–3.11 market research
+
+[3.11 移除 Prisma 2、跨系列补料与合并费用](milestones/2026-12-23-pycson-3.11/README.md) · [交互报告](reports/PYCSON_311.html) · [离线说明](app/README311.txt)
 
 [3.10 联合配料与撞款上界](milestones/2026-12-23-pycson-3.10/README.md) · [交互报告](reports/PYCSON_310.html) · [离线说明](app/README310.txt)
 

@@ -1,0 +1,4762 @@
+{
+ "version": "3.11",
+ "tests": {
+  "panels": 14,
+  "groups": 8,
+  "links": 9,
+  "rows": 13086781
+ },
+ "panels": [
+  {
+   "meta": {
+    "panel": "pulse",
+    "times": [
+     "2026-12-23T03:21:03+00:00",
+     "2026-12-23T03:21:43+00:00"
+    ],
+    "rows": 919238
+   },
+   "bounds": {
+    "std0": -3.9387928478767122,
+    "std1": -3.9387928478767122,
+    "std2": -3.9387928478767122,
+    "std3": -3.9387928478767122,
+    "std4": -3.8163323918767125,
+    "std5": -3.6494296538767124,
+    "std6": -3.547163564876712,
+    "d500": -1.7575410348767124
+   },
+   "flags": {
+    "d800": [
+     "Cla_Normal"
+    ],
+    "d900": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 4,
+   "discounts": {
+    "Cla_Normal": 800,
+    "Cla_ST": 900
+   },
+   "examples": {
+    "d800": {
+     "group": "Cla_Normal",
+     "label": "Dead Hand ×1 + Falchion ×4 + Horizon ×1 + Revolution ×2 + Snakebite ×1 + Spy Tech ×1",
+     "ev": 0.08417160552982117,
+     "core": 0
+    },
+    "d900": {
+     "group": "Cla_Normal",
+     "label": "Dead Hand ×1 + Falchion ×4 + Horizon ×1 + Revolution ×2 + Snakebite ×1 + Spy Tech ×1",
+     "ev": 0.881561945699463,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_Normal",
+     "label": "Dead Hand ×1 + Falchion ×4 + Fever ×1 + Horizon ×1 + Revolution ×2 + Spy Tech ×1",
+     "ev": 1.6847647317630565,
+     "core": 0
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Gallery ×5 + Kilowatt ×1 + Prisma 2 ×4",
+     "ev": 0.007705314643310146,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1953038771286515,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.2623691483478936,
+     "core": 6
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 18.954,
+     "ev": -3.9429762404873436,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 18.954,
+     "ev": -3.9429762404873436,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 18.954,
+     "ev": -3.9429762404873436,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.3376954938767123,
+   "rent": {
+    "Mil_Normal": 0.002975739,
+    "Con_Normal": 0.0
+   }
+  },
+  {
+   "meta": {
+    "panel": "ahead",
+    "times": [
+     "2026-12-23T03:24:41+00:00",
+     "2026-12-23T03:25:41+00:00"
+    ],
+    "rows": 919484,
+    "new": 5491,
+    "cuts": 5093
+   },
+   "bounds": {
+    "std0": -3.919618659876712,
+    "std1": -3.919618659876712,
+    "std2": -3.919618659876712,
+    "std3": -3.919618659876712,
+    "std4": -3.8163323918767125,
+    "std5": -3.6494296538767124,
+    "std6": -3.547163564876712,
+    "d500": -1.4221418688767122,
+    "chg1": -4.093343260876712,
+    "chg2": -4.019459116876712,
+    "chg3": -3.9650172468767124,
+    "chg4": -3.9216608118767127
+   },
+   "flags": {
+    "d800": [
+     "Cla_Normal"
+    ],
+    "d900": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "change2000": [
+     "Cla_Normal"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 4,
+   "discounts": {
+    "Cla_Normal": 800,
+    "Cla_ST": 900
+   },
+   "examples": {
+    "d800": {
+     "group": "Cla_Normal",
+     "label": "Dead Hand ×1 + Falchion ×4 + Horizon ×1 + Revolution ×2 + Snakebite ×1 + Spy Tech ×1",
+     "ev": 0.08417160552982117,
+     "core": 0
+    },
+    "d900": {
+     "group": "Cla_Normal",
+     "label": "Dead Hand ×1 + Falchion ×4 + Horizon ×1 + Revolution ×2 + Snakebite ×1 + Spy Tech ×1",
+     "ev": 0.881561945699463,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_Normal",
+     "label": "Dead Hand ×1 + Falchion ×4 + Fever ×1 + Horizon ×1 + Revolution ×2 + Spy Tech ×1",
+     "ev": 1.6847647317630565,
+     "core": 0
+    },
+    "change2000": {
+     "group": "Cla_Normal",
+     "label": "Dreams & Nightmares ×5 + Kilowatt ×1 + Prisma ×1 + Spectrum 2 ×1 + Spy Tech ×2",
+     "ev": 2.2732007329159423,
+     "core": 0
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Gallery ×5 + Kilowatt ×1 + Prisma 2 ×4",
+     "ev": 0.007705314643310146,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1953038771286515,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.2623691483478936,
+     "core": 6
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 18.936,
+     "ev": -3.9236762376325487,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 18.936,
+     "ev": -3.9236762376325487,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 18.936,
+     "ev": -3.9236762376325487,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.3376954938767123,
+   "rent": {
+    "Mil_Normal": 0.002975739,
+    "Con_Normal": 0.0
+   }
+  },
+  {
+   "meta": {
+    "panel": "final38",
+    "times": [
+     "2026-12-23T03:29:42+00:00",
+     "2026-12-23T03:30:48+00:00"
+    ],
+    "rows": 916645,
+    "new": 2886,
+    "cuts": 8639
+   },
+   "bounds": {
+    "std0": -4.092060527876712,
+    "std1": -4.092060527876712,
+    "std2": -4.092060527876712,
+    "std3": -3.992766595876712,
+    "std4": -3.8163323918767125,
+    "std5": -3.6494296538767124,
+    "std6": -3.547163564876712,
+    "d500": -1.6169320508767124,
+    "chg1": -4.277573320876712,
+    "chg2": -4.527319543876712,
+    "chg3": -4.830428471876712,
+    "chg4": -5.1434746568767125
+   },
+   "flags": {
+    "d900": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "change2000": [
+     "Cla_Normal"
+    ],
+    "d850": [
+     "Cla_Normal"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 4,
+   "discounts": {
+    "Cla_Normal": 850,
+    "Cla_ST": 900
+   },
+   "examples": {
+    "d900": {
+     "group": "Cla_Normal",
+     "label": "Falchion ×4 + Fracture ×1 + Revolution ×3 + Snakebite ×1 + Spy Tech ×1",
+     "ev": 0.7126198243824751,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_Normal",
+     "label": "Dead Hand ×1 + Falchion ×5 + Revolution ×3 + Spy Tech ×1",
+     "ev": 1.5031445538270878,
+     "core": 0
+    },
+    "change2000": {
+     "group": "Cla_Normal",
+     "label": "Dreams & Nightmares ×4 + Falchion ×1 + Horizon ×1 + Kilowatt ×2 + Revolution ×1 + Spy Tech ×1",
+     "ev": 2.970187956088214,
+     "core": 0
+    },
+    "d850": {
+     "group": "Cla_Normal",
+     "label": "Falchion ×4 + Fracture ×1 + Revolution ×3 + Snakebite ×1 + Spy Tech ×1",
+     "ev": 0.346611353577021,
+     "core": 0
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Gallery ×5 + Kilowatt ×1 + Prisma 2 ×4",
+     "ev": 0.007705314643310146,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1953038771286515,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.2623691483478936,
+     "core": 6
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.098,
+     "ev": -4.097376263325696,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.098,
+     "ev": -4.097376263325696,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 19.098,
+     "ev": -4.097376263325696,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.3398404768767123,
+   "rent": {
+    "Mil_Normal": 0.000830756,
+    "Con_Normal": 0.0
+   }
+  },
+  {
+   "meta": {
+    "panel": "hold38",
+    "times": [
+     "2026-12-23T03:32:30+00:00",
+     "2026-12-23T03:33:17+00:00"
+    ],
+    "rows": 914155,
+    "new": 3643,
+    "cuts": 10335
+   },
+   "bounds": {
+    "std0": -4.083545655876712,
+    "std1": -4.083545655876712,
+    "std2": -4.083545655876712,
+    "std3": -3.992766595876712,
+    "std4": -3.8163323918767125,
+    "std5": -3.6494296538767124,
+    "std6": -3.547163564876712,
+    "d500": -1.7670567258767123,
+    "chg1": -4.270104856876713,
+    "chg2": -4.521290078876713,
+    "chg3": -4.826498990876712,
+    "chg4": -5.141626681876712
+   },
+   "flags": {
+    "change2000": [
+     "Cla_Normal"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 4,
+   "discounts": {
+    "Cla_ST": 900
+   },
+   "examples": {
+    "change2000": {
+     "group": "Cla_Normal",
+     "label": "Dreams & Nightmares ×4 + Falchion ×1 + Kilowatt ×3 + Revolution ×1 + Spy Tech ×1",
+     "ev": 2.4687132938064913,
+     "core": 0
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Gallery ×5 + Kilowatt ×1 + Prisma 2 ×4",
+     "ev": 0.007705314643310146,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1953038771286515,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.2623691483478936,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.1809285483192331,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.6939119019758697,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.09,
+     "ev": -4.088798484279124,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.09,
+     "ev": -4.088798484279124,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 19.09,
+     "ev": -4.088798484279124,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.3398404768767123,
+   "rent": {
+    "Mil_Normal": 0.000830756,
+    "Con_Normal": 0.0
+   }
+  },
+  {
+   "meta": {
+    "panel": "noon",
+    "times": [
+     "2026-12-23T04:03:29+00:00",
+     "2026-12-23T04:04:03+00:00"
+    ],
+    "rows": 931386
+   },
+   "bounds": {
+    "std0": -3.9111037908767123,
+    "std1": -3.9111037908767123,
+    "std2": -3.9111037908767123,
+    "std3": -3.9111037908767123,
+    "std4": -3.8270546158767127,
+    "std5": -3.6601518778767126,
+    "std6": -3.5498879158767123,
+    "d500": -1.7772428388767123
+   },
+   "flags": {
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 5,
+   "discounts": {
+    "Cla_ST": 900
+   },
+   "examples": {
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1849841237039982,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.1622675401287168,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.17117132465375895,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.684261900548474,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 18.928,
+     "ev": -3.915098458585973,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 18.928,
+     "ev": -3.915098458585973,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 44.945,
+     "ev": -3.6854728212745833,
+     "goal": 40.575,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "core": 6,
+     "peak": 0.3173929153844782,
+     "group": "Cla_ST"
+    }
+   },
+   "pooled": -1.3406712328767123,
+   "rent": {
+    "Con_Normal": 0.0
+   }
+  },
+  {
+   "meta": {
+    "panel": "later381",
+    "times": [
+     "2026-12-23T04:11:33+00:00",
+     "2026-12-23T04:13:48+00:00"
+    ],
+    "rows": 933745,
+    "new": 10057,
+    "cuts": 14136
+   },
+   "bounds": {
+    "std0": -4.072886339876712,
+    "std1": -4.072886339876712,
+    "std2": -4.072886339876712,
+    "std3": -4.003488819876712,
+    "std4": -3.8270546158767127,
+    "std5": -3.6601518778767126,
+    "std6": -3.5498879158767123,
+    "d500": -1.7772428388767123,
+    "chg1": -4.194952842876712,
+    "chg2": -4.3444472778767125,
+    "chg3": -4.609366738876712,
+    "chg4": -4.942555677876713
+   },
+   "flags": {
+    "change2000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 5,
+   "discounts": {
+    "Cla_ST": 900
+   },
+   "examples": {
+    "change2000": {
+     "group": "Cla_Normal",
+     "label": "Chroma 3 ×1 + Dead Hand ×1 + Dreams & Nightmares ×4 + Kilowatt ×3 + Spy Tech ×1",
+     "ev": 3.879990468402543,
+     "core": 0
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1849841237039982,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.1622675401287168,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.17117132465375895,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.684261900548474,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.08,
+     "ev": -4.078076260470901,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.08,
+     "ev": -4.078076260470901,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 44.945,
+     "ev": -3.6854728212745833,
+     "goal": 40.575,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "core": 6,
+     "peak": 0.3173929153844782,
+     "group": "Cla_ST"
+    }
+   },
+   "pooled": -1.0289691748767122,
+   "rent": {
+    "Mil_Normal": 0.045855447,
+    "Mil_ST": 0.077991756,
+    "Ind_Normal": 0.107704278,
+    "Con_Normal": 0.080150577
+   }
+  },
+  {
+   "meta": {
+    "panel": "market39",
+    "times": [
+     "2026-12-23T04:49:28+00:00",
+     "2026-12-23T04:51:26+00:00"
+    ],
+    "rows": 946390
+   },
+   "bounds": {
+    "std0": -4.066515912876712,
+    "std1": -4.066515912876712,
+    "std2": -4.066515912876712,
+    "std3": -3.9848646388767124,
+    "std4": -3.8108015028767124,
+    "std5": -3.645594825876712,
+    "std6": -3.5329218538767124,
+    "d500": -1.7569347758767124
+   },
+   "flags": {
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 4,
+   "discounts": {
+    "Cla_ST": 900
+   },
+   "examples": {
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Gallery ×5 + Kilowatt ×1 + Prisma 2 ×4",
+     "ev": 0.00430260211864919,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1988182055039971,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.1761016219287157,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "CS20 ×1 + Danger Zone ×1 + Gallery ×5 + Kilowatt ×3",
+     "ev": 0.18682164211822871,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.6978884711214766,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.074,
+     "ev": -4.071642926185973,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.074,
+     "ev": -4.071642926185973,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 44.945,
+     "ev": -3.671846250701588,
+     "goal": 40.587,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "core": 6,
+     "peak": 0.317298606832917,
+     "group": "Cla_ST"
+    }
+   },
+   "pooled": -1.2451800088767122,
+   "rent": {
+    "Mil_Normal": 0.019250146,
+    "Mil_ST": 0.026565937,
+    "Ind_Normal": 0.043283542,
+    "Con_Normal": 0.006391599
+   }
+  },
+  {
+   "meta": {
+    "panel": "future39",
+    "times": [
+     "2026-12-23T04:57:20+00:00",
+     "2026-12-23T04:59:19+00:00"
+    ],
+    "rows": 948680,
+    "new": 5205,
+    "cuts": 10421
+   },
+   "bounds": {
+    "std0": -4.021797114876712,
+    "std1": -4.021797114876712,
+    "std2": -4.021797114876712,
+    "std3": -3.9848646388767124,
+    "std4": -3.8108015028767124,
+    "std5": -3.645594825876712,
+    "std6": -3.5329218538767124,
+    "d500": -1.7569347758767124,
+    "chg1": -4.117981112876712,
+    "chg2": -4.070925792876713,
+    "chg3": -4.042217259876712,
+    "chg4": -4.024594162876713
+   },
+   "flags": {
+    "change2000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 4,
+   "discounts": {
+    "Cla_ST": 900
+   },
+   "examples": {
+    "change2000": {
+     "group": "Cla_Normal",
+     "label": "Chroma 2 ×1 + Dead Hand ×5 + Gamma 2 ×1 + Spectrum ×2 + Spy Tech ×1",
+     "ev": 2.5799350515203265,
+     "core": 0
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Gallery ×5 + Kilowatt ×1 + Prisma 2 ×4",
+     "ev": 0.00430260211864919,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.1988182055039971,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.1761016219287157,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "CS20 ×1 + Danger Zone ×1 + Gallery ×5 + Kilowatt ×3",
+     "ev": 0.18682164211822871,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×2",
+     "ev": 0.6978884711214766,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.032,
+     "ev": -4.0266095861914515,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.032,
+     "ev": -4.0266095861914515,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 44.945,
+     "ev": -3.671846250701588,
+     "goal": 40.587,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "core": 6,
+     "peak": 0.317298606832917,
+     "group": "Cla_ST"
+    }
+   },
+   "pooled": -1.2677267848767122,
+   "rent": {
+    "Mil_Normal": 0.021270979,
+    "Mil_ST": 0.001999647,
+    "Ind_Normal": 0.043282222,
+    "Con_Normal": 0.0063916
+   }
+  },
+  {
+   "meta": {
+    "panel": "base310",
+    "times": [
+     "2026-12-23T05:19:37+00:00",
+     "2026-12-23T05:21:35+00:00"
+    ],
+    "rows": 946667
+   },
+   "bounds": {
+    "std0": -4.076889573876712,
+    "std1": -4.076889573876712,
+    "std2": -4.020270466876712,
+    "std3": -3.8445594978767126,
+    "std4": -3.6868225428767127,
+    "std5": -3.552450736876712,
+    "std6": -3.449135878876712,
+    "d500": -1.6133119968767122
+   },
+   "flags": {
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "low3": [
+     "Cla_ST"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d850": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 3,
+   "discounts": {
+    "Cla_Normal": 1000,
+    "Cla_ST": 850
+   },
+   "examples": {
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×4 + Kilowatt ×2",
+     "ev": 0.8841185928652171,
+     "core": 0
+    },
+    "low3": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×1 + Gallery ×4 + Kilowatt ×2 + Prisma 2 ×3",
+     "ev": 0.02176430593914347,
+     "core": 3
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×1 + Gallery ×3 + Kilowatt ×2 + Prisma 2 ×4",
+     "ev": 0.1507480977063338,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.29479191235331115,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.27207532877802976,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×4 + Kilowatt ×2",
+     "ev": 0.3676183497994818,
+     "core": 0
+    },
+    "d850": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×3 + Gallery ×4 + Kilowatt ×3",
+     "ev": 0.11529081511470785,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.092,
+     "ev": -4.090942929040764,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.092,
+     "ev": -4.090942929040764,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 44.852,
+     "ev": -3.572129569285142,
+     "goal": 40.587,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "core": 6,
+     "peak": 0.317298606832917,
+     "group": "Cla_ST"
+    }
+   },
+   "pooled": -1.2269407868767124,
+   "rent": {
+    "Mil_Normal": 0.061167749,
+    "Mil_ST": 0.000125351,
+    "Ind_Normal": 0.046045746,
+    "Con_Normal": 0.0063916
+   }
+  },
+  {
+   "meta": {
+    "panel": "next310",
+    "times": [
+     "2026-12-23T05:23:22+00:00",
+     "2026-12-23T05:25:28+00:00"
+    ],
+    "rows": 944086,
+    "new": 1107,
+    "cuts": 6308
+   },
+   "bounds": {
+    "std0": -4.072886339876712,
+    "std1": -4.072886339876712,
+    "std2": -4.020270466876712,
+    "std3": -3.8445594978767126,
+    "std4": -3.6868225428767127,
+    "std5": -3.552450736876712,
+    "std6": -3.449135878876712,
+    "d500": -1.6133119968767122,
+    "chg1": -4.130847780876712,
+    "chg2": -4.096659128876713,
+    "chg3": -4.080817264876712,
+    "chg4": -4.076060835876712
+   },
+   "flags": {
+    "low3": [
+     "Cla_ST"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d1000": [
+     "Cla_ST"
+    ],
+    "d850": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 3,
+   "discounts": {
+    "Cla_ST": 850
+   },
+   "examples": {
+    "low3": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×1 + Gallery ×4 + Kilowatt ×2 + Prisma 2 ×3",
+     "ev": 0.02176430593914347,
+     "core": 3
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×1 + Gallery ×3 + Kilowatt ×2 + Prisma 2 ×4",
+     "ev": 0.1507480977063338,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.29479191235331115,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.27207532877802976,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×4 + Kilowatt ×2",
+     "ev": 0.3676183497994818,
+     "core": 0
+    },
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×4 + Kilowatt ×2",
+     "ev": 0.8841185928652171,
+     "core": 0
+    },
+    "d850": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×3 + Gallery ×4 + Kilowatt ×3",
+     "ev": 0.11529081511470785,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.08,
+     "ev": -4.078076260470901,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.08,
+     "ev": -4.078076260470901,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 44.852,
+     "ev": -3.572129569285142,
+     "goal": 40.587,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "core": 6,
+     "peak": 0.317298606832917,
+     "group": "Cla_ST"
+    }
+   },
+   "pooled": -1.2470141668767123,
+   "rent": {
+    "Mil_Normal": 0.04121972,
+    "Ind_Normal": 0.046045746,
+    "Con_Normal": 0.0063916
+   }
+  },
+  {
+   "meta": {
+    "panel": "last310",
+    "times": [
+     "2026-12-23T05:27:06+00:00",
+     "2026-12-23T05:29:03+00:00"
+    ],
+    "rows": 941331,
+    "new": 3883,
+    "cuts": 6643
+   },
+   "bounds": {
+    "std0": -4.047341727876712,
+    "std1": -4.047341727876712,
+    "std2": -4.020270466876712,
+    "std3": -3.8445594978767126,
+    "std4": -3.6868225428767127,
+    "std5": -3.552450736876712,
+    "std6": -3.449135878876712,
+    "d500": -1.6133119968767122,
+    "chg1": -4.124414446876712,
+    "chg2": -4.083792460876713,
+    "chg3": -4.061517262876713,
+    "chg4": -4.050327499876713
+   },
+   "flags": {
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "change2000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "low3": [
+     "Cla_ST"
+    ],
+    "low4": [
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d850": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 3,
+   "discounts": {
+    "Cla_Normal": 1000,
+    "Cla_ST": 850
+   },
+   "examples": {
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×4 + Kilowatt ×2",
+     "ev": 0.8841185928652171,
+     "core": 0
+    },
+    "change2000": {
+     "group": "Cla_Normal",
+     "label": "Chroma 3 ×1 + Dead Hand ×2 + Dreams & Nightmares ×3 + Fever ×2 + Kilowatt ×1 + Spy Tech ×1",
+     "ev": 4.429151036396238,
+     "core": 0
+    },
+    "low3": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×1 + Gallery ×4 + Kilowatt ×2 + Prisma 2 ×3",
+     "ev": 0.02176430593914347,
+     "core": 3
+    },
+    "low4": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×1 + Gallery ×3 + Kilowatt ×2 + Prisma 2 ×4",
+     "ev": 0.1507480977063338,
+     "core": 4
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×3 + Kilowatt ×2 + Prisma 2 ×5",
+     "ev": 0.29479191235331115,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "ev": 0.27207532877802976,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×4 + Kilowatt ×2",
+     "ev": 0.3676183497994818,
+     "core": 0
+    },
+    "d850": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×3 + Gallery ×4 + Kilowatt ×3",
+     "ev": 0.11529081511470785,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.056,
+     "ev": -4.052342923331178,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.056,
+     "ev": -4.052342923331178,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 44.852,
+     "ev": -3.572129569285142,
+     "goal": 40.587,
+     "label": "Gallery ×2 + Kilowatt ×2 + Prisma 2 ×6",
+     "core": 6,
+     "peak": 0.317298606832917,
+     "group": "Cla_ST"
+    }
+   },
+   "pooled": -1.2352197188767122,
+   "rent": {
+    "Mil_Normal": 0.053014168,
+    "Ind_Normal": 0.046045746,
+    "Con_Normal": 0.0063916
+   }
+  },
+  {
+   "meta": {
+    "panel": "start311",
+    "times": [
+     "2026-12-23T05:54:04+00:00",
+     "2026-12-23T05:56:06+00:00"
+    ],
+    "rows": 935242
+   },
+   "bounds": {
+    "std0": -4.089916082876712,
+    "std1": -4.089916082876712,
+    "std2": -4.089916082876712,
+    "std3": -4.089916082876712,
+    "std4": -3.9832254758767123,
+    "std5": -3.8245580338767127,
+    "std6": -3.7125980808767123,
+    "d500": -1.8104732468767124
+   },
+   "flags": {
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d850": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 5,
+   "discounts": {
+    "Cla_Normal": 1000,
+    "Cla_ST": 850
+   },
+   "examples": {
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.8768395245009761,
+     "core": 0
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×4 + Prisma 2 ×5 + Prisma ×1",
+     "ev": 0.11061869974700755,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×4 + Prisma 2 ×6",
+     "ev": 0.21531393019922263,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.3377261114237162,
+     "core": 0
+    },
+    "d850": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.06816940488508627,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.096,
+     "ev": -4.095231818564056,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.096,
+     "ev": -4.095231818564056,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 19.096,
+     "ev": -4.095231818564056,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.2387385518767122,
+   "rent": {
+    "Mil_Normal": 0.016044903,
+    "Ind_Normal": 0.051727602,
+    "Con_Normal": 0.034160176
+   }
+  },
+  {
+   "meta": {
+    "panel": "later311",
+    "times": [
+     "2026-12-23T05:57:41+00:00",
+     "2026-12-23T05:59:44+00:00"
+    ],
+    "rows": 948468,
+    "new": 14702,
+    "cuts": 4477
+   },
+   "bounds": {
+    "std0": -4.081401211876712,
+    "std1": -4.081401211876712,
+    "std2": -4.081401211876712,
+    "std3": -4.081401211876712,
+    "std4": -3.9832254758767123,
+    "std5": -3.8245580338767127,
+    "std6": -3.7125980808767123,
+    "d500": -1.8104732468767124,
+    "chg1": -4.132992225876713,
+    "chg2": -4.1009480188767125,
+    "chg3": -4.087250599876712,
+    "chg4": -4.084638615876712
+   },
+   "flags": {
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "change2000": [
+     "Cla_Normal"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d850": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 5,
+   "discounts": {
+    "Cla_Normal": 1000,
+    "Cla_ST": 850
+   },
+   "examples": {
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.8768395245009761,
+     "core": 0
+    },
+    "change2000": {
+     "group": "Cla_Normal",
+     "label": "Chroma 3 ×1 + Dead Hand ×1 + Dreams & Nightmares ×3 + Fever ×1 + Fracture ×1 + Snakebite ×1 + Spectrum 2 ×1 + Spy Tech ×1",
+     "ev": 0.5616790966299339,
+     "core": 0
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×4 + Prisma 2 ×5 + Prisma ×1",
+     "ev": 0.11061869974700755,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×4 + Prisma 2 ×6",
+     "ev": 0.21531393019922263,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.3377261114237162,
+     "core": 0
+    },
+    "d850": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.06816940488508627,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.088,
+     "ev": -4.08665403951748,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.088,
+     "ev": -4.08665403951748,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 19.088,
+     "ev": -4.08665403951748,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.2666164378767124,
+   "rent": {
+    "Mil_Normal": 0.016957586,
+    "Ind_Normal": 0.051727602,
+    "Con_Normal": 0.005369607
+   }
+  },
+  {
+   "meta": {
+    "panel": "end311",
+    "times": [
+     "2026-12-23T06:01:23+00:00",
+     "2026-12-23T06:03:24+00:00"
+    ],
+    "rows": 941264,
+    "new": 1018,
+    "cuts": 4499
+   },
+   "bounds": {
+    "std0": -4.055856598876712,
+    "std1": -4.055856598876712,
+    "std2": -4.055856598876712,
+    "std3": -4.055856598876712,
+    "std4": -3.9832254758767123,
+    "std5": -3.8245580338767127,
+    "std6": -3.7125980808767123,
+    "d500": -1.8104732468767124,
+    "chg1": -4.126558891876712,
+    "chg2": -4.088081350876712,
+    "chg3": -4.067950596876712,
+    "chg4": -4.058905278876712
+   },
+   "flags": {
+    "d1000": [
+     "Cla_Normal",
+     "Cla_ST"
+    ],
+    "low5": [
+     "Cla_ST"
+    ],
+    "low6": [
+     "Cla_ST"
+    ],
+    "d900": [
+     "Cla_ST"
+    ],
+    "d850": [
+     "Cla_ST"
+    ]
+   },
+   "lean": 5,
+   "discounts": {
+    "Cla_Normal": 1000,
+    "Cla_ST": 850
+   },
+   "examples": {
+    "d1000": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.8768395245009761,
+     "core": 0
+    },
+    "low5": {
+     "group": "Cla_ST",
+     "label": "Gallery ×4 + Prisma 2 ×5 + Prisma ×1",
+     "ev": 0.11061869974700755,
+     "core": 5
+    },
+    "low6": {
+     "group": "Cla_ST",
+     "label": "Gallery ×4 + Prisma 2 ×6",
+     "ev": 0.21531393019922263,
+     "core": 6
+    },
+    "d900": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.3377261114237162,
+     "core": 0
+    },
+    "d850": {
+     "group": "Cla_ST",
+     "label": "Danger Zone ×4 + Gallery ×6",
+     "ev": 0.06816940488508627,
+     "core": 0
+    }
+   },
+   "best": {
+    "std0": {
+     "ask": 19.064,
+     "ev": -4.060920702377754,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.064,
+     "ev": -4.060920702377754,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 19.064,
+     "ev": -4.060920702377754,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.2663503828767122,
+   "rent": {
+    "Mil_Normal": 0.017223641,
+    "Ind_Normal": 0.051727602,
+    "Con_Normal": 0.005369607
+   }
+  },
+  {
+   "meta": {
+    "panel": "union311",
+    "count": 950857,
+    "returns": 105,
+    "three": 931856
+   },
+   "bounds": {
+    "std0": -4.055856598876712,
+    "std1": -4.055856598876712,
+    "std2": -4.055856598876712,
+    "std3": -4.055856598876712,
+    "std4": -3.9832254758767123,
+    "std5": -3.8245580338767127,
+    "std6": -3.7125980808767123,
+    "d500": -1.8104732468767124
+   },
+   "flags": {},
+   "lean": null,
+   "discounts": {},
+   "examples": {},
+   "best": {
+    "std0": {
+     "ask": 19.064,
+     "ev": -4.060920702377754,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std2": {
+     "ask": 19.064,
+     "ev": -4.060920702377754,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    },
+    "std6": {
+     "ask": 19.064,
+     "ev": -4.060920702377754,
+     "goal": 14.343,
+     "label": "Spectrum ×6 + Wildfire ×4",
+     "core": 0,
+     "peak": 0.24278879015721122,
+     "group": "Res_ST"
+    }
+   },
+   "pooled": -1.2353458198767122,
+   "rent": {
+    "Mil_Normal": 0.019437635,
+    "Ind_Normal": 0.051727602,
+    "Con_Normal": 0.034160176
+   }
+  }
+ ],
+ "goal": {
+  "pulse": {
+   "ten": [
+    "Cla_Normal"
+   ],
+   "extra": null
+  },
+  "ahead": {
+   "ten": [
+    "Cla_Normal"
+   ],
+   "extra": null
+  },
+  "final38": {
+   "ten": [
+    "Cla_Normal"
+   ],
+   "extra": null
+  },
+  "hold38": {
+   "ten": [],
+   "extra": null
+  },
+  "noon": {
+   "ten": [],
+   "extra": null
+  },
+  "later381": {
+   "ten": [],
+   "extra": null
+  },
+  "market39": {
+   "ten": [],
+   "extra": null
+  },
+  "future39": {
+   "ten": [],
+   "extra": null
+  },
+  "base310": {
+   "ten": [],
+   "extra": null
+  },
+  "next310": {
+   "ten": [],
+   "extra": null
+  },
+  "last310": {
+   "ten": [],
+   "extra": null
+  },
+  "start311": {
+   "ten": [],
+   "extra": {
+    "bps": 1025,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "ev": 1.0116178777702947,
+    "ask": 50.28,
+    "gross": 55.8516
+   }
+  },
+  "later311": {
+   "ten": [],
+   "extra": {
+    "bps": 1025,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "ev": 1.0116178777702947,
+    "ask": 50.28,
+    "gross": 55.8516
+   }
+  },
+  "end311": {
+   "ten": [],
+   "extra": {
+    "bps": 1025,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "ev": 1.0116178777702947,
+    "ask": 50.28,
+    "gross": 55.8516
+   }
+  }
+ },
+ "shock": [
+  {
+   "panel": "ahead",
+   "group": "Cla_Normal",
+   "goal": 0,
+   "bps": 1800,
+   "count": 10,
+   "basis": 88.493,
+   "gross": 87.50325000000001,
+   "ask": 88.493,
+   "ev": -16.73356561282652,
+   "after": 0.34558591346680934,
+   "label": "Clutch ×1 + Dreams & Nightmares ×5 + Kilowatt ×1 + Spectrum 2 ×1 + Spy Tech ×2"
+  },
+  {
+   "panel": "ahead",
+   "group": "Cla_Normal",
+   "goal": 1,
+   "bps": 1900,
+   "count": 10,
+   "basis": 90.383,
+   "gross": 89.3208,
+   "ask": 90.383,
+   "ev": -17.108934356249545,
+   "after": 1.3040939784576613,
+   "label": "Dreams & Nightmares ×5 + Kilowatt ×1 + Prisma ×1 + Spectrum 2 ×1 + Spy Tech ×2"
+  },
+  {
+   "panel": "hold38",
+   "group": "Cla_Normal",
+   "goal": 0,
+   "bps": 1750,
+   "count": 10,
+   "basis": 81.793,
+   "gross": 81.42505,
+   "ask": 81.793,
+   "ev": -15.071343745106926,
+   "after": 0.27620616394230857,
+   "label": "Dreams & Nightmares ×4 + Falchion ×1 + Kilowatt ×3 + Revolution ×1 + Spy Tech ×1"
+  },
+  {
+   "panel": "hold38",
+   "group": "Cla_Normal",
+   "goal": 1,
+   "bps": 1850,
+   "count": 10,
+   "basis": 81.793,
+   "gross": 81.42505,
+   "ask": 81.793,
+   "ev": -15.071343745106926,
+   "after": 1.1532090158879844,
+   "label": "Dreams & Nightmares ×4 + Falchion ×1 + Kilowatt ×3 + Revolution ×1 + Spy Tech ×1"
+  },
+  {
+   "panel": "final38",
+   "group": "Cla_Normal",
+   "goal": 0,
+   "bps": 1700,
+   "count": 10,
+   "basis": 82.646,
+   "gross": 82.7825,
+   "ask": 82.646,
+   "ev": -14.752790220993429,
+   "after": 0.3117412295259674,
+   "label": "Dreams & Nightmares ×4 + Falchion ×1 + Horizon ×1 + Kilowatt ×2 + Revolution ×1 + Spy Tech ×1"
+  },
+  {
+   "panel": "final38",
+   "group": "Cla_Normal",
+   "goal": 1,
+   "bps": 1800,
+   "count": 10,
+   "basis": 82.646,
+   "gross": 82.7825,
+   "ask": 82.646,
+   "ev": -14.752790220993429,
+   "after": 1.1978901383800353,
+   "label": "Dreams & Nightmares ×4 + Falchion ×1 + Horizon ×1 + Kilowatt ×2 + Revolution ×1 + Spy Tech ×1"
+  },
+  {
+   "panel": "later381",
+   "group": "Cla_Normal",
+   "goal": 0,
+   "bps": 1600,
+   "count": 10,
+   "basis": 81.54,
+   "gross": 82.5109,
+   "ask": 81.54,
+   "ev": -13.8136440389795,
+   "after": 0.17499803017557602,
+   "label": "Dreams & Nightmares ×5 + Kilowatt ×4 + Spy Tech ×1"
+  },
+  {
+   "panel": "later381",
+   "group": "Cla_Normal",
+   "goal": 1,
+   "bps": 1700,
+   "count": 10,
+   "basis": 81.54,
+   "gross": 82.5109,
+   "ask": 81.54,
+   "ev": -13.8136440389795,
+   "after": 1.0492881594977523,
+   "label": "Dreams & Nightmares ×5 + Kilowatt ×4 + Spy Tech ×1"
+  },
+  {
+   "panel": "later381",
+   "group": "Cla_ST",
+   "goal": 0,
+   "bps": 1600,
+   "count": 10,
+   "basis": 49.579,
+   "gross": 50.6405,
+   "ask": 49.579,
+   "ev": -8.496628178179467,
+   "after": 0.008925968823706887,
+   "label": "Danger Zone ×4 + Dreams & Nightmares ×1 + Kilowatt ×1 + Prisma ×4"
+  },
+  {
+   "panel": "later381",
+   "group": "Cla_ST",
+   "goal": 1,
+   "bps": 1800,
+   "count": 10,
+   "basis": 49.579,
+   "gross": 50.6405,
+   "ask": 49.579,
+   "ev": -8.496628178179467,
+   "after": 1.0721202371991045,
+   "label": "Danger Zone ×4 + Dreams & Nightmares ×1 + Kilowatt ×1 + Prisma ×4"
+  },
+  {
+   "panel": "future39",
+   "group": "Cla_Normal",
+   "goal": 0,
+   "bps": 1800,
+   "count": 9,
+   "basis": 90.698,
+   "gross": 115.57265000000001,
+   "ask": 112.559,
+   "ev": -17.03835876023572,
+   "after": 0.4663578290058188,
+   "label": "Chroma 2 ×1 + Dead Hand ×3 + Gamma 2 ×1 + Revolution ×2 + Spectrum ×2 + Spy Tech ×1"
+  },
+  {
+   "panel": "future39",
+   "group": "Cla_Normal",
+   "goal": 1,
+   "bps": 1900,
+   "count": 9,
+   "basis": 101.156,
+   "gross": 125.63305,
+   "ask": 123.017,
+   "ev": -19.112410379364047,
+   "after": 1.4953177799761084,
+   "label": "Chroma 2 ×1 + Dead Hand ×5 + Gamma 2 ×1 + Spectrum ×2 + Spy Tech ×1"
+  },
+  {
+   "panel": "future39",
+   "group": "Cla_ST",
+   "goal": 0,
+   "bps": 1900,
+   "count": 10,
+   "basis": 47.279,
+   "gross": 46.90755,
+   "ask": 47.279,
+   "ev": -9.421670476987753,
+   "after": 0.21011389215934506,
+   "label": "Danger Zone ×1 + Glove ×2 + Prisma ×2 + Recoil ×5"
+  },
+  {
+   "panel": "last310",
+   "group": "Cla_Normal",
+   "goal": 0,
+   "bps": 1600,
+   "count": 10,
+   "basis": 96.184,
+   "gross": 97.17155000000001,
+   "ask": 96.184,
+   "ev": -16.19697645899883,
+   "after": 0.30392553731721583,
+   "label": "Chroma 3 ×1 + Dead Hand ×2 + Dreams & Nightmares ×3 + Fever ×2 + Kilowatt ×1 + Spy Tech ×1"
+  },
+  {
+   "panel": "last310",
+   "group": "Cla_Normal",
+   "goal": 1,
+   "bps": 1700,
+   "count": 10,
+   "basis": 96.184,
+   "gross": 97.17155000000001,
+   "ask": 96.184,
+   "ev": -16.19697645899883,
+   "after": 1.3352319120869856,
+   "label": "Chroma 3 ×1 + Dead Hand ×2 + Dreams & Nightmares ×3 + Fever ×2 + Kilowatt ×1 + Spy Tech ×1"
+  },
+  {
+   "panel": "last310",
+   "group": "Cla_ST",
+   "goal": 0,
+   "bps": 1800,
+   "count": 10,
+   "basis": 66.334,
+   "gross": 65.72345,
+   "ask": 66.334,
+   "ev": -12.759788660582014,
+   "after": 0.04267523311738208,
+   "label": "Danger Zone ×3 + Gallery ×1 + Glove ×6"
+  },
+  {
+   "panel": "last310",
+   "group": "Cla_ST",
+   "goal": 1,
+   "bps": 1950,
+   "count": 10,
+   "basis": 66.334,
+   "gross": 65.72345,
+   "ask": 66.334,
+   "ev": -12.759788660582014,
+   "after": 1.1095472242589997,
+   "label": "Danger Zone ×3 + Gallery ×1 + Glove ×6"
+  },
+  {
+   "panel": "later311",
+   "group": "Cla_Normal",
+   "goal": 0,
+   "bps": 1950,
+   "count": 9,
+   "basis": 73.253,
+   "gross": 95.7838,
+   "ask": 94.029,
+   "ev": -15.147022115839658,
+   "after": 0.1689615663181916,
+   "label": "Chroma 3 ×1 + Dead Hand ×1 + Dreams & Nightmares ×3 + Fever ×1 + Fracture ×1 + Snakebite ×1 + Spectrum 2 ×1 + Spy Tech ×1"
+  }
+ ],
+ "follow": [
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Cla_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   },
+   "slots": {
+    "1": {
+     "upper": -5.966849570876712,
+     "plan": {
+      "ask": 28.446,
+      "ev": -6.136763943064167,
+      "goal": 21.789,
+      "label": "Kilowatt ×3 + Recoil ×1 + Revolution ×1 + Snakebite ×5",
+      "core": 0,
+      "peak": 0.2705238716244155
+     },
+     "changedAsk": 2.856,
+     "cap": -3.801,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -6.1681969828767125,
+     "plan": {
+      "ask": 28.521,
+      "ev": -6.2583328647562695,
+      "goal": 21.751,
+      "label": "Clutch ×1 + Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×5",
+      "core": 0,
+      "peak": 0.27095767049678227
+     },
+     "changedAsk": 5.955,
+     "cap": -0.815,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -6.493303314876712,
+     "plan": {
+      "ask": 29.244,
+      "ev": -6.533454506061414,
+      "goal": 22.217,
+      "label": "Clutch ×1 + Kilowatt ×1 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+      "core": 0,
+      "peak": 0.31893417776898153
+     },
+     "changedAsk": 9.543,
+     "cap": 2.516,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 2
+    },
+    "4": {
+     "upper": -6.860101119876712,
+     "plan": {
+      "ask": 29.094,
+      "ev": -7.057628851642836,
+      "goal": 21.579,
+      "label": "Clutch ×3 + Kilowatt ×3 + Recoil ×1 + Revolution ×1 + Snakebite ×2",
+      "core": 0,
+      "peak": 0.15729910415830992
+     },
+     "changedAsk": 12.154,
+     "cap": 4.639,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   },
+   "changed": 3571,
+   "firstSeen": 2445,
+   "cuts": 1126,
+   "reopt": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Mil_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   },
+   "slots": {
+    "1": {
+     "upper": -12.278056772876711,
+     "plan": {
+      "ask": 30.999,
+      "ev": -14.716579180124594,
+      "goal": 16.341,
+      "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+      "core": 0,
+      "peak": 0.1804626275814733
+     },
+     "changedAsk": 4.173,
+     "cap": -10.485,
+     "newSeries": false,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -13.336803096876713,
+     "plan": {
+      "ask": 30.183,
+      "ev": -13.841645717373911,
+      "goal": 16.341,
+      "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+      "core": 0,
+      "peak": 0.1804626275814733
+     },
+     "changedAsk": 5.079,
+     "cap": -8.763,
+     "newSeries": false,
+     "fresh": 2,
+     "cuts": 0
+    },
+    "3": {
+     "upper": -15.879475154876712,
+     "plan": {
+      "ask": 32.542,
+      "ev": -16.583395986430006,
+      "goal": 16.142,
+      "label": "2021 Mirage ×2 + 2021 Vertigo ×1 + Bravo ×1 + Operation Broken Fang ×6",
+      "core": 0,
+      "peak": 0.18241311806259417
+     },
+     "changedAsk": 10.63,
+     "cap": -5.77,
+     "newSeries": true,
+     "fresh": 3,
+     "cuts": 0
+    },
+    "4": {
+     "upper": -19.56087269087671,
+     "plan": {
+      "ask": 37.677,
+      "ev": -21.294526034865253,
+      "goal": 16.884,
+      "label": "2021 Mirage ×1 + 2021 Vertigo ×2 + Bravo ×1 + Operation Broken Fang ×6",
+      "core": 0,
+      "peak": 0.17532215638787302
+     },
+     "changedAsk": 19.073,
+     "cap": -1.72,
+     "newSeries": true,
+     "fresh": 3,
+     "cuts": 1
+    }
+   },
+   "same": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   },
+   "changed": 3663,
+   "firstSeen": 3076,
+   "cuts": 587,
+   "reopt": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Res_Normal",
+   "anchor": "std0",
+   "kept": 9,
+   "firstPlan": {
+    "ask": 18.007,
+    "ev": -5.254515399430348,
+    "goal": 12.173,
+    "label": "Glove ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+    "core": 0,
+    "peak": 0.22429950664494958
+   },
+   "slots": {
+    "1": {
+     "upper": -5.414871816876712,
+     "plan": {
+      "ask": 17.524,
+      "ev": -5.41487182881348,
+      "goal": 11.541,
+      "label": "Operation Broken Fang ×6 + Sport & Field ×4",
+      "core": 0,
+      "peak": 0.2346375612707271
+     },
+     "changedAsk": 1.974,
+     "cap": -4.009,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -5.4599051568767125,
+     "plan": {
+      "ask": 17.566,
+      "ev": -5.459905168807998,
+      "goal": 11.541,
+      "label": "Operation Broken Fang ×6 + Sport & Field ×4",
+      "core": 0,
+      "peak": 0.2346375612707271
+     },
+     "changedAsk": 3.959,
+     "cap": -2.066,
+     "newSeries": true,
+     "fresh": 2,
+     "cuts": 0
+    },
+    "3": {
+     "upper": -5.722694355876712,
+     "plan": {
+      "ask": 18.189,
+      "ev": -6.000021917549434,
+      "goal": 11.66,
+      "label": "Breakout ×1 + Operation Broken Fang ×5 + Sport & Field ×4",
+      "core": 0,
+      "peak": 0.2067644400741767
+     },
+     "changedAsk": 6.178,
+     "cap": -0.351,
+     "newSeries": true,
+     "fresh": 3,
+     "cuts": 0
+    },
+    "4": {
+     "upper": -6.089989695876712,
+     "plan": {
+      "ask": 18.249,
+      "ev": -6.157984940869227,
+      "goal": 11.573,
+      "label": "Breakout ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+      "core": 0,
+      "peak": 0.23409274280470302
+     },
+     "changedAsk": 8.181,
+     "cap": 1.505,
+     "newSeries": true,
+     "fresh": 4,
+     "cuts": 0
+    }
+   },
+   "same": null,
+   "changed": 5034,
+   "firstSeen": 4215,
+   "cuts": 819,
+   "reopt": {
+    "ask": 18.018,
+    "ev": -5.430737130533588,
+    "goal": 12.02,
+    "label": "Glove ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+    "core": 0,
+    "peak": 0.22672122737738754
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Cla_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   },
+   "slots": {
+    "1": {
+     "upper": -5.295101218876712,
+     "plan": {
+      "ask": 49.577,
+      "ev": -5.29510122858316,
+      "goal": 43.705,
+      "label": "Danger Zone ×3 + Dreams & Nightmares ×1 + Gallery ×6",
+      "core": 0,
+      "peak": 0.38513099967043524
+     },
+     "changedAsk": 4.442,
+     "cap": -1.43,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -6.080658133876712,
+     "plan": {
+      "ask": 49.069,
+      "ev": -6.1069373596677785,
+      "goal": 42.44,
+      "label": "Danger Zone ×3 + Dreams & Nightmares ×1 + Gallery ×5 + Kilowatt ×1",
+      "core": 0,
+      "peak": 0.33004171326261506
+     },
+     "changedAsk": 8.894,
+     "cap": 2.265,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -6.753777609876712,
+     "plan": {
+      "ask": 47.455,
+      "ev": -6.97968132309094,
+      "goal": 40.012,
+      "label": "Danger Zone ×1 + Dreams & Nightmares ×1 + Gallery ×6 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.41883887445435447
+     },
+     "changedAsk": 12.674,
+     "cap": 5.231,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -7.582730643876712,
+     "plan": {
+      "ask": 48.302,
+      "ev": -7.887853679647105,
+      "goal": 40.012,
+      "label": "Danger Zone ×1 + Dreams & Nightmares ×1 + Gallery ×6 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.41883887445435447
+     },
+     "changedAsk": 18.698,
+     "cap": 10.408,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   },
+   "changed": 1588,
+   "firstSeen": 1039,
+   "cuts": 549,
+   "reopt": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Mil_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   },
+   "slots": {
+    "1": {
+     "upper": -10.874187712876711,
+     "plan": {
+      "ask": 30.07,
+      "ev": -10.874187723940352,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 3.045,
+     "cap": -8.03,
+     "newSeries": false,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -11.682643387876713,
+     "plan": {
+      "ask": 30.824,
+      "ev": -11.682643399080078,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 6.324,
+     "cap": -5.505,
+     "newSeries": false,
+     "fresh": 2,
+     "cuts": 0
+    },
+    "3": {
+     "upper": -12.579021297876713,
+     "plan": {
+      "ask": 31.66,
+      "ev": -12.5790213094472,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 9.685,
+     "cap": -2.98,
+     "newSeries": false,
+     "fresh": 3,
+     "cuts": 0
+    },
+    "4": {
+     "upper": -13.491482543876712,
+     "plan": {
+      "ask": 32.511,
+      "ev": -13.491482555526652,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 13.046,
+     "cap": -0.47,
+     "newSeries": false,
+     "fresh": 4,
+     "cuts": 0
+    }
+   },
+   "same": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   },
+   "changed": 1680,
+   "firstSeen": 1336,
+   "cuts": 344,
+   "reopt": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Res_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 19.096,
+    "ev": -4.095231818564056,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   },
+   "slots": {
+    "1": {
+     "upper": -4.086654030876712,
+     "plan": {
+      "ask": 19.088,
+      "ev": -4.08665403951748,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 1.687,
+     "cap": -3.058,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 4
+    },
+    "2": {
+     "upper": -4.089838924876712,
+     "plan": {
+      "ask": 19.256,
+      "ev": -4.266787399495563,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 3.374,
+     "cap": -1.539,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    },
+    "3": {
+     "upper": -4.2386821588767125,
+     "plan": {
+      "ask": 19.353,
+      "ev": -4.370792970435289,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 5.157,
+     "cap": 0.147,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    },
+    "4": {
+     "upper": -4.391564865876712,
+     "plan": {
+      "ask": 19.483,
+      "ev": -4.510181879942138,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 6.974,
+     "cap": 1.834,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    }
+   },
+   "same": {
+    "ask": 19.088,
+    "ev": -4.08665403951748,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   },
+   "changed": 1954,
+   "firstSeen": 1591,
+   "cuts": 367,
+   "reopt": {
+    "ask": 19.088,
+    "ev": -4.08665403951748,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Ind_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   },
+   "slots": {
+    "1": {
+     "upper": -19.704311925876713,
+     "plan": {
+      "ask": 37.303,
+      "ev": -19.704311938024965,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 3.279,
+     "cap": -16.031,
+     "newSeries": false,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -20.47095092787671,
+     "plan": {
+      "ask": 38.018,
+      "ev": -20.47095094031264,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 8.436,
+     "cap": -11.589,
+     "newSeries": false,
+     "fresh": 1,
+     "cuts": 1
+    },
+    "3": {
+     "upper": -21.265259247876713,
+     "plan": {
+      "ask": 38.765,
+      "ev": -21.27190105878661,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 11.819,
+     "cap": -8.953,
+     "newSeries": false,
+     "fresh": 2,
+     "cuts": 1
+    },
+    "4": {
+     "upper": -22.097241074876713,
+     "plan": {
+      "ask": 39.569,
+      "ev": -22.133967852967437,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 15.259,
+     "cap": -6.317,
+     "newSeries": false,
+     "fresh": 2,
+     "cuts": 2
+    }
+   },
+   "same": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   },
+   "changed": 1135,
+   "firstSeen": 700,
+   "cuts": 435,
+   "reopt": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Con_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   },
+   "slots": {
+    "1": {
+     "upper": -32.670829860876715,
+     "plan": {
+      "ask": 60.392,
+      "ev": -34.71732963506507,
+      "goal": 27.08,
+      "label": "Assault ×5 + Militia ×5",
+      "core": 0,
+      "peak": 0.7663834160888258
+     },
+     "changedAsk": 7.94,
+     "cap": -25.372,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -45008.81845740188,
+     "plan": null
+    },
+    "3": {
+     "upper": -39330.61820027388,
+     "plan": null
+    },
+    "4": {
+     "upper": -49376.98632663088,
+     "plan": null
+    }
+   },
+   "same": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   },
+   "changed": 550,
+   "firstSeen": 300,
+   "cuts": 250,
+   "reopt": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   }
+  },
+  {
+   "first": "start311",
+   "second": "later311",
+   "group": "Cla_ST",
+   "anchor": "d1000",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 50.487,
+    "ev": -4.537614662049325,
+    "goal": 45.322,
+    "label": "Danger Zone ×5 + Gallery ×5",
+    "core": 0,
+    "peak": 0.3100218030060504
+   },
+   "slots": {
+    "1": {
+     "upper": -5.284110158876712,
+     "plan": {
+      "ask": 49.752,
+      "ev": -5.284110168174568,
+      "goal": 43.891,
+      "label": "Danger Zone ×4 + Dreams & Nightmares ×1 + Gallery ×5",
+      "core": 0,
+      "peak": 0.3196520843677019
+     },
+     "changedAsk": 4.442,
+     "cap": -1.419,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -6.081626368876712,
+     "plan": {
+      "ask": 49.069,
+      "ev": -6.1069373596677785,
+      "goal": 42.44,
+      "label": "Danger Zone ×3 + Dreams & Nightmares ×1 + Gallery ×5 + Kilowatt ×1",
+      "core": 0,
+      "peak": 0.33004171326261506
+     },
+     "changedAsk": 8.894,
+     "cap": 2.265,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -6.753777609876712,
+     "plan": {
+      "ask": 47.672,
+      "ev": -7.0753611235687295,
+      "goal": 40.14,
+      "label": "Danger Zone ×2 + Dreams & Nightmares ×1 + Gallery ×5 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.3479787485336568
+     },
+     "changedAsk": 12.674,
+     "cap": 5.142,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -7.582730643876712,
+     "plan": {
+      "ask": 47.833,
+      "ev": -8.03587723741192,
+      "goal": 39.405,
+      "label": "Danger Zone ×2 + Dreams & Nightmares ×1 + Gallery ×5 + Recoil ×2",
+      "core": 0,
+      "peak": 0.35412706852541104
+     },
+     "changedAsk": 18.054,
+     "cap": 9.626,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 3
+    }
+   },
+   "same": {
+    "ask": 50.487,
+    "ev": -4.537614662049325,
+    "goal": 45.322,
+    "label": "Danger Zone ×5 + Gallery ×5",
+    "core": 0,
+    "peak": 0.3100218030060504
+   },
+   "changed": 1588,
+   "firstSeen": 1039,
+   "cuts": 549,
+   "reopt": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Cla_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   },
+   "slots": {
+    "1": {
+     "upper": -5.861362328876712,
+     "plan": {
+      "ask": 28.782,
+      "ev": -6.003794230179636,
+      "goal": 22.249,
+      "label": "Kilowatt ×2 + Recoil ×2 + Revolution ×1 + Snakebite ×5",
+      "core": 0,
+      "peak": 0.26543056829431944
+     },
+     "changedAsk": 3.192,
+     "cap": -3.341,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -5.934899912876712,
+     "plan": {
+      "ask": 28.953,
+      "ev": -6.063823793614535,
+      "goal": 22.364,
+      "label": "Kilowatt ×2 + Recoil ×3 + Revolution ×1 + Snakebite ×4",
+      "core": 0,
+      "peak": 0.21134956408893554
+     },
+     "changedAsk": 6.405,
+     "cap": -0.184,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -6.143261916876712,
+     "plan": {
+      "ask": 29.363,
+      "ev": -6.229404635528496,
+      "goal": 22.62,
+      "label": "Kilowatt ×1 + Recoil ×3 + Revolution ×2 + Snakebite ×4",
+      "core": 0,
+      "peak": 0.20917184876748268
+     },
+     "changedAsk": 9.839,
+     "cap": 3.096,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -6.483405966876712,
+     "plan": {
+      "ask": 29.771,
+      "ev": -6.577844439160234,
+      "goal": 22.703,
+      "label": "Clutch ×1 + Recoil ×3 + Revolution ×2 + Snakebite ×4",
+      "core": 0,
+      "peak": 0.20847397905251172
+     },
+     "changedAsk": 13.063,
+     "cap": 5.995,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   },
+   "changed": 1189,
+   "firstSeen": 170,
+   "cuts": 1019,
+   "reopt": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Mil_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   },
+   "slots": {
+    "1": {
+     "upper": -14.792731418876713,
+     "plan": {
+      "ask": 37.117,
+      "ev": -20.566667010493838,
+      "goal": 17.003,
+      "label": "2021 Mirage ×2 + 2021 Vertigo ×1 + Operation Broken Fang ×6 + Operation Hydra ×1",
+      "core": 0,
+      "peak": 0.17423626642628123
+     },
+     "changedAsk": 11.761,
+     "cap": -8.353,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -19.275616853876713,
+     "plan": {
+      "ask": 36.441,
+      "ev": -19.841844681058227,
+      "goal": 17.003,
+      "label": "2021 Mirage ×2 + 2021 Vertigo ×1 + Operation Broken Fang ×6 + Operation Hydra ×1",
+      "core": 0,
+      "peak": 0.17423626642628123
+     },
+     "changedAsk": 12.807,
+     "cap": -6.631,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 1
+    },
+    "3": {
+     "upper": -24.678386761876713,
+     "plan": {
+      "ask": 48.728,
+      "ev": -25.493889617634085,
+      "goal": 24.018,
+      "label": "2021 Mirage ×1 + 2021 Vertigo ×1 + Havoc ×1 + Operation Broken Fang ×6 + Operation Hydra ×1",
+      "core": 0,
+      "peak": 0.16257164765296203
+     },
+     "changedAsk": 28.402,
+     "cap": 3.692,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 2
+    },
+    "4": {
+     "upper": -32.779318432876714,
+     "plan": {
+      "ask": 67.779,
+      "ev": -46.13317586736963,
+      "goal": 23.82,
+      "label": "2021 Vertigo ×1 + Bravo ×1 + Havoc ×1 + Operation Broken Fang ×6 + Operation Hydra ×1",
+      "core": 0,
+      "peak": 0.16380997395726707
+     },
+     "changedAsk": 50.645,
+     "cap": 6.686,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 3
+    }
+   },
+   "same": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   },
+   "changed": 851,
+   "firstSeen": 189,
+   "cuts": 662,
+   "reopt": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Res_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 18.018,
+    "ev": -5.430737130533588,
+    "goal": 12.02,
+    "label": "Glove ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+    "core": 0,
+    "peak": 0.22672122737738754
+   },
+   "slots": {
+    "1": {
+     "upper": -5.440212226876712,
+     "plan": {
+      "ask": 17.645,
+      "ev": -5.544610736892933,
+      "goal": 11.541,
+      "label": "Operation Broken Fang ×6 + Sport & Field ×4",
+      "core": 0,
+      "peak": 0.2346375612707271
+     },
+     "changedAsk": 2.095,
+     "cap": -4.009,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -5.645548361876712,
+     "plan": {
+      "ask": 19.325,
+      "ev": -5.667468795393521,
+      "goal": 13.106,
+      "label": "Operation Broken Fang ×6 + Sport & Field ×3 + Spy Tech ×1",
+      "core": 0,
+      "peak": 0.21061439357207173
+     },
+     "changedAsk": 5.718,
+     "cap": -0.501,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 1
+    },
+    "3": {
+     "upper": -6.1597044398767125,
+     "plan": {
+      "ask": 20.07,
+      "ev": -6.338396674595231,
+      "goal": 13.225,
+      "label": "Breakout ×1 + Operation Broken Fang ×5 + Sport & Field ×3 + Spy Tech ×1",
+      "core": 0,
+      "peak": 0.1741535399337073
+     },
+     "changedAsk": 8.059,
+     "cap": 1.214,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 2
+    },
+    "4": {
+     "upper": -6.856613554876712,
+     "plan": {
+      "ask": 21.449,
+      "ev": -6.951492137487577,
+      "goal": 14.033,
+      "label": "Breakout ×1 + Glove ×1 + Operation Broken Fang ×3 + Sport & Field ×4 + Spy Tech ×1",
+      "core": 0,
+      "peak": 0.17651223239592995
+     },
+     "changedAsk": 10.749,
+     "cap": 3.333,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 3
+    }
+   },
+   "same": {
+    "ask": 18.018,
+    "ev": -5.430737130533588,
+    "goal": 12.02,
+    "label": "Glove ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+    "core": 0,
+    "peak": 0.22672122737738754
+   },
+   "changed": 1226,
+   "firstSeen": 312,
+   "cuts": 914,
+   "reopt": {
+    "ask": 18.018,
+    "ev": -5.430737130533588,
+    "goal": 12.02,
+    "label": "Glove ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+    "core": 0,
+    "peak": 0.22672122737738754
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Cla_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   },
+   "slots": {
+    "1": {
+     "upper": -5.553843935876712,
+     "plan": {
+      "ask": 50.007,
+      "ev": -5.55752687528415,
+      "goal": 43.891,
+      "label": "Danger Zone ×4 + Gallery ×5 + Kilowatt ×1",
+      "core": 0,
+      "peak": 0.3196520843677019
+     },
+     "changedAsk": 4.655,
+     "cap": -1.461,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -6.685132473876712,
+     "plan": {
+      "ask": 48.635,
+      "ev": -6.689748654866225,
+      "goal": 41.463,
+      "label": "Danger Zone ×2 + Gallery ×6 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.40492047993508723
+     },
+     "changedAsk": 8.677,
+     "cap": 1.505,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -7.894677719876712,
+     "plan": {
+      "ask": 46.61,
+      "ev": -8.394848864603144,
+      "goal": 37.847,
+      "label": "Danger Zone ×1 + Gallery ×6 + Kilowatt ×1 + Recoil ×1 + Revolution ×1",
+      "core": 0,
+      "peak": 0.44148936733106514
+     },
+     "changedAsk": 11.829,
+     "cap": 3.066,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -9.337000526876713,
+     "plan": {
+      "ask": 47.374,
+      "ev": -9.845527465805826,
+      "goal": 37.259,
+      "label": "Danger Zone ×3 + Fracture ×1 + Gallery ×3 + Kilowatt ×1 + Recoil ×1 + Revolution ×1",
+      "core": 0,
+      "peak": 0.22404093390128688
+     },
+     "changedAsk": 17.021,
+     "cap": 6.906,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   },
+   "changed": 600,
+   "firstSeen": 52,
+   "cuts": 548,
+   "reopt": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Mil_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   },
+   "slots": {
+    "1": {
+     "upper": -11.426382238876712,
+     "plan": {
+      "ask": 30.585,
+      "ev": -11.42638225006364,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 3.56,
+     "cap": -8.03,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -15.914089894876712,
+     "plan": {
+      "ask": 42.08,
+      "ev": -15.914089905576962,
+      "goal": 26.305,
+      "label": "Arms Deal ×1 + Bravo ×6 + eSports 2013 ×3",
+      "core": 0,
+      "peak": 0.2018533159187396
+     },
+     "changedAsk": 17.58,
+     "cap": 1.805,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -20.407405058876712,
+     "plan": {
+      "ask": 52.756,
+      "ev": -20.42340231581534,
+      "goal": 32.775,
+      "label": "Arms Deal ×2 + Bravo ×5 + eSports 2013 ×3",
+      "core": 0,
+      "peak": 0.253444249459089
+     },
+     "changedAsk": 31.601,
+     "cap": 11.62,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -23.81361218487671,
+     "plan": {
+      "ask": 56.746,
+      "ev": -25.135432052022136,
+      "goal": 32.37,
+      "label": "Arms Deal ×2 + Bravo ×2 + eSports 2013 ×6",
+      "core": 0,
+      "peak": 0.25641216348478096
+     },
+     "changedAsk": 40.243,
+     "cap": 15.867,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   },
+   "changed": 459,
+   "firstSeen": 126,
+   "cuts": 333,
+   "reopt": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Res_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 19.088,
+    "ev": -4.08665403951748,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   },
+   "slots": {
+    "1": {
+     "upper": -4.060920693876712,
+     "plan": {
+      "ask": 19.064,
+      "ev": -4.060920702377754,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 1.681,
+     "cap": -3.04,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 4
+    },
+    "2": {
+     "upper": -4.064029684876712,
+     "plan": {
+      "ask": 19.226,
+      "ev": -4.2346207280709045,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 3.362,
+     "cap": -1.521,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    },
+    "3": {
+     "upper": -4.480562643876712,
+     "plan": {
+      "ask": 19.578,
+      "ev": -4.612043006120217,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 5.394,
+     "cap": 0.159,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    },
+    "4": {
+     "upper": -5.840809845876712,
+     "plan": {
+      "ask": 20.724,
+      "ev": -5.840809854542137,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 8.383,
+     "cap": 2.002,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 19.064,
+    "ev": -4.060920702377754,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   },
+   "changed": 543,
+   "firstSeen": 65,
+   "cuts": 482,
+   "reopt": {
+    "ask": 19.064,
+    "ev": -4.060920702377754,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Ind_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   },
+   "slots": {
+    "1": {
+     "upper": -21.164010778876712,
+     "plan": {
+      "ask": 39.964,
+      "ev": -21.164010791265774,
+      "goal": 19.292,
+      "label": "Canals ×6 + Chop Shop ×2 + Gods and Monsters ×1 + St. Marc ×1",
+      "core": 0,
+      "peak": 0.14875814935820014
+     },
+     "changedAsk": 7.736,
+     "cap": -12.936,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -23.736007754876713,
+     "plan": {
+      "ask": 42.134,
+      "ev": -23.789464122131022,
+      "goal": 19.014,
+      "label": "Canals ×6 + Chop Shop ×1 + Gods and Monsters ×1 + Nuke ×1 + St. Marc ×1",
+      "core": 0,
+      "peak": 0.15071336741274588
+     },
+     "changedAsk": 14.348,
+     "cap": -8.772,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -26.236396220876713,
+     "plan": {
+      "ask": 41.228,
+      "ev": -26.39965662327445,
+      "goal": 15.673,
+      "label": "Canals ×6 + Chop Shop ×1 + Nuke ×2 + St. Marc ×1",
+      "core": 0,
+      "peak": 0.19894294066893314
+     },
+     "changedAsk": 20.96,
+     "cap": -4.595,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -28.964771482876714,
+     "plan": {
+      "ask": 43.398,
+      "ev": -28.964771499642463,
+      "goal": 15.451,
+      "label": "Canals ×6 + Nuke ×3 + St. Marc ×1",
+      "core": 0,
+      "peak": 0.3021767826664537
+     },
+     "changedAsk": 27.572,
+     "cap": -0.375,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   },
+   "changed": 458,
+   "firstSeen": 95,
+   "cuts": 363,
+   "reopt": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Con_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   },
+   "slots": {
+    "1": {
+     "upper": -271.7260365968767,
+     "plan": {
+      "ask": 451.357,
+      "ev": -457.26207726509364,
+      "goal": 23.962,
+      "label": "Assault ×4 + Militia ×6",
+      "core": 0,
+      "peak": 0.6862264737906362
+     },
+     "changedAsk": 398.905,
+     "cap": -28.49,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -7221.830193077877,
+     "plan": null
+    },
+    "3": {
+     "upper": -605.2443229188767,
+     "plan": {
+      "ask": 709.272,
+      "ev": -728.9126463104831,
+      "goal": 28.524,
+      "label": "Assault ×4 + Militia ×4 + Rising Sun ×2",
+      "core": 0,
+      "peak": 0.5842748710817545
+     },
+     "changedAsk": 661.91,
+     "cap": -18.838,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 2
+    },
+    "4": {
+     "upper": -46592.85581567888,
+     "plan": null
+    }
+   },
+   "same": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   },
+   "changed": 187,
+   "firstSeen": 9,
+   "cuts": 178,
+   "reopt": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   }
+  },
+  {
+   "first": "later311",
+   "second": "end311",
+   "group": "Cla_ST",
+   "anchor": "d1000",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 50.487,
+    "ev": -4.537614662049325,
+    "goal": 45.322,
+    "label": "Danger Zone ×5 + Gallery ×5",
+    "core": 0,
+    "peak": 0.3100218030060504
+   },
+   "slots": {
+    "1": {
+     "upper": -5.554952049876712,
+     "plan": {
+      "ask": 50.007,
+      "ev": -5.55752687528415,
+      "goal": 43.891,
+      "label": "Danger Zone ×4 + Gallery ×5 + Kilowatt ×1",
+      "core": 0,
+      "peak": 0.3196520843677019
+     },
+     "changedAsk": 4.655,
+     "cap": -1.461,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -6.6844662258767125,
+     "plan": {
+      "ask": 48.852,
+      "ev": -6.7854284553440145,
+      "goal": 41.59,
+      "label": "Danger Zone ×3 + Gallery ×5 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.3364488513744989
+     },
+     "changedAsk": 8.677,
+     "cap": 1.415,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -7.894677719876712,
+     "plan": {
+      "ask": 46.785,
+      "ev": -8.383857804194545,
+      "goal": 38.033,
+      "label": "Danger Zone ×2 + Gallery ×5 + Kilowatt ×1 + Recoil ×1 + Revolution ×1",
+      "core": 0,
+      "peak": 0.36621308743566566
+     },
+     "changedAsk": 11.829,
+     "cap": 3.077,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -9.337000526876713,
+     "plan": {
+      "ask": 47.374,
+      "ev": -9.845527465805826,
+      "goal": 37.259,
+      "label": "Danger Zone ×3 + Fracture ×1 + Gallery ×3 + Kilowatt ×1 + Recoil ×1 + Revolution ×1",
+      "core": 0,
+      "peak": 0.22404093390128688
+     },
+     "changedAsk": 17.021,
+     "cap": 6.906,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 50.487,
+    "ev": -4.537614662049325,
+    "goal": 45.322,
+    "label": "Danger Zone ×5 + Gallery ×5",
+    "core": 0,
+    "peak": 0.3100218030060504
+   },
+   "changed": 600,
+   "firstSeen": 52,
+   "cuts": 548,
+   "reopt": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Cla_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   },
+   "slots": {
+    "1": {
+     "upper": -5.861362328876712,
+     "plan": {
+      "ask": 28.782,
+      "ev": -6.003794230179636,
+      "goal": 22.249,
+      "label": "Kilowatt ×2 + Recoil ×2 + Revolution ×1 + Snakebite ×5",
+      "core": 0,
+      "peak": 0.26543056829431944
+     },
+     "changedAsk": 3.192,
+     "cap": -3.341,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -5.934899912876712,
+     "plan": {
+      "ask": 28.953,
+      "ev": -6.063823793614535,
+      "goal": 22.364,
+      "label": "Kilowatt ×2 + Recoil ×3 + Revolution ×1 + Snakebite ×4",
+      "core": 0,
+      "peak": 0.21134956408893554
+     },
+     "changedAsk": 6.405,
+     "cap": -0.184,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -6.109585304876712,
+     "plan": {
+      "ask": 29.005,
+      "ev": -6.489495326572314,
+      "goal": 22.019,
+      "label": "Kilowatt ×3 + Recoil ×3 + Revolution ×1 + Snakebite ×3",
+      "core": 0,
+      "peak": 0.16393795551448193
+     },
+     "changedAsk": 9.261,
+     "cap": 2.275,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -6.330144332876712,
+     "plan": {
+      "ask": 29.415,
+      "ev": -6.655076168486271,
+      "goal": 22.275,
+      "label": "Kilowatt ×2 + Recoil ×3 + Revolution ×2 + Snakebite ×3",
+      "core": 0,
+      "peak": 0.16222493569925436
+     },
+     "changedAsk": 12.695,
+     "cap": 5.555,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   },
+   "changed": 3106,
+   "firstSeen": 1446,
+   "cuts": 1660,
+   "reopt": {
+    "ask": 28.583,
+    "ev": -5.913742440081723,
+    "goal": 22.134,
+    "label": "Kilowatt ×2 + Recoil ×1 + Revolution ×1 + Snakebite ×6",
+    "core": 0,
+    "peak": 0.3200231340345547
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Mil_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   },
+   "slots": {
+    "1": {
+     "upper": -13.191876061876712,
+     "plan": {
+      "ask": 30.907,
+      "ev": -14.830312393786166,
+      "goal": 16.142,
+      "label": "2021 Mirage ×2 + 2021 Vertigo ×1 + Bravo ×1 + Operation Broken Fang ×6",
+      "core": 0,
+      "peak": 0.18241311806259417
+     },
+     "changedAsk": 5.551,
+     "cap": -9.214,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -16.320255129876713,
+     "plan": {
+      "ask": 39.36,
+      "ev": -23.18403948337459,
+      "goal": 16.804,
+      "label": "2021 Mirage ×1 + 2021 Vertigo ×1 + Bravo ×1 + Operation Broken Fang ×6 + Operation Hydra ×1",
+      "core": 0,
+      "peak": 0.17605380849775537
+     },
+     "changedAsk": 17.312,
+     "cap": -5.244,
+     "newSeries": true,
+     "fresh": 2,
+     "cuts": 0
+    },
+    "3": {
+     "upper": -20.554572367876712,
+     "plan": {
+      "ask": 39.442,
+      "ev": -23.271961718601986,
+      "goal": 16.804,
+      "label": "2021 Mirage ×1 + 2021 Vertigo ×1 + Bravo ×1 + Operation Broken Fang ×6 + Operation Hydra ×1",
+      "core": 0,
+      "peak": 0.17605380849775537
+     },
+     "changedAsk": 19.116,
+     "cap": -3.522,
+     "newSeries": true,
+     "fresh": 3,
+     "cuts": 0
+    },
+    "4": {
+     "upper": -25.80786479887671,
+     "plan": {
+      "ask": 57.347,
+      "ev": -42.77612594102007,
+      "goal": 16.519,
+      "label": "2021 Vertigo ×1 + Bravo ×1 + Operation Broken Fang ×6 + Operation Hydra ×1 + eSports 2013 ×1",
+      "core": 0,
+      "peak": 0.17874047221080042
+     },
+     "changedAsk": 40.213,
+     "cap": -0.615,
+     "newSeries": true,
+     "fresh": 4,
+     "cuts": 0
+    }
+   },
+   "same": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   },
+   "changed": 2935,
+   "firstSeen": 2001,
+   "cuts": 934,
+   "reopt": {
+    "ask": 28.548,
+    "ev": -12.088562124730071,
+    "goal": 16.341,
+    "label": "2021 Mirage ×3 + 2021 Vertigo ×1 + Operation Broken Fang ×6",
+    "core": 0,
+    "peak": 0.1804626275814733
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Res_Normal",
+   "anchor": "std0",
+   "kept": 9,
+   "firstPlan": {
+    "ask": 18.007,
+    "ev": -5.254515399430348,
+    "goal": 12.173,
+    "label": "Glove ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+    "core": 0,
+    "peak": 0.22429950664494958
+   },
+   "slots": {
+    "1": {
+     "upper": -5.414871816876712,
+     "plan": {
+      "ask": 17.524,
+      "ev": -5.41487182881348,
+      "goal": 11.541,
+      "label": "Operation Broken Fang ×6 + Sport & Field ×4",
+      "core": 0,
+      "peak": 0.2346375612707271
+     },
+     "changedAsk": 1.974,
+     "cap": -4.009,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -5.4599051568767125,
+     "plan": {
+      "ask": 17.566,
+      "ev": -5.459905168807998,
+      "goal": 11.541,
+      "label": "Operation Broken Fang ×6 + Sport & Field ×4",
+      "core": 0,
+      "peak": 0.2346375612707271
+     },
+     "changedAsk": 3.959,
+     "cap": -2.066,
+     "newSeries": true,
+     "fresh": 2,
+     "cuts": 0
+    },
+    "3": {
+     "upper": -5.619664861876712,
+     "plan": {
+      "ask": 17.718,
+      "ev": -5.622882970692933,
+      "goal": 11.541,
+      "label": "Operation Broken Fang ×6 + Sport & Field ×4",
+      "core": 0,
+      "peak": 0.2346375612707271
+     },
+     "changedAsk": 6.054,
+     "cap": -0.123,
+     "newSeries": true,
+     "fresh": 3,
+     "cuts": 0
+    },
+    "4": {
+     "upper": -5.894628228876712,
+     "plan": {
+      "ask": 17.994,
+      "ev": -5.9028581195954,
+      "goal": 11.556,
+      "label": "Breakout ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+      "core": 0,
+      "peak": 0.23438338283811422
+     },
+     "changedAsk": 8.273,
+     "cap": 1.835,
+     "newSeries": true,
+     "fresh": 4,
+     "cuts": 0
+    }
+   },
+   "same": null,
+   "changed": 3988,
+   "firstSeen": 2600,
+   "cuts": 1388,
+   "reopt": {
+    "ask": 18.018,
+    "ev": -5.430737130533588,
+    "goal": 12.02,
+    "label": "Glove ×1 + Operation Broken Fang ×6 + Sport & Field ×3",
+    "core": 0,
+    "peak": 0.22672122737738754
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Cla_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   },
+   "slots": {
+    "1": {
+     "upper": -5.295101218876712,
+     "plan": {
+      "ask": 49.577,
+      "ev": -5.29510122858316,
+      "goal": 43.705,
+      "label": "Danger Zone ×3 + Dreams & Nightmares ×1 + Gallery ×6",
+      "core": 0,
+      "peak": 0.38513099967043524
+     },
+     "changedAsk": 4.442,
+     "cap": -1.43,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -6.080658133876712,
+     "plan": {
+      "ask": 49.069,
+      "ev": -6.1069373596677785,
+      "goal": 42.44,
+      "label": "Danger Zone ×3 + Dreams & Nightmares ×1 + Gallery ×5 + Kilowatt ×1",
+      "core": 0,
+      "peak": 0.33004171326261506
+     },
+     "changedAsk": 8.894,
+     "cap": 2.265,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -6.745339544876712,
+     "plan": {
+      "ask": 47.455,
+      "ev": -6.97968132309094,
+      "goal": 40.012,
+      "label": "Danger Zone ×1 + Dreams & Nightmares ×1 + Gallery ×6 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.41883887445435447
+     },
+     "changedAsk": 12.674,
+     "cap": 5.231,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -7.521477430876712,
+     "plan": {
+      "ask": 48.302,
+      "ev": -7.887853679647105,
+      "goal": 40.012,
+      "label": "Danger Zone ×1 + Dreams & Nightmares ×1 + Gallery ×6 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.41883887445435447
+     },
+     "changedAsk": 18.698,
+     "cap": 10.408,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 4
+    }
+   },
+   "same": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   },
+   "changed": 1402,
+   "firstSeen": 614,
+   "cuts": 788,
+   "reopt": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Mil_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   },
+   "slots": {
+    "1": {
+     "upper": -10.874187712876711,
+     "plan": {
+      "ask": 30.07,
+      "ev": -10.874187723940352,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 3.045,
+     "cap": -8.03,
+     "newSeries": false,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -11.682643387876713,
+     "plan": {
+      "ask": 30.824,
+      "ev": -11.682643399080078,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 6.324,
+     "cap": -5.505,
+     "newSeries": false,
+     "fresh": 2,
+     "cuts": 0
+    },
+    "3": {
+     "upper": -12.579021297876713,
+     "plan": {
+      "ask": 31.66,
+      "ev": -12.5790213094472,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 9.685,
+     "cap": -2.98,
+     "newSeries": false,
+     "fresh": 3,
+     "cuts": 0
+    },
+    "4": {
+     "upper": -13.491482543876712,
+     "plan": {
+      "ask": 32.511,
+      "ev": -13.491482555526652,
+      "goal": 18.995,
+      "label": "Bravo ×6 + eSports 2013 ×4",
+      "core": 0,
+      "peak": 0.271520763505463
+     },
+     "changedAsk": 13.046,
+     "cap": -0.47,
+     "newSeries": false,
+     "fresh": 4,
+     "cuts": 0
+    }
+   },
+   "same": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   },
+   "changed": 1428,
+   "firstSeen": 935,
+   "cuts": 493,
+   "reopt": {
+    "ask": 29.562,
+    "ev": -10.329498754482817,
+    "goal": 18.995,
+    "label": "Bravo ×6 + eSports 2013 ×4",
+    "core": 0,
+    "peak": 0.271520763505463
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Res_ST",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 19.096,
+    "ev": -4.095231818564056,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   },
+   "slots": {
+    "1": {
+     "upper": -4.060920693876712,
+     "plan": {
+      "ask": 19.064,
+      "ev": -4.060920702377754,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 1.681,
+     "cap": -3.04,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 4
+    },
+    "2": {
+     "upper": -4.064029684876712,
+     "plan": {
+      "ask": 19.226,
+      "ev": -4.2346207280709045,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 3.362,
+     "cap": -1.521,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    },
+    "3": {
+     "upper": -4.2176670648767125,
+     "plan": {
+      "ask": 19.329,
+      "ev": -4.345059633295563,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 5.145,
+     "cap": 0.159,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    },
+    "4": {
+     "upper": -4.376501184876712,
+     "plan": {
+      "ask": 19.465,
+      "ev": -4.490881877087343,
+      "goal": 14.343,
+      "label": "Spectrum ×6 + Wildfire ×4",
+      "core": 0,
+      "peak": 0.24278879015721122
+     },
+     "changedAsk": 6.962,
+     "cap": 1.84,
+     "newSeries": false,
+     "fresh": 0,
+     "cuts": 5
+    }
+   },
+   "same": {
+    "ask": 19.064,
+    "ev": -4.060920702377754,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   },
+   "changed": 1710,
+   "firstSeen": 1066,
+   "cuts": 648,
+   "reopt": {
+    "ask": 19.064,
+    "ev": -4.060920702377754,
+    "goal": 14.343,
+    "label": "Spectrum ×6 + Wildfire ×4",
+    "core": 0,
+    "peak": 0.24278879015721122
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Ind_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   },
+   "slots": {
+    "1": {
+     "upper": -19.704311925876713,
+     "plan": {
+      "ask": 37.303,
+      "ev": -19.704311938024965,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 3.279,
+     "cap": -16.031,
+     "newSeries": false,
+     "fresh": 1,
+     "cuts": 0
+    },
+    "2": {
+     "upper": -20.47095092787671,
+     "plan": {
+      "ask": 38.018,
+      "ev": -20.47095094031264,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 8.436,
+     "cap": -11.589,
+     "newSeries": false,
+     "fresh": 1,
+     "cuts": 1
+    },
+    "3": {
+     "upper": -21.265259247876713,
+     "plan": {
+      "ask": 38.765,
+      "ev": -21.27190105878661,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 11.819,
+     "cap": -8.953,
+     "newSeries": false,
+     "fresh": 2,
+     "cuts": 1
+    },
+    "4": {
+     "upper": -22.097241074876713,
+     "plan": {
+      "ask": 39.569,
+      "ev": -22.133967852967437,
+      "goal": 17.993,
+      "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+      "core": 0,
+      "peak": 0.15834016407210574
+     },
+     "changedAsk": 15.259,
+     "cap": -6.317,
+     "newSeries": false,
+     "fresh": 2,
+     "cuts": 2
+    }
+   },
+   "same": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   },
+   "changed": 1139,
+   "firstSeen": 481,
+   "cuts": 658,
+   "reopt": {
+    "ask": 36.67,
+    "ev": -19.025595170964692,
+    "goal": 17.993,
+    "label": "Canals ×6 + Chop Shop ×3 + Gods and Monsters ×1",
+    "core": 0,
+    "peak": 0.15834016407210574
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Con_Normal",
+   "anchor": "std0",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   },
+   "slots": {
+    "1": {
+     "upper": -32.670829860876715,
+     "plan": {
+      "ask": 60.392,
+      "ev": -34.71732963506507,
+      "goal": 27.08,
+      "label": "Assault ×5 + Militia ×5",
+      "core": 0,
+      "peak": 0.7663834160888258
+     },
+     "changedAsk": 7.94,
+     "cap": -25.372,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -156.8921576558767,
+     "plan": {
+      "ask": 456.937,
+      "ev": -459.9017536380925,
+      "goal": 27.08,
+      "label": "Assault ×5 + Militia ×5",
+      "core": 0,
+      "peak": 0.7663834160888258
+     },
+     "changedAsk": 406.845,
+     "cap": -23.012,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -148.4632897448767,
+     "plan": {
+      "ask": 326.867,
+      "ev": -316.4436136201298,
+      "goal": 30.805,
+      "label": "Assault ×4 + Militia ×3 + Rising Sun ×3",
+      "core": 0,
+      "peak": 0.5438736396031976
+     },
+     "changedAsk": 279.505,
+     "cap": -16.557,
+     "newSeries": true,
+     "fresh": 2,
+     "cuts": 1
+    },
+    "4": {
+     "upper": -262.1149999408767,
+     "plan": {
+      "ask": 332.717,
+      "ev": -319.3727900359505,
+      "goal": 33.923,
+      "label": "Assault ×5 + Militia ×2 + Rising Sun ×3",
+      "core": 0,
+      "peak": 0.6211319311394282
+     },
+     "changedAsk": 287.445,
+     "cap": -11.349,
+     "newSeries": true,
+     "fresh": 2,
+     "cuts": 2
+    }
+   },
+   "same": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   },
+   "changed": 465,
+   "firstSeen": 160,
+   "cuts": 305,
+   "reopt": {
+    "ask": 55.552,
+    "ev": -32.87109782387445,
+    "goal": 23.962,
+    "label": "Assault ×4 + Militia ×6",
+    "core": 0,
+    "peak": 0.6862264737906362
+   }
+  },
+  {
+   "first": "start311",
+   "second": "end311",
+   "group": "Cla_ST",
+   "anchor": "d1000",
+   "kept": 10,
+   "firstPlan": {
+    "ask": 50.487,
+    "ev": -4.537614662049325,
+    "goal": 45.322,
+    "label": "Danger Zone ×5 + Gallery ×5",
+    "core": 0,
+    "peak": 0.3100218030060504
+   },
+   "slots": {
+    "1": {
+     "upper": -5.284110158876712,
+     "plan": {
+      "ask": 49.752,
+      "ev": -5.284110168174568,
+      "goal": 43.891,
+      "label": "Danger Zone ×4 + Dreams & Nightmares ×1 + Gallery ×5",
+      "core": 0,
+      "peak": 0.3196520843677019
+     },
+     "changedAsk": 4.442,
+     "cap": -1.419,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 1
+    },
+    "2": {
+     "upper": -6.081626368876712,
+     "plan": {
+      "ask": 49.069,
+      "ev": -6.1069373596677785,
+      "goal": 42.44,
+      "label": "Danger Zone ×3 + Dreams & Nightmares ×1 + Gallery ×5 + Kilowatt ×1",
+      "core": 0,
+      "peak": 0.33004171326261506
+     },
+     "changedAsk": 8.894,
+     "cap": 2.265,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 2
+    },
+    "3": {
+     "upper": -6.745339544876712,
+     "plan": {
+      "ask": 47.672,
+      "ev": -7.0753611235687295,
+      "goal": 40.14,
+      "label": "Danger Zone ×2 + Dreams & Nightmares ×1 + Gallery ×5 + Kilowatt ×1 + Recoil ×1",
+      "core": 0,
+      "peak": 0.3479787485336568
+     },
+     "changedAsk": 12.674,
+     "cap": 5.142,
+     "newSeries": true,
+     "fresh": 0,
+     "cuts": 3
+    },
+    "4": {
+     "upper": -7.521477430876712,
+     "plan": {
+      "ask": 47.833,
+      "ev": -8.03587723741192,
+      "goal": 39.405,
+      "label": "Danger Zone ×2 + Dreams & Nightmares ×1 + Gallery ×5 + Recoil ×2",
+      "core": 0,
+      "peak": 0.35412706852541104
+     },
+     "changedAsk": 18.054,
+     "cap": 9.626,
+     "newSeries": true,
+     "fresh": 1,
+     "cuts": 3
+    }
+   },
+   "same": {
+    "ask": 50.487,
+    "ev": -4.537614662049325,
+    "goal": 45.322,
+    "label": "Danger Zone ×5 + Gallery ×5",
+    "core": 0,
+    "peak": 0.3100218030060504
+   },
+   "changed": 1402,
+   "firstSeen": 614,
+   "cuts": 788,
+   "reopt": {
+    "ask": 50.312,
+    "ev": -4.548605722457925,
+    "goal": 45.137,
+    "label": "Danger Zone ×4 + Gallery ×6",
+    "core": 0,
+    "peak": 0.37348258599574585
+   }
+  }
+ ],
+ "target": {
+  "ask": 50.487,
+  "ev": -4.537614662049325,
+  "goal": 45.322,
+  "label": "Danger Zone ×5 + Gallery ×5",
+  "core": 0,
+  "peak": 0.3100218030060504,
+  "gross": 56.07025,
+  "outcomes": [
+   [
+    "StatTrak™ AK-47 | Asiimov (Well-Worn)",
+    0.25,
+    62895
+   ],
+   [
+    "StatTrak™ AWP | Neo-Noir (Field-Tested)",
+    0.25,
+    51432
+   ],
+   [
+    "StatTrak™ Glock-18 | Gold Toof (Well-Worn)",
+    0.25,
+    40422
+   ],
+   [
+    "StatTrak™ M4A1-S | Vaporwave (Field-Tested)",
+    0.25,
+    69532
+   ]
+  ]
+ },
+ "cost": {
+  "A": 1.0722223808219178,
+  "R": 0.9084380382,
+  "FIX": 1.3406712328767123
+ }
+}
