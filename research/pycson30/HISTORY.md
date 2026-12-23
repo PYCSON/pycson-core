@@ -1,5 +1,7 @@
 # 版本记录与复核入口
 
+[3.12 跨平台同件比价与分批库存](milestones/2026-12-23-pycson-3.12/README.md) · [交互报告](reports/PYCSON_312.html) · [离线说明](app/README312.txt)
+
 [3.11 移除 Prisma 2、跨系列补料与合并费用](milestones/2026-12-23-pycson-3.11/README.md) · [交互报告](reports/PYCSON_311.html) · [离线说明](app/README311.txt)
 
 [3.10 联合配料与撞款上界](milestones/2026-12-23-pycson-3.10/README.md) · [交互报告](reports/PYCSON_310.html) · [离线说明](app/README310.txt)

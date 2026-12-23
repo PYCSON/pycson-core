@@ -42,6 +42,10 @@ def build(destination, windows=None, replay=None):
     shutil.copyfile(ROOT / "milestones/2026-12-23-pycson-3.10/aggregate310.json", folder / "aggregate310.json")
     shutil.copyfile(ROOT / "reports/PYCSON_311.html", app / "PYCSON_311.html")
     shutil.copyfile(ROOT / "milestones/2026-12-23-pycson-3.11/aggregate311.json", folder / "aggregate311.json")
+    shutil.copyfile(ROOT / "reports/PYCSON_312.html", app / "PYCSON_312.html")
+    milestone = ROOT / "milestones/2026-12-23-pycson-3.12"
+    shutil.copyfile(milestone / "aggregate312.json", folder / "aggregate312.json")
+    shutil.copytree(milestone / "locks312", folder / "locks312")
     if windows:
         with ZipFile(windows) as src:
             for n in GZ:
@@ -64,7 +68,7 @@ def build(destination, windows=None, replay=None):
                     (lab / n).write_bytes(src.read(n))
     print("Workspace", folder)
     print("Mode", "original seed pools" if windows else "offline fixtures")
-    print("Test from the app directory with python -m unittest test311 test310 test39 test381 test38 testfull38 test37" + (" test36" if windows else ""))
+    print("Test from the app directory with python -m unittest test312 test311 test310 test39 test381 test38 testfull38 test37" + (" test36" if windows else ""))
 
 
 if __name__ == "__main__":
