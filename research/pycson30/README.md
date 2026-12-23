@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.13 market research
+# PYCSON · 2.0–3.14 market research
+
+[3.14 六系列候选、同件跨站去重和当轮第三笔](milestones/2026-12-23-pycson-3.14/README.md) · [采集说明](app/README314.txt)
 
 [3.13 补充实验 · 多平台同件去重、整炉重配与晚一批复验](milestones/2026-12-23-venue-replay/README.md)
 
