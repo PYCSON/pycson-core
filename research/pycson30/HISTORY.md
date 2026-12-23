@@ -1,6 +1,6 @@
 # 版本记录与复核入口
 
-从 12 月 21 日的逐件去重和报价刷新，到 12 月 23 日的反向搜索。原有 16 次提交的最终文档取自 pycson-footprints 的 c8fe7204。保留当时的限定条件与修正记录。3.2.1 的更新写在 3.2 记录内。更早的 V 系列仍可在[旧库历史版本](https://github.com/PYCSON/pycson-footprints/tree/e8e021669071e5bdfff69565ec84c6fbfb83dd4a)回看。
+从 12 月 21 日的逐件去重和报价刷新，到 12 月 23 日的反向搜索与资金循环。原有 16 次提交的最终文档取自 pycson-footprints 的 c8fe7204。保留当时的限定条件与修正记录。3.2.1 的更新写在 3.2 记录内。更早的 V 系列仍可在[旧库历史版本](https://github.com/PYCSON/pycson-footprints/tree/e8e021669071e5bdfff69565ec84c6fbfb83dd4a)回看。
 
 | 阶段 | 主要问题 | 记录 |
 |---|---|---|
@@ -19,6 +19,7 @@
 | 3.7 | 材料深度与资金循环 | [README](milestones/2026-12-23-pycson-3.7/README.md) |
 | 3.7.1 | 搜索深度和共享稀缺输入 | [README](milestones/2026-12-23-pycson-3.7.1/README.md) |
 | 3.8 | 去除单件、同款和整系列并量化降价缺口 | [README](milestones/2026-12-23-pycson-3.8/README.md) |
+| 3.8.1 | 实际产物分支、静态库存上限与补货要求 | [资金实验](milestones/2026-12-23-pycson-3.8.1/README.md) · [交互报告](reports/PYCSON_381.html) |
 
 ## 原始提交索引
 

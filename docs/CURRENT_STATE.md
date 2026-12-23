@@ -4,9 +4,11 @@ Last updated 23 December 2026
 
 ## Market research and code recovery
 
-[The 3.8 market lab](../research/pycson30/README.md) is now maintained in core. The [history index](../research/pycson30/HISTORY.md) maps the sixteen earlier December research updates to their final documents. The original collector releases are identified by digest. Rebuild into a separate runtime directory as described in [ADR-0004](adr/0004-december-research-in-core.md).
+[The 3.8.1 market lab](../research/pycson30/README.md) is now maintained in core. The [history index](../research/pycson30/HISTORY.md) maps the sixteen earlier December research updates to their final documents. The original collector releases are identified by digest. Rebuild into a separate runtime directory as described in [ADR-0004](adr/0004-december-research-in-core.md).
 
-The research prototype now deduplicates cross-snapshot listings, handles stale and conflicting prices, and pauses paper publication after incomplete collection. The 3.8 lab tests single and joint input price thresholds and hardware-independent offline replay. The [latest study](../research/pycson30/milestones/2026-12-23-pycson-3.8/README.md) found a positive platform estimate after removing one scarce input. It did not demonstrate a positive funded exit. Next, measure repeated eligible demand and replenishment in alternative collections, then reprice after actual settlement delays. No execution is enabled.
+The research prototype now deduplicates cross-snapshot listings, handles stale and conflicting prices, and pauses paper publication after incomplete collection. The 3.8 lab tests single and joint input price thresholds and hardware-independent offline replay. The [3.8 study](../research/pycson30/milestones/2026-12-23-pycson-3.8/README.md) found a positive platform estimate after removing one scarce input. It did not demonstrate a positive funded exit. Next, measure repeated eligible demand and replenishment in alternative collections, then reprice after actual settlement delays. No execution is enabled.
+
+[3.8.1](../research/pycson30/milestones/2026-12-23-pycson-3.8.1/README.md) bounds the value of sequential reuse of a single deposit. With the old pivot removed, the other 1,792 items support at most $4.06850 in aggregate platform gains in the fixed-supply model. A second public comparison found no qualifying one- or two-slot alert among the frozen rules. Confirm replenishment on a continuous sample before projecting frequency.
 
 ## Steam reconstruction as of 14 December 2026
 

@@ -1,10 +1,12 @@
-# PYCSON · 2.0–3.8 market research
+# PYCSON · 2.0–3.8.1 market research
 
-[3.8 results](milestones/2026-12-23-pycson-3.8/README.md) · [中文离线报告](reports/PYCSON_38.html) · [历史版本与证据](HISTORY.md) · [Repository decision](../../docs/adr/0004-december-research-in-core.md)
+[3.8.1 资金循环](milestones/2026-12-23-pycson-3.8.1/README.md) · [交互报告](reports/PYCSON_381.html) · [3.8 results](milestones/2026-12-23-pycson-3.8/README.md) · [中文离线报告](reports/PYCSON_38.html) · [历史版本与证据](HISTORY.md) · [Repository decision](../../docs/adr/0004-december-research-in-core.md)
 
 **主库为 pycson-core。** 这里维护公开研究源代码、测试、方法和结果。下一轮先更新此目录及当前进度。前期 Steam 管线和 351 天历史研究保留各自的校验范围。
 
 ## 先看结论
+
+3.8.1 追踪每个产物实际能接上的下一炉。在同一批挂单中，即使允许换配方和买单恢复，按本轮费用仍未找到可提现的正期望方案。去掉原件后首炉只备足一次配料款，能继续正期望第二炉的模型概率为 15%。复核步骤和条件见[资金实验](milestones/2026-12-23-pycson-3.8.1/README.md)。现有 3.7 日观察不需升级。
 
 在 12 月 23 日的单轮逐笔观测中，去掉原来那件 Falak 后，平台余额期望仍有 +$5.28。去掉所有 Falak 后为 −$1.37。把采购、回款、入金、提现、换汇和占资一起考虑后，去掉原件并重新选十件的期望约为 −$3.04。短时间内没有验证到可持续的独立利润。详细对照见上方 3.8 结果。
 
@@ -14,17 +16,17 @@
 
     python workspace.py ~/pycson-lab38
     cd ~/pycson-lab38/app
-    python -m unittest test38 testfull38 test37
+    python -m unittest test381 test38 testfull38 test37
     cd ../lab
     python report38.py --summary reproduced.html
 
-默认使用替换过编号的输入样本，禁用实际 HTTP。19 项测试覆盖上限、跨轮预留、重复编号、双件补料、不同档位和模拟查询。汇总模式重建报告，适用于核对结果与交互计算器。重新求解完整市场需要下方资料。HTML 应下载后在本机浏览器打开。
+默认使用替换过编号的输入样本，禁用实际 HTTP。27 项测试覆盖上限、跨轮预留、重复编号、双件补料、不同档位和模拟查询。汇总模式重建报告，适用于核对结果与交互计算器。重新求解完整市场需要下方资料。HTML 应下载后在本机浏览器打开。
 
 ## 原版数据与完整重放
 
     python workspace.py ~/pycson-full38 --windows /path/PYCSON_3_8_Windows.zip --replay /path/PYCSON_38_replay.zip
     cd ~/pycson-full38/app
-    python -m unittest test38 testfull38 test37 test36
+    python -m unittest test381 test38 testfull38 test37 test36
     cd ../lab
     python report38.py reproduced.html
 
