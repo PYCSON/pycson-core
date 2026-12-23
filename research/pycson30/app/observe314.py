@@ -154,13 +154,16 @@ def validate(clock):
     check(a <= b and b+12 <= c <= d and d-a <= 180)
 
 
-def observe(key, notify, stop, cache, c5key='', ids=None):
+def observe(key, notify, stop, cache, c5key='', ids=None, meter=None):
     ids = ids or {}
     check(bool(key) and bool(ids)==bool(c5key) and len(set(ids.values()))==len(ids))
-    pace = Spaced(notify, stop)
-    fresh = discover(key, pace, cache)
-    notify("预搜完成。约 15 秒后同步 1/2，可先记录第一次国内报价。")
+    pace = meter or Spaced(notify, stop)
+    fresh = meter.discover(key, cache) if meter else discover(key, pace, cache)
+    delay = max(0, pace.ready-time.monotonic())
+    notify(f"预搜结束。约 {delay:.0f} 秒后同步 1/2，可先记录第一次国内报价。")
     pace.pause(max(0, pace.ready-time.monotonic()))
+    if meter:
+        meter.mark('prepared')
     clock, asks, books, cn = [], [], [], []
     base = time.monotonic()
     pace.deadline = base+180
@@ -173,10 +176,16 @@ def observe(key, notify, stop, cache, c5key='', ids=None):
             if ids:
                 job = executor.submit(read_c5, c5key, ids, stop)
             offers = pace.call(key, header+' · 逐件复核', ids=list(fresh)) if fresh else []
-            asks.append(wx.screen(offers, fresh, fresh))
+            tick = time.monotonic()
+            asks.append(meter.screen(offers, fresh, j) if meter else wx.screen(offers, fresh, fresh))
+            if meter:
+                meter.elapsed['match'] += time.monotonic()-tick
             books.append(wx.read(key, BOOKS, False, pace, header+' · 买单'))
             if ids:
+                t_cn = time.monotonic()
                 cn.append(job.result())
+                if meter:
+                    meter.elapsed['c5_wait'] += time.monotonic()-t_cn
             if not j:
                 clock.append(time.time())
                 pace.pause(25, '两次核验间隔')
@@ -185,11 +194,14 @@ def observe(key, notify, stop, cache, c5key='', ids=None):
     pace.check()
     validate(clock)
     check(abs(clock[-1]-clock[0]-(time.monotonic()-base)) < 2)
+    tick = time.monotonic()
     a, b = asks
     items = [[r['s'], r['w'], 'W', max(a[i], b[i])/1000] for i, r in fresh.items() if i in a and i in b]
     if ids:
         items.extend(c5result(*cn))
     bids, strict, counts = orderbook(*books, own)
+    if meter:
+        meter.elapsed['match'] += time.monotonic()-tick
     cache.clear()
     cache.update(fresh)
     return dict(clock=clock, offers=items, bids=bids, distinct=strict, counts=counts,

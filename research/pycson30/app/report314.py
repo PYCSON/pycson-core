@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import os
 import tempfile
+import time
 import struct
 from html import escape
 from collections import Counter
@@ -21,7 +22,8 @@ def quote_list(x):
     return x
 
 
-def review(r, fx, extra, previous=None, added=()):
+def review(r, fx, extra, previous=None, added=(), meter=None):
+    started = time.monotonic()
     check(real(fx, 1, 20) and real(extra, 0, 10000))
     validate(r['clock'])
     check(type(r['c5']) is bool)
@@ -44,6 +46,7 @@ def review(r, fx, extra, previous=None, added=()):
     rows = [offer(*v[:4], fx) for v in native+list(added)]
     safe = {k:r[k] for k in ('clock','c5','searched','seen')}
     safe.update(probe=frozen_probe(bids,extra),offers=native, manual=list(added), bids=bids, distinct=distinct, counts=counts)
+    split = time.monotonic()
     try:
         a = audit(rows,bids,extra,previous)
         if a['best']:
@@ -53,6 +56,9 @@ def review(r, fx, extra, previous=None, added=()):
         safe['analysis'] = a
     except Exhausted:
         safe['analysis'] = {'limit':True}
+    if meter:
+        meter.elapsed['normalize'] = split-started
+        meter.elapsed['optimize'] = time.monotonic()-split
     return safe
 
 
@@ -99,6 +105,37 @@ def fmt(x):
     return '缺数据' if x is None else f'{x:+.3f}'
 
 
+def timing_card(r):
+    t = r.get('timing')
+    if not t:
+        return ''
+    v, req = t['ms'], t['requests']
+    style = '合查' if t['mode']=='batch' else '逐种'
+    http = sum(v[k] for k in req)
+    local = v['normalize']+v['match']+v['optimize']
+    idle = v['spacing']+v['gap']
+    elapsed = v['to_result']
+    parts = [f"<p><b>{style} · 到结果 {elapsed/1000:.2f} 秒</b>　预搜及准备 {v['prepared']/1000:.2f} 秒　同步核验 {(r['clock'][-1]-r['clock'][0]):.2f} 秒</p>",
+             f"<p>Waxpeer {sum(req.values())} 次请求，共 {http/1000:.2f} 秒。主动等待 {idle/1000:.2f} 秒。核对及配料 {local/1000:.3f} 秒。另等 C5 {v['c5_wait']/1000:.2f} 秒。</p>",
+             '<details open><summary>本轮分段计时</summary><table><tr><th>环节</th><th>请求次数</th><th>用时（秒）</th></tr>']
+    for k,name in [('discover','预搜材料'),('availability','两次逐件查验'),('book','两次买单含翻页'),
+                   ('own','排除本人订单'),('spacing','请求间隔'),('gap','两次读取间隔'),
+                   ('match','双读匹配与买单过滤'),('normalize','核对与换算'),
+                   ('optimize','去重、组合、费用与替代方案'),('c5_wait','额外等待 C5')]:
+        parts.append(f"<tr><td>{name}</td><td>{req.get(k,'—')}</td><td>{v[k]/1000:.4f}</td></tr>")
+    parts.append('</table><small>总时长从本轮开始到得出计算结果，不含写报告、轮间等待。请求耗时包含解析。C5 仅计重叠后额外等待。另有少量调度与整理时间。</small></details>')
+    parts.append(f"<p>补查 {t['fallback_names']} 种。待查 {r['searched']} 件，首读 {r['seen'][0]} 件，第二遍核验通过 {r['seen'][1]} 件。新编号按品种统计　"+
+                 '　'.join(f'{k} {n}' for k,n in t['new_seeds'].items())+'。</p>')
+    if 'rechecked_extra' in t:
+        used = t['extra_used']
+        suffix = f"最佳方案用了 {used} 件。" if used is not None else "本轮没有可比较的最佳方案。"
+        parts.append(f"<p>本轮预搜列表之外，凭旧编号在 Waxpeer 两次核实的额外材料 {t['rechecked_extra']} 件。{suffix}没有沿用旧价。</p>")
+    if t.get('rejected'):
+        parts.append('<p>首读未能核对的在售行　'+
+                     '　'.join(f'{k} {v}' for k,v in t['rejected'].items())+'。复核缺项请用逐种对照。</p>')
+    return ''.join(parts)
+
+
 def page(rounds, fx, extra):
     st = stats(rounds)
     parts = ['''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
@@ -114,13 +151,18 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
              f"<b>{len(rounds)} 轮　有第三笔估值 {st['covered']}　正值 {st['positive']}　通过模型 {st['screened']}　顺序剔除重复材料后 {st['disjoint_greedy']}</b>",
              f"<p>同轮有国内外材料且能估值 {st['joint']} 轮，其中最佳方案使用国内材料且第三笔为正 {st['joint_positive_uses_cn']} 轮。未扣跨轮买单复用，不能按此推算日频。</p>",
              f'<p>单位美元，北京时间。人民币换算 {fx:.6f}，每炉另加 {extra:.3f}。普通保密，F 吞天巨蛇战痕，M 爆裂食物链久经或破损，Z 奥林匹斯久经，A 为 Clutch 系列（AUG 或 S 代表的 USP 消音版），K 为 K.O. Factory，H 为 Entombed。只评估全久经出口。最多六件同系列。</p>',
-             '<small>按订单编号排序，匿名也计入，另列具名不同买家压力。通过模型要求第三笔为正、第二笔至少 1、最大单产物回款占比 ≤45% 及最低回款门槛。两次可见不保证交货或成交。余额、手续费和持有期均为情景假设。仅供研究。</small>']
+             '<small>按订单编号配对后按价格从高到低排序，匿名也计入，另列具名不同买家压力。通过模型要求第三笔为正、第二笔至少 1、最大单产物回款占比 ≤45% 及最低回款门槛。两次可见不保证交货或成交。余额、手续费和持有期均为情景假设。仅供研究。</small>']
+    if rounds and 'timing' in rounds[-1]:
+        parts[0] = parts[0].replace('3.14','3.14.1')
     for j, r in reversed(list(enumerate(rounds,1))):
         a = r['analysis']
         sources = Counter(t[2] for t in r['offers']+r['manual'])
         parts.append(f"<section><h2>第 {j} 轮　{label(r['clock'][0])} – {label(r['clock'][-1])[11:]}</h2>")
         parts.append('<p>平台双读挂牌　'+('　'.join(f'{k} {n}' for k,n in sources.items()) or '未见合格材料')
                      +('　含手动复核' if r['manual'] else '')+'</p>')
+        parts.append(timing_card(r))
+        if r.get('timing') and not any(v[2]=='W' for v in r['offers']):
+            parts.append('<p><strong>没有 Waxpeer 材料通过双读。请先检查预搜与首读情况，不能据此判断市场无机会。</strong></p>')
         if r['c5']:
             parts.append('<p>C5 模式需另核商品 ID、普通版、价格单位与实际交付。</p>')
         prices = ' / '.join(fmt(v) for v in r['probe']['net'])

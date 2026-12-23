@@ -19,6 +19,13 @@ MODES = ['联网 · 六系列同步核验 · 1 轮试通', '联网 · 同轮补�
          '联网 · 同轮补料 · 74 轮日观察', '离线 · 导入本版 JSON，可追加国内双读 CSV']
 
 
+SPEED_MODES = ['联网 · 8 种材料合查 · 1 轮试通（先选这项）',
+               '联网 · 原版逐种查询 · 1 轮计时对照',
+               '离线 · 导入 3.14 / 3.14.1 JSON，可追加国内双读 CSV',
+               '联网 · 8 种材料合查 · 7 轮短测（约 10 分钟一次）']
+SPEED_CODES = (4, 6, 3, 5)
+
+
 def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS):
     stamp = time.strftime('%Y%m%d_%H%M%S')+'_'+str(time.time_ns()%1000000).zfill(6)
     saved = ''
@@ -32,7 +39,7 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
             saved = write(folder,stamp,runs,fx,extra,True).name
             emit('saved',saved)
         else:
-            target = (1,7,74)[mode]
+            target = {0:1,1:7,2:74,4:1,5:7,6:1}[mode]
             runs, cache = [], {}
             for j in range(target):
                 if stop.is_set():
@@ -40,10 +47,14 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                 begin = time.monotonic()
                 def show(s):
                     tell(f'{j+1}/{target}　{s}')
-                raw = observe(key,show,stop,cache,c5key,ids)
-                show('正在比较补料、排除吞天巨蛇与原配方')
                 previous = runs[-1]['analysis'].get('best') if runs else None
-                result = review(raw,fx,extra,previous)
+                if mode>=4:
+                    from speed314 import run_one
+                    result = run_one(key,show,stop,cache,c5key,ids,fx,extra,previous,batch=mode!=6)
+                else:
+                    raw = observe(key,show,stop,cache,c5key,ids)
+                    show('正在比较补料、排除吞天巨蛇与原配方')
+                    result = review(raw,fx,extra,previous)
                 runs.append(result)
                 saved = write(folder,stamp,runs,fx,extra).name
                 emit('saved',saved)
@@ -56,11 +67,25 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                         if stop.wait(1):
                             raise wx.Problem('STOPPED')
         s = stats(runs)
+        if mode>=4:
+            t = runs[-1]['timing']
+            sec = t['ms']['to_result']/1000
+            calls = sum(t['requests'].values())
+            last = runs[-1]
+            depth = sum(len(v)>=3 for v in last['bids'].values())
+            n = sum(v[2]=='W' for v in last['offers'])
+            hint = ('本轮计算超出预算。' if last['analysis'].get('limit') else
+                    '未取得双读材料，请看 HTML。' if not n else f"本次模型通过 {s['screened']} 轮。")
+            tell(f"最近一轮 {sec:.1f} 秒，Waxpeer {calls} 次请求，双读 {n} 条，第三笔覆盖 {depth}/12。已存 {len(runs)} 轮。{hint}")
+            return
         tell(f"已保存 {len(runs)} 轮，有第三笔估值 {s['covered']} 轮，第三笔为正 {s['positive']} 轮。请查看同名 HTML。")
     except wx.Limited as e:
         tell(f'HTTP 429，已停止。请至少等待 {max(e.seconds,260)} 秒。已完成轮次保留。')
     except wx.Problem as e:
         code = str(e)
+        if code=='BATCH_SCHEMA':
+            tell('批量返回格式与预期不符，未保存本轮。可另选逐种查询对照。')
+            return
         if not re.fullmatch(r'(C5_)?HTTP_[0-9]{3}|OFFLINE_FIXTURE|C5_ENCODING|C5_REFUSED|SCHEMA|TOO_SLOW|STOPPED|OWN_INCOMPLETE|REFUSED|BOOK_LIMIT',code):
             code = 'DATA'
         tell(code+'　已停止，未拼接未完成的轮次。')
@@ -72,9 +97,10 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
         emit('done',saved)
 
 
-def main():
+def main(speed=False):
+    version = "3.14.1" if speed else "3.14"
     root = tk.Tk()
-    root.title('PYCSON 3.14 · 只读同步观测')
+    root.title(f'PYCSON {version} · 只读同步观测')
     root.columnconfigure(0,weight=1)
     box = ttk.Frame(root,padding=21)
     box.grid(sticky='ew')
@@ -83,9 +109,9 @@ def main():
         w = ttk.Label(box,text=text,wraplength=660,justify='left',**kw)
         w.grid(row=row,column=0,columnspan=3,sticky='ew',pady=4)
         return w
-    line('六系列补料与第三笔买单　/　3.14',0,font=('Microsoft YaHei UI',15,'bold'))
+    line(f'六系列补料与第三笔买单　/　{version}',0,font=('Microsoft YaHei UI',15,'bold'))
     line('只读。默认仅访问 api.waxpeer.com，启用 C5 后另访问 openapi.c5game.com。\n不会交易。密钥仅在本次运行使用，启动后清空输入框。',1)
-    mode = ttk.Combobox(box,state='readonly',values=MODES,width=60)
+    mode = ttk.Combobox(box,state='readonly',values=SPEED_MODES if speed else MODES,width=60)
     mode.current(0)
     mode.grid(row=2,column=0,columnspan=3,sticky='ew',pady=7)
     def entry(text,row,hidden=False,default=''):
@@ -112,7 +138,7 @@ def main():
     stop = threading.Event()
     busy = False
     def controls(*_):
-        off = mode.current()==3
+        off = (SPEED_CODES[mode.current()] if speed else mode.current())==3
         mode.configure(state='disabled' if busy else 'readonly')
         for x in [fx,extra,start]:
             x.configure(state='disabled' if busy else 'normal')
@@ -123,7 +149,7 @@ def main():
         cancel.configure(state='normal' if busy else 'disabled')
     def begin():
         nonlocal busy
-        choice = mode.current()
+        choice = SPEED_CODES[mode.current()] if speed else mode.current()
         try:
             rate, fee = float(fx.get()),float(extra.get())
             if not real(rate,1,20) or not real(fee,0,10000):
@@ -191,4 +217,5 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    import sys
+    main('--timed' in sys.argv[1:])
