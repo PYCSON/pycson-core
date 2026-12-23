@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.14.1 market research
+# PYCSON · 2.0–3.14.2 market research
+
+[3.14.2 补料、逐件剔除与第三笔压力](milestones/2026-12-23-pycson-3.14.2/README.md) · [扩展复算说明](app/README3142.txt)
 
 [3.14.1 合并预搜与分段计时](milestones/2026-12-23-pycson-3.14.1/README.md) · [单轮试通](app/README3141.txt)
 

@@ -112,7 +112,8 @@ def timing_card(r):
     v, req = t['ms'], t['requests']
     style = '合查' if t['mode']=='batch' else '逐种'
     http = sum(v[k] for k in req)
-    local = v['normalize']+v['match']+v['optimize']
+    depth_ms = r.get('depthcheck',{}).get('seconds',0)*1000
+    local = v['normalize']+v['match']+v['optimize']+depth_ms
     idle = v['spacing']+v['gap']
     elapsed = v['to_result']
     parts = [f"<p><b>{style} · 到结果 {elapsed/1000:.2f} 秒</b>　预搜及准备 {v['prepared']/1000:.2f} 秒　同步核验 {(r['clock'][-1]-r['clock'][0]):.2f} 秒</p>",
@@ -123,6 +124,8 @@ def timing_card(r):
                    ('match','双读匹配与买单过滤'),('normalize','核对与换算'),
                    ('optimize','去重、组合、费用与替代方案'),('c5_wait','额外等待 C5')]:
         parts.append(f"<tr><td>{name}</td><td>{req.get(k,'—')}</td><td>{v[k]/1000:.4f}</td></tr>")
+    if depth_ms:
+        parts.append(f'<tr><td>扩展复算与逐件剔除</td><td>—</td><td>{depth_ms/1000:.4f}</td></tr>')
     parts.append('</table><small>总时长从本轮开始到得出计算结果，不含写报告、轮间等待。请求耗时包含解析。C5 仅计重叠后额外等待。另有少量调度与整理时间。</small></details>')
     parts.append(f"<p>补查 {t['fallback_names']} 种。待查 {r['searched']} 件，首读 {r['seen'][0]} 件，第二遍核验通过 {r['seen'][1]} 件。新编号按品种统计　"+
                  '　'.join(f'{k} {n}' for k,n in t['new_seeds'].items())+'。</p>')
@@ -152,7 +155,13 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
              f"<p>同轮有国内外材料且能估值 {st['joint']} 轮，其中最佳方案使用国内材料且第三笔为正 {st['joint_positive_uses_cn']} 轮。未扣跨轮买单复用，不能按此推算日频。</p>",
              f'<p>单位美元，北京时间。人民币换算 {fx:.6f}，每炉另加 {extra:.3f}。普通保密，F 吞天巨蛇战痕，M 爆裂食物链久经或破损，Z 奥林匹斯久经，A 为 Clutch 系列（AUG 或 S 代表的 USP 消音版），K 为 K.O. Factory，H 为 Entombed。只评估全久经出口。最多六件同系列。</p>',
              '<small>按订单编号配对后按价格从高到低排序，匿名也计入，另列具名不同买家压力。通过模型要求第三笔为正、第二笔至少 1、最大单产物回款占比 ≤45% 及最低回款门槛。两次可见不保证交货或成交。余额、手续费和持有期均为情景假设。仅供研究。</small>']
-    if rounds and 'timing' in rounds[-1]:
+    if rounds and 'depthcheck' in rounds[-1]:
+        parts[0] = parts[0].replace('3.14','3.14.2')
+        parts[1] = parts[1].replace('<b>','<b>原版统计　')
+        passes=sum(bool(r['depthcheck']['trial']['passing']) for r in rounds)
+        available=sum(bool(r['depthcheck']['patterns']) for r in rounds)
+        parts.insert(2,f"<p><b>扩展检查　可估值 {available} 轮，发现过线配比 {passes} 轮。</b>两套统计有重叠，不能相加。跨轮可能复用材料和买单。</p>")
+    elif rounds and 'timing' in rounds[-1]:
         parts[0] = parts[0].replace('3.14','3.14.1')
     for j, r in reversed(list(enumerate(rounds,1))):
         a = r['analysis']
@@ -161,6 +170,9 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
         parts.append('<p>平台双读挂牌　'+('　'.join(f'{k} {n}' for k,n in sources.items()) or '未见合格材料')
                      +('　含手动复核' if r['manual'] else '')+'</p>')
         parts.append(timing_card(r))
+        if 'depthcheck' in r:
+            from depthcheck314 import card
+            parts.append(card(r))
         if r.get('timing') and not any(v[2]=='W' for v in r['offers']):
             parts.append('<p><strong>没有 Waxpeer 材料通过双读。请先检查预搜与首读情况，不能据此判断市场无机会。</strong></p>')
         if r['c5']:
