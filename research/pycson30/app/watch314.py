@@ -140,7 +140,7 @@ def run(key,other,name,extra,notify,stop,dynamic=False,diagnostic=False):
     modes=set(flex.TITLES) if dynamic else set(TITLES)
     if diagnostic:
         check(dynamic)
-        modes.add('normal_alt')
+        modes.update(('normal_alt','sw11','outers11','bravo11'))
     check(key and key!=other and name in modes and real(extra,0,10000))
     p=flex.profile(name) if dynamic else model.PROFILES[name]
     pace=obs.Spaced(notify,stop)
@@ -207,6 +207,10 @@ def run(key,other,name,extra,notify,stop,dynamic=False,diagnostic=False):
         notify('反算一件与两件降价，核对第三笔缺口')
         data['diagnostic']=margin314.diagnose(name,pool,books,result,extra,stop)
         data['format']='depth31410_sample'
+        if name in ('sw11','outers11','bravo11'):
+            from spectrum314 import examine
+            data['routes']=examine(name,pool,books,extra,stop)
+            data['format']='depth31411'
     return data
 
 
@@ -219,7 +223,7 @@ def summary(data):
                       str(data['unique'])+' 件去重挂牌'))
 
 
-def main(dynamic=False,rotation=None):
+def main(dynamic=False,rotation=None,spectrum=False):
     import flex314 as flex
     titles=rotation[0] if rotation else (flex.TITLES if dynamic else TITLES)
     import tkinter as tk
@@ -232,10 +236,14 @@ def main(dynamic=False,rotation=None):
     root.title('PYCSON 3.14.9 · 跨系列动态配平' if dynamic else 'PYCSON 3.14.8 · 混合磨损档')
     if rotation:
         root.title('PYCSON 3.14.10 · 买单深度与降价反算')
+    if spectrum:
+        root.title('PYCSON 3.14.11 · Spectrum 与 Wildfire')
     pad=ttk.Frame(root,padding=20)
     pad.pack(fill='both',expand=True)
     pad.columnconfigure(1,weight=1)
     heading='十系列分组双读   /   约十分钟启动一组' if rotation else '无 Falak 定向复核   /   单轮双读'
+    if spectrum:
+        heading='Spectrum + Wildfire　/　单组双读'
     ttk.Label(pad,text=heading,font=('Microsoft YaHei UI',15,'bold')).grid(
         row=0,column=0,columnspan=3,sticky='w')
     ttk.Label(pad,text='仅读 api.waxpeer.com。选填 Market 后另读 market.csgo.com。无交易。\n'
@@ -278,7 +286,7 @@ def main(dynamic=False,rotation=None):
                  }.get(str(exc),'接口或数据不完整，本轮未计入。')
         except Exception:
             msg='未完成。请检查连接、授权、数据格式和 Reports 写权限。'
-        if rotation and '已保存' not in msg:
+        if rotation and not spectrum and '已保存' not in msg:
             msg+=' 已完成的组会保留在 Reports。'
         q.put((True,msg))
     def start():

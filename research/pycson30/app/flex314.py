@@ -30,7 +30,7 @@ def allocations(p,books,availability):
         options.append(options_g)
     for combination in product(*options):
         active=[r for r in combination if r[1]]
-        if len(active)<2:
+        if len(active)<2 or not set(p.get('required',())).issubset({r[0] for r in active}):
             continue
         lo=max(r[2] for r in active)
         hi=min(r[3] for r in active)

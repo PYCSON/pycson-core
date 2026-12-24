@@ -128,7 +128,7 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction):
     return sorted(caps,key=lambda v:-v[0])
 
 
-def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,mixed=False):
+def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,mixed=False,allocation=None,detail=False):
     """Exact per-band integer selection, max 6/series. Optional coupons on real wears.
     For fixed binary picks the optimal continuous rebates fill the priciest picks first.
     """
@@ -140,11 +140,16 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
         c.check(not coupons and all(x.key[-1] in ('W','Market') for x in items))
     def identity(x):
         return x.key[:-1] if mixed else x.key
+    if allocation is not None:
+        c.check(sum(allocation.values())==10 and all(type(x) is int and 1<=x<=6 for x in allocation.values()))
+        exits={g:o for g,o in exits.items() if g in allocation}
     winner=None
     eligible={g:v for g,v in exits.items() if g not in without}
     for cap,lo,hi,active in rank_windows(items,eligible,bids,k,strict,coupons,fraction):
         if winner and cap<winner['score']:
             break
+        if allocation is not None and set(active)!=set(allocation):
+            continue
         pool=[x for x in items if x.group in active]
         counts=Counter(x.group for x in pool)
         if sum(min(6,n) for n in counts.values())<10:
@@ -163,8 +168,11 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
             low.append(a)
             high.append(b)
         add([(i,1) for i in range(n)],10,10)
-        for ids in groups.values():
-            add([(i,1) for i in ids],b=6)
+        for g,ids in groups.items():
+            if allocation is None:
+                add([(i,1) for i in ids],b=6)
+            else:
+                add([(i,1) for i in ids],allocation[g],allocation[g])
         add([(i,10000*x.wear) for i,x in enumerate(pool)],lo*100000,hi*100000-(.00001 if hi<1 else 0))
         cash=[(i,credit(x.group,k)) for i,x in enumerate(pool)]
         add(cash+[(dim-1,-1)],a=0.)
@@ -238,6 +246,11 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
                     inputs=dict(Counter(r.key[0] for r in chosen)),depth={t:[q,bids[t][:5]] for t,q in outcomes})
         if mixed:
             winner['paid']=dict(paid)
+        if detail:
+            winner['discounted']=[(x.key[0],x.price) for x in chosen[:coupons]]
+            winner['interval']=[lo,hi]
+            if allocation is not None:
+                c.check(dict(mix)==allocation)
     return winner
 
 

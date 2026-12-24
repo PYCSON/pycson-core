@@ -1,0 +1,2649 @@
+{
+  "A": {
+    "series": 43,
+    "records": 69158,
+    "inputs": 925,
+    "priced": 577,
+    "floor": 308,
+    "windows": 151,
+    "baseline": {
+      "score": -4.08879848,
+      "mix": {
+        "Wildfire": 4,
+        "Spectrum": 6
+      },
+      "mean": 0.49806615,
+      "net": [
+        -4.08879848,
+        null,
+        null,
+        null,
+        null
+      ],
+      "cost": 21.80939648,
+      "ask": 19.09,
+      "eligible": 0,
+      "peak": 0.24278879,
+      "floor": 12.50470572,
+      "grades": {
+        "Battle-Scarred": 1,
+        "Field-Tested": 4,
+        "Well-Worn": 1
+      },
+      "inputs": {
+        "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+      },
+      "discounted": [],
+      "interval": [
+        0.4505,
+        0.49934211
+      ],
+      "venue": "W",
+      "caps": {
+        "W": -4.08339978,
+        "Market": -4.26258448,
+        "mixed": -4.23947644
+      }
+    },
+    "neither_ceiling": {
+      "W": -8.08937808,
+      "Market": -8.56766515,
+      "mixed": -8.15605058
+    },
+    "counts": {
+      "4": {
+        "score": -4.76871732,
+        "mix": {
+          "Wildfire": 6,
+          "Spectrum": 4
+        },
+        "mean": 0.63205976,
+        "net": [
+          -4.76871732,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.89126887,
+        "ask": 20.099,
+        "eligible": 0,
+        "peak": 0.30847455,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 3,
+          "Field-Tested": 3
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 6,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 4
+        },
+        "discounted": [],
+        "interval": [
+          0.59276316,
+          0.6325
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.08339978,
+          "Market": -4.26258448,
+          "mixed": -4.23947644
+        }
+      },
+      "5": {
+        "score": -4.45080261,
+        "mix": {
+          "Wildfire": 5,
+          "Spectrum": 5
+        },
+        "mean": 0.49561129,
+        "net": [
+          -4.45080261,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.58246882,
+        "ask": 19.811,
+        "eligible": 0,
+        "peak": 0.2569329,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.08339978,
+          "Market": -4.26258448,
+          "mixed": -4.23947644
+        }
+      },
+      "6": {
+        "score": -4.08879848,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -4.08879848,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.80939648,
+        "ask": 19.09,
+        "eligible": 0,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.08339978,
+          "Market": -4.26258448,
+          "mixed": -4.23947644
+        }
+      }
+    },
+    "upper": {
+      "one_63": {
+        "W": 0.76936642,
+        "Market": -0.24187448,
+        "mixed": 0.55412949
+      },
+      "two_50": {
+        "W": -0.4498302,
+        "Market": -1.54422025,
+        "mixed": -0.55720028
+      },
+      "two_53": {
+        "W": 0.7564907,
+        "Market": -0.29976345,
+        "mixed": 0.6663234
+      }
+    },
+    "pair": {
+      "one_half": {
+        "score": -2.82786496,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -2.82786496,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 20.54846296,
+        "ask": 19.09,
+        "eligible": 2.352,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_half": {
+        "score": -1.57497311,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.4981163,
+        "net": [
+          -1.57497311,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 19.29557111,
+        "ask": 19.09,
+        "eligible": 4.689,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ],
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.337
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "one_free": {
+        "score": -0.88117144,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.24857472,
+        "net": [
+          -0.88117144,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.93591872,
+        "ask": 133.357,
+        "eligible": 114.149,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Field-Tested": 3,
+          "Minimal Wear": 3
+        },
+        "inputs": {
+          "StatTrak™ Glock-18 | Royal Legion (Factory New)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 2,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 2,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 4
+        },
+        "discounted": [
+          [
+            "StatTrak™ Glock-18 | Royal Legion (Factory New)",
+            114.149
+          ]
+        ],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ]
+      }
+    },
+    "pair_caps": {
+      "one_free": {
+        "W": -0.8208095,
+        "Market": -1.52108338,
+        "mixed": -1.0304799
+      },
+      "two_half": {
+        "W": -1.50324675,
+        "Market": -1.57885846,
+        "mixed": -1.66374531
+      }
+    },
+    "cases": {
+      "two_50": {
+        "score": -0.49249448,
+        "mix": {
+          "eSports 2013": 2,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.37925574,
+        "net": [
+          -0.49249448,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 38.10824889,
+        "ask": 53.476,
+        "eligible": 38.37,
+        "peak": 0.38611525,
+        "floor": 12.50470572,
+        "grades": {
+          "Field-Tested": 7,
+          "Minimal Wear": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ XM1014 | Seasons (Field-Tested)": 2,
+          "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 2,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+            20.476
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.27363636,
+          0.3795
+        ]
+      },
+      "one_65": {
+        "score": 1.11151351,
+        "mix": {
+          "eSports 2013": 1,
+          "Wildfire": 3,
+          "Spectrum": 6
+        },
+        "mean": 0.49895574,
+        "net": [
+          1.11151351,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 26.01776211,
+        "ask": 34.646,
+        "eligible": 17.894,
+        "peak": 0.24495331,
+        "floor": 12.50470572,
+        "grades": {
+          "Well-Worn": 2,
+          "Field-Tested": 5,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+          "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_60": {
+        "score": 3.75315056,
+        "mix": {
+          "Bravo": 1,
+          "eSports 2013": 1,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.49798806,
+        "net": [
+          3.75315056,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 35.37901405,
+        "ask": 57.878,
+        "eligible": 43.554,
+        "peak": 0.16981953,
+        "floor": 12.50470572,
+        "grades": {
+          "Factory New": 2,
+          "Field-Tested": 6,
+          "Well-Worn": 2,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ USP-S | Overgrowth (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 3
+        },
+        "discounted": [
+          [
+            "StatTrak™ USP-S | Overgrowth (Field-Tested)",
+            25.66
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      }
+    },
+    "threshold": {
+      "1": {
+        "discount": 0.64418787,
+        "pair_cap": 6.36690223,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 1,
+            "Wildfire": 3,
+            "Spectrum": 6
+          },
+          "mean": 0.49895574,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 26.12927562,
+          "ask": 34.646,
+          "eligible": 17.894,
+          "peak": 0.24495331,
+          "floor": 12.50470572,
+          "grades": {
+            "Well-Worn": 2,
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+            "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+            "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.4505,
+            0.49934211
+          ]
+        }
+      },
+      "2": {
+        "discount": 0.53627739,
+        "pair_cap": 17.79303644,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 2,
+            "Wildfire": 2,
+            "Spectrum": 6
+          },
+          "mean": 0.37925574,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 36.61575441,
+          "ask": 53.476,
+          "eligible": 38.37,
+          "peak": 0.38611525,
+          "floor": 12.50470572,
+          "grades": {
+            "Field-Tested": 7,
+            "Minimal Wear": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+            "StatTrak™ XM1014 | Seasons (Field-Tested)": 2,
+            "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 2,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 2
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+              20.476
+            ],
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.27363636,
+            0.3795
+          ]
+        }
+      }
+    },
+    "reserve": {
+      "0.05": {
+        "score": -4.38788246,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.80711596,
+        "net": [
+          -4.38788246,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.59715097,
+        "ask": 18.565,
+        "eligible": 0,
+        "peak": 0.21656338,
+        "floor": 12.7860453,
+        "grades": {
+          "Battle-Scarred": 5,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 6
+        },
+        "paid": {
+          "Market": 10.901,
+          "W": 7.664
+        },
+        "discounted": [],
+        "interval": [
+          0.80446429,
+          0.81727273
+        ],
+        "venue": "mixed",
+        "caps": {
+          "W": -4.48879388,
+          "Market": -4.53201487,
+          "mixed": -4.32747655
+        }
+      },
+      "0.1": {
+        "score": -5.90453329,
+        "mix": {
+          "Spectrum": 6,
+          "Wildfire": 4
+        },
+        "mean": 0.24905525,
+        "net": [
+          -5.90453329,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 26.95928058,
+        "ask": 23.893,
+        "eligible": 0,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Minimal Wear": 3,
+          "Field-Tested": 3
+        },
+        "inputs": {
+          "StatTrak™ M249 | Emerald Poison Dart (Factory New)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 4,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1
+        },
+        "discounted": [],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -5.75678176,
+          "Market": -7.24105694,
+          "mixed": -5.89337509
+        }
+      }
+    }
+  },
+  "B": {
+    "series": 43,
+    "records": 68810,
+    "inputs": 925,
+    "priced": 577,
+    "floor": 308,
+    "windows": 151,
+    "baseline": {
+      "score": -4.04590959,
+      "mix": {
+        "Wildfire": 4,
+        "Spectrum": 6
+      },
+      "mean": 0.49806615,
+      "net": [
+        -4.04590959,
+        null,
+        null,
+        null,
+        null
+      ],
+      "cost": 21.76650759,
+      "ask": 19.05,
+      "eligible": 0,
+      "peak": 0.24278879,
+      "floor": 12.50470572,
+      "grades": {
+        "Battle-Scarred": 1,
+        "Field-Tested": 4,
+        "Well-Worn": 1
+      },
+      "inputs": {
+        "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+      },
+      "discounted": [],
+      "interval": [
+        0.4505,
+        0.49934211
+      ],
+      "venue": "W",
+      "caps": {
+        "W": -4.04051089,
+        "Market": -4.2866251,
+        "mixed": -4.25450365
+      }
+    },
+    "neither_ceiling": {
+      "W": -8.08937808,
+      "Market": -8.55232599,
+      "mixed": -8.15605058
+    },
+    "counts": {
+      "4": {
+        "score": -4.76871732,
+        "mix": {
+          "Wildfire": 6,
+          "Spectrum": 4
+        },
+        "mean": 0.63205976,
+        "net": [
+          -4.76871732,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.89126887,
+        "ask": 20.099,
+        "eligible": 0,
+        "peak": 0.30847455,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 3,
+          "Field-Tested": 3
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 6,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 4
+        },
+        "discounted": [],
+        "interval": [
+          0.59276316,
+          0.6325
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.04051089,
+          "Market": -4.2866251,
+          "mixed": -4.25450365
+        }
+      },
+      "5": {
+        "score": -4.41863594,
+        "mix": {
+          "Wildfire": 5,
+          "Spectrum": 5
+        },
+        "mean": 0.49561129,
+        "net": [
+          -4.41863594,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.55030215,
+        "ask": 19.781,
+        "eligible": 0,
+        "peak": 0.2569329,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.04051089,
+          "Market": -4.2866251,
+          "mixed": -4.25450365
+        }
+      },
+      "6": {
+        "score": -4.04590959,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -4.04590959,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.76650759,
+        "ask": 19.05,
+        "eligible": 0,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.04051089,
+          "Market": -4.2866251,
+          "mixed": -4.25450365
+        }
+      }
+    },
+    "upper": {
+      "one_63": {
+        "W": 0.81225532,
+        "Market": -0.26729083,
+        "mixed": 0.59826256
+      },
+      "two_50": {
+        "W": -0.4069413,
+        "Market": -1.52950057,
+        "mixed": -0.53717791
+      },
+      "two_53": {
+        "W": 0.78830449,
+        "Market": -0.31873271,
+        "mixed": 0.68634578
+      }
+    },
+    "pair": {
+      "one_half": {
+        "score": -2.78497607,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -2.78497607,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 20.50557407,
+        "ask": 19.05,
+        "eligible": 2.352,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_half": {
+        "score": -1.53208422,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -1.53208422,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 19.25268222,
+        "ask": 19.05,
+        "eligible": 4.689,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ],
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.337
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "one_free": {
+        "score": -0.88117144,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.24857472,
+        "net": [
+          -0.88117144,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.93591872,
+        "ask": 133.357,
+        "eligible": 114.149,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Field-Tested": 3,
+          "Minimal Wear": 3
+        },
+        "inputs": {
+          "StatTrak™ Glock-18 | Royal Legion (Factory New)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 2,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 2,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 4
+        },
+        "discounted": [
+          [
+            "StatTrak™ Glock-18 | Royal Legion (Factory New)",
+            114.149
+          ]
+        ],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ]
+      }
+    },
+    "pair_caps": {
+      "one_free": {
+        "W": -0.8208095,
+        "Market": -1.54649973,
+        "mixed": -1.0304799
+      },
+      "two_half": {
+        "W": -1.46035785,
+        "Market": -1.66830021,
+        "mixed": -1.67435061
+      }
+    },
+    "cases": {
+      "two_50": {
+        "score": -0.46140003,
+        "mix": {
+          "eSports 2013": 2,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.37935881,
+        "net": [
+          -0.46140003,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 38.07715444,
+        "ask": 53.447,
+        "eligible": 38.37,
+        "peak": 0.38611525,
+        "floor": 12.50470572,
+        "grades": {
+          "Field-Tested": 7,
+          "Minimal Wear": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1,
+          "StatTrak™ XM1014 | Seasons (Field-Tested)": 1,
+          "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+            20.476
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.27363636,
+          0.3795
+        ]
+      },
+      "one_65": {
+        "score": 1.14368019,
+        "mix": {
+          "eSports 2013": 1,
+          "Wildfire": 3,
+          "Spectrum": 6
+        },
+        "mean": 0.49895574,
+        "net": [
+          1.14368019,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 25.98559543,
+        "ask": 34.616,
+        "eligible": 17.894,
+        "peak": 0.24495331,
+        "floor": 12.50470572,
+        "grades": {
+          "Well-Worn": 2,
+          "Field-Tested": 5,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+          "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_60": {
+        "score": 3.78531723,
+        "mix": {
+          "Bravo": 1,
+          "eSports 2013": 1,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.49798806,
+        "net": [
+          3.78531723,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 35.34684737,
+        "ask": 57.848,
+        "eligible": 43.554,
+        "peak": 0.16981953,
+        "floor": 12.50470572,
+        "grades": {
+          "Factory New": 2,
+          "Field-Tested": 6,
+          "Well-Worn": 2,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ USP-S | Overgrowth (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 3
+        },
+        "discounted": [
+          [
+            "StatTrak™ USP-S | Overgrowth (Field-Tested)",
+            25.66
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      }
+    },
+    "threshold": {
+      "1": {
+        "discount": 0.64251133,
+        "pair_cap": 6.39690223,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 1,
+            "Wildfire": 3,
+            "Spectrum": 6
+          },
+          "mean": 0.49895574,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 26.12927562,
+          "ask": 34.616,
+          "eligible": 17.894,
+          "peak": 0.24495331,
+          "floor": 12.50470572,
+          "grades": {
+            "Well-Worn": 2,
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+            "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+            "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.4505,
+            0.49934211
+          ]
+        }
+      },
+      "2": {
+        "discount": 0.53552159,
+        "pair_cap": 17.82203644,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 2,
+            "Wildfire": 2,
+            "Spectrum": 6
+          },
+          "mean": 0.37935881,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 36.61575441,
+          "ask": 53.447,
+          "eligible": 38.37,
+          "peak": 0.38611525,
+          "floor": 12.50470572,
+          "grades": {
+            "Field-Tested": 7,
+            "Minimal Wear": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+            "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1,
+            "StatTrak™ XM1014 | Seasons (Field-Tested)": 1,
+            "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 1,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+              20.476
+            ],
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.27363636,
+            0.3795
+          ]
+        }
+      }
+    },
+    "reserve": {
+      "0.05": {
+        "score": -4.42004913,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.80711596,
+        "net": [
+          -4.42004913,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.62931764,
+        "ask": 18.595,
+        "eligible": 0,
+        "peak": 0.21656338,
+        "floor": 12.7860453,
+        "grades": {
+          "Battle-Scarred": 5,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 6
+        },
+        "paid": {
+          "Market": 7.893,
+          "W": 10.702
+        },
+        "discounted": [],
+        "interval": [
+          0.80446429,
+          0.81727273
+        ],
+        "venue": "mixed",
+        "caps": {
+          "W": -4.48879388,
+          "Market": -4.60170932,
+          "mixed": -4.35964322
+        }
+      },
+      "0.1": {
+        "score": -5.89595551,
+        "mix": {
+          "Spectrum": 6,
+          "Wildfire": 4
+        },
+        "mean": 0.24905525,
+        "net": [
+          -5.89595551,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 26.9507028,
+        "ask": 23.885,
+        "eligible": 0,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Minimal Wear": 3,
+          "Field-Tested": 3
+        },
+        "inputs": {
+          "StatTrak™ M249 | Emerald Poison Dart (Factory New)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 4,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1
+        },
+        "discounted": [],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -5.75678176,
+          "Market": -7.44021587,
+          "mixed": -5.88801398
+        }
+      }
+    }
+  },
+  "C": {
+    "series": 43,
+    "records": 69026,
+    "inputs": 925,
+    "priced": 577,
+    "floor": 308,
+    "windows": 151,
+    "baseline": {
+      "score": -4.00945403,
+      "mix": {
+        "Wildfire": 4,
+        "Spectrum": 6
+      },
+      "mean": 0.49806615,
+      "net": [
+        -4.00945403,
+        null,
+        null,
+        null,
+        null
+      ],
+      "cost": 21.73005203,
+      "ask": 19.016,
+      "eligible": 0,
+      "peak": 0.24278879,
+      "floor": 12.50470572,
+      "grades": {
+        "Battle-Scarred": 1,
+        "Field-Tested": 4,
+        "Well-Worn": 1
+      },
+      "inputs": {
+        "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+      },
+      "discounted": [],
+      "interval": [
+        0.4505,
+        0.49934211
+      ],
+      "venue": "W",
+      "caps": {
+        "W": -4.00405533,
+        "Market": -4.26303621,
+        "mixed": -4.23627587
+      }
+    },
+    "neither_ceiling": {
+      "W": -8.08937808,
+      "Market": -8.52766488,
+      "mixed": -8.15605058
+    },
+    "counts": {
+      "4": {
+        "score": -4.76871732,
+        "mix": {
+          "Wildfire": 6,
+          "Spectrum": 4
+        },
+        "mean": 0.63205976,
+        "net": [
+          -4.76871732,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.89126887,
+        "ask": 20.099,
+        "eligible": 0,
+        "peak": 0.30847455,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 3,
+          "Field-Tested": 3
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 6,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 4
+        },
+        "discounted": [],
+        "interval": [
+          0.59276316,
+          0.6325
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.00405533,
+          "Market": -4.26303621,
+          "mixed": -4.23627587
+        }
+      },
+      "5": {
+        "score": -4.39183038,
+        "mix": {
+          "Wildfire": 5,
+          "Spectrum": 5
+        },
+        "mean": 0.49409188,
+        "net": [
+          -4.39183038,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.52349659,
+        "ask": 19.756,
+        "eligible": 0,
+        "peak": 0.2569329,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.00405533,
+          "Market": -4.26303621,
+          "mixed": -4.23627587
+        }
+      },
+      "6": {
+        "score": -4.00945403,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -4.00945403,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.73005203,
+        "ask": 19.016,
+        "eligible": 0,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.00405533,
+          "Market": -4.26303621,
+          "mixed": -4.23627587
+        }
+      }
+    },
+    "upper": {
+      "one_63": {
+        "W": 0.84811124,
+        "Market": -0.24370193,
+        "mixed": 0.61649034
+      },
+      "two_50": {
+        "W": -0.37154761,
+        "Market": -1.51824224,
+        "mixed": -0.52338177
+      },
+      "two_53": {
+        "W": 0.81618227,
+        "Market": -0.3133716,
+        "mixed": 0.70014191
+      }
+    },
+    "pair": {
+      "one_half": {
+        "score": -2.74852051,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -2.74852051,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 20.46911851,
+        "ask": 19.016,
+        "eligible": 2.352,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_half": {
+        "score": -1.49562866,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -1.49562866,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 19.21622665,
+        "ask": 19.016,
+        "eligible": 4.689,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ],
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.337
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "one_free": {
+        "score": -0.88117144,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.24857472,
+        "net": [
+          -0.88117144,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.93591872,
+        "ask": 133.357,
+        "eligible": 114.149,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Field-Tested": 3,
+          "Minimal Wear": 3
+        },
+        "inputs": {
+          "StatTrak™ Glock-18 | Royal Legion (Factory New)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 2,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 2,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 4
+        },
+        "discounted": [
+          [
+            "StatTrak™ Glock-18 | Royal Legion (Factory New)",
+            114.149
+          ]
+        ],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ]
+      }
+    },
+    "pair_caps": {
+      "one_free": {
+        "W": -0.8208095,
+        "Market": -1.52291083,
+        "mixed": -1.0304799
+      },
+      "two_half": {
+        "W": -1.42622661,
+        "Market": -1.60294509,
+        "mixed": -1.65612283
+      }
+    },
+    "cases": {
+      "two_50": {
+        "score": -0.43352225,
+        "mix": {
+          "eSports 2013": 2,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.37935881,
+        "net": [
+          -0.43352225,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 38.04927666,
+        "ask": 53.421,
+        "eligible": 38.37,
+        "peak": 0.38611525,
+        "floor": 12.50470572,
+        "grades": {
+          "Field-Tested": 7,
+          "Minimal Wear": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1,
+          "StatTrak™ XM1014 | Seasons (Field-Tested)": 1,
+          "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+            20.476
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.27363636,
+          0.3795
+        ]
+      },
+      "one_65": {
+        "score": 1.17155797,
+        "mix": {
+          "eSports 2013": 1,
+          "Wildfire": 3,
+          "Spectrum": 6
+        },
+        "mean": 0.49895574,
+        "net": [
+          1.17155797,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 25.95771765,
+        "ask": 34.59,
+        "eligible": 17.894,
+        "peak": 0.24495331,
+        "floor": 12.50470572,
+        "grades": {
+          "Well-Worn": 2,
+          "Field-Tested": 5,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+          "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_60": {
+        "score": 3.81319501,
+        "mix": {
+          "Bravo": 1,
+          "eSports 2013": 1,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.49798806,
+        "net": [
+          3.81319501,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 35.31896959,
+        "ask": 57.822,
+        "eligible": 43.554,
+        "peak": 0.16981953,
+        "floor": 12.50470572,
+        "grades": {
+          "Factory New": 2,
+          "Field-Tested": 6,
+          "Well-Worn": 2,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ USP-S | Overgrowth (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 3
+        },
+        "discounted": [
+          [
+            "StatTrak™ USP-S | Overgrowth (Field-Tested)",
+            25.66
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      }
+    },
+    "threshold": {
+      "1": {
+        "discount": 0.64105833,
+        "pair_cap": 6.42290223,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 1,
+            "Wildfire": 3,
+            "Spectrum": 6
+          },
+          "mean": 0.49895574,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 26.12927562,
+          "ask": 34.59,
+          "eligible": 17.894,
+          "peak": 0.24495331,
+          "floor": 12.50470572,
+          "grades": {
+            "Well-Worn": 2,
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+            "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+            "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.4505,
+            0.49934211
+          ]
+        }
+      },
+      "2": {
+        "discount": 0.53484398,
+        "pair_cap": 17.84803644,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 2,
+            "Wildfire": 2,
+            "Spectrum": 6
+          },
+          "mean": 0.37935881,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 36.61575441,
+          "ask": 53.421,
+          "eligible": 38.37,
+          "peak": 0.38611525,
+          "floor": 12.50470572,
+          "grades": {
+            "Field-Tested": 7,
+            "Minimal Wear": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+            "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1,
+            "StatTrak™ XM1014 | Seasons (Field-Tested)": 1,
+            "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 1,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+              20.476
+            ],
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.27363636,
+            0.3795
+          ]
+        }
+      }
+    },
+    "reserve": {
+      "0.05": {
+        "score": -4.40503802,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.80711596,
+        "net": [
+          -4.40503802,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.61430652,
+        "ask": 18.581,
+        "eligible": 0,
+        "peak": 0.21656338,
+        "floor": 12.7860453,
+        "grades": {
+          "Battle-Scarred": 5,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 6
+        },
+        "paid": {
+          "Market": 7.879,
+          "W": 10.702
+        },
+        "discounted": [],
+        "interval": [
+          0.80446429,
+          0.81727273
+        ],
+        "venue": "mixed",
+        "caps": {
+          "W": -4.48879388,
+          "Market": -4.54273709,
+          "mixed": -4.34463211
+        }
+      },
+      "0.1": {
+        "score": -5.88523329,
+        "mix": {
+          "Spectrum": 6,
+          "Wildfire": 4
+        },
+        "mean": 0.24905525,
+        "net": [
+          -5.88523329,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 26.93998057,
+        "ask": 23.875,
+        "eligible": 0,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Minimal Wear": 3,
+          "Field-Tested": 3
+        },
+        "inputs": {
+          "StatTrak™ M249 | Emerald Poison Dart (Factory New)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 4,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1
+        },
+        "discounted": [],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -5.78811788,
+          "Market": -7.42627698,
+          "mixed": -5.88158064
+        }
+      }
+    }
+  },
+  "D": {
+    "series": 43,
+    "records": 67962,
+    "inputs": 925,
+    "priced": 577,
+    "floor": 308,
+    "windows": 151,
+    "baseline": {
+      "score": -4.06306515,
+      "mix": {
+        "Wildfire": 4,
+        "Spectrum": 6
+      },
+      "mean": 0.49806615,
+      "net": [
+        -4.06306515,
+        null,
+        null,
+        null,
+        null
+      ],
+      "cost": 21.78366315,
+      "ask": 19.066,
+      "eligible": 0,
+      "peak": 0.24278879,
+      "floor": 12.50470572,
+      "grades": {
+        "Battle-Scarred": 1,
+        "Field-Tested": 4,
+        "Well-Worn": 1
+      },
+      "inputs": {
+        "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+        "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+      },
+      "discounted": [],
+      "interval": [
+        0.4505,
+        0.49934211
+      ],
+      "venue": "W",
+      "caps": {
+        "W": -4.05766644,
+        "Market": -4.25324256,
+        "mixed": -4.23089867
+      }
+    },
+    "neither_ceiling": {
+      "W": -8.00681696,
+      "Market": -8.52354194,
+      "mixed": -8.20405769
+    },
+    "counts": {
+      "4": {
+        "score": -4.76871732,
+        "mix": {
+          "Wildfire": 6,
+          "Spectrum": 4
+        },
+        "mean": 0.63205976,
+        "net": [
+          -4.76871732,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.89126887,
+        "ask": 20.099,
+        "eligible": 0,
+        "peak": 0.30847455,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 3,
+          "Field-Tested": 3
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 6,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 4
+        },
+        "discounted": [],
+        "interval": [
+          0.59276316,
+          0.6325
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.05766644,
+          "Market": -4.25324256,
+          "mixed": -4.23089867
+        }
+      },
+      "5": {
+        "score": -4.43150261,
+        "mix": {
+          "Wildfire": 5,
+          "Spectrum": 5
+        },
+        "mean": 0.49561129,
+        "net": [
+          -4.43150261,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 22.56316882,
+        "ask": 19.793,
+        "eligible": 0,
+        "peak": 0.2569329,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.05766644,
+          "Market": -4.25324256,
+          "mixed": -4.23089867
+        }
+      },
+      "6": {
+        "score": -4.06306515,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -4.06306515,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.78366315,
+        "ask": 19.066,
+        "eligible": 0,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [],
+        "interval": [
+          0.4505,
+          0.49934211
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -4.05766644,
+          "Market": -4.25324256,
+          "mixed": -4.23089867
+        }
+      }
+    },
+    "upper": {
+      "one_63": {
+        "W": 0.79509976,
+        "Market": -0.2326877,
+        "mixed": 0.59719034
+      },
+      "two_50": {
+        "W": -0.42409686,
+        "Market": -1.51806829,
+        "mixed": -0.53932235
+      },
+      "two_53": {
+        "W": 0.77543782,
+        "Market": -0.31978985,
+        "mixed": 0.68420133
+      }
+    },
+    "pair": {
+      "one_half": {
+        "score": -2.80213163,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49806615,
+        "net": [
+          -2.80213163,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 20.52272963,
+        "ask": 19.066,
+        "eligible": 2.352,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_half": {
+        "score": -1.54923978,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.49819522,
+        "net": [
+          -1.54923978,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 19.26983777,
+        "ask": 19.066,
+        "eligible": 4.689,
+        "peak": 0.24278879,
+        "floor": 12.50470572,
+        "grades": {
+          "Battle-Scarred": 1,
+          "Field-Tested": 4,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.352
+          ],
+          [
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)",
+            2.337
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "one_free": {
+        "score": -0.88117144,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.24883098,
+        "net": [
+          -0.88117144,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.93591872,
+        "ask": 42.077,
+        "eligible": 22.869,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Field-Tested": 3,
+          "Minimal Wear": 3
+        },
+        "inputs": {
+          "StatTrak™ Five-SeveN | Triumvirate (Factory New)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 2,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 2,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 4
+        },
+        "discounted": [
+          [
+            "StatTrak™ Five-SeveN | Triumvirate (Factory New)",
+            22.869
+          ]
+        ],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ]
+      }
+    },
+    "pair_caps": {
+      "one_free": {
+        "W": -0.8208095,
+        "Market": -1.5118966,
+        "mixed": -1.03262434
+      },
+      "two_half": {
+        "W": -1.47751341,
+        "Market": -1.56012336,
+        "mixed": -1.65309404
+      }
+    },
+    "cases": {
+      "two_50": {
+        "score": -0.4742667,
+        "mix": {
+          "eSports 2013": 2,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.37935881,
+        "net": [
+          -0.4742667,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 38.09002111,
+        "ask": 53.459,
+        "eligible": 38.37,
+        "peak": 0.38611525,
+        "floor": 12.50470572,
+        "grades": {
+          "Field-Tested": 7,
+          "Minimal Wear": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1,
+          "StatTrak™ XM1014 | Seasons (Field-Tested)": 1,
+          "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+            20.476
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.27363636,
+          0.3795
+        ]
+      },
+      "one_65": {
+        "score": 1.13081352,
+        "mix": {
+          "eSports 2013": 1,
+          "Wildfire": 3,
+          "Spectrum": 6
+        },
+        "mean": 0.49895574,
+        "net": [
+          1.13081352,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 25.9984621,
+        "ask": 34.628,
+        "eligible": 17.894,
+        "peak": 0.24495331,
+        "floor": 12.50470572,
+        "grades": {
+          "Well-Worn": 2,
+          "Field-Tested": 5,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+          "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "discounted": [
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      },
+      "two_60": {
+        "score": 3.77245056,
+        "mix": {
+          "Bravo": 1,
+          "eSports 2013": 1,
+          "Wildfire": 2,
+          "Spectrum": 6
+        },
+        "mean": 0.49798806,
+        "net": [
+          3.77245056,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 35.35971404,
+        "ask": 57.86,
+        "eligible": 43.554,
+        "peak": 0.16981953,
+        "floor": 12.50470572,
+        "grades": {
+          "Factory New": 2,
+          "Field-Tested": 6,
+          "Well-Worn": 2,
+          "Battle-Scarred": 1
+        },
+        "inputs": {
+          "StatTrak™ USP-S | Overgrowth (Field-Tested)": 1,
+          "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 3
+        },
+        "discounted": [
+          [
+            "StatTrak™ USP-S | Overgrowth (Field-Tested)",
+            25.66
+          ],
+          [
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+            17.894
+          ]
+        ],
+        "interval": [
+          0.4505,
+          0.49934211
+        ]
+      }
+    },
+    "threshold": {
+      "1": {
+        "discount": 0.64318195,
+        "pair_cap": 6.38490223,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 1,
+            "Wildfire": 3,
+            "Spectrum": 6
+          },
+          "mean": 0.49895574,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 26.12927562,
+          "ask": 34.628,
+          "eligible": 17.894,
+          "peak": 0.24495331,
+          "floor": 12.50470572,
+          "grades": {
+            "Well-Worn": 2,
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 3,
+            "StatTrak™ M249 | Emerald Poison Dart (Field-Tested)": 1,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3,
+            "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.4505,
+            0.49934211
+          ]
+        }
+      },
+      "2": {
+        "discount": 0.53583434,
+        "pair_cap": 17.81003644,
+        "winner": {
+          "score": 1.0,
+          "mix": {
+            "eSports 2013": 2,
+            "Wildfire": 2,
+            "Spectrum": 6
+          },
+          "mean": 0.37935881,
+          "net": [
+            1.0,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 36.61575441,
+          "ask": 53.459,
+          "eligible": 38.37,
+          "peak": 0.38611525,
+          "floor": 12.50470572,
+          "grades": {
+            "Field-Tested": 7,
+            "Minimal Wear": 1
+          },
+          "inputs": {
+            "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)": 1,
+            "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 2,
+            "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1,
+            "StatTrak™ XM1014 | Seasons (Field-Tested)": 1,
+            "StatTrak™ MAC-10 | Last Dive (Field-Tested)": 1,
+            "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 3
+          },
+          "discounted": [
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Field-Tested)",
+              20.476
+            ],
+            [
+              "StatTrak™ Sawed-Off | Orange DDPAT (Well-Worn)",
+              17.894
+            ]
+          ],
+          "interval": [
+            0.27363636,
+            0.3795
+          ]
+        }
+      }
+    },
+    "reserve": {
+      "0.05": {
+        "score": -4.37930468,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.80711596,
+        "net": [
+          -4.37930468,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 21.58857319,
+        "ask": 18.557,
+        "eligible": 0,
+        "peak": 0.21656338,
+        "floor": 12.7860453,
+        "grades": {
+          "Battle-Scarred": 5,
+          "Well-Worn": 1
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 6
+        },
+        "paid": {
+          "Market": 10.893,
+          "W": 7.664
+        },
+        "discounted": [],
+        "interval": [
+          0.80446429,
+          0.81727273
+        ],
+        "venue": "mixed",
+        "caps": {
+          "W": -4.48879388,
+          "Market": -4.50842597,
+          "mixed": -4.31889877
+        }
+      },
+      "0.1": {
+        "score": -6.06751109,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "mean": 0.24910976,
+        "net": [
+          -6.06751109,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cost": 27.12225838,
+        "ask": 24.045,
+        "eligible": 0,
+        "peak": 0.18741964,
+        "floor": 16.01772407,
+        "grades": {
+          "Field-Tested": 3,
+          "Minimal Wear": 3
+        },
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Minimal Wear)": 1,
+          "StatTrak™ Five-SeveN | Triumvirate (Field-Tested)": 3,
+          "StatTrak™ XM1014 | Seasons (Minimal Wear)": 1,
+          "StatTrak™ UMP-45 | Scaffold (Field-Tested)": 4,
+          "StatTrak™ M249 | Emerald Poison Dart (Minimal Wear)": 1
+        },
+        "discounted": [],
+        "interval": [
+          0.19802632,
+          0.24916667
+        ],
+        "venue": "W",
+        "caps": {
+          "W": -5.88199639,
+          "Market": -7.54665031,
+          "mixed": -5.86656953
+        }
+      }
+    }
+  }
+}

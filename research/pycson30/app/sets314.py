@@ -80,6 +80,9 @@ SETS = {'violet': {'group': 'Res_ST',
 
 def profile(name):
     """Keep the 3.14.9 controls unchanged. Only two ordinary input slots rotate."""
+    if name in ('sw11','outers11','bravo11'):
+        import spectrum314
+        return spectrum314.profile(name)
     if name!='normal_alt':
         return SETS[name]
     base=SETS['normal']
