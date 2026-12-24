@@ -72,7 +72,21 @@ def bind(rows, refs):
 
 def batch_seed(key, pace, old):
     catalog = pace.catalog
-    groups = pace.call(key,'一次预搜 8 种材料'+('（Fever 组）' if catalog is FEVER else '（补料组）' if catalog is ROTATE else '（原组）'),mass=True)
+    try:
+        groups = pace.call(key,'一次预搜 8 种材料'+('（Fever 组）' if catalog is FEVER else '（补料组）' if catalog is ROTATE else '（原组）'),mass=True)
+    except (ConnectionError,TimeoutError):
+        if not getattr(pace,'recover',False):
+            raise
+        # Only the unauthenticated handshake is tested before changing to the
+        # same catalog's existing single-name read. Never retry a rejected HTTP
+        # response, a rate limit or a partial second availability pass here.
+        from connect314 import probe
+        pace.notify('预搜连接中断，检查 Waxpeer 安全连接')
+        pace.pause(5)
+        probe(pace.stop)
+        pace.notify('安全连接通过，改用原组八个名称逐种查询。约需两分钟。')
+        groups={}
+
     missing, fresh = [], {}
     for code,name in catalog.items():
         group = groups.get(name)
@@ -217,9 +231,10 @@ class Meter(wx.Pace):
                     new_seeds={k:self.new[n] for k,n in CATALOG.items() if k in LOOKUP or self.new[n]})
 
 
-def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False,rotate=False,market_key=''):
+def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False,rotate=False,market_key='',recover=False):
     import report314
     m = Meter(notify,stop,batch)
+    m.recover = recover
     m.catalog = FEVER if rotate=='fever' else ROTATE if rotate else LOOKUP
     raw = obs.observe(key,notify,stop,cache,c5key,ids,meter=m,market_key=market_key)
     m.mark('collect')

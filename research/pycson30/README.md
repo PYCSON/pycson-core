@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.14.8 market research
+# PYCSON · 2.0–3.14.9 market research
+
+[3.14.9 第三笔深度、跨系列重配和双件降价反算](milestones/2026-12-24-pycson-3.14.9/README.md) · [连接排查与运行](app/README3149.txt) · [汇总](milestones/2026-12-24-pycson-3.14.9/aggregate.json)
 
 [3.14.8 跨系列、产物磨损档与双站采购](milestones/2026-12-24-pycson-3.14.8/README.md) · [定向复核](app/README3148.txt) · [汇总](milestones/2026-12-24-pycson-3.14.8/aggregate.json)
 

@@ -72,7 +72,7 @@ def stable(first,last):
     return [max((v,last[k]),key=lambda x:x[3]) for k,v in first.items() if k in last]
 
 
-def depth(p,a,b,own):
+def depth(p,a,b,own,limit=3):
     books,distinct={},{}
     for rows in [a,b]:
         if len({x['id'] for x in rows})!=len(rows):
@@ -82,11 +82,11 @@ def depth(p,a,b,own):
                                 [r for r in b if r['name']==name],own,{})
         known=[x for x in known if x['filters'] is None]
         anon=[x for x in anon if x['filters'] is None]
-        books[name]=sorted((x['price']/1000 for x in known+anon),reverse=True)[:3]
+        books[name]=sorted((x['price']/1000 for x in known+anon),reverse=True)[:limit]
         buyers={}
         for x in known:
             buyers.setdefault(x['buyer'],x['price']/1000)
-        distinct[name]=sorted(buyers.values(),reverse=True)[:3]
+        distinct[name]=sorted(buyers.values(),reverse=True)[:limit]
     return books,distinct
 
 
@@ -135,9 +135,10 @@ def evaluate(name,rows,books,distinct,extra):
     return result
 
 
-def run(key,other,name,extra,notify,stop):
-    check(key and key!=other and name in TITLES and real(extra,0,10000))
-    p=model.PROFILES[name]
+def run(key,other,name,extra,notify,stop,dynamic=False):
+    import flex314 as flex
+    check(key and key!=other and name in (flex.TITLES if dynamic else TITLES) and real(extra,0,10000))
+    p=flex.SETS[name] if dynamic else model.PROFILES[name]
     pace=obs.Spaced(notify,stop)
     pace.check()
     notify('预搜八种挂牌')
@@ -147,6 +148,11 @@ def run(key,other,name,extra,notify,stop):
     if not refs:
         notify('未发现 Waxpeer 材料，本轮仅核对出口深度')
     pace.pause(4)
+    names=list(p['outputs'])
+    def read_bids(own,stage):
+        # Keep the same per-request name cap as the six-series reader.
+        return [r for i in range(0,len(names),12)
+                for r in wx.read(key,names[i:i+12],own,pace,stage)]
     base=time.monotonic()
     pace.deadline=base+180
     clock,asks,bids,stamps,parallel=[],[],[],[],[]
@@ -165,11 +171,11 @@ def run(key,other,name,extra,notify,stop):
                 parallel.append(rows)
                 stamps.append([start,end,m,n])
             asks.append(listed(p,refs,offers))
-            bids.append(wx.read(key,list(p['outputs']),False,pace,stage+' · 买单'))
+            bids.append(read_bids(False,stage+' · 买单'))
             if j==0:
                 clock.append(time.time())
                 pace.pause(25,'等待第二次复核')
-        own={r['id'] for r in wx.read(key,list(p['outputs']),True,pace,'排除本人买单')}
+        own={r['id'] for r in read_bids(True,'排除本人买单')}
     clock.append(time.time())
     pace.check()
     check(abs(clock[-1]-clock[0]-(time.monotonic()-base))<2)
@@ -178,9 +184,13 @@ def run(key,other,name,extra,notify,stop):
     except ValueError:
         raise wx.Problem('CLOCK') from None
     pool=stable(*asks)+(stable(*parallel) if other else [])
-    books,distinct=depth(p,*bids,own)
-    result=evaluate(name,pool,books,distinct,extra)
-    return dict(format='focus3148',profile=name,extra_usd=extra,stamps=stamps,
+    books,distinct=depth(p,*bids,own,5 if dynamic else 3)
+    if dynamic:
+        notify('核对产物磨损、第三笔及跨系列件数')
+        result=flex.evaluate(name,pool,books,distinct,extra,stop)
+    else:
+        result=evaluate(name,pool,books,distinct,extra)
+    return dict(format='depth3149' if dynamic else 'focus3148',profile=name,extra_usd=extra,stamps=stamps,
                 bjt=list(map(obs.label,clock)),clock=clock,
                 gross_asks=[[x[5],x[2],x[3],x[4]] for x in pool],
                 unique=len({x[1] for x in pool}),seen_w=list(map(len,asks)),
@@ -197,7 +207,9 @@ def summary(data):
                       str(data['unique'])+' 件去重挂牌'))
 
 
-def main():
+def main(dynamic=False):
+    import flex314 as flex
+    titles=flex.TITLES if dynamic else TITLES
     import tkinter as tk
     from tkinter import ttk
     from queue import Queue,Empty
@@ -205,7 +217,7 @@ def main():
     from datetime import datetime
     import os
     root=tk.Tk()
-    root.title('PYCSON 3.14.8 · 混合磨损档')
+    root.title('PYCSON 3.14.9 · 跨系列动态配平' if dynamic else 'PYCSON 3.14.8 · 混合磨损档')
     pad=ttk.Frame(root,padding=20)
     pad.pack(fill='both',expand=True)
     pad.columnconfigure(1,weight=1)
@@ -214,7 +226,7 @@ def main():
     ttk.Label(pad,text='仅读 api.waxpeer.com。选填 Market 后另读 market.csgo.com。无交易。\n'
                        '请先结束其他采集。密钥仅本次使用。保留每个产物 12 美元回款门槛。').grid(
         row=1,column=0,columnspan=3,pady=9,sticky='w')
-    combo=ttk.Combobox(pad,width=64,values=list(TITLES.values()),state='readonly')
+    combo=ttk.Combobox(pad,width=64,values=list(titles.values()),state='readonly')
     combo.current(0)
     combo.grid(row=2,column=0,columnspan=3,sticky='ew')
     fields=[]
@@ -232,14 +244,17 @@ def main():
     def worker(key,other,name,extra):
         try:
             folder.mkdir(exist_ok=True)
-            data=run(key,other,name,extra,lambda t:q.put((False,t)),stop)
-            path=folder/('focus3148_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f')+'.json')
+            data=run(key,other,name,extra,lambda t:q.put((False,t)),stop,dynamic)
+            prefix='depth3149_' if dynamic else 'focus3148_'
+            path=folder/(prefix+datetime.now().strftime('%Y%m%d_%H%M%S_%f')+'.json')
             payload=json.dumps(data,ensure_ascii=False,allow_nan=False,indent=2)
             with path.open('x',encoding='utf8') as f:
                 f.write(payload)
-            msg=summary(data)+'\n已保存 '+path.name
+            msg=(flex.summary(data) if dynamic else summary(data))+'\n已保存 '+path.name
         except wx.Limited as exc:
             msg=f'遇到限流，至少等待 {max(260,exc.seconds+2)} 秒。未自动重试。'
+        except (ConnectionError,TimeoutError):
+            msg='连接失败。先使用 Start3149 的第 8 项检查连接。'
         except wx.Problem as exc:
             msg={'STOPPED':'已停止。','CLOCK':'跨站采集超时，已丢弃。','NO_LISTINGS':'未取得可复核挂牌。'
                  }.get(str(exc),'接口或数据不完整，本轮未计入。')
@@ -261,7 +276,7 @@ def main():
         go.config(state='disabled')
         cancel.config(state='normal')
         stop.clear()
-        Thread(target=worker,args=(k,m,list(TITLES)[combo.current()],float(v)),daemon=True).start()
+        Thread(target=worker,args=(k,m,list(titles)[combo.current()],float(v)),daemon=True).start()
     def poll():
         try:
             while True:

@@ -1,0 +1,3062 @@
+{
+  "version": "3.14.9",
+  "scope": "Archival only, single W venue, separate clocks. No 3.14.6 seven-round data. No executions.",
+  "units": "USD. Depth by order, not identity. Five elements of net in rank order. Unknown ranks null.",
+  "labels": "mil/st include a separate earlier pilot at index 0. Gate and coupon scores are min(net2-1, net3) after structural screens. Coupon scenarios counterfactual. free means 100% markdown, half means 50%. Tipping uses two_free/independent_free as seed and reports the binding uniform markdown.",
+  "archival": {
+    "consumer": [
+      {
+        "materials": 848,
+        "series": [
+          "2018 Inferno",
+          "Achroma",
+          "Ascent",
+          "Dust 2",
+          "Harlequin",
+          "Lake",
+          "Radiant",
+          "Safehouse",
+          "Train"
+        ],
+        "names": 53,
+        "depth_counts": [
+          49,
+          35,
+          28,
+          20,
+          11
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.72072254,
+          "mix": {
+            "Safehouse": 6,
+            "Lake": 4
+          },
+          "mean": 0.1157237,
+          "net": [
+            -1.69672161,
+            -1.70687795,
+            -1.72072254,
+            null,
+            null
+          ],
+          "cost": 1.79141719,
+          "ask": 0.121,
+          "peak": 0.12233359,
+          "floor": 0.04937416
+        },
+        "top": {
+          "score": -1.62174451,
+          "mix": {
+            "Dust 2": 6,
+            "Train": 1,
+            "Harlequin": 3
+          },
+          "mean": 0.11579617,
+          "net": [
+            -1.62174451,
+            null,
+            null,
+            null,
+            null
+          ],
+          "cost": 1.78237755,
+          "ask": 0.112,
+          "peak": 0.54223613,
+          "floor": 0.02887923
+        },
+        "gate": null
+      }
+    ],
+    "mil": [
+      {
+        "materials": 546,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.77697941,
+          "mix": {
+            "Harlequin": 2,
+            "Ascent": 2,
+            "Achroma": 4,
+            "Radiant": 1,
+            "Boreal": 1
+          },
+          "mean": 0.59730792,
+          "net": [
+            -1.6993988,
+            -1.72819629,
+            -1.77697941,
+            null,
+            null
+          ],
+          "cost": 2.74560147,
+          "ask": 1.071,
+          "peak": 0.30255569,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.69360767,
+          "mix": {
+            "Harlequin": 3,
+            "Ascent": 4,
+            "Achroma": 2,
+            "Radiant": 1
+          },
+          "mean": 0.59810118,
+          "net": [
+            -1.69360767,
+            -1.72799205,
+            -1.78426978,
+            null,
+            null
+          ],
+          "cost": 2.84805073,
+          "ask": 1.173,
+          "peak": 0.33931382,
+          "floor": 0.3651825
+        },
+        "gate": null
+      },
+      {
+        "materials": 549,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.78051616,
+          "mix": {
+            "Harlequin": 2,
+            "Achroma": 5,
+            "Ascent": 1,
+            "Radiant": 2
+          },
+          "mean": 0.59878805,
+          "net": [
+            -1.70870414,
+            -1.73632065,
+            -1.78051616,
+            null,
+            null
+          ],
+          "cost": 2.7978305,
+          "ask": 1.123,
+          "peak": 0.36009287,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.69780424,
+          "mix": {
+            "Harlequin": 1,
+            "Ascent": 5,
+            "Achroma": 3,
+            "Radiant": 1
+          },
+          "mean": 0.599322,
+          "net": [
+            -1.69780424,
+            -1.73464141,
+            -1.78932938,
+            null,
+            null
+          ],
+          "cost": 2.81590978,
+          "ask": 1.141,
+          "peak": 0.43792655,
+          "floor": 0.3651825
+        },
+        "gate": null
+      },
+      {
+        "materials": 548,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.78051616,
+          "mix": {
+            "Harlequin": 2,
+            "Achroma": 5,
+            "Ascent": 1,
+            "Radiant": 2
+          },
+          "mean": 0.59909015,
+          "net": [
+            -1.70870414,
+            -1.73632065,
+            -1.78051616,
+            null,
+            null
+          ],
+          "cost": 2.7978305,
+          "ask": 1.123,
+          "peak": 0.36009287,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.69780424,
+          "mix": {
+            "Harlequin": 1,
+            "Ascent": 5,
+            "Achroma": 3,
+            "Radiant": 1
+          },
+          "mean": 0.59928796,
+          "net": [
+            -1.69780424,
+            -1.73464141,
+            -1.78932938,
+            null,
+            null
+          ],
+          "cost": 2.81590978,
+          "ask": 1.141,
+          "peak": 0.43792655,
+          "floor": 0.3651825
+        },
+        "gate": null
+      },
+      {
+        "materials": 548,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.78051616,
+          "mix": {
+            "Harlequin": 2,
+            "Achroma": 5,
+            "Ascent": 1,
+            "Radiant": 2
+          },
+          "mean": 0.59878805,
+          "net": [
+            -1.70870414,
+            -1.734958,
+            -1.78051616,
+            null,
+            null
+          ],
+          "cost": 2.7978305,
+          "ask": 1.123,
+          "peak": 0.36009287,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.69780424,
+          "mix": {
+            "Harlequin": 1,
+            "Ascent": 5,
+            "Achroma": 3,
+            "Radiant": 1
+          },
+          "mean": 0.59891888,
+          "net": [
+            -1.69780424,
+            -1.73396008,
+            -1.78932938,
+            null,
+            null
+          ],
+          "cost": 2.81590978,
+          "ask": 1.141,
+          "peak": 0.43792655,
+          "floor": 0.3651825
+        },
+        "gate": null
+      },
+      {
+        "materials": 544,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.78051616,
+          "mix": {
+            "Harlequin": 2,
+            "Achroma": 5,
+            "Ascent": 1,
+            "Radiant": 2
+          },
+          "mean": 0.59909015,
+          "net": [
+            -1.70870414,
+            -1.734958,
+            -1.78051616,
+            null,
+            null
+          ],
+          "cost": 2.7978305,
+          "ask": 1.123,
+          "peak": 0.36009287,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.69780424,
+          "mix": {
+            "Harlequin": 1,
+            "Ascent": 5,
+            "Achroma": 3,
+            "Radiant": 1
+          },
+          "mean": 0.59891888,
+          "net": [
+            -1.69780424,
+            -1.73396008,
+            -1.78932938,
+            null,
+            null
+          ],
+          "cost": 2.81590978,
+          "ask": 1.141,
+          "peak": 0.43792655,
+          "floor": 0.3651825
+        },
+        "gate": null
+      },
+      {
+        "materials": 546,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.77734243,
+          "mix": {
+            "Harlequin": 2,
+            "Achroma": 5,
+            "Ascent": 2,
+            "Radiant": 1
+          },
+          "mean": 0.59927447,
+          "net": [
+            -1.69749073,
+            -1.72674244,
+            -1.77734243,
+            null,
+            null
+          ],
+          "cost": 2.80787455,
+          "ask": 1.133,
+          "peak": 0.35547426,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.69258789,
+          "mix": {
+            "Harlequin": 2,
+            "Ascent": 6,
+            "Achroma": 1,
+            "Radiant": 1
+          },
+          "mean": 0.59812722,
+          "net": [
+            -1.69258789,
+            -1.73019723,
+            -1.7944238,
+            null,
+            null
+          ],
+          "cost": 2.84403311,
+          "ask": 1.169,
+          "peak": 0.51029586,
+          "floor": 0.3651825
+        },
+        "gate": null
+      },
+      {
+        "materials": 544,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.76481898,
+          "mix": {
+            "Harlequin": 1,
+            "Achroma": 5,
+            "Ascent": 2,
+            "Radiant": 1,
+            "Boreal": 1
+          },
+          "mean": 0.59912312,
+          "net": [
+            -1.689782,
+            -1.71830695,
+            -1.76481898,
+            null,
+            null
+          ],
+          "cost": 2.71245612,
+          "ask": 1.038,
+          "peak": 0.38656952,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.6764778,
+          "mix": {
+            "Harlequin": 2,
+            "Ascent": 6,
+            "Achroma": 2
+          },
+          "mean": 0.5986235,
+          "net": [
+            -1.6764778,
+            -1.71499558,
+            -1.78085734,
+            null,
+            null
+          ],
+          "cost": 2.83800668,
+          "ask": 1.163,
+          "peak": 0.50586579,
+          "floor": 0.3651825
+        },
+        "gate": null
+      },
+      {
+        "materials": 546,
+        "series": [
+          "2018 Nuke",
+          "Achroma",
+          "Ascent",
+          "Boreal",
+          "Harlequin",
+          "Radiant"
+        ],
+        "names": 14,
+        "depth_counts": [
+          14,
+          14,
+          14,
+          12,
+          9
+        ],
+        "known3": 0,
+        "base": {
+          "score": -1.76481898,
+          "mix": {
+            "Harlequin": 1,
+            "Achroma": 5,
+            "Ascent": 2,
+            "Radiant": 1,
+            "Boreal": 1
+          },
+          "mean": 0.59912312,
+          "net": [
+            -1.689782,
+            -1.71830695,
+            -1.76481898,
+            null,
+            null
+          ],
+          "cost": 2.71245612,
+          "ask": 1.038,
+          "peak": 0.38656952,
+          "floor": 0.32232945
+        },
+        "top": {
+          "score": -1.6764778,
+          "mix": {
+            "Harlequin": 2,
+            "Ascent": 6,
+            "Achroma": 2
+          },
+          "mean": 0.5986235,
+          "net": [
+            -1.6764778,
+            -1.71499558,
+            -1.78085734,
+            null,
+            null
+          ],
+          "cost": 2.83800668,
+          "ask": 1.163,
+          "peak": 0.50586579,
+          "floor": 0.3651825
+        },
+        "gate": null
+      }
+    ],
+    "st": [
+      {
+        "materials": 1262,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.42367915,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.77250217,
+            -11.06738975,
+            -11.42367915,
+            -12.55391234,
+            -13.2050353
+          ],
+          "cost": 54.31703462,
+          "ask": 49.408,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -3.74227922,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53464667,
+          "net": [
+            -3.74227922,
+            -11.29212607,
+            -11.88106645,
+            null,
+            null
+          ],
+          "cost": 51.63004534,
+          "ask": 46.902,
+          "peak": 0.30386194,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -11.62078121,
+          "mix": {
+            "Gallery": 2,
+            "Prisma 2": 6,
+            "Kilowatt": 2
+          },
+          "mean": 0.51950384,
+          "net": [
+            -5.39599068,
+            -10.62078121,
+            -11.48388819,
+            -19.94789624,
+            null
+          ],
+          "cost": 49.46522835,
+          "ask": 44.883,
+          "peak": 0.30303161,
+          "floor": 19.39007263
+        },
+        "two_free": {
+          "score": 5.39430381,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "mean": 0.24958606,
+          "net": [
+            8.15694614,
+            6.39430381,
+            5.86014225,
+            4.9763683,
+            4.23612757
+          ],
+          "cost": 47.57704474,
+          "ask": 228.577,
+          "peak": 0.4030794,
+          "floor": 24.44859547
+        },
+        "three_half": {
+          "score": -3.28964123,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37920101,
+          "net": [
+            -0.99475365,
+            -2.28964123,
+            -2.64593063,
+            -3.77616381,
+            -4.42728678
+          ],
+          "cost": 45.5392861,
+          "ask": 49.408,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -6.18479362,
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 2,
+            "Prisma 2": 3,
+            "Kilowatt": 3
+          },
+          "mean": 0.50476298,
+          "net": [
+            -1.66591345,
+            -5.18479362,
+            -6.01374333,
+            -10.63623944,
+            null
+          ],
+          "cost": 44.75549154,
+          "ask": 45.975,
+          "peak": 0.1793111,
+          "floor": 19.39007263
+        },
+        "deep": {
+          "score": -13.12495358,
+          "mix": {
+            "Danger Zone": 4,
+            "Gallery": 3,
+            "Kilowatt": 3
+          },
+          "mean": 0.47553013,
+          "net": [
+            -10.52881936,
+            -11.59032921,
+            -12.01516025,
+            -12.94008644,
+            -13.12495358
+          ],
+          "cost": 53.27805114,
+          "ask": 48.439,
+          "peak": 0.22777864,
+          "floor": 19.10873306
+        },
+        "independent": {
+          "score": -12.18120798,
+          "mix": {
+            "Danger Zone": 3,
+            "Gallery": 2,
+            "Kilowatt": 5
+          },
+          "mean": 0.56209463,
+          "net": [
+            -5.87179644,
+            -11.18120798,
+            -12.01011226,
+            null,
+            null
+          ],
+          "cost": 49.7311395,
+          "ask": 45.131,
+          "peak": 0.30693869,
+          "floor": 19.39007263
+        },
+        "independent_free": {
+          "score": 3.45098837,
+          "mix": {
+            "Gallery": 5,
+            "Kilowatt": 3,
+            "Danger Zone": 2
+          },
+          "mean": 0.08696894,
+          "net": [
+            8.42500458,
+            6.6917048,
+            3.45098837,
+            0.14890694,
+            -2.28311795
+          ],
+          "cost": 115.31683809,
+          "ask": 291.754,
+          "peak": 0.42685781,
+          "floor": 42.15249382
+        }
+      },
+      {
+        "materials": 1255,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.33131687,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -10.09138979,
+            -10.89299552,
+            -11.33131687,
+            -12.2563339,
+            -12.86603209
+          ],
+          "cost": 54.34812907,
+          "ask": 49.437,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -3.74227922,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53464667,
+          "net": [
+            -3.74227922,
+            -11.29212607,
+            -11.88106645,
+            null,
+            null
+          ],
+          "cost": 51.63004534,
+          "ask": 46.902,
+          "peak": 0.30386194,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -11.71406456,
+          "mix": {
+            "Gallery": 2,
+            "Prisma 2": 6,
+            "Kilowatt": 2
+          },
+          "mean": 0.51899928,
+          "net": [
+            -5.48927403,
+            -10.71406456,
+            -11.57717154,
+            -20.04117959,
+            null
+          ],
+          "cost": 49.5585117,
+          "ask": 44.97,
+          "peak": 0.30303161,
+          "floor": 19.39007263
+        },
+        "two_free": {
+          "score": 5.49704816,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "mean": 0.2500219,
+          "net": [
+            8.01304955,
+            6.49704816,
+            5.92187061,
+            5.14070474,
+            4.4211764
+          ],
+          "cost": 47.57704474,
+          "ask": 199.815,
+          "peak": 0.40261432,
+          "floor": 24.44859547
+        },
+        "three_half": {
+          "score": -3.115247,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -1.31364127,
+            -2.115247,
+            -2.55356835,
+            -3.47858538,
+            -4.08828357
+          ],
+          "cost": 45.57038055,
+          "ask": 49.437,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -6.01239187,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -4.21078614,
+            -5.01239187,
+            -5.45071322,
+            -6.37573025,
+            -6.98542844
+          ],
+          "cost": 48.46752543,
+          "ask": 49.437,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "deep": {
+          "score": -12.86603209,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -10.09138979,
+            -10.89299552,
+            -11.33131687,
+            -12.2563339,
+            -12.86603209
+          ],
+          "cost": 54.34812907,
+          "ask": 49.437,
+          "peak": 0.31214044,
+          "floor": 26.41517774
+        },
+        "independent": {
+          "score": -12.30129688,
+          "mix": {
+            "Danger Zone": 3,
+            "Gallery": 2,
+            "Kilowatt": 5
+          },
+          "mean": 0.5624238,
+          "net": [
+            -5.99188535,
+            -11.30129688,
+            -12.13020117,
+            null,
+            null
+          ],
+          "cost": 49.85122841,
+          "ask": 45.243,
+          "peak": 0.30693869,
+          "floor": 19.39007263
+        },
+        "independent_free": {
+          "score": 3.67717455,
+          "mix": {
+            "Gallery": 5,
+            "Kilowatt": 3,
+            "Danger Zone": 2
+          },
+          "mean": 0.08696894,
+          "net": [
+            8.67163062,
+            6.97934682,
+            3.67717455,
+            0.31322849,
+            -2.13923626
+          ],
+          "cost": 115.19353252,
+          "ask": 291.639,
+          "peak": 0.42648837,
+          "floor": 42.85584276
+        }
+      },
+      {
+        "materials": 1366,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.33131687,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.96820559,
+            -10.76953879,
+            -11.33131687,
+            -12.2563339,
+            -12.86603209
+          ],
+          "cost": 54.34812907,
+          "ask": 49.437,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -3.70112697,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53364137,
+          "net": [
+            -3.70112697,
+            -12.4021465,
+            -12.9087824,
+            null,
+            null
+          ],
+          "cost": 51.63004534,
+          "ask": 46.902,
+          "peak": 0.30445965,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -11.76953879,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.96820559,
+            -10.76953879,
+            -11.33131687,
+            -12.2563339,
+            -12.86603209
+          ],
+          "cost": 54.34812907,
+          "ask": 49.437,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "two_free": {
+          "score": 5.53812326,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 2,
+            "Prisma 2": 4
+          },
+          "mean": 0.25004919,
+          "net": [
+            7.95801191,
+            6.53812326,
+            5.88068665,
+            5.14058218,
+            4.35941631
+          ],
+          "cost": 47.11813356,
+          "ask": 228.149,
+          "peak": 0.40641337,
+          "floor": 24.44859547
+        },
+        "three_half": {
+          "score": -2.99179027,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -1.19045707,
+            -1.99179027,
+            -2.55356835,
+            -3.47858538,
+            -4.08828357
+          ],
+          "cost": 45.57038055,
+          "ask": 49.437,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -5.88893514,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -4.08760195,
+            -4.88893514,
+            -5.45071322,
+            -6.37573025,
+            -6.98542844
+          ],
+          "cost": 48.46752543,
+          "ask": 49.437,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "deep": {
+          "score": -12.86603209,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.96820559,
+            -10.76953879,
+            -11.33131687,
+            -12.2563339,
+            -12.86603209
+          ],
+          "cost": 54.34812907,
+          "ask": 49.437,
+          "peak": 0.31214044,
+          "floor": 26.41517774
+        },
+        "independent": {
+          "score": -12.30129688,
+          "mix": {
+            "Danger Zone": 3,
+            "Gallery": 2,
+            "Kilowatt": 5
+          },
+          "mean": 0.5624238,
+          "net": [
+            -5.99188535,
+            -11.30129688,
+            -12.13020117,
+            null,
+            null
+          ],
+          "cost": 49.85122841,
+          "ask": 45.243,
+          "peak": 0.30693869,
+          "floor": 19.39007263
+        },
+        "independent_free": {
+          "score": 3.67717455,
+          "mix": {
+            "Gallery": 5,
+            "Kilowatt": 3,
+            "Danger Zone": 2
+          },
+          "mean": 0.08696894,
+          "net": [
+            8.79495108,
+            7.10266728,
+            3.67717455,
+            0.31322849,
+            -2.13923626
+          ],
+          "cost": 115.19353252,
+          "ask": 291.639,
+          "peak": 0.42648837,
+          "floor": 42.85584276
+        }
+      },
+      {
+        "materials": 1392,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.4547736,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.92705335,
+            -11.0984842,
+            -11.4547736,
+            -12.58500678,
+            -13.23612975
+          ],
+          "cost": 54.34812907,
+          "ask": 49.437,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -3.70112697,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53364137,
+          "net": [
+            -3.70112697,
+            -12.4021465,
+            -12.9087824,
+            null,
+            null
+          ],
+          "cost": 51.63004534,
+          "ask": 46.902,
+          "peak": 0.30445965,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -12.0984842,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.92705335,
+            -11.0984842,
+            -11.4547736,
+            -12.58500678,
+            -13.23612975
+          ],
+          "cost": 54.34812907,
+          "ask": 49.437,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "two_free": {
+          "score": 5.32353714,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "mean": 0.2489026,
+          "net": [
+            8.0244511,
+            6.32353714,
+            5.78937557,
+            4.90560163,
+            4.16536089
+          ],
+          "cost": 47.64781142,
+          "ask": 199.828,
+          "peak": 0.4030794,
+          "floor": 24.44859547
+        },
+        "three_half": {
+          "score": -3.32073568,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -1.14930483,
+            -2.32073568,
+            -2.67702508,
+            -3.80725826,
+            -4.45838123
+          ],
+          "cost": 45.57038055,
+          "ask": 49.437,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -6.21788055,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -4.0464497,
+            -5.21788055,
+            -5.57416995,
+            -6.70440314,
+            -7.3555261
+          ],
+          "cost": 48.46752543,
+          "ask": 49.437,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "deep": {
+          "score": -13.23572852,
+          "mix": {
+            "Danger Zone": 3,
+            "Gallery": 5,
+            "Kilowatt": 2
+          },
+          "mean": 0.47523756,
+          "net": [
+            -10.80651979,
+            -11.7354431,
+            -12.27659964,
+            -13.0440481,
+            -13.23572852
+          ],
+          "cost": 54.12189015,
+          "ask": 49.226,
+          "peak": 0.37282451,
+          "floor": 19.10873306
+        },
+        "independent": {
+          "score": -12.30129688,
+          "mix": {
+            "Danger Zone": 3,
+            "Gallery": 2,
+            "Kilowatt": 5
+          },
+          "mean": 0.5624238,
+          "net": [
+            -5.99188535,
+            -11.30129688,
+            -12.13020117,
+            null,
+            null
+          ],
+          "cost": 49.85122841,
+          "ask": 45.243,
+          "peak": 0.30693869,
+          "floor": 19.39007263
+        },
+        "independent_free": {
+          "score": 3.90533913,
+          "mix": {
+            "Gallery": 5,
+            "Kilowatt": 3,
+            "Danger Zone": 2
+          },
+          "mean": 0.08696894,
+          "net": [
+            8.85877922,
+            7.08419093,
+            3.90533913,
+            0.62369756,
+            -1.89049556
+          ],
+          "cost": 114.82147135,
+          "ask": 291.292,
+          "peak": 0.42700528,
+          "floor": 41.87208584
+        }
+      },
+      {
+        "materials": 1378,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.38814466,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.90157665,
+            -10.70318238,
+            -11.38814466,
+            -12.31316169,
+            -12.92285988
+          ],
+          "cost": 54.40495686,
+          "ask": 49.49,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -3.70112697,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53364137,
+          "net": [
+            -3.70112697,
+            -12.4021465,
+            -12.9087824,
+            null,
+            null
+          ],
+          "cost": 51.63004534,
+          "ask": 46.902,
+          "peak": 0.30445965,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -11.70318238,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.90157665,
+            -10.70318238,
+            -11.38814466,
+            -12.31316169,
+            -12.92285988
+          ],
+          "cost": 54.40495686,
+          "ask": 49.49,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "two_free": {
+          "score": 5.6320405,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 2,
+            "Prisma 2": 4
+          },
+          "mean": 0.25021723,
+          "net": [
+            8.05211085,
+            6.6320405,
+            5.8924811,
+            5.15237663,
+            4.37121076
+          ],
+          "cost": 47.10633911,
+          "ask": 199.337,
+          "peak": 0.40641337,
+          "floor": 24.44859547
+        },
+        "three_half": {
+          "score": -2.92543385,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -1.12382813,
+            -1.92543385,
+            -2.61039614,
+            -3.53541317,
+            -4.14511136
+          ],
+          "cost": 45.62720834,
+          "ask": 49.49,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -5.82257873,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -4.020973,
+            -4.82257873,
+            -5.50754101,
+            -6.43255804,
+            -7.04225623
+          ],
+          "cost": 48.52435321,
+          "ask": 49.49,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "deep": {
+          "score": -12.92285988,
+          "mix": {
+            "Danger Zone": 3,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876068,
+          "net": [
+            -9.90157665,
+            -10.70318238,
+            -11.38814466,
+            -12.31316169,
+            -12.92285988
+          ],
+          "cost": 54.40495686,
+          "ask": 49.49,
+          "peak": 0.31214044,
+          "floor": 26.41517774
+        },
+        "independent": {
+          "score": -12.30129688,
+          "mix": {
+            "Danger Zone": 3,
+            "Gallery": 2,
+            "Kilowatt": 5
+          },
+          "mean": 0.5624238,
+          "net": [
+            -5.99188535,
+            -11.30129688,
+            -12.13020117,
+            null,
+            null
+          ],
+          "cost": 49.85122841,
+          "ask": 45.243,
+          "peak": 0.30693869,
+          "floor": 19.39007263
+        },
+        "independent_free": {
+          "score": 4.04923571,
+          "mix": {
+            "Gallery": 5,
+            "Kilowatt": 3,
+            "Danger Zone": 2
+          },
+          "mean": 0.08696894,
+          "net": [
+            8.8997952,
+            7.2075114,
+            4.04923571,
+            0.68528966,
+            -1.76717509
+          ],
+          "cost": 114.82147135,
+          "ask": 291.292,
+          "peak": 0.42648837,
+          "floor": 42.85584276
+        }
+      },
+      {
+        "materials": 1442,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.1458224,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37781544,
+          "net": [
+            -10.07023176,
+            -10.87183749,
+            -11.1458224,
+            -12.07083943,
+            -12.68053762
+          ],
+          "cost": 54.1626346,
+          "ask": 49.264,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -3.7118492,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53316942,
+          "net": [
+            -3.7118492,
+            -12.41286873,
+            -12.91950462,
+            null,
+            null
+          ],
+          "cost": 51.64076756,
+          "ask": 46.912,
+          "peak": 0.30445965,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -11.87183749,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37781544,
+          "net": [
+            -10.07023176,
+            -10.87183749,
+            -11.1458224,
+            -12.07083943,
+            -12.68053762
+          ],
+          "cost": 54.1626346,
+          "ask": 49.264,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "two_free": {
+          "score": 5.89466391,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 4,
+            "Prisma 2": 1,
+            "Kilowatt": 1
+          },
+          "mean": 0.24941991,
+          "net": [
+            8.52921648,
+            6.89466391,
+            6.27138458,
+            5.43548532,
+            4.8049839
+          ],
+          "cost": 47.35080582,
+          "ask": 228.366,
+          "peak": 0.40168872,
+          "floor": 24.44859547
+        },
+        "three_half": {
+          "score": -2.93432783,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37781544,
+          "net": [
+            -1.13272211,
+            -1.93432783,
+            -2.20831274,
+            -3.13332977,
+            -3.74302796
+          ],
+          "cost": 45.22512495,
+          "ask": 49.264,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -5.8314727,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37781544,
+          "net": [
+            -4.02986698,
+            -4.8314727,
+            -5.10545762,
+            -6.03047465,
+            -6.64017284
+          ],
+          "cost": 48.12226982,
+          "ask": 49.264,
+          "peak": 0.3115147,
+          "floor": 27.53960446
+        },
+        "deep": {
+          "score": -12.68053762,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37781544,
+          "net": [
+            -10.07023176,
+            -10.87183749,
+            -11.1458224,
+            -12.07083943,
+            -12.68053762
+          ],
+          "cost": 54.1626346,
+          "ask": 49.264,
+          "peak": 0.31214044,
+          "floor": 26.41517774
+        },
+        "independent": {
+          "score": -12.38316724,
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 4,
+            "Kilowatt": 4
+          },
+          "mean": 0.56371453,
+          "net": [
+            -5.69670849,
+            -11.38316724,
+            -12.10919092,
+            null,
+            null
+          ],
+          "cost": 50.66611742,
+          "ask": 46.003,
+          "peak": 0.32054209,
+          "floor": 19.39007263
+        },
+        "independent_free": {
+          "score": 4.96075478,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 5,
+            "Kilowatt": 1
+          },
+          "mean": 0.24993141,
+          "net": [
+            7.6912384,
+            5.96075478,
+            5.31004061,
+            4.43307995,
+            3.86421605
+          ],
+          "cost": 48.81224492,
+          "ask": 229.729,
+          "peak": 0.39797708,
+          "floor": 24.44859547
+        }
+      },
+      {
+        "materials": 1436,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.28429024,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37739337,
+          "net": [
+            -9.92090643,
+            -10.92800084,
+            -11.28429024,
+            -12.41452343,
+            -13.06564639
+          ],
+          "cost": 54.17764572,
+          "ask": 49.278,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -3.99964237,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53316942,
+          "net": [
+            -3.99964237,
+            -11.7549779,
+            -13.04268882,
+            null,
+            null
+          ],
+          "cost": 51.64076756,
+          "ask": 46.912,
+          "peak": 0.30629885,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -11.78758264,
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 1,
+            "Prisma 2": 6,
+            "Kilowatt": 1
+          },
+          "mean": 0.45171036,
+          "net": [
+            -9.07376027,
+            -10.54770099,
+            -11.78758264,
+            -12.685074,
+            -15.29851397
+          ],
+          "cost": 52.08466763,
+          "ask": 47.326,
+          "peak": 0.30500026,
+          "floor": 19.53074242
+        },
+        "two_free": {
+          "score": 5.88780521,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 4,
+            "Prisma 2": 1,
+            "Kilowatt": 1
+          },
+          "mean": 0.24941991,
+          "net": [
+            8.55660588,
+            6.88780521,
+            6.25080846,
+            5.3807065,
+            4.74330095
+          ],
+          "cost": 47.35080582,
+          "ask": 228.366,
+          "peak": 0.40184292,
+          "floor": 24.44859547
+        },
+        "three_half": {
+          "score": -2.99049119,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37739337,
+          "net": [
+            -0.98339678,
+            -1.99049119,
+            -2.34678059,
+            -3.47701377,
+            -4.12813673
+          ],
+          "cost": 45.24013606,
+          "ask": 49.278,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -5.88763606,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37739337,
+          "net": [
+            -3.88054165,
+            -4.88763606,
+            -5.24392546,
+            -6.37415864,
+            -7.02528161
+          ],
+          "cost": 48.13728093,
+          "ask": 49.278,
+          "peak": 0.30953309,
+          "floor": 27.53960446
+        },
+        "deep": {
+          "score": -13.06564639,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37739337,
+          "net": [
+            -9.92090643,
+            -10.92800084,
+            -11.28429024,
+            -12.41452343,
+            -13.06564639
+          ],
+          "cost": 54.17764572,
+          "ask": 49.278,
+          "peak": 0.3059482,
+          "floor": 26.41517774
+        },
+        "independent": {
+          "score": -12.19130512,
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 4,
+            "Kilowatt": 4
+          },
+          "mean": 0.56371453,
+          "net": [
+            -5.68235517,
+            -11.19130512,
+            -12.08175609,
+            null,
+            null
+          ],
+          "cost": 50.66611742,
+          "ask": 46.003,
+          "peak": 0.32031417,
+          "floor": 19.53074242
+        },
+        "independent_free": {
+          "score": 4.96075478,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 5,
+            "Kilowatt": 1
+          },
+          "mean": 0.24993141,
+          "net": [
+            7.6912384,
+            5.96075478,
+            5.31004061,
+            4.43307995,
+            3.86421605
+          ],
+          "cost": 48.81224492,
+          "ask": 229.729,
+          "peak": 0.39797708,
+          "floor": 24.44859547
+        }
+      },
+      {
+        "materials": 1494,
+        "series": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt",
+          "Prisma 2"
+        ],
+        "names": 28,
+        "depth_counts": [
+          28,
+          28,
+          28,
+          27,
+          24
+        ],
+        "known3": 0,
+        "base": {
+          "score": -11.11005298,
+          "mix": {
+            "Danger Zone": 2,
+            "Prisma 2": 6,
+            "Kilowatt": 2
+          },
+          "mean": 0.37845202,
+          "net": [
+            -9.64410651,
+            -10.61686196,
+            -11.11005298,
+            -12.04165618,
+            -12.86406514
+          ],
+          "cost": 53.4485345,
+          "ask": 48.598,
+          "peak": 0.31358972,
+          "floor": 27.53960446
+        },
+        "top": {
+          "score": -4.03288126,
+          "mix": {
+            "Gallery": 4,
+            "Prisma 2": 6
+          },
+          "mean": 0.53415281,
+          "net": [
+            -4.03288126,
+            -11.78821679,
+            -13.07592771,
+            null,
+            null
+          ],
+          "cost": 51.67400646,
+          "ask": 46.943,
+          "peak": 0.30629885,
+          "floor": 37.65665014
+        },
+        "gate": {
+          "score": -11.58012056,
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 2,
+            "Prisma 2": 1,
+            "Kilowatt": 5
+          },
+          "mean": 0.56328702,
+          "net": [
+            -6.43095749,
+            -9.88102347,
+            -11.58012056,
+            null,
+            null
+          ],
+          "cost": 49.17787275,
+          "ask": 44.615,
+          "peak": 0.32343294,
+          "floor": 19.53074242
+        },
+        "two_free": {
+          "score": 6.40253083,
+          "mix": {
+            "Gallery": 5,
+            "Kilowatt": 4,
+            "Danger Zone": 1
+          },
+          "mean": 0.08712135,
+          "net": [
+            9.33460544,
+            7.85471446,
+            6.40253083,
+            1.3119166,
+            -1.62674419
+          ],
+          "cost": 119.0588942,
+          "ask": 295.244,
+          "peak": 0.40408416,
+          "floor": 42.85584276
+        },
+        "three_half": {
+          "score": -2.82248217,
+          "mix": {
+            "Danger Zone": 3,
+            "Kilowatt": 1,
+            "Prisma 2": 6
+          },
+          "mean": 0.37893914,
+          "net": [
+            -0.72645168,
+            -1.82248217,
+            -2.21983297,
+            -3.28156993,
+            -4.00118912
+          ],
+          "cost": 45.12004715,
+          "ask": 49.166,
+          "peak": 0.3094836,
+          "floor": 27.53960446
+        },
+        "two_half": {
+          "score": -5.64833608,
+          "mix": {
+            "Danger Zone": 2,
+            "Kilowatt": 2,
+            "Prisma 2": 6
+          },
+          "mean": 0.3786971,
+          "net": [
+            -3.67558063,
+            -4.64833608,
+            -5.14152709,
+            -6.0731303,
+            -6.89553926
+          ],
+          "cost": 47.48000861,
+          "ask": 48.665,
+          "peak": 0.31358972,
+          "floor": 27.53960446
+        },
+        "deep": {
+          "score": -12.86406514,
+          "mix": {
+            "Danger Zone": 2,
+            "Prisma 2": 6,
+            "Kilowatt": 2
+          },
+          "mean": 0.37845202,
+          "net": [
+            -9.64410651,
+            -10.61686196,
+            -11.11005298,
+            -12.04165618,
+            -12.86406514
+          ],
+          "cost": 53.4485345,
+          "ask": 48.598,
+          "peak": 0.30992501,
+          "floor": 26.41517774
+        },
+        "independent": {
+          "score": -11.61071518,
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          },
+          "mean": 0.56229861,
+          "net": [
+            -6.15327367,
+            -10.07609081,
+            -11.61071518,
+            null,
+            null
+          ],
+          "cost": 49.83192841,
+          "ask": 45.225,
+          "peak": 0.31815713,
+          "floor": 19.53074242
+        },
+        "independent_free": {
+          "score": 6.40253083,
+          "mix": {
+            "Gallery": 5,
+            "Kilowatt": 4,
+            "Danger Zone": 1
+          },
+          "mean": 0.08712135,
+          "net": [
+            9.33460544,
+            7.85471446,
+            6.40253083,
+            1.3119166,
+            -1.62674419
+          ],
+          "cost": 119.0588942,
+          "ask": 295.244,
+          "peak": 0.40408416,
+          "floor": 42.85584276
+        }
+      }
+    ],
+    "normal": [
+      {
+        "materials": 1525,
+        "series": [
+          "Clutch",
+          "Kilowatt",
+          "Snakebite"
+        ],
+        "names": 24,
+        "depth_counts": [
+          24,
+          24,
+          23,
+          22,
+          21
+        ],
+        "known3": 0,
+        "base": {
+          "score": -6.85984736,
+          "mix": {
+            "Snakebite": 6,
+            "Kilowatt": 4
+          },
+          "mean": 0.44901449,
+          "net": [
+            -6.1886025,
+            -6.59948902,
+            -6.85984736,
+            -7.43552455,
+            -7.88747247
+          ],
+          "cost": 31.41329235,
+          "ask": 28.047,
+          "peak": 0.32979999,
+          "floor": 18.54698549
+        },
+        "top": {
+          "score": -5.98560649,
+          "mix": {
+            "Clutch": 6,
+            "Snakebite": 3,
+            "Kilowatt": 1
+          },
+          "mean": 0.41974789,
+          "net": [
+            -5.98560649,
+            -6.1911406,
+            -7.41707773,
+            -8.03390716,
+            -8.30107878
+          ],
+          "cost": 31.86791464,
+          "ask": 28.471,
+          "peak": 0.30968727,
+          "floor": 20.23315977
+        },
+        "gate": {
+          "score": -7.23619496,
+          "mix": {
+            "Snakebite": 6,
+            "Clutch": 4
+          },
+          "mean": 0.42156984,
+          "net": [
+            -6.09929335,
+            -6.23619496,
+            -7.18133389,
+            -7.83931557,
+            -8.18170586
+          ],
+          "cost": 32.4747925,
+          "ask": 29.037,
+          "peak": 0.32015099,
+          "floor": 24.58926526
+        },
+        "two_free": {
+          "score": 0.42268773,
+          "mix": {
+            "Snakebite": 6,
+            "Clutch": 3,
+            "Kilowatt": 1
+          },
+          "mean": 0.37876821,
+          "net": [
+            1.58017406,
+            1.44299992,
+            0.42268773,
+            -0.05719466,
+            -0.63932176
+          ],
+          "cost": 25.41206368,
+          "ask": 95.531,
+          "peak": 0.31662895,
+          "floor": 21.63799448
+        },
+        "three_half": {
+          "score": -2.29325156,
+          "mix": {
+            "Snakebite": 6,
+            "Clutch": 3,
+            "Kilowatt": 1
+          },
+          "mean": 0.37949734,
+          "net": [
+            -1.13576523,
+            -1.27293938,
+            -2.29325156,
+            -2.77313395,
+            -3.35526105
+          ],
+          "cost": 28.12800297,
+          "ask": 30.139,
+          "peak": 0.31662895,
+          "floor": 21.63799448
+        },
+        "two_half": {
+          "score": -3.9048018,
+          "mix": {
+            "Snakebite": 6,
+            "Clutch": 3,
+            "Kilowatt": 1
+          },
+          "mean": 0.37922127,
+          "net": [
+            -2.74731547,
+            -2.88448961,
+            -3.9048018,
+            -4.38468419,
+            -4.96681128
+          ],
+          "cost": 29.73955321,
+          "ask": 30.067,
+          "peak": 0.31662895,
+          "floor": 21.63799448
+        },
+        "deep": {
+          "score": -7.88747247,
+          "mix": {
+            "Snakebite": 6,
+            "Kilowatt": 4
+          },
+          "mean": 0.44866616,
+          "net": [
+            -6.1886025,
+            -6.59948902,
+            -6.85984736,
+            -7.43552455,
+            -7.88747247
+          ],
+          "cost": 31.41329235,
+          "ask": 28.047,
+          "peak": 0.33372205,
+          "floor": 17.70389835
+        }
+      }
+    ]
+  },
+  "paired_replay_st_7": [
+    {
+      "retained": 119,
+      "status": "below_gate",
+      "covered": [
+        10,
+        10,
+        10,
+        9,
+        8
+      ],
+      "budget_complete": true,
+      "count": 168,
+      "priced": 16,
+      "best_third": {
+        "net": [
+          -10.54855076,
+          -11.70376599,
+          -12.08072236
+        ],
+        "mean": 0.47575318,
+        "mix": {
+          "Danger Zone": 5,
+          "Gallery": 2,
+          "Kilowatt": 3
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.98345877,
+          "2": 5.93903977
+        },
+        "peak": 0.2718543
+      },
+      "best_gate": {
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117
+        ],
+        "mean": 0.5624238,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.79428975
+        },
+        "peak": 0.30693869
+      }
+    },
+    {
+      "retained": 196,
+      "status": "below_gate",
+      "covered": [
+        10,
+        10,
+        10,
+        9,
+        8
+      ],
+      "budget_complete": true,
+      "count": 168,
+      "priced": 22,
+      "best_third": {
+        "net": [
+          -10.54855076,
+          -11.70376599,
+          -12.08072236
+        ],
+        "mean": 0.47575318,
+        "mix": {
+          "Danger Zone": 5,
+          "Gallery": 2,
+          "Kilowatt": 3
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.98345877,
+          "2": 5.93903977
+        },
+        "peak": 0.2718543
+      },
+      "best_gate": {
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117
+        ],
+        "mean": 0.5624238,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.79428975
+        },
+        "peak": 0.30693869
+      }
+    },
+    {
+      "retained": 200,
+      "status": "below_gate",
+      "covered": [
+        10,
+        10,
+        10,
+        9,
+        8
+      ],
+      "budget_complete": true,
+      "count": 168,
+      "priced": 22,
+      "best_third": {
+        "net": [
+          -10.54855076,
+          -11.70376599,
+          -12.08072236
+        ],
+        "mean": 0.47575318,
+        "mix": {
+          "Danger Zone": 5,
+          "Gallery": 2,
+          "Kilowatt": 3
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.98345877,
+          "2": 5.93903977
+        },
+        "peak": 0.2718543
+      },
+      "best_gate": {
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117
+        ],
+        "mean": 0.5624238,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.79428975
+        },
+        "peak": 0.30693869
+      }
+    },
+    {
+      "retained": 201,
+      "status": "below_gate",
+      "covered": [
+        10,
+        10,
+        10,
+        9,
+        8
+      ],
+      "budget_complete": true,
+      "count": 168,
+      "priced": 25,
+      "best_third": {
+        "net": [
+          -10.54855076,
+          -11.70376599,
+          -12.08072236
+        ],
+        "mean": 0.47575318,
+        "mix": {
+          "Danger Zone": 5,
+          "Gallery": 2,
+          "Kilowatt": 3
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.98345877,
+          "2": 5.93903977
+        },
+        "peak": 0.2718543
+      },
+      "best_gate": {
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117
+        ],
+        "mean": 0.5624238,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.79428975
+        },
+        "peak": 0.30693869
+      }
+    },
+    {
+      "retained": 270,
+      "status": "below_gate",
+      "covered": [
+        10,
+        10,
+        10,
+        9,
+        8
+      ],
+      "budget_complete": true,
+      "count": 168,
+      "priced": 26,
+      "best_third": {
+        "net": [
+          -10.55082186,
+          -11.69004858,
+          -12.08072236
+        ],
+        "mean": 0.47575318,
+        "mix": {
+          "Danger Zone": 5,
+          "Gallery": 2,
+          "Kilowatt": 3
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.98345877,
+          "2": 5.93903977
+        },
+        "peak": 0.2718543
+      },
+      "best_gate": {
+        "net": [
+          -5.69670849,
+          -11.38316724,
+          -12.10919092
+        ],
+        "mean": 0.56371453,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 4,
+          "Kilowatt": 4
+        },
+        "minimum": 19.39007263,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.76158696
+        },
+        "peak": 0.32054209
+      }
+    },
+    {
+      "retained": 267,
+      "status": "below_gate",
+      "covered": [
+        10,
+        10,
+        10,
+        9,
+        8
+      ],
+      "budget_complete": true,
+      "count": 168,
+      "priced": 23,
+      "best_third": {
+        "net": [
+          -10.54005686,
+          -11.54615199,
+          -12.06014623
+        ],
+        "mean": 0.47575318,
+        "mix": {
+          "Danger Zone": 5,
+          "Gallery": 2,
+          "Kilowatt": 3
+        },
+        "minimum": 19.53074242,
+        "half_savings": {
+          "1": 2.98345877,
+          "2": 5.93903977
+        },
+        "peak": 0.27171943
+      },
+      "best_gate": {
+        "net": [
+          -5.68235517,
+          -11.19130512,
+          -12.08175609
+        ],
+        "mean": 0.56371453,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 4,
+          "Kilowatt": 4
+        },
+        "minimum": 19.53074242,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.76158696
+        },
+        "peak": 0.32031417
+      }
+    },
+    {
+      "retained": 268,
+      "status": "below_gate",
+      "covered": [
+        10,
+        10,
+        10,
+        9,
+        8
+      ],
+      "budget_complete": true,
+      "count": 168,
+      "priced": 6,
+      "best_third": {
+        "net": [
+          -6.15327367,
+          -10.07609081,
+          -11.61071518
+        ],
+        "mean": 0.56229861,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 3,
+          "Kilowatt": 5
+        },
+        "minimum": 19.53074242,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.76158696
+        },
+        "peak": 0.31815713
+      },
+      "best_gate": {
+        "net": [
+          -6.15327367,
+          -10.07609081,
+          -11.61071518
+        ],
+        "mean": 0.56229861,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 3,
+          "Kilowatt": 5
+        },
+        "minimum": 19.53074242,
+        "half_savings": {
+          "1": 2.89714487,
+          "2": 5.76158696
+        },
+        "peak": 0.31815713
+      }
+    }
+  ],
+  "tipping": {
+    "normal": [
+      {
+        "two_free": {
+          "discount": 0.97607177,
+          "steps": 3,
+          "original_pair": 10.248,
+          "pair_cap": 0.24521648,
+          "mix": {
+            "Snakebite": 6,
+            "Clutch": 3,
+            "Kilowatt": 1
+          },
+          "net": [
+            1.15748633,
+            1.02031218,
+            0.0
+          ],
+          "grades": {
+            "Field-Tested": 6
+          },
+          "mean": 0.37909028,
+          "floor": 21.63799448,
+          "peak": 0.31662895,
+          "ten_ask": 32.847
+        }
+      }
+    ],
+    "st": [
+      {
+        "two_free": {
+          "discount": 0.92002874,
+          "steps": 2,
+          "original_pair": 43.838,
+          "pair_cap": 3.50577991,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "net": [
+            2.5160014,
+            1.0,
+            0.42482246
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25010568,
+          "floor": 24.44859547,
+          "peak": 0.40261432,
+          "ten_ask": 88.581
+        },
+        "independent_free": {
+          "discount": 0.96499499,
+          "steps": 2,
+          "original_pair": 60.281,
+          "pair_cap": 2.11013671,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 6
+          },
+          "net": [
+            2.80379457,
+            1.0,
+            0.42468619
+          ],
+          "grades": {
+            "Field-Tested": 2,
+            "Minimal Wear": 2
+          },
+          "mean": 0.2495508,
+          "floor": 24.44859547,
+          "peak": 0.39163168,
+          "ten_ask": 107.819
+        }
+      },
+      {
+        "two_free": {
+          "discount": 0.91871549,
+          "steps": 2,
+          "original_pair": 43.838,
+          "pair_cap": 3.56335039,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "net": [
+            2.51586513,
+            1.0,
+            0.36309409
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25010568,
+          "floor": 24.44859547,
+          "peak": 0.40261432,
+          "ten_ask": 88.581
+        },
+        "independent_free": {
+          "discount": 0.96482911,
+          "steps": 2,
+          "original_pair": 60.281,
+          "pair_cap": 2.12013671,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 6
+          },
+          "net": [
+            2.80379457,
+            1.0,
+            0.42468619
+          ],
+          "grades": {
+            "Field-Tested": 2,
+            "Minimal Wear": 2
+          },
+          "mean": 0.2495508,
+          "floor": 24.44859547,
+          "peak": 0.39163168,
+          "ten_ask": 107.809
+        }
+      },
+      {
+        "two_free": {
+          "discount": 0.9222146,
+          "steps": 2,
+          "original_pair": 43.838,
+          "pair_cap": 3.40995618,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "net": [
+            2.70091396,
+            1.0,
+            0.46583843
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25010568,
+          "floor": 24.44859547,
+          "peak": 0.4030794,
+          "ten_ask": 88.581
+        },
+        "independent_free": {
+          "discount": 0.96482911,
+          "steps": 2,
+          "original_pair": 60.281,
+          "pair_cap": 2.12013671,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 6
+          },
+          "net": [
+            2.80379457,
+            1.0,
+            0.42468619
+          ],
+          "grades": {
+            "Field-Tested": 2,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25011723,
+          "floor": 24.44859547,
+          "peak": 0.39163168,
+          "ten_ask": 107.809
+        }
+      },
+      {
+        "two_free": {
+          "discount": 0.91715421,
+          "steps": 2,
+          "original_pair": 43.838,
+          "pair_cap": 3.63179379,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "net": [
+            2.5160014,
+            1.0,
+            0.30150199
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25010568,
+          "floor": 24.44859547,
+          "peak": 0.40261432,
+          "ten_ask": 88.57
+        },
+        "independent_free": {
+          "discount": 0.96464663,
+          "steps": 2,
+          "original_pair": 60.281,
+          "pair_cap": 2.13113671,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 6
+          },
+          "net": [
+            2.80379457,
+            1.0,
+            0.42468619
+          ],
+          "grades": {
+            "Field-Tested": 2,
+            "Minimal Wear": 2
+          },
+          "mean": 0.2495508,
+          "floor": 24.44859547,
+          "peak": 0.39163168,
+          "ten_ask": 107.798
+        }
+      },
+      {
+        "two_free": {
+          "discount": 0.89626412,
+          "steps": 3,
+          "original_pair": 28.676,
+          "pair_cap": 2.97473002,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 4,
+            "Prisma 2": 2
+          },
+          "net": [
+            2.62083515,
+            1.0,
+            0.45212102
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25024376,
+          "floor": 24.44859547,
+          "peak": 0.39888563,
+          "ten_ask": 74.391
+        },
+        "independent_free": {
+          "discount": 0.93980213,
+          "steps": 4,
+          "original_pair": 43.716,
+          "pair_cap": 2.63160999,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 5,
+            "Kilowatt": 1
+          },
+          "net": [
+            2.73048362,
+            1.0,
+            0.34928583
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25023071,
+          "floor": 24.44859547,
+          "peak": 0.39797708,
+          "ten_ask": 89.985
+        }
+      },
+      {
+        "two_free": {
+          "discount": 0.89412971,
+          "steps": 3,
+          "original_pair": 28.676,
+          "pair_cap": 3.03593657,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 4,
+            "Prisma 2": 2
+          },
+          "net": [
+            2.68933138,
+            1.0,
+            0.42468619
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25024376,
+          "floor": 24.44859547,
+          "peak": 0.39918985,
+          "ten_ask": 74.317
+        },
+        "independent_free": {
+          "discount": 0.93980213,
+          "steps": 3,
+          "original_pair": 43.716,
+          "pair_cap": 2.63160999,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 5,
+            "Kilowatt": 1
+          },
+          "net": [
+            2.73048362,
+            1.0,
+            0.34928583
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25023071,
+          "floor": 24.44859547,
+          "peak": 0.39797708,
+          "ten_ask": 89.985
+        }
+      },
+      {
+        "two_free": {
+          "discount": 0.88663375,
+          "steps": 3,
+          "original_pair": 28.676,
+          "pair_cap": 3.2508906,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 3,
+            "Prisma 2": 3
+          },
+          "net": [
+            2.57950122,
+            1.0,
+            0.32866429
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25024476,
+          "floor": 24.44859547,
+          "peak": 0.4030794,
+          "ten_ask": 73.706
+        },
+        "independent_free": {
+          "discount": 0.93643861,
+          "steps": 3,
+          "original_pair": 43.716,
+          "pair_cap": 2.77864984,
+          "mix": {
+            "Gallery": 4,
+            "Danger Zone": 5,
+            "Kilowatt": 1
+          },
+          "net": [
+            2.58649619,
+            1.0,
+            0.19848512
+          ],
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          },
+          "mean": 0.25023071,
+          "floor": 24.44859547,
+          "peak": 0.39792665,
+          "ten_ask": 89.985
+        }
+      }
+    ]
+  }
+}

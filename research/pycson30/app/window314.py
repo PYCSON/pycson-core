@@ -37,7 +37,7 @@ TRACK_MODES = ['离线 · 五系列重配与跨轮复盘，可锁定 1–3 件']
     '离线 · 检查 Reports 写入与旧编号文件，无需密钥']
 
 
-def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None,tracking=False,market_key=''):
+def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None,tracking=False,market_key='',recover=False):
     stamp = time.strftime('%Y%m%d_%H%M%S')+'_'+str(time.time_ns()%1000000).zfill(6)
     saved = ''
     def tell(t):
@@ -45,6 +45,13 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
     try:
         stage = 'Reports 写入预检'
         preflight(folder)
+        if mode==13:
+            from connect314 import probe
+            stage='Waxpeer 安全连接'
+            tell('检查域名、连接和证书，不发送密钥。')
+            ms=probe(stop)
+            tell(f'本机写入和安全连接通过（{ms} 毫秒），未检查 API 权限。下一步选第 5 项试一轮。')
+            return
         if mode==12:
             stage='读取旧编号'
             from prepare314 import load
@@ -99,7 +106,7 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                 if mode>=4:
                     from speed314 import run_one
                     result = run_one(key,show,stop,cache,c5key,ids,fx,extra,previous,batch=mode!=6,tracking=tracking,
-                                     market_key=market_key,rotate=(True,False,'fever')[j%3] if mode==11 else mode==10)
+                                     market_key=market_key,recover=recover,rotate=(True,False,'fever')[j%3] if mode==11 else mode==10)
                 else:
                     raw = observe(key,show,stop,cache,c5key,ids)
                     show('正在比较补料、排除吞天巨蛇与原配方')
@@ -165,11 +172,14 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
         emit('done',saved)
 
 
-def main(speed=False,deep=False,price=False,tracking=False):
+def main(speed=False,deep=False,price=False,tracking=False,recover=False):
+    tracking=tracking or recover
     price = price or tracking
     deep=deep or price
-    version = "3.14.7" if tracking else "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
+    version = "3.14.9" if recover else "3.14.7" if tracking else "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
     codes = TRACK_CODES if tracking else DEPTH_CODES if deep else SPEED_CODES if speed else (0,1,2,3)
+    if recover:
+        codes=codes+(13,)
     root = tk.Tk()
     root.title(f'PYCSON {version} · 只读同步观测')
     root.columnconfigure(0,weight=1)
@@ -186,8 +196,8 @@ def main(speed=False,deep=False,price=False,tracking=False):
     if price:
         mode.configure(values=['离线 · 最新轮反算第十件，导入 check314 JSON']+DEPTH_MODES[1:])
     if tracking:
-        mode.configure(values=TRACK_MODES)
-    mode.current(0)
+        mode.configure(values=TRACK_MODES+(['联网 · 仅检查 Waxpeer 安全连接和本机写入（无需密钥）'] if recover else []))
+    mode.current(7 if recover else 0)
     mode.grid(row=2,column=0,columnspan=3,sticky='ew',pady=7)
     def entry(text,row,hidden=False,default=''):
         ttk.Label(box,text=text).grid(row=row,column=0,sticky='w',padx=(0,10))
@@ -215,14 +225,14 @@ def main(speed=False,deep=False,price=False,tracking=False):
         line('仅第 5、6 项填入后另读 market.csgo.com。留空关闭。不要复用其他平台密钥。',11)
     bar = ttk.Frame(box)
     bar.grid(row=12,column=0,columnspan=3,sticky='ew',pady=8)
-    status = line('选 5 试补料组，选 6 跑轮换。选 7 做本机自检。' if tracking else '已有报告选第一项。联网测试选第二项。' if deep else '先试一轮。离线模式无需密钥。',13,foreground='#086258')
+    status = line('先点开始做连接检查。通过后选第 5 项试一轮，成功后选第 6 项。' if recover else '选 5 试补料组，选 6 跑轮换。选 7 做本机自检。' if tracking else '已有报告选第一项。联网测试选第二项。' if deep else '先试一轮。离线模式无需密钥。',13,foreground='#086258')
     saved = line('每轮更新同一份累计报告。',14)
     line('国内手动复核时，请在同步 1/2 和 2/2 各刷新同一页并记录北京时间。\n只分享 check314 JSON，不要发送密钥、网址、账户或日志。',15)
     messages = queue.Queue()
     stop = threading.Event()
     busy = False
     def controls(*_):
-        off = codes[mode.current()] in (3,8,12)
+        off = codes[mode.current()] in (3,8,12,13)
         if price:
             for widget in merchants:
                 widget.grid_remove() if off else widget.grid()
@@ -263,7 +273,7 @@ def main(speed=False,deep=False,price=False,tracking=False):
                 status.configure(text='请检查品种代码、磨损区间与平台，例如 F,0.60,X。')
                 return
         src = manual = None
-        k = key.get().strip() if choice not in (3,8,12) else ''
+        k = key.get().strip() if choice not in (3,8,12,13) else ''
         c = ''
         ids = {}
         if choice in (3,8):
@@ -273,8 +283,8 @@ def main(speed=False,deep=False,price=False,tracking=False):
             src = Path(src)
             manual = filedialog.askopenfilename(title='可选双读 CSV，取消则仅重算',filetypes=[('双读','*.csv')])
             manual = Path(manual) if manual else None
-        elif choice==12:
-            pass
+        elif choice in (12,13):
+            k=''
         elif not k:
             status.configure(text='请仅在本机输入 Waxpeer Key。')
             return
@@ -296,10 +306,10 @@ def main(speed=False,deep=False,price=False,tracking=False):
         stop.clear()
         busy = True
         controls()
-        saved.configure(text='自检不保存报告。' if choice==12 else '本次尚未写入新一轮。')
+        saved.configure(text='自检不保存报告。' if choice in (12,13) else '本次尚未写入新一轮。')
         def emit(a,b):
             messages.put((a,b))
-        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=dict(query=query,tracking=tracking,market_key=mk),daemon=True).start()
+        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=dict(query=query,tracking=tracking,market_key=mk,recover=recover),daemon=True).start()
     def pump():
         nonlocal busy
         while not messages.empty():
@@ -332,4 +342,4 @@ def main(speed=False,deep=False,price=False,tracking=False):
 
 if __name__=='__main__':
     import sys
-    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:],'--price' in sys.argv[1:],'--track' in sys.argv[1:])
+    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:],'--price' in sys.argv[1:],'--track' in sys.argv[1:],'--recover' in sys.argv[1:])
