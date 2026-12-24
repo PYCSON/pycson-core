@@ -8,15 +8,15 @@ import urllib.parse
 
 import collector as wx
 import observe314 as obs
-from core314 import LOOKUP, asset
+from core314 import LOOKUP, CATALOG, ROTATE, FEVER, asset
 
 
-def mass_info(key):
+def mass_info(key, catalog=LOOKUP):
     """Name batch is for discovery only. No listing price enters the estimate here."""
     if (wx.root / 'OFFLINE_ONLY').is_file():
         raise wx.Problem('OFFLINE_FIXTURE')
     path = '/v1/mass-info?' + urllib.parse.urlencode({'api':key, 'game':'csgo'})
-    body = json.dumps({'name':list(LOOKUP.values()), 'sell':1}).encode('ascii')
+    body = json.dumps({'name':list(catalog.values()), 'sell':1}).encode('ascii')
     conn = http.client.HTTPSConnection('api.waxpeer.com', context=ssl.create_default_context(), timeout=35)
     try:
         conn.request('POST', path, body, headers={'Accept':'application/json','Content-Type':'application/json'})
@@ -39,7 +39,7 @@ def mass_info(key):
         if obj.get('success') is not True:
             raise wx.Problem('REFUSED')
         groups = obj.get('data')
-        if type(groups) is not dict or not set(groups) <= set(LOOKUP.values()):
+        if type(groups) is not dict or not set(groups) <= set(catalog.values()):
             raise wx.Problem('BATCH_SCHEMA')
         return groups
     finally:
@@ -71,9 +71,10 @@ def bind(rows, refs):
 
 
 def batch_seed(key, pace, old):
-    groups = pace.call(key,'一次预搜 8 种材料',mass=True)
+    catalog = pace.catalog
+    groups = pace.call(key,'一次预搜 8 种材料'+('（Fever 组）' if catalog is FEVER else '（补料组）' if catalog is ROTATE else '（原组）'),mass=True)
     missing, fresh = [], {}
-    for code,name in LOOKUP.items():
+    for code,name in catalog.items():
         group = groups.get(name)
         if group is None or (type(group) is dict and group.get('listings') is None):
             missing.append(code)
@@ -109,7 +110,7 @@ def batch_seed(key, pace, old):
     if missing:
         pace.ready = max(pace.ready,pace.mass_completed+15)
     for code in missing:
-        name = LOOKUP[code]
+        name = catalog[code]
         for r in pace.call(key,'补查材料 '+code,lookup=name):
             i,w = str(r.get('item_id','')),r.get('float')
             if not obs.numeric(i) or r.get('unlock_at') or r.get('send_until'):
@@ -140,6 +141,7 @@ class Meter(wx.Pace):
         super().__init__(notify,stop)
         self.begin = time.monotonic()
         self.batch = batch
+        self.catalog = LOOKUP
         self.elapsed = Counter()
         self.calls = Counter()
         self.fallback = 0
@@ -164,7 +166,9 @@ class Meter(wx.Pace):
         self.calls[kind] += 1
         t = time.monotonic()
         try:
-            return mass_info(key) if mass else wx.request_once(key,params,ids,lookup)
+            if mass:
+                return mass_info(key) if self.catalog is LOOKUP else mass_info(key,self.catalog)
+            return wx.request_once(key,params,ids,lookup)
         except wx.Limited as exc:
             raise wx.Limited(max(260,exc.seconds+2),stage) from None
         finally:
@@ -210,12 +214,13 @@ class Meter(wx.Pace):
         return dict(mode='batch' if self.batch else 'serial',
                     requests={k:self.calls[k] for k in ('discover','availability','book','own')},
                     ms=vals, fallback_names=self.fallback, rejected=dict(self.rejected),
-                    new_seeds={k:self.new[n] for k,n in LOOKUP.items()})
+                    new_seeds={k:self.new[n] for k,n in CATALOG.items() if k in LOOKUP or self.new[n]})
 
 
-def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False):
+def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False,rotate=False):
     import report314
     m = Meter(notify,stop,batch)
+    m.catalog = FEVER if rotate=='fever' else ROTATE if rotate else LOOKUP
     raw = obs.observe(key,notify,stop,cache,c5key,ids,meter=m)
     m.mark('collect')
     notify('正在去重，重算完整成本与第三笔')
@@ -226,6 +231,7 @@ def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,trackin
         used = sum(1 for k,v,*_ in best['items'] if v=='W' and k in m.cache_keys) if best else None
         result['timing'].update(rechecked_extra=len(m.cache_keys), extra_used=used)
         if tracking:
+            result['timing']['discovery_group']='fever' if m.catalog is FEVER else 'supplement' if rotate else 'base'
             pos = [j for j,(s,w,v,p) in enumerate(result['offers']) if v=='W' and asset(s,w) in m.cache_keys]
             result['timing']['old_trace'] = dict(tried=m.old_tried,kept=m.old_kept,indices=pos)
     return result

@@ -1,0 +1,1554 @@
+{
+  "release": "3.14.6",
+  "currency": "USD",
+  "scope": "One paired W-only report. All other comparisons use asynchronous inputs or hypothetical prices. No trades. Numeric fields rounded to 8 decimals.",
+  "sourcing": {
+    "fx": 6.70726068,
+    "extra": 0.0,
+    "native": {
+      "signatures": 400,
+      "best": {
+        "mix": "F1 M4 Z5",
+        "venues": {
+          "W": 10
+        },
+        "mean": 0.37838624,
+        "peak": 0.24670108,
+        "ask": 42.791,
+        "third_before": 43.4082,
+        "gross": 0.6172,
+        "exit_drag": 3.97453995,
+        "cost": 47.22213913,
+        "cost_drag": 4.43113913,
+        "net2": -6.48673279,
+        "net3": -7.78847908,
+        "margin": -7.78847908,
+        "break_even_cost": 39.43366005,
+        "ask_ceiling_before_residual": 35.52713457
+      },
+      "fixed": {
+        "mix": "F3 M6 A1",
+        "venues": {
+          "W": 10
+        },
+        "mean": 0.37795239,
+        "peak": 0.42078354,
+        "ask": 71.68,
+        "third_before": 76.34935,
+        "gross": 4.66935,
+        "exit_drag": 6.99069627,
+        "cost": 78.19757149,
+        "cost_drag": 6.51757149,
+        "net2": -5.97524853,
+        "net3": -8.83891776,
+        "margin": -8.83891776,
+        "break_even_cost": 69.35865373,
+        "ask_ceiling_before_residual": 63.43645098
+      }
+    },
+    "past_asks_later_exits": {
+      "A": {
+        "wax50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.7215495,
+          "net3": -8.02329578,
+          "margin": -8.02329578
+        },
+        "wax8": {
+          "mix": "F1 M4 Z5",
+          "quotes": 1533,
+          "signatures": 1533,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.7215495,
+          "net3": -8.02329578,
+          "margin": -8.02329578
+        },
+        "wax_all": {
+          "mix": "F1 M4 Z5",
+          "venues": {
+            "W": 10
+          },
+          "mean": 0.37941851,
+          "peak": 0.24670108,
+          "ask": 42.359,
+          "third_before": 43.4082,
+          "gross": 1.0492,
+          "exit_drag": 3.97453995,
+          "cost": 46.75893906,
+          "cost_drag": 4.39993906,
+          "net2": -6.02353273,
+          "net3": -7.32527901,
+          "margin": -7.32527901,
+          "break_even_cost": 39.43366005,
+          "ask_ceiling_before_residual": 35.52713457,
+          "quotes": 17684,
+          "signatures": 17684,
+          "products": {
+            "Galil AR | Chromatic Aberration (Well-Worn)": 4,
+            "Zeus x27 | Olympus (Field-Tested)": 5,
+            "M4A4 | Falak (Battle-Scarred)": 1
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 10
+            },
+            "mean": 0.37928657,
+            "peak": 0.42078354,
+            "ask": 72.485,
+            "third_before": 76.34935,
+            "gross": 3.86435,
+            "exit_drag": 6.99069627,
+            "cost": 79.06071051,
+            "cost_drag": 6.57571051,
+            "net2": -6.83838755,
+            "net3": -9.70205677,
+            "margin": -9.70205677,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.43645098
+          }
+        },
+        "repriced": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 20734,
+          "signatures": 17684,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -1.03630701,
+          "net3": -3.88630425,
+          "margin": -3.88630425
+        },
+        "both": {
+          "mix": "F3 M5 Z1 A1",
+          "venues": {
+            "Market": 10
+          },
+          "mean": 0.37928962,
+          "peak": 0.42325017,
+          "ask": 66.684,
+          "third_before": 75.9044,
+          "gross": 9.2204,
+          "exit_drag": 6.94995577,
+          "cost": 72.84074848,
+          "cost_drag": 6.15674848,
+          "net2": -1.03630701,
+          "net3": -3.88630425,
+          "margin": -3.88630425,
+          "break_even_cost": 68.95444423,
+          "ask_ceiling_before_residual": 63.05946808,
+          "quotes": 21916,
+          "signatures": 18866,
+          "products": {
+            "AWP | Mortis (Field-Tested)": 1,
+            "Galil AR | Chromatic Aberration (Well-Worn)": 3,
+            "XM1014 | XOXO (Field-Tested)": 2,
+            "Zeus x27 | Olympus (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 3
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.37945163,
+            "peak": 0.42078354,
+            "ask": 67.085,
+            "third_before": 76.34935,
+            "gross": 9.26435,
+            "exit_drag": 6.99069627,
+            "cost": 73.27070965,
+            "cost_drag": 6.18570965,
+            "net2": -1.04838669,
+            "net3": -3.91205592,
+            "margin": -3.91205592,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.43645098
+          }
+        },
+        "market_only": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 4232,
+          "signatures": 4232,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -1.03630701,
+          "net3": -3.88630425,
+          "margin": -3.88630425
+        },
+        "no_F": {
+          "mix": "M6 Z2 A2",
+          "quotes": 21046,
+          "signatures": 18164,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -6.33629503,
+          "net3": -7.24046341,
+          "margin": -7.33629503
+        },
+        "both8_50": {
+          "mix": "F3 M3 Z4",
+          "quotes": 739,
+          "signatures": 674,
+          "venues": {
+            "W": 4,
+            "Market": 6
+          },
+          "net2": -1.48574645,
+          "net3": -4.17145267,
+          "margin": -4.17145267
+        },
+        "wax_watch50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 550,
+          "signatures": 550,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.02353273,
+          "net3": -7.32527901,
+          "margin": -7.32527901
+        },
+        "wax_rotate50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.02353273,
+          "net3": -7.32527901,
+          "margin": -7.32527901
+        },
+        "both_watch50": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 1019,
+          "signatures": 903,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -1.03630701,
+          "net3": -3.88630425,
+          "margin": -3.88630425
+        },
+        "both_rotate50": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 765,
+          "signatures": 680,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -1.03630701,
+          "net3": -3.88630425,
+          "margin": -3.88630425
+        },
+        "market_cut": {
+          "bps": 526,
+          "before": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.37696137,
+            "peak": 0.44872899,
+            "ask": 79.63548,
+            "third_before": 95.4594,
+            "gross": 15.82392,
+            "exit_drag": 8.74044994,
+            "cost": 86.7276152,
+            "cost_drag": 7.0921352,
+            "net2": 3.55386548,
+            "net3": -0.00866513,
+            "margin": -0.00866513,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          },
+          "after": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.37696137,
+            "peak": 0.44872899,
+            "ask": 79.6270752,
+            "third_before": 95.4594,
+            "gross": 15.8323248,
+            "exit_drag": 8.74044994,
+            "cost": 86.71860338,
+            "cost_drag": 7.09152818,
+            "net2": 3.56287729,
+            "net3": 0.00034668,
+            "margin": 0.00034668,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          }
+        }
+      },
+      "B": {
+        "wax50": {
+          "mix": "F2 M2 Z6",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.88522647,
+          "net3": -7.85844473,
+          "margin": -7.85844473
+        },
+        "wax8": {
+          "mix": "F2 M2 Z6",
+          "quotes": 1513,
+          "signatures": 1513,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.88522647,
+          "net3": -7.85844473,
+          "margin": -7.85844473
+        },
+        "wax_all": {
+          "mix": "F1 M4 Z5",
+          "venues": {
+            "W": 10
+          },
+          "mean": 0.37938635,
+          "peak": 0.24670108,
+          "ask": 42.262,
+          "third_before": 43.4082,
+          "gross": 1.1462,
+          "exit_drag": 3.97453995,
+          "cost": 46.65493349,
+          "cost_drag": 4.39293349,
+          "net2": -5.91952715,
+          "net3": -7.22127344,
+          "margin": -7.22127344,
+          "break_even_cost": 39.43366005,
+          "ask_ceiling_before_residual": 35.52713457,
+          "quotes": 17621,
+          "signatures": 17621,
+          "products": {
+            "XM1014 | XOXO (Battle-Scarred)": 1,
+            "Galil AR | Chromatic Aberration (Well-Worn)": 3,
+            "Zeus x27 | Olympus (Field-Tested)": 5,
+            "M4A4 | Falak (Battle-Scarred)": 1
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 10
+            },
+            "mean": 0.37898062,
+            "peak": 0.42078354,
+            "ask": 72.293,
+            "third_before": 76.34935,
+            "gross": 4.05635,
+            "exit_drag": 6.99069627,
+            "cost": 78.85484381,
+            "cost_drag": 6.56184381,
+            "net2": -6.63252085,
+            "net3": -9.49619008,
+            "margin": -9.49619008,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.43645098
+          }
+        },
+        "repriced": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 20705,
+          "signatures": 17621,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.80041809,
+          "net3": -3.65041533,
+          "margin": -3.65041533
+        },
+        "both": {
+          "mix": "F3 M5 Z1 A1",
+          "venues": {
+            "Market": 10
+          },
+          "mean": 0.37835125,
+          "peak": 0.42325017,
+          "ask": 66.464,
+          "third_before": 75.9044,
+          "gross": 9.4404,
+          "exit_drag": 6.94995577,
+          "cost": 72.60485955,
+          "cost_drag": 6.14085955,
+          "net2": -0.80041809,
+          "net3": -3.65041533,
+          "margin": -3.65041533,
+          "break_even_cost": 68.95444423,
+          "ask_ceiling_before_residual": 63.05946808,
+          "quotes": 21836,
+          "signatures": 18752,
+          "products": {
+            "AWP | Mortis (Field-Tested)": 1,
+            "MP9 | Food Chain (Well-Worn)": 1,
+            "Galil AR | Chromatic Aberration (Well-Worn)": 2,
+            "XM1014 | XOXO (Field-Tested)": 2,
+            "Zeus x27 | Olympus (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 3
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.37924346,
+            "peak": 0.42078354,
+            "ask": 66.856,
+            "third_before": 76.34935,
+            "gross": 9.49335,
+            "exit_drag": 6.99069627,
+            "cost": 73.02517073,
+            "cost_drag": 6.16917073,
+            "net2": -0.80284777,
+            "net3": -3.66651699,
+            "margin": -3.66651699,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.43645098
+          }
+        },
+        "market_only": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 4215,
+          "signatures": 4215,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.80041809,
+          "net3": -3.65041533,
+          "margin": -3.65041533
+        },
+        "no_F": {
+          "mix": "M6 Z2 A2",
+          "quotes": 20975,
+          "signatures": 18064,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -6.33843948,
+          "net3": -7.24260786,
+          "margin": -7.33843948
+        },
+        "both8_50": {
+          "mix": "F3 M3 Z4",
+          "quotes": 738,
+          "signatures": 673,
+          "venues": {
+            "W": 4,
+            "Market": 6
+          },
+          "net2": -1.19195752,
+          "net3": -3.87766374,
+          "margin": -3.87766374
+        },
+        "wax_watch50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 550,
+          "signatures": 550,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.94954938,
+          "net3": -7.25129567,
+          "margin": -7.25129567
+        },
+        "wax_rotate50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.94954938,
+          "net3": -7.25129567,
+          "margin": -7.25129567
+        },
+        "both_watch50": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 1019,
+          "signatures": 902,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.80041809,
+          "net3": -3.65041533,
+          "margin": -3.65041533
+        },
+        "both_rotate50": {
+          "mix": "F3 M5 Z1 A1",
+          "quotes": 765,
+          "signatures": 678,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.80041809,
+          "net3": -3.65041533,
+          "margin": -3.65041533
+        },
+        "market_cut": {
+          "bps": 493,
+          "before": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.3784467,
+            "peak": 0.44872899,
+            "ask": 79.6295,
+            "third_before": 95.4594,
+            "gross": 15.8299,
+            "exit_drag": 8.74044994,
+            "cost": 86.72120331,
+            "cost_drag": 7.09170331,
+            "net2": 3.56027737,
+            "net3": -0.00225324,
+            "margin": -0.00225324,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          },
+          "after": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.3784467,
+            "peak": 0.44872899,
+            "ask": 79.621125,
+            "third_before": 95.4594,
+            "gross": 15.838275,
+            "exit_drag": 8.74044994,
+            "cost": 86.71222344,
+            "cost_drag": 7.09109844,
+            "net2": 3.56925723,
+            "net3": 0.00672662,
+            "margin": 0.00672662,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          }
+        }
+      },
+      "C": {
+        "wax50": {
+          "mix": "F2 M2 Z6",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.85520424,
+          "net3": -7.8284225,
+          "margin": -7.8284225
+        },
+        "wax8": {
+          "mix": "F2 M2 Z6",
+          "quotes": 1520,
+          "signatures": 1520,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.85520424,
+          "net3": -7.8284225,
+          "margin": -7.8284225
+        },
+        "wax_all": {
+          "mix": "F1 M4 Z5",
+          "venues": {
+            "W": 10
+          },
+          "mean": 0.37939742,
+          "peak": 0.24670108,
+          "ask": 42.286,
+          "third_before": 43.4082,
+          "gross": 1.1222,
+          "exit_drag": 3.97453995,
+          "cost": 46.68066683,
+          "cost_drag": 4.39466683,
+          "net2": -5.94526049,
+          "net3": -7.24700678,
+          "margin": -7.24700678,
+          "break_even_cost": 39.43366005,
+          "ask_ceiling_before_residual": 35.52713457,
+          "quotes": 17635,
+          "signatures": 17635,
+          "products": {
+            "XM1014 | XOXO (Battle-Scarred)": 1,
+            "XM1014 | XOXO (Well-Worn)": 1,
+            "Galil AR | Chromatic Aberration (Well-Worn)": 2,
+            "Zeus x27 | Olympus (Field-Tested)": 5,
+            "M4A4 | Falak (Battle-Scarred)": 1
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 10
+            },
+            "mean": 0.37898062,
+            "peak": 0.42078354,
+            "ask": 72.265,
+            "third_before": 76.34935,
+            "gross": 4.08435,
+            "exit_drag": 6.99069627,
+            "cost": 78.82482158,
+            "cost_drag": 6.55982158,
+            "net2": -6.60249862,
+            "net3": -9.46616785,
+            "margin": -9.46616785,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.43645098
+          }
+        },
+        "repriced": {
+          "mix": "F3 M6 A1",
+          "quotes": 20656,
+          "signatures": 17635,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.74494776,
+          "net3": -3.60861698,
+          "margin": -3.60861698
+        },
+        "both": {
+          "mix": "F3 M6 A1",
+          "venues": {
+            "Market": 10
+          },
+          "mean": 0.37931801,
+          "peak": 0.42078354,
+          "ask": 66.802,
+          "third_before": 76.34935,
+          "gross": 9.54735,
+          "exit_drag": 6.99069627,
+          "cost": 72.96727072,
+          "cost_drag": 6.16527072,
+          "net2": -0.74494776,
+          "net3": -3.60861698,
+          "margin": -3.60861698,
+          "break_even_cost": 69.35865373,
+          "ask_ceiling_before_residual": 63.43645098,
+          "quotes": 21981,
+          "signatures": 18960,
+          "products": {
+            "USP-S | Cortex (Field-Tested)": 1,
+            "Galil AR | Chromatic Aberration (Well-Worn)": 4,
+            "XM1014 | XOXO (Field-Tested)": 2,
+            "M4A4 | Falak (Battle-Scarred)": 3
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.37858996,
+            "peak": 0.42078354,
+            "ask": 66.802,
+            "third_before": 76.34935,
+            "gross": 9.54735,
+            "exit_drag": 6.99069627,
+            "cost": 72.96727072,
+            "cost_drag": 6.16527072,
+            "net2": -0.74494776,
+            "net3": -3.60861698,
+            "margin": -3.60861698,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.43645098
+          }
+        },
+        "market_only": {
+          "mix": "F3 M6 A1",
+          "quotes": 4346,
+          "signatures": 4346,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.74494776,
+          "net3": -3.60861698,
+          "margin": -3.60861698
+        },
+        "no_F": {
+          "mix": "M6 Z2 A2",
+          "quotes": 21116,
+          "signatures": 18263,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -6.31270614,
+          "net3": -7.21687452,
+          "margin": -7.31270614
+        },
+        "both8_50": {
+          "mix": "F3 M3 Z4",
+          "quotes": 734,
+          "signatures": 670,
+          "venues": {
+            "W": 4,
+            "Market": 6
+          },
+          "net2": -1.17265752,
+          "net3": -3.85836373,
+          "margin": -3.85836373
+        },
+        "wax_watch50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 550,
+          "signatures": 550,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.98814939,
+          "net3": -7.28989567,
+          "margin": -7.28989567
+        },
+        "wax_rotate50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -5.98814939,
+          "net3": -7.28989567,
+          "margin": -7.28989567
+        },
+        "both_watch50": {
+          "mix": "F3 M6 A1",
+          "quotes": 1015,
+          "signatures": 890,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.74494776,
+          "net3": -3.60861698,
+          "margin": -3.60861698
+        },
+        "both_rotate50": {
+          "mix": "F3 M6 A1",
+          "quotes": 766,
+          "signatures": 671,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -0.74494776,
+          "net3": -3.60861698,
+          "margin": -3.60861698
+        },
+        "market_cut": {
+          "bps": 490,
+          "before": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.3784467,
+            "peak": 0.44872899,
+            "ask": 79.6317986,
+            "third_before": 95.4594,
+            "gross": 15.8276014,
+            "exit_drag": 8.74044994,
+            "cost": 86.72366792,
+            "cost_drag": 7.09186932,
+            "net2": 3.55781276,
+            "net3": -0.00471785,
+            "margin": -0.00471785,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          },
+          "after": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.3784467,
+            "peak": 0.44872899,
+            "ask": 79.623426,
+            "third_before": 95.4594,
+            "gross": 15.835974,
+            "exit_drag": 8.74044994,
+            "cost": 86.71469063,
+            "cost_drag": 7.09126463,
+            "net2": 3.56679005,
+            "net3": 0.00425944,
+            "margin": 0.00425944,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          }
+        }
+      },
+      "D": {
+        "wax50": {
+          "mix": "F2 M2 Z6",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.04391538,
+          "net3": -8.01713364,
+          "margin": -8.01713364
+        },
+        "wax8": {
+          "mix": "F2 M2 Z6",
+          "quotes": 1453,
+          "signatures": 1453,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.04391538,
+          "net3": -8.01713364,
+          "margin": -8.01713364
+        },
+        "wax_all": {
+          "mix": "F1 M4 Z5",
+          "venues": {
+            "W": 10
+          },
+          "mean": 0.37919161,
+          "peak": 0.24670108,
+          "ask": 42.463,
+          "third_before": 43.4082,
+          "gross": 0.9452,
+          "exit_drag": 3.97453995,
+          "cost": 46.87045019,
+          "cost_drag": 4.40745019,
+          "net2": -6.13504385,
+          "net3": -7.43679014,
+          "margin": -7.43679014,
+          "break_even_cost": 39.43366005,
+          "ask_ceiling_before_residual": 35.52713457,
+          "quotes": 17393,
+          "signatures": 17393,
+          "products": {
+            "Galil AR | Chromatic Aberration (Well-Worn)": 4,
+            "Zeus x27 | Olympus (Field-Tested)": 5,
+            "M4A4 | Falak (Battle-Scarred)": 1
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 10
+            },
+            "mean": 0.37937639,
+            "peak": 0.42078354,
+            "ask": 72.753,
+            "third_before": 76.34935,
+            "gross": 3.59635,
+            "exit_drag": 6.99069627,
+            "cost": 79.3480661,
+            "cost_drag": 6.5950661,
+            "net2": -7.12574315,
+            "net3": -9.98941237,
+            "margin": -9.98941237,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.43645098
+          }
+        },
+        "repriced": {
+          "mix": "F3 M3 Z4",
+          "quotes": 20551,
+          "signatures": 17393,
+          "venues": {
+            "Market": 6,
+            "W": 4
+          },
+          "net2": -1.74736871,
+          "net3": -4.43307493,
+          "margin": -4.43307493
+        },
+        "both": {
+          "mix": "F3 M3 Z4",
+          "venues": {
+            "Market": 6,
+            "W": 4
+          },
+          "mean": 0.37871051,
+          "peak": 0.42870239,
+          "ask": 66.049,
+          "third_before": 74.93905,
+          "gross": 8.89005,
+          "exit_drag": 6.86156643,
+          "cost": 72.5105585,
+          "cost_drag": 6.4615585,
+          "net2": -1.74736871,
+          "net3": -4.43307493,
+          "margin": -4.43307493,
+          "break_even_cost": 68.07748357,
+          "ask_ceiling_before_residual": 61.91452658,
+          "quotes": 21754,
+          "signatures": 18596,
+          "products": {
+            "MP9 | Food Chain (Well-Worn)": 2,
+            "XM1014 | XOXO (Field-Tested)": 1,
+            "Zeus x27 | Olympus (Field-Tested)": 4,
+            "M4A4 | Falak (Battle-Scarred)": 3
+          },
+          "fixed": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 2,
+              "Market": 8
+            },
+            "mean": 0.37932504,
+            "peak": 0.42078354,
+            "ask": 67.723,
+            "third_before": 76.34935,
+            "gross": 8.62635,
+            "exit_drag": 6.99069627,
+            "cost": 74.30545876,
+            "cost_drag": 6.58245876,
+            "net2": -2.0831358,
+            "net3": -4.94680503,
+            "margin": -4.94680503,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.10940014
+          }
+        },
+        "market_only": {
+          "mix": "F3 M3 Z1 A3",
+          "quotes": 4361,
+          "signatures": 4361,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -1.4353593,
+          "net3": -4.53190662,
+          "margin": -4.53190662
+        },
+        "no_F": {
+          "mix": "M6 Z1 A3",
+          "quotes": 20915,
+          "signatures": 17916,
+          "venues": {
+            "Market": 10
+          },
+          "net2": -6.34096194,
+          "net3": -7.38207735,
+          "margin": -7.38207735
+        },
+        "both8_50": {
+          "mix": "F3 M2 Z5",
+          "quotes": 737,
+          "signatures": 669,
+          "venues": {
+            "W": 5,
+            "Market": 5
+          },
+          "net2": -1.82857238,
+          "net3": -4.50060661,
+          "margin": -4.50060661
+        },
+        "wax_watch50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 550,
+          "signatures": 550,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.13504385,
+          "net3": -7.43679014,
+          "margin": -7.43679014
+        },
+        "wax_rotate50": {
+          "mix": "F1 M4 Z5",
+          "quotes": 400,
+          "signatures": 400,
+          "venues": {
+            "W": 10
+          },
+          "net2": -6.13504385,
+          "net3": -7.43679014,
+          "margin": -7.43679014
+        },
+        "both_watch50": {
+          "mix": "F3 M3 Z4",
+          "quotes": 1020,
+          "signatures": 885,
+          "venues": {
+            "W": 4,
+            "Market": 6
+          },
+          "net2": -1.74736871,
+          "net3": -4.43307493,
+          "margin": -4.43307493
+        },
+        "both_rotate50": {
+          "mix": "F3 M3 Z4",
+          "quotes": 768,
+          "signatures": 664,
+          "venues": {
+            "W": 4,
+            "Market": 6
+          },
+          "net2": -1.74736871,
+          "net3": -4.43307493,
+          "margin": -4.43307493
+        },
+        "market_cut": {
+          "bps": 596,
+          "before": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.37807494,
+            "peak": 0.44872899,
+            "ask": 79.632135,
+            "third_before": 95.4594,
+            "gross": 15.827265,
+            "exit_drag": 8.74044994,
+            "cost": 86.72402861,
+            "cost_drag": 7.09189361,
+            "net2": 3.55745206,
+            "net3": -0.00507855,
+            "margin": -0.00507855,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          },
+          "after": {
+            "mix": "F4 M2 K4",
+            "venues": {
+              "Market": 10
+            },
+            "mean": 0.37807494,
+            "peak": 0.44872899,
+            "ask": 79.623668,
+            "third_before": 95.4594,
+            "gross": 15.835732,
+            "exit_drag": 8.74044994,
+            "cost": 86.71495011,
+            "cost_drag": 7.09128211,
+            "net2": 3.56653057,
+            "net3": 0.00399996,
+            "margin": 0.00399996,
+            "break_even_cost": 86.71895006,
+            "ask_ceiling_before_residual": 79.62739853
+          }
+        }
+      }
+    },
+    "picked_on_A_with_later_book": [
+      "AWP | Mortis (Field-Tested)",
+      "Galil AR | Chromatic Aberration (Well-Worn)",
+      "XM1014 | XOXO (Field-Tested)"
+    ],
+    "single_read_asks_later_exits": {
+      "quotes": 50,
+      "signatures": 49,
+      "sources": {
+        "BUFF": 15,
+        "UU": 16,
+        "X": 19
+      },
+      "BUFF": {
+        "mix": "F2 M6 Z2",
+        "venues": {
+          "W": 4,
+          "BUFF": 6
+        },
+        "mean": 0.37928823,
+        "peak": 0.35526822,
+        "ask": 55.673168,
+        "third_before": 60.286,
+        "gross": 4.612832,
+        "exit_drag": 5.51990443,
+        "cost": 61.38535921,
+        "cost_drag": 5.71219121,
+        "net2": -4.5913574,
+        "net3": -6.61926364,
+        "margin": -6.61926364,
+        "break_even_cost": 54.76609557,
+        "ask_ceiling_before_residual": 49.49976241
+      },
+      "UU": {
+        "mix": "F2 M6 Z2",
+        "venues": {
+          "W": 6,
+          "UU": 4
+        },
+        "mean": 0.37891442,
+        "peak": 0.35526822,
+        "ask": 56.446076,
+        "third_before": 60.286,
+        "gross": 3.839924,
+        "exit_drag": 5.51990443,
+        "cost": 62.21408846,
+        "cost_drag": 5.76801246,
+        "net2": -5.42008666,
+        "net3": -7.44799289,
+        "margin": -7.44799289,
+        "break_even_cost": 54.76609557,
+        "ask_ceiling_before_residual": 49.49976241
+      },
+      "X": {
+        "mix": "F1 M4 Z5",
+        "venues": {
+          "W": 10
+        },
+        "mean": 0.37901817,
+        "peak": 0.24670108,
+        "ask": 42.791,
+        "third_before": 43.4082,
+        "gross": 0.6172,
+        "exit_drag": 3.97453995,
+        "cost": 47.22213913,
+        "cost_drag": 4.43113913,
+        "net2": -6.48673279,
+        "net3": -7.78847908,
+        "margin": -7.78847908,
+        "break_even_cost": 39.43366005,
+        "ask_ceiling_before_residual": 35.52713457
+      },
+      "all": {
+        "mix": "F2 M6 Z2",
+        "venues": {
+          "W": 4,
+          "BUFF": 6
+        },
+        "mean": 0.37928823,
+        "peak": 0.35526822,
+        "ask": 55.673168,
+        "third_before": 60.286,
+        "gross": 4.612832,
+        "exit_drag": 5.51990443,
+        "cost": 61.38535921,
+        "cost_drag": 5.71219121,
+        "net2": -4.5913574,
+        "net3": -6.61926364,
+        "margin": -6.61926364,
+        "break_even_cost": 54.76609557,
+        "ask_ceiling_before_residual": 49.49976241
+      },
+      "fixed": {
+        "mix": "F3 M6 A1",
+        "venues": {
+          "W": 4,
+          "BUFF": 6
+        },
+        "mean": 0.37696085,
+        "peak": 0.42078354,
+        "ask": 69.670933,
+        "third_before": 76.34935,
+        "gross": 6.678417,
+        "exit_drag": 6.99069627,
+        "cost": 76.39407612,
+        "cost_drag": 6.72314312,
+        "net2": -4.17175316,
+        "net3": -7.03542239,
+        "margin": -7.03542239,
+        "break_even_cost": 69.35865373,
+        "ask_ceiling_before_residual": 63.10940014
+      },
+      "same_mix_W": {
+        "mix": "F2 M6 Z2",
+        "venues": {
+          "W": 10
+        },
+        "mean": 0.37875856,
+        "peak": 0.35526822,
+        "ask": 57.36,
+        "third_before": 60.286,
+        "gross": 2.926,
+        "exit_drag": 5.51990443,
+        "cost": 62.843347,
+        "cost_drag": 5.483347,
+        "net2": -6.04934519,
+        "net3": -8.07725143,
+        "margin": -8.07725143,
+        "break_even_cost": 54.76609557,
+        "ask_ceiling_before_residual": 49.82681326
+      },
+      "no_F": {
+        "mix": "M6 Z3 A1",
+        "venues": {
+          "W": 10
+        },
+        "mean": 0.37084983,
+        "peak": 0.31880545,
+        "ask": 30.535,
+        "third_before": 28.38565,
+        "gross": -2.14935,
+        "exit_drag": 2.5990458,
+        "cost": 34.08098163,
+        "cost_drag": 3.54598163,
+        "net2": -7.52715609,
+        "net3": -8.29437743,
+        "margin": -8.52715609,
+        "break_even_cost": 25.55382554,
+        "ask_ceiling_before_residual": 22.58221312
+      },
+      "no_low_MP9": {
+        "mix": "F1 M6 Z3",
+        "venues": {
+          "W": 6,
+          "BUFF": 4
+        },
+        "mean": 0.37906937,
+        "peak": 0.24174513,
+        "ask": 42.977765,
+        "third_before": 44.2981,
+        "gross": 1.320335,
+        "exit_drag": 4.05602094,
+        "cost": 47.77306398,
+        "cost_drag": 4.79529898,
+        "net2": -6.20189464,
+        "net3": -7.53098492,
+        "margin": -7.53098492,
+        "break_even_cost": 40.24207906,
+        "ask_ceiling_before_residual": 35.95404954
+      },
+      "drop_each_domestic": [
+        -6.71522861,
+        -6.62198386,
+        -6.62198386,
+        -6.64004438,
+        -6.64963755,
+        -6.62198386
+      ],
+      "cuts": {
+        "all": {
+          "bps": 1908,
+          "before": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 3,
+              "X": 1,
+              "BUFF": 6
+            },
+            "mean": 0.37708096,
+            "peak": 0.42078354,
+            "ask": 62.78370157,
+            "third_before": 76.34935,
+            "gross": 13.56564843,
+            "exit_drag": 6.99069627,
+            "cost": 69.36010367,
+            "cost_drag": 6.5764021,
+            "net2": 2.86221929,
+            "net3": -0.00144994,
+            "margin": -0.00144994,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 62.78234929
+          },
+          "after": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 3,
+              "X": 1,
+              "BUFF": 6
+            },
+            "mean": 0.37708096,
+            "peak": 0.42078354,
+            "ask": 62.7801001,
+            "third_before": 76.34935,
+            "gross": 13.5692499,
+            "exit_drag": 6.99069627,
+            "cost": 69.35624209,
+            "cost_drag": 6.576142,
+            "net2": 2.86608087,
+            "net3": 0.00241164,
+            "margin": 0.00241164,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 62.78234929
+          }
+        },
+        "BUFF": {
+          "bps": 2942,
+          "before": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 3,
+              "BUFF": 7
+            },
+            "mean": 0.37796011,
+            "peak": 0.42078354,
+            "ask": 63.11168085,
+            "third_before": 76.34935,
+            "gross": 13.23766915,
+            "exit_drag": 6.99069627,
+            "cost": 69.36109916,
+            "cost_drag": 6.24941831,
+            "net2": 2.8612238,
+            "net3": -0.00244543,
+            "margin": -0.00244543,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.10940014
+          },
+          "after": {
+            "mix": "F3 M6 A1",
+            "venues": {
+              "W": 3,
+              "BUFF": 7
+            },
+            "mean": 0.37796011,
+            "peak": 0.42078354,
+            "ask": 63.10750537,
+            "third_before": 76.34935,
+            "gross": 13.24184463,
+            "exit_drag": 6.99069627,
+            "cost": 69.35662212,
+            "cost_drag": 6.24911675,
+            "net2": 2.86570083,
+            "net3": 0.00203161,
+            "margin": 0.00203161,
+            "break_even_cost": 69.35865373,
+            "ask_ceiling_before_residual": 63.10940014
+          }
+        }
+      }
+    }
+  },
+  "stress": {
+    "conditional_only": true,
+    "shortlist": [
+      "AWP | Mortis (Field-Tested)",
+      "Galil AR | Chromatic Aberration (Well-Worn)",
+      "M4A4 | Falak (Battle-Scarred)",
+      "MP9 | Food Chain (Field-Tested)",
+      "MP9 | Food Chain (Well-Worn)",
+      "USP-S | Cortex (Field-Tested)",
+      "XM1014 | XOXO (Field-Tested)",
+      "Zeus x27 | Olympus (Field-Tested)"
+    ],
+    "extra_research": [
+      "AK-47 | Searing Rage (Field-Tested)",
+      "AK-47 | Searing Rage (Well-Worn)",
+      "Glock-18 | Shinobu (Field-Tested)",
+      "Glock-18 | Shinobu (Well-Worn)",
+      "UMP-45 | K.O. Factory (Field-Tested)"
+    ],
+    "panels": {
+      "A": {
+        "wax": {
+          "quoted": 400,
+          "client": -7.32527901,
+          "independent": -7.32527901
+        },
+        "both": {
+          "quoted": 765,
+          "client": -3.88630425,
+          "independent": -3.88630425
+        },
+        "5": {
+          "full": -0.2339605,
+          "net3": -0.2339605,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "Galil AR | Chromatic Aberration (Well-Worn)": 1,
+            "XM1014 | XOXO (Field-Tested)": 1,
+            "Glock-18 | Shinobu (Field-Tested)": 3,
+            "AK-47 | Searing Rage (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.74854813,
+          "eight": -0.31130039,
+          "expanded": -0.2339605,
+          "client": -0.2339605,
+          "quotes": 1265
+        },
+        "6": {
+          "full": 0.66722097,
+          "net3": 0.66722097,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "Galil AR | Chromatic Aberration (Well-Worn)": 1,
+            "XM1014 | XOXO (Field-Tested)": 1,
+            "Glock-18 | Shinobu (Field-Tested)": 3,
+            "AK-47 | Searing Rage (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.43099875,
+          "eight": 0.40374639,
+          "expanded": 0.66722097,
+          "client": 0.66722097,
+          "quotes": 1265
+        }
+      },
+      "B": {
+        "wax": {
+          "quoted": 400,
+          "client": -7.25129567,
+          "independent": -7.25129567
+        },
+        "both": {
+          "quoted": 765,
+          "client": -3.65041533,
+          "independent": -3.65041533
+        },
+        "5": {
+          "full": 0.06958566,
+          "net3": 0.06958566,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "MP9 | Food Chain (Well-Worn)": 1,
+            "XM1014 | XOXO (Field-Tested)": 1,
+            "AK-47 | Searing Rage (Well-Worn)": 1,
+            "Glock-18 | Shinobu (Field-Tested)": 2,
+            "AK-47 | Searing Rage (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.75058536,
+          "eight": -0.08229202,
+          "expanded": 0.06958566,
+          "client": 0.06958458,
+          "quotes": 1265
+        },
+        "6": {
+          "full": 0.9675719,
+          "net3": 0.9675719,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "MP9 | Food Chain (Well-Worn)": 1,
+            "XM1014 | XOXO (Field-Tested)": 1,
+            "AK-47 | Searing Rage (Well-Worn)": 1,
+            "Glock-18 | Shinobu (Field-Tested)": 2,
+            "AK-47 | Searing Rage (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.43301453,
+          "eight": 0.63455298,
+          "expanded": 0.9675719,
+          "client": 0.9675719,
+          "quotes": 1265
+        }
+      },
+      "C": {
+        "wax": {
+          "quoted": 400,
+          "client": -7.28989567,
+          "independent": -7.28989567
+        },
+        "both": {
+          "quoted": 766,
+          "client": -3.60861698,
+          "independent": -3.60861698
+        },
+        "5": {
+          "full": 0.09403233,
+          "net3": 0.09403233,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "MP9 | Food Chain (Well-Worn)": 1,
+            "XM1014 | XOXO (Field-Tested)": 1,
+            "AK-47 | Searing Rage (Well-Worn)": 1,
+            "Glock-18 | Shinobu (Field-Tested)": 2,
+            "AK-47 | Searing Rage (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.72613869,
+          "eight": -0.02728701,
+          "expanded": 0.09403233,
+          "client": 0.09403125,
+          "quotes": 1266
+        },
+        "6": {
+          "full": 0.99176124,
+          "net3": 0.99176124,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "MP9 | Food Chain (Well-Worn)": 1,
+            "XM1014 | XOXO (Field-Tested)": 1,
+            "AK-47 | Searing Rage (Well-Worn)": 1,
+            "Glock-18 | Shinobu (Field-Tested)": 2,
+            "AK-47 | Searing Rage (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.40882519,
+          "eight": 0.68897898,
+          "expanded": 0.99176124,
+          "client": 0.99176124,
+          "quotes": 1266
+        }
+      },
+      "D": {
+        "wax": {
+          "quoted": 400,
+          "client": -7.43679014,
+          "independent": -7.43679014
+        },
+        "both": {
+          "quoted": 768,
+          "client": -4.43307493,
+          "independent": -4.43307493
+        },
+        "5": {
+          "full": -0.8675367,
+          "net3": -0.8675367,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "XM1014 | XOXO (Field-Tested)": 2,
+            "UMP-45 | K.O. Factory (Field-Tested)": 1,
+            "AK-47 | Searing Rage (Field-Tested)": 2,
+            "Glock-18 | Shinobu (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.78382267,
+          "eight": -0.95818943,
+          "expanded": -0.8675367,
+          "client": -0.8675367,
+          "quotes": 1268
+        },
+        "6": {
+          "full": 0.04031399,
+          "net3": 0.04031399,
+          "mix": "F4 M2 K4",
+          "peak": 0.44872899,
+          "sites": {
+            "Market": 10
+          },
+          "products": {
+            "XM1014 | XOXO (Field-Tested)": 2,
+            "UMP-45 | K.O. Factory (Field-Tested)": 1,
+            "AK-47 | Searing Rage (Field-Tested)": 2,
+            "Glock-18 | Shinobu (Field-Tested)": 1,
+            "M4A4 | Falak (Battle-Scarred)": 4
+          },
+          "no_F": -5.46417173,
+          "eight": -0.24344599,
+          "expanded": 0.04031399,
+          "client": 0.04031399,
+          "quotes": 1268
+        }
+      }
+    }
+  }
+}

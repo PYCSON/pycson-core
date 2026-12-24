@@ -9,7 +9,8 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 
 import collector as wx
-from core314 import FX, real
+from health314 import explain, preflight, stage_for
+from core314 import CATALOG, FX, real
 from observe314 import observe, label, numeric
 from report314 import replay, review, write, stats
 
@@ -29,6 +30,11 @@ DEPTH_MODES = ['离线 · 导入原始 check314 JSON，扩展复算（已有报�
                '联网 · 8 种合查和旧编号复核 · 7 轮（约 10 分钟一次）',
                '联网 · 原版逐种查询 · 1 轮计时对照']
 DEPTH_CODES = (8,7,9,6)
+TRACK_CODES = DEPTH_CODES+(10,11,12)
+TRACK_MODES = ['离线 · 跨轮复盘，可选填第十件']+DEPTH_MODES[1:]+[
+    '联网 · 新补料组 G / T / R · 1 轮试通',
+    '联网 · 补料组、原组、Fever 组轮换 · 7 轮（约 10 分钟一次）',
+    '离线 · 检查 Reports 写入与旧编号文件，无需密钥']
 
 
 def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None,tracking=False):
@@ -37,12 +43,21 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
     def tell(t):
         emit('status', t)
     try:
-        folder.mkdir(exist_ok=True)
+        stage = 'Reports 写入预检'
+        preflight(folder)
+        if mode==12:
+            stage='读取旧编号'
+            from prepare314 import load
+            size=len(load(ROOT))
+            tell(f'Reports 写入、改名与读取通过。可用旧编号 {size} 条。未联网。')
+            return
         if mode in (3,8):
+            stage='读取离线报告与双读表'
             tell('只在本机读取并重算，请稍候。')
             runs = replay(src, manual, fx, extra,tracking=tracking)
             if mode==8:
                 from depthcheck314 import attach
+                stage='扩展复算'
                 for index,item in enumerate(runs,1):
                     if stop.is_set():
                         raise wx.Problem('STOPPED')
@@ -54,37 +69,45 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                     raise wx.Problem('STOPPED')
                 tell('正在按最后一轮的有效买单和材料，反算指定第十件的价格。')
                 price_check(runs[-1],fx,extra,query)
+            stage='写入离线报告'
             saved = write(folder,stamp,runs,fx,extra,True).name
             emit('saved',saved)
         else:
-            target = {0:1,1:7,2:74,4:1,5:7,6:1,7:1,9:7}[mode]
+            target = {0:1,1:7,2:74,4:1,5:7,6:1,7:1,9:7,10:1,11:7}[mode]
             runs, cache = [], {}
-            if mode in (7,9):
+            if mode in (7,9,10,11):
                 from prepare314 import load
+                stage='读取旧编号'
                 cache = load(ROOT)
             for j in range(target):
                 if stop.is_set():
                     raise wx.Problem('STOPPED')
                 begin = time.monotonic()
+                stage='开始采集'
                 def show(s):
+                    nonlocal stage
+                    stage=stage_for(s)
                     tell(f'{j+1}/{target}　{s}')
                 previous = runs[-1]['analysis'].get('best') if runs else None
                 if mode>=4:
                     from speed314 import run_one
-                    result = run_one(key,show,stop,cache,c5key,ids,fx,extra,previous,batch=mode!=6,tracking=tracking)
+                    result = run_one(key,show,stop,cache,c5key,ids,fx,extra,previous,batch=mode!=6,tracking=tracking,
+                                     rotate=(True,False,'fever')[j%3] if mode==11 else mode==10)
                 else:
                     raw = observe(key,show,stop,cache,c5key,ids)
                     show('正在比较补料、排除吞天巨蛇与原配方')
                     result = review(raw,fx,extra,previous)
-                if mode in (7,9):
+                if mode in (7,9,10,11):
                     from depthcheck314 import attach
                     show('按当前盘口验证更多配比与材料依赖')
                     attach(result,fx,extra)
                     result['timing']['ms']['to_result'] = round((time.monotonic()-begin)*1000,3)
                 if tracking:
                     from trace314 import attach as trace
+                    stage='补料与采购对照'
                     trace(result,runs,fx,extra)
                     result['timing']['ms']['to_result'] = round((time.monotonic()-begin)*1000,3)
+                stage='写入本轮报告'
                 runs.append(result)
                 saved = write(folder,stamp,runs,fx,extra).name
                 emit('saved',saved)
@@ -96,6 +119,7 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                         show(f'已保存，{msg}。下轮约 {max(0,int(until-time.monotonic()))} 秒')
                         if stop.wait(1):
                             raise wx.Problem('STOPPED')
+        stage='汇总'
         s = stats(runs)
         if mode==8:
             tell(f"已复算 {len(runs)} 轮。扩展检查与原版统计并列，见 Reports 内的 replay314 HTML。")
@@ -109,7 +133,7 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
             n = sum(v[2]=='W' for v in last['offers'])
             hint = ('本轮计算超出预算。' if last['analysis'].get('limit') else
                     '未取得双读材料，请看 HTML。' if not n else f"原版模型通过 {s['screened']} 轮。")
-            if mode in (7,9):
+            if mode in (7,9,10,11):
                 extra_found = last['depthcheck']['trial']['passing']
                 result_note = '扩展检查找到过线配比。' if extra_found else '扩展检查未找到过线配比。'
                 tell(f"最近一轮 {sec:.1f} 秒，Waxpeer {calls} 次请求，双读 {n} 条，第三笔覆盖 {depth}/12。{hint}{result_note}")
@@ -126,11 +150,10 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
             return
         if not re.fullmatch(r'(C5_)?HTTP_[0-9]{3}|OFFLINE_FIXTURE|C5_ENCODING|C5_REFUSED|SCHEMA|TOO_SLOW|STOPPED|OWN_INCOMPLETE|REFUSED|BOOK_LIMIT',code):
             code = 'DATA'
-        tell(code+'　已停止，未拼接未完成的轮次。')
-    except (ValueError, KeyError, TypeError, IndexError, StopIteration):
-        tell('数据格式、版本或时间窗不符。请核对原始 check314 和本轮双读时间。')
-    except Exception:
-        tell('本次未完成，请检查连接、API 权限及 Reports 写入权限。')
+        hint='请在本机检查密钥和只读权限。' if code in ('HTTP_401','HTTP_403','REFUSED') else ''
+        tell(stage+' · '+code+'　已停止，未拼接未完成的轮次。'+hint)
+    except Exception as err:
+        tell(explain(err,stage))
     finally:
         emit('done',saved)
 
@@ -138,8 +161,8 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
 def main(speed=False,deep=False,price=False,tracking=False):
     price = price or tracking
     deep=deep or price
-    version = "3.14.5" if tracking else "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
-    codes = DEPTH_CODES if deep else SPEED_CODES if speed else (0,1,2,3)
+    version = "3.14.6" if tracking else "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
+    codes = TRACK_CODES if tracking else DEPTH_CODES if deep else SPEED_CODES if speed else (0,1,2,3)
     root = tk.Tk()
     root.title(f'PYCSON {version} · 只读同步观测')
     root.columnconfigure(0,weight=1)
@@ -156,7 +179,7 @@ def main(speed=False,deep=False,price=False,tracking=False):
     if price:
         mode.configure(values=['离线 · 最新轮反算第十件，导入 check314 JSON']+DEPTH_MODES[1:])
     if tracking:
-        mode.configure(values=['离线 · 跨轮复盘，可选填第十件']+DEPTH_MODES[1:])
+        mode.configure(values=TRACK_MODES)
     mode.current(0)
     mode.grid(row=2,column=0,columnspan=3,sticky='ew',pady=7)
     def entry(text,row,hidden=False,default=''):
@@ -178,24 +201,24 @@ def main(speed=False,deep=False,price=False,tracking=False):
         merchants=[v for row in range(6,10) for v in box.grid_slaves(row=row)]
         target=entry('反算目标　品种,磨损,平台',7,default='' if tracking else 'F,0.60,X')
         line('留空只做跨轮复盘。填入例如 F,0.60,X 可另外反算末轮的第十件。' if tracking else '例　F,0.60,X 或 Z,0.23,UU。用完整磨损减少重复。只复算最后一轮。',8)
-        line('品种 F M P Z A S K H　平台 W BUFF UU C5 X。只计算假设价格，不自动读取国内平台。',9)
+        line('品种 F M P Z A S K H G T R D E B L　平台 W Market BUFF UU C5 X。仅作反算。',9)
         price_fields=[v for row in range(7,10) for v in box.grid_slaves(row=row) if v not in merchants]
     bar = ttk.Frame(box)
     bar.grid(row=10,column=0,columnspan=3,sticky='ew',pady=8)
-    status = line('已有报告选第一项。联网测试选第二项。' if deep else '先试一轮。离线模式无需密钥。',11,foreground='#086258')
+    status = line('选 5 试补料组，选 6 跑轮换。选 7 做本机自检。' if tracking else '已有报告选第一项。联网测试选第二项。' if deep else '先试一轮。离线模式无需密钥。',11,foreground='#086258')
     saved = line('每轮更新同一份累计报告。',12)
     line('国内手动复核时，请在同步 1/2 和 2/2 各刷新同一页并记录北京时间。\n只分享 check314 JSON，不要发送密钥、网址、账户或日志。',13)
     messages = queue.Queue()
     stop = threading.Event()
     busy = False
     def controls(*_):
-        off = codes[mode.current()] in (3,8)
+        off = codes[mode.current()] in (3,8,12)
         if price:
             for widget in merchants:
                 widget.grid_remove() if off else widget.grid()
             for widget in price_fields:
                 widget.grid() if off else widget.grid_remove()
-            target.configure(state='disabled' if busy else 'normal')
+            target.configure(state='disabled' if busy or codes[mode.current()]!=8 else 'normal')
         mode.configure(state='disabled' if busy else 'readonly')
         for x in [fx,extra,start]:
             x.configure(state='disabled' if busy else 'normal')
@@ -224,7 +247,7 @@ def main(speed=False,deep=False,price=False,tracking=False):
                 status.configure(text='请检查品种代码、磨损区间与平台，例如 F,0.60,X。')
                 return
         src = manual = None
-        k = key.get().strip() if choice not in (3,8) else ''
+        k = key.get().strip() if choice not in (3,8,12) else ''
         c = ''
         ids = {}
         if choice in (3,8):
@@ -234,6 +257,8 @@ def main(speed=False,deep=False,price=False,tracking=False):
             src = Path(src)
             manual = filedialog.askopenfilename(title='可选双读 CSV，取消则仅重算',filetypes=[('双读','*.csv')])
             manual = Path(manual) if manual else None
+        elif choice==12:
+            pass
         elif not k:
             status.configure(text='请仅在本机输入 Waxpeer Key。')
             return
@@ -241,7 +266,7 @@ def main(speed=False,deep=False,price=False,tracking=False):
             c = ck.get().strip()
             for pair in idbox.get().replace('，',',').split(','):
                 s,_,i = pair.strip().partition('=')
-                if not c or s not in ('F','M','P','Z','A','S','H','K') or s in ids or not numeric(i) or i in ids.values():
+                if not c or s not in CATALOG or s in ids or not numeric(i) or i in ids.values():
                     status.configure(text='C5 配置不完整。没有授权请取消勾选。')
                     return
                 ids[s] = i
@@ -251,7 +276,7 @@ def main(speed=False,deep=False,price=False,tracking=False):
         stop.clear()
         busy = True
         controls()
-        saved.configure(text='本次尚未写入新一轮。')
+        saved.configure(text='自检不保存报告。' if choice==12 else '本次尚未写入新一轮。')
         def emit(a,b):
             messages.put((a,b))
         threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=dict(query=query,tracking=tracking),daemon=True).start()
@@ -268,8 +293,11 @@ def main(speed=False,deep=False,price=False,tracking=False):
                 controls()
         root.after(180,pump)
     def open_report():
-        REPORTS.mkdir(exist_ok=True)
-        webbrowser.open(REPORTS.as_uri())
+        try:
+            REPORTS.mkdir(exist_ok=True)
+            webbrowser.open(REPORTS.as_uri())
+        except OSError as err:
+            status.configure(text=explain(err,'打开 Reports'))
     start = ttk.Button(bar,text='开始只读核验',command=begin)
     start.pack(side='left')
     ttk.Button(bar,text='打开 Reports',command=open_report).pack(side='left',padx=10)

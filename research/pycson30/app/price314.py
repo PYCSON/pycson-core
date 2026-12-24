@@ -13,7 +13,7 @@ MAX_PATTERNS=90
 
 def template(code,wear,venue,fx):
     key=obs.skin(code,wear)
-    if venue not in ('W',)+c.DOMESTIC:raise ValueError('venue')
+    if venue not in ('W','Market')+c.DOMESTIC:raise ValueError('venue')
     scale=100 if venue in c.DOMESTIC else 1000
     unit=Decimal(scale)*Decimal(str(fx if venue in c.DOMESTIC else 1))
     item=c.offer(key,wear,venue,1.,fx)
@@ -136,6 +136,7 @@ def best_price(rows,bids,code,wear,venue,fx=c.FX,extra=0,no_f=False,max_patterns
 def parse(value):
     code,w,v=value.strip().upper().replace('，',',').split(',')
     code,v=code.strip(),v.strip()
+    if v=='MARKET':v='Market'
     wear=float(w)
     template(code,wear,v,c.FX)
     return code,wear,v

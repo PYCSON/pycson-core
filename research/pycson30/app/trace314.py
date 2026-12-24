@@ -64,6 +64,8 @@ def attach(r,history,fx,extra,timing=None):
             except c.Exhausted:
                 summary['limited'] = True
     r['trajectory'] = summary
+    from profit314 import compare
+    compare(r,offers,extra,timing)
 
 
 def card(rounds):

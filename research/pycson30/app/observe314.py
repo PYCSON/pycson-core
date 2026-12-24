@@ -13,11 +13,12 @@ import time
 import urllib.parse
 
 import collector as wx
-from core314 import LOOKUP, NAMES, BOOKS, DOMESTIC, FX, check, real, asset, offer
+from core314 import CATALOG, LOOKUP, NAMES, BOOKS, DOMESTIC, FX, check, real, asset, offer
 
 BJ = timezone(timedelta(hours=8))
 COLUMNS = 'round,venue,skin,first_bjt,first_cny,first_float,second_bjt,second_cny,second_float'
-PAINT = dict(F=1463, M=1037, P=1037, Z=1172, A=690, S=705, H=970, K=1194)
+CROSS_COLUMNS = 'round,venue,currency,skin,first_bjt,first_price,first_float,second_bjt,second_price,second_float'
+PAINT = dict(D=1207,E=1207,B=1208,L=1208,G=1038,T=1046,R=691,F=1463, M=1037, P=1037, Z=1172, A=690, S=705, H=970, K=1194)
 
 
 def label(t):
@@ -25,10 +26,12 @@ def label(t):
 
 
 def skin(code, w):
-    check(code in LOOKUP and real(w, 0, 1))
-    if code in ('P', 'M'):
-        check((w >= .38) == (code == 'P'))
-        code = 'M'
+    check(code in CATALOG and real(w, 0, 1))
+    for ft,ww in (('M','P'),('D','E'),('B','L')):
+        if code in (ft,ww):
+            check((w >= .38) == (code==ww))
+            code=ft
+            break
     asset(code, w)
     return code
 
@@ -108,14 +111,16 @@ def read_c5(key, ids, stop):
     for j, (code, item_id) in enumerate(ids.items()):
         if stop.is_set() or (j and stop.wait(2)):
             raise wx.Problem('STOPPED')
-        check(code in LOOKUP)
+        check(code in CATALOG)
         rows = c5page(key, item_id)
         for row in rows:
             info = row.get('assetInfo') or {}
             pid, sid = str(row.get('productId')), str(info.get('assetId'))
             if not numeric(pid) or not numeric(sid) or info.get('paintIndex') != PAINT[code]:
                 continue
-            if row.get('delivery') != 1 or row.get('marketHashName', LOOKUP[code]) != LOOKUP[code]:
+            if code not in LOOKUP and row.get('marketHashName') != CATALOG[code]:
+                continue
+            if row.get('delivery') != 1 or row.get('marketHashName', CATALOG[code]) != CATALOG[code]:
                 continue
             if str(row.get('itemId', item_id)) != str(item_id):
                 continue
@@ -215,10 +220,19 @@ def manual(path, rounds):
         return datetime.strptime(s, '%Y-%m-%d %H:%M:%S').replace(tzinfo=BJ).timestamp()
     with path.open(encoding='utf-8-sig', newline='') as f:
         data = csv.reader(f)
-        check(next(data)==COLUMNS.split(','))
-        for index, venue, s, t, p, w, u, q, v in data:
+        columns=next(data)
+        legacy=columns==COLUMNS.split(',')
+        check(legacy or columns==CROSS_COLUMNS.split(','))
+        for fields in data:
+            if legacy:
+                index,venue,s,t,p,w,u,q,v=fields
+                currency='CNY'
+            else:
+                index,venue,currency,s,t,p,w,u,q,v=fields
             n = int(index)-1
-            check(0 <= n < len(rounds) and venue in DOMESTIC)
+            check(0 <= n < len(rounds))
+            check((venue in DOMESTIC and currency=='CNY') or
+                  (venue=='Market' and currency=='USD'))
             a, b, c, d = rounds[n]['clock']
             validate((a,b,c,d))
             first, last = stamp(t), stamp(u)

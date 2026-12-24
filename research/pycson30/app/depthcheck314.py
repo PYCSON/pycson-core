@@ -11,7 +11,7 @@ MAX_TRIES=60
 
 
 def series(key):
-    return 'A' if key[0]=='S' else key[0]
+    return c.series(key)
 
 
 def calculate(rows,bids,extra):

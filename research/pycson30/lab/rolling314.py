@@ -113,7 +113,7 @@ def normal(raw,fx,extra):
     for v in frame['offers']:
         key,venue,micro,norm = c.offer(*v,fx)
         validated(venue=='W')
-        item = Row('A' if key[0]=='S' else key[0],key,micro/c.UNIT,norm/1e9)
+        item = Row(c.series(key),key,micro/c.UNIT,norm/1e9)
         if key not in items or item.price<items[key].price:
             items[key] = item
     audit = {}

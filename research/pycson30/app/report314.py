@@ -8,7 +8,7 @@ import struct
 from html import escape
 from collections import Counter
 
-from core314 import (real, check, offer, asset, audit, DOMESTIC, Exhausted, FX, EXITS,
+from core314 import (real, check, offer, asset, audit, CATALOG, DOMESTIC, Exhausted, FX, EXITS,
                      assess, UNIT, frozen_probe)
 from observe314 import validate, label
 
@@ -42,7 +42,8 @@ def review(r, fx, extra, previous=None, added=(), meter=None):
     for s, w, venue, p in r['offers']:
         check(venue == 'W' or (venue == 'C5' and r['c5']))
         native.append([s,w,venue,p])
-    check(len(native) <= 980 and sum(v[2]=='W' for v in native) <= min(r['seen']))
+    check(sum(v[2]=='W' for v in native) <= min(r['seen']))
+    check(sum(v[2]=='C5' for v in native) <= 20*len(CATALOG))
     rows = [offer(*v[:4], fx) for v in native+list(added)]
     safe = {k:r[k] for k in ('clock','c5','searched','seen')}
     safe.update(probe=frozen_probe(bids,extra),offers=native, manual=list(added), bids=bids, distinct=distinct, counts=counts)
@@ -51,7 +52,7 @@ def review(r, fx, extra, previous=None, added=(), meter=None):
         a = audit(rows,bids,extra,previous)
         if a['best']:
             a['known_only_same_plan'] = assess(a['best']['items'],distinct,extra)['net'][2]
-        if any(v[1] in DOMESTIC for v in rows):
+        if any(v[1]!='W' for v in rows):
             a['wax_only'] = audit([v for v in rows if v[1]=='W'],bids,extra)['best']
         safe['analysis'] = a
     except Exhausted:
@@ -157,7 +158,7 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
 <h1>PYCSON 3.14　同轮观测</h1>''',
              f"<b>{len(rounds)} 轮　有第三笔估值 {st['covered']}　正值 {st['positive']}　通过模型 {st['screened']}　顺序剔除重复材料后 {st['disjoint_greedy']}</b>",
              f"<p>同轮有国内外材料且能估值 {st['joint']} 轮，其中最佳方案使用国内材料且第三笔为正 {st['joint_positive_uses_cn']} 轮。未扣跨轮买单复用，不能按此推算日频。</p>",
-             f'<p>单位美元，北京时间。人民币换算 {fx:.6f}，每炉另加 {extra:.3f}。普通保密，F 吞天巨蛇战痕，M 爆裂食物链久经或破损，Z 奥林匹斯久经，A 为 Clutch 系列（AUG 或 S 代表的 USP 消音版），K 为 K.O. Factory，H 为 Entombed。只评估全久经出口。最多六件同系列。</p>',
+             f'<p>单位美元，北京时间。人民币换算 {fx:.6f}，每炉另加 {extra:.3f}。普通保密，F 吞天巨蛇战痕，M 为 Snakebite 系列（MP9 久经或破损、G 破损 Galil、T 久经 XOXO），Z 奥林匹斯久经，A 为 Clutch 系列（AUG、S 久经 Cortex、R 久经 Mortis），K 为 Fever（UMP、D 代表 AK Searing Rage、B 代表 Glock Shinobu），H 为 Entombed。只评估全久经出口。最多六件同系列。</p>',
              '<small>按订单编号配对后按价格从高到低排序，匿名也计入，另列具名不同买家压力。通过模型要求第三笔为正、第二笔至少 1、最大单产物回款占比 ≤45% 及最低回款门槛。两次可见不保证交货或成交。余额、手续费和持有期均为情景假设。仅供研究。</small>']
     if rounds and 'depthcheck' in rounds[-1]:
         parts[0] = parts[0].replace('3.14','3.14.3' if 'reverse_price' in rounds[-1] else '3.14.2')
@@ -170,7 +171,9 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
     if rounds and 'trajectory' in rounds[-1]:
         from trace314 import card as trace_card
         import re
-        parts[0] = re.sub(r'3[.]14(?:[.]\d+)?','3.14.5',parts[0])
+        parts[0] = re.sub(r'3[.]14(?:[.]\d+)?','3.14.6',parts[0])
+        from profit314 import card as profit_card
+        parts.append(profit_card(rounds))
         parts.append(trace_card(rounds))
     for j, r in reversed(list(enumerate(rounds,1))):
         a = r['analysis']
@@ -206,7 +209,8 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
                 parts.append('<tr><td>'+title+'</td><td colspan="7">'+('超出预算' if b=='LIMIT' else '无符合条件的估值')+'</td></tr>')
                 continue
             vals = [title,b['mix'],f"{b['cost']:.3f}",*map(fmt,b['net']),
-                    f"{b['peak']:.1%}", f"{b['loss']:.1%}"]
+                    '—' if b['peak'] is None else f"{b['peak']:.1%}",
+                    '—' if b['loss'] is None else f"{b['loss']:.1%}"]
             parts.append('<tr>'+''.join('<td>'+escape(x)+'</td>' for x in vals)+'</tr>')
         parts.append('</table>')
         if a['best']:

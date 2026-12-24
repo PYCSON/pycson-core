@@ -15,6 +15,19 @@ NAMES = {
 }
 NAMES.update(K='UMP-45 | K.O. Factory (Field-Tested)', H='XM1014 | Entombed (Minimal Wear)')
 LOOKUP = dict(NAMES, S='USP-S | Cortex (Field-Tested)', P='MP9 | Food Chain (Well-Worn)')
+EXPANSION = {'G':'Galil AR | Chromatic Aberration (Well-Worn)',
+             'T':'XM1014 | XOXO (Field-Tested)', 'R':'AWP | Mortis (Field-Tested)'}
+EXPANSION.update(D='AK-47 | Searing Rage (Field-Tested)', E='AK-47 | Searing Rage (Well-Worn)',
+                 B='Glock-18 | Shinobu (Field-Tested)', L='Glock-18 | Shinobu (Well-Worn)')
+CATALOG = {**LOOKUP, **EXPANSION}
+FEVER = {k:CATALOG[k] for k in 'FPTKDEBL'}
+ROTATE = {k:CATALOG[k] for k in 'FMPZSGTR'}
+
+
+def series(key):
+    return {'R':'A','S':'A','T':'M','G':'M','D':'K','B':'K'}.get(key[0],key[0])
+
+
 EXITS = {
     'F': ('AK-47 | Consequence of the Jinn', 'AWP | Sovereign Flame'),
     'M': ('M4A4 | In Living Color', 'USP-S | The Traitor'),
@@ -50,11 +63,13 @@ def real(x, low, high):
 
 
 def asset(s, w):
-    check((s in NAMES or s=='S') and real(w, 0, 1))
-    if s == 'H':
+    check((s in NAMES or s in ('S','G','R','T','D','B')) and real(w, 0, 1))
+    if s == 'G':
+        check(.38 <= w < .45)
+    elif s == 'H':
         check(.07 <= w < .15)
     else:
-        check((.45 <= w <= 1) if s == 'F' else (.15 <= w < (.45 if s == 'M' else .38)))
+        check((.45 <= w <= 1) if s == 'F' else (.15 <= w < (.45 if s in ('M','D','B') else .38)))
     # Only merge float-complete readings for the same normal skin. Collision
     # discards potential supply. An observed signature cannot prove ownership.
     return s + struct.pack('>f', w).hex()
@@ -70,7 +85,7 @@ def offer(s, w, venue, gross, fx=FX):
     micro = int((price*UNIT).to_integral_value(rounding=ROUND_CEILING))
     key = asset(s, w)
     w = struct.unpack('>f', bytes.fromhex(key[1:]))[0]
-    norm = math.ceil(w * 1e9 / {'Z':.67, 'A':.63, 'H':.50}.get(s,1))
+    norm = math.ceil(w * 1e9 / {'Z':.67, 'A':.63, 'H':.50, 'T':.90, 'R':.64}.get(s,1))
     return (key, venue, micro, norm)
 
 
@@ -237,10 +252,10 @@ def join(lists, extra, budget):
 
 def assess(rows, bids, extra=0):
     check(len(rows) == len(set(r[0] for r in rows)) == 10 and real(extra, 0, 10000))
-    counts = Counter('A' if r[0][0]=='S' else r[0][0] for r in rows)
+    counts = Counter(series(r[0]) for r in rows)
     check(max(counts.values()) <= 6)
     mean = sum(r[3] for r in rows)/1e10
-    check((.2316 if 'A' in counts else .1905) <= mean < .3795)
+    check((.2316 if 'A' in counts else .215 if 'H' in counts else .1905) <= mean < .3795)
     cost = full_cost(rows, extra)
     probs = {s+str(i): n/20 for s, n in counts.items() for i in (0, 1)}
     nets, peak, loss, worst, safety = [], None, None, None, None
@@ -270,7 +285,9 @@ def search(rows, bids, extra=0, budget=LIMIT):
     fronts = {}
     def table(s, floor=0):
         if (s, floor) not in fronts:
-            groups = [v for key,v in d.items() if key[0]==s and next(iter(v.values()))[3] >= floor]
+            groups = [v for key,v in d.items()
+                      if (key[0]==s if s=='S' else series(key)==s)
+                      and next(iter(v.values()))[3] >= floor]
             fronts[s,floor] = frontier(groups, work)
         return fronts[s,floor]
     answers = []
@@ -287,12 +304,20 @@ def search(rows, bids, extra=0, budget=LIMIT):
         # Use a restricted subset when the theoretical minimum can cross
         # it. Rejecting some valid baskets is preferable to wrong wear.
         lower = 2316000000 if a else 1905000000
-        if sum(min(r[0] for r in line) for line in lists) < lower:
-            floors = {'M':231600000,'Z':231600000} if a else {'Z':253731344}
-            lists = [table(s,floors.get(s,0))[k] for s,k in active]
         inputs = join(lists, extra, work)
+        if inputs and sum(r[3] for r in inputs)<lower:
+            # Cortex is eligible in regular Clutch mixes too. Its float can be
+            # below the Clutch floor, unlike Stymphalian or Mortis FT.
+            lists = [table(s,lower//10)[k] for s,k in active]
+            inputs = join(lists, extra, work)
         if inputs:
             answers.append(assess(inputs, bids, extra))
+    # Fixed stress pattern from the independent 3.14.6 sensitivity run.
+    # F4 alone guarantees a high enough floor with M2 and K4.
+    if all(table(s)[k] for s,k in [('F',4),('M',2),('K',4)]):
+        inputs=join([table('F')[4],table('M')[2],table('K')[4]],extra,work)
+        if inputs:
+            answers.append(assess(inputs,bids,extra))
     # Dedicated six-collection probe, including the observed 4+2+1+1+1+1.
     # Even the minimum wear sum (F3 M3 Z1 S1 K1 H1) exceeds 2.316.
     if all(table(s)[1] for s in 'FMSZKH'):

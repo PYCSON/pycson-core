@@ -14,7 +14,7 @@ import core314 as c
 import ceiling314 as ce
 import report314 as rr
 
-TAGS = c.LOOKUP
+TAGS = c.CATALOG
 MINIMUM = dict(F=.1505, M=.1905, Z=.1905, A=.2316, K=.1505, H=.215)
 
 
@@ -34,7 +34,7 @@ def fingerprint(name, wear):
 
 def live_row(tag, raw, site, amount, fx):
     _, site, micro, norm = c.offer(tag, raw, site, amount, fx)
-    return ('A' if tag == 'S' else tag, fingerprint(TAGS[tag], raw), site, micro/1e6, norm/1e9)
+    return (c.series(tag), fingerprint(TAGS[tag], raw), site, micro/1e6, norm/1e9)
 
 
 def union(*batches):
