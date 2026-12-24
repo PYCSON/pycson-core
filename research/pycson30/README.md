@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.14.11 market research
 
+[成本与资金循环审计 · 19 次逐笔观察、八类材料及跨炉库存](milestones/2026-12-24-cost-audit/README.md) · [复核汇总](milestones/2026-12-24-cost-audit/aggregate.json)
+
 [3.14.11　43 个受限 ST 系列与 Spectrum / Wildfire 专项](milestones/2026-12-24-pycson-3.14.11/README.md) · [全磨损档核验说明](app/README31411.txt) · [汇总](milestones/2026-12-24-pycson-3.14.11/aggregate.json)
 
 [3.14.10 十系列基线、买单逐笔损失与降价后重新配料](milestones/2026-12-24-pycson-3.14.10/README.md) · [逐件断线重采和十系列轮查](app/README31410.txt) · [汇总](milestones/2026-12-24-pycson-3.14.10/aggregate.json)
@@ -39,6 +41,8 @@
 **主库为 pycson-core。** 这里维护公开研究源代码、测试、方法和结果。下一轮先更新此目录及当前进度。前期 Steam 管线和 351 天历史研究保留各自的校验范围。
 
 ## 先看结论
+
+本次审计分离余额、单次资金进出和压力模型。排除 Arabesque 与 Prisma 2 后，19 次有第三笔买单的观察均未通过只扣 2% 卖费的乐观测试。新购材料要待交易保护期结束，当前买价不能锁定。暂停重复轮跑，先检验实际资金路径及材料是否足够。只改离线研究工具，Windows 采集器不变。
 
 3.14.11 扩至 43 个受限 ST 系列。四批原价最优均为 6 Spectrum + 4 Wildfire，第一笔净额为 −4.089 至 −4.009 美元。加入 eSports 2013 并假设两件半价后，第一笔仍亏 0.43 至 0.49 美元。缺第三笔，未确认正期望。新增 StartSpectrum31411.cmd，第一组查六款产物共 30 档，另两组可核对 eSports 2013 与 Bravo。
 

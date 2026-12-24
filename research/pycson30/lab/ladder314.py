@@ -1,6 +1,7 @@
 """Third-order audit of eligible archival observations. No network or identifier export."""
 from collections import Counter, defaultdict
 from itertools import product
+from dataclasses import dataclass
 from pathlib import Path
 import json,struct,zipfile,argparse
 import numpy as np
@@ -95,7 +96,33 @@ def windows(exits,bids,k,strict):
         yield max(t[0] for t in active.values()),min(t[1] for t in active.values()),{g:t[2] for g,t in active.items()}
 
 
-def rank_windows(items,exits,bids,k,strict,coupons,fraction):
+@dataclass(frozen=True)
+class CostBasis:
+    """One fixed withdrawal, one funding fee per site. Identical rates across
+    venues are an explicit scenario. Gross and wallet benchmarks set charges
+    to zero. The legacy safety floor, when requested, is a separate screen.
+    """
+    buy: float=c.BUY
+    sell: float=c.SELL
+    fixed: float=.99
+    site: float=c.SITE
+    residual: float=c.RESIDUAL
+    spend: float=1.03
+    min_in: float=5.
+
+    def __post_init__(self):
+        c.check(all(np.isfinite(x) and x>=0. for x in vars(self).values())
+                and self.sell>0 and self.spend>0 and self.buy>self.residual*self.spend)
+
+    def cost(self,amounts):
+        return self.fixed+sum(self.site+self.buy*a+
+                              self.residual*max(0.,self.min_in-self.spend*a) for a in amounts)
+
+
+LEGACY=CostBasis()
+
+
+def rank_windows(items,exits,bids,k,strict,coupons,fraction,*,basis=LEGACY):
     """Admissible net ceilings. The lists may overlap only in this relaxation."""
     slopes=np.r_[-np.geomspace(.02,10000,44),0.,np.geomspace(.02,10000,44)]
     by=defaultdict(list)
@@ -104,7 +131,7 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction):
     curves={}
     for g,group in by.items():
         wear=np.array([x.wear for x in group])
-        price=np.array([x.price for x in group])*c.BUY
+        price=np.array([x.price for x in group])*basis.buy
         for scale in {1.,1-fraction}:
             z=slopes[:,None]*wear+scale*price
             m=min(len(group),6)
@@ -115,9 +142,9 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction):
             continue
         limits=[]
         for rank in ([3,2] if strict else [k]):
-            credit={g:sum(bids[o][rank-1] for o in names)*c.SELL/(10*len(names))
+            credit={g:sum(bids[o][rank-1] for o in names)*basis.sell/(10*len(names))
                     for g,names in active.items()}
-            cap=10*slopes*np.where(slopes>=0,hi,lo)-.99-c.SITE-int(strict and rank==2)
+            cap=10*slopes*np.where(slopes>=0,hi,lo)-basis.fixed-basis.site-int(strict and rank==2)
             for count,scale in ((10-coupons,1.),(coupons,1-fraction)):
                 if not count:
                     continue
@@ -128,7 +155,7 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction):
     return sorted(caps,key=lambda v:-v[0])
 
 
-def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,mixed=False,allocation=None,detail=False):
+def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,mixed=False,allocation=None,detail=False,basis=LEGACY):
     """Exact per-band integer selection, max 6/series. Optional coupons on real wears.
     For fixed binary picks the optimal continuous rebates fill the priciest picks first.
     """
@@ -145,7 +172,7 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
         exits={g:o for g,o in exits.items() if g in allocation}
     winner=None
     eligible={g:v for g,v in exits.items() if g not in without}
-    for cap,lo,hi,active in rank_windows(items,eligible,bids,k,strict,coupons,fraction):
+    for cap,lo,hi,active in rank_windows(items,eligible,bids,k,strict,coupons,fraction,basis=basis):
         if winner and cap<winner['score']:
             break
         if allocation is not None and set(active)!=set(allocation):
@@ -159,7 +186,7 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
         dim=n+rebates+2+int(mixed)
         p=np.array([x.price for x in pool])
         groups={g:[i for i,x in enumerate(pool) if x.group==g] for g in active}
-        credit=lambda g,j:sum(bids[t][j-1] for t in active[g])*c.SELL/(10*len(active[g]))
+        credit=lambda g,j:sum(bids[t][j-1] for t in active[g])*basis.sell/(10*len(active[g]))
         entries=[]
         low=[]
         high=[]
@@ -179,7 +206,7 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
         if strict:
             add([(i,credit(x.group,2)) for i,x in enumerate(pool)]+[(dim-1,-1)],a=1.)
             for g,outs in active.items():
-                max_contribution=max(bids[t][2] for t in outs)*c.SELL/(10*len(outs))
+                max_contribution=max(bids[t][2] for t in outs)*basis.sell/(10*len(outs))
                 add([(i,.45*v) for i,v in cash]+[(i,-max_contribution) for i in groups[g]],a=0.)
         price=[(i,z) for i,z in enumerate(p)]
         if coupons:
@@ -197,18 +224,18 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
             for j,site in enumerate(('W','Market')):
                 ids=[i for i,x in enumerate(pool) if x.key[-1]==site]
                 add([(i,1) for i in ids],a=1)
-                add([(i,1.03*p[i]) for i in ids]+[(dim-2-j,1)],a=5.)
+                add([(i,basis.spend*p[i]) for i in ids]+[(dim-2-j,1)],a=basis.min_in)
         else:
-            add([(i,1.03*v) for i,v in price]+[(dim-2,1)],a=5.)
+            add([(i,basis.spend*v) for i,v in price]+[(dim-2,1)],a=basis.min_in)
         target=np.zeros(dim)
         for i,v in price:
-            target[i]=c.BUY*v
-        target[-2-int(mixed):-1]=c.RESIDUAL
+            target[i]=basis.buy*v
+        target[-2-int(mixed):-1]=basis.residual
         target[-1]=-1.
         aa,bb,vv=zip(*entries)
         mat=coo_matrix((vv,(aa,bb)),shape=(len(low),dim)).tocsc()
         res=milp(target,integrality=[1]*n+[0]*(dim-n),bounds=Bounds([0.]*(dim-1)+[-np.inf],
-            [1.]*(n+rebates)+[5.]*(1+int(mixed))+[np.inf]),constraints=LinearConstraint(mat,low,high),
+            [1.]*(n+rebates)+[basis.min_in]*(1+int(mixed))+[np.inf]),constraints=LinearConstraint(mat,low,high),
             options={'time_limit':24.,'mip_rel_gap':0.})
         if res.status==2:
             continue
@@ -221,23 +248,23 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
                 lo-1.e-10<=mean and (mean<hi or mean==hi==1.))
         ask=sum(x.price for x in chosen)
         eligible=sum(x.price for x in chosen[:coupons])
-        cost=ro.cost(ask-fraction*eligible,0.)
+        cost=basis.cost([ask-fraction*eligible])
         if mixed:
             paid=Counter()
             for x in chosen:
                 paid[x.key[-1]]+=x.price
             c.check(len(paid)==2)
-            cost=.99+sum(c.SITE+c.BUY*v+c.RESIDUAL*max(0.,5-1.03*v) for v in paid.values())
+            cost=basis.cost(paid.values())
         outcomes=[(name,mix[g]/(10*len(active[g]))) for g in mix for name in active[g]]
         c.check(abs(sum(prob for name,prob in outcomes)-1.)<1.e-8)
-        nets=[sum(bids[name][i]*prob*c.SELL for name,prob in outcomes)-cost if
+        nets=[sum(bids[name][i]*prob*basis.sell for name,prob in outcomes)-cost if
               all(len(bids[name])>i for name,prob in outcomes) else None for i in range(max(k,5))]
         score=min(nets[2],nets[1]-1) if strict else nets[k-1]
-        c.check(abs(score+res.fun+.99+c.SITE*(1+int(mixed)))<2e-5)
+        c.check(abs(score+res.fun+basis.fixed+basis.site*(1+int(mixed)))<2e-5)
         c.check(score<=cap+1e-6)
         if winner is not None and winner['score']>=score-1e-8:
             continue
-        peak=max(bids[t][k-1]*prob*c.SELL for t,prob in outcomes)/(nets[k-1]+cost)
+        peak=max(bids[t][k-1]*prob*basis.sell for t,prob in outcomes)/(nets[k-1]+cost)
         floor=min(bids[t][k-1]*.9506*.98 for t,prob in outcomes)
         if strict:
             c.check(peak<=.4500001 and floor>=12.)
