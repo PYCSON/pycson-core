@@ -217,11 +217,11 @@ class Meter(wx.Pace):
                     new_seeds={k:self.new[n] for k,n in CATALOG.items() if k in LOOKUP or self.new[n]})
 
 
-def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False,rotate=False):
+def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False,rotate=False,market_key=''):
     import report314
     m = Meter(notify,stop,batch)
     m.catalog = FEVER if rotate=='fever' else ROTATE if rotate else LOOKUP
-    raw = obs.observe(key,notify,stop,cache,c5key,ids,meter=m)
+    raw = obs.observe(key,notify,stop,cache,c5key,ids,meter=m,market_key=market_key)
     m.mark('collect')
     notify('正在去重，重算完整成本与第三笔')
     result = report314.review(raw,fx,extra,previous,meter=m)

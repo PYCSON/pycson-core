@@ -159,7 +159,9 @@ def validate(clock):
     check(a <= b and b+12 <= c <= d and d-a <= 180)
 
 
-def observe(key, notify, stop, cache, c5key='', ids=None, meter=None):
+def observe(key, notify, stop, cache, c5key='', ids=None, meter=None, market_key=''):
+    import market314 as market
+    check(not market_key or market_key not in (key,c5key))
     ids = ids or {}
     check(bool(key) and bool(ids)==bool(c5key) and len(set(ids.values()))==len(ids))
     pace = meter or Spaced(notify, stop)
@@ -172,7 +174,8 @@ def observe(key, notify, stop, cache, c5key='', ids=None, meter=None):
     clock, asks, books, cn = [], [], [], []
     base = time.monotonic()
     pace.deadline = base+180
-    with ThreadPoolExecutor(max_workers=1) as executor:
+    other = []
+    with ThreadPoolExecutor(max_workers=2) as executor:
         for j in range(2):
             pace.check()
             clock.append(time.time())
@@ -180,7 +183,14 @@ def observe(key, notify, stop, cache, c5key='', ids=None, meter=None):
             notify(header+' · 请刷新国内在售页')
             if ids:
                 job = executor.submit(read_c5, c5key, ids, stop)
+            if market_key:
+                if not fresh:
+                    raise wx.Problem('MARKET_NO_WAX')
+                task = executor.submit(market.read,market_key)
+                start = time.time()
             offers = pace.call(key, header+' · 逐件复核', ids=list(fresh)) if fresh else []
+            if market_key:
+                other.append((start,time.time(),*task.result()))
             tick = time.monotonic()
             asks.append(meter.screen(offers, fresh, j) if meter else wx.screen(offers, fresh, fresh))
             if meter:
@@ -207,10 +217,14 @@ def observe(key, notify, stop, cache, c5key='', ids=None, meter=None):
     bids, strict, counts = orderbook(*books, own)
     if meter:
         meter.elapsed['match'] += time.monotonic()-tick
+    meta = {}
+    if market_key:
+        more,meta['market'] = market.pair(clock,other)
+        items.extend(more)
     cache.clear()
     cache.update(fresh)
     return dict(clock=clock, offers=items, bids=bids, distinct=strict, counts=counts,
-                c5=bool(ids), searched=len(fresh), seen=[len(a), len(b)])
+                c5=bool(ids), searched=len(fresh), seen=[len(a), len(b)], **meta)
 
 
 def manual(path, rounds):

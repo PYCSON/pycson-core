@@ -42,7 +42,7 @@ def explain(err,stage):
     tb=err.__traceback__
     while tb:
         module=tb.tb_frame.f_globals.get('__name__','')
-        if module in ('collector','observe314','core314','speed314','trace314','profit314',
+        if module in ('collector','observe314','core314','speed314','trace314','profit314','market314','bundle314',
                       'depthcheck314','report314','health314','window314','prepare314','__main__'):
             where='　'+('window314' if module=='__main__' else module)+' L'+str(tb.tb_lineno)
         tb=tb.tb_next

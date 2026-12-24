@@ -40,12 +40,15 @@ def review(r, fx, extra, previous=None, added=(), meter=None):
         counts[k] = list(c)
     native = []
     for s, w, venue, p in r['offers']:
-        check(venue == 'W' or (venue == 'C5' and r['c5']))
+        check(venue == 'W' or (venue=='Market' and 'market' in r) or (venue == 'C5' and r['c5']))
         native.append([s,w,venue,p])
     check(sum(v[2]=='W' for v in native) <= min(r['seen']))
     check(sum(v[2]=='C5' for v in native) <= 20*len(CATALOG))
     rows = [offer(*v[:4], fx) for v in native+list(added)]
     safe = {k:r[k] for k in ('clock','c5','searched','seen')}
+    if 'market' in r:
+        import market314
+        safe['market'] = market314.validate(r['clock'],r['market'],[x for x in native if x[2]=='Market'])
     safe.update(probe=frozen_probe(bids,extra),offers=native, manual=list(added), bids=bids, distinct=distinct, counts=counts)
     split = time.monotonic()
     try:
@@ -171,8 +174,11 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
     if rounds and 'trajectory' in rounds[-1]:
         from trace314 import card as trace_card
         import re
-        parts[0] = re.sub(r'3[.]14(?:[.]\d+)?','3.14.6',parts[0])
+        parts[0] = re.sub(r'3[.]14(?:[.]\d+)?','3.14.7',parts[0])
         from profit314 import card as profit_card
+        if all('independent' in r for r in rounds):
+            from bundle314 import overview
+            parts.append(overview(rounds))
         parts.append(profit_card(rounds))
         parts.append(trace_card(rounds))
     for j, r in reversed(list(enumerate(rounds,1))):
@@ -181,6 +187,14 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
         parts.append(f"<section><h2>第 {j} 轮　{label(r['clock'][0])} – {label(r['clock'][-1])[11:]}</h2>")
         parts.append('<p>平台双读挂牌　'+('　'.join(f'{k} {n}' for k,n in sources.items()) or '未见合格材料')
                      +('　含手动复核' if r['manual'] else '')+'</p>')
+        if 'market' in r:
+            info = r['market']
+            lag = max(abs(t[0]-t[2]) for t in info['passes'])
+            parts.append(f"<p>Market 同步双读　首读 {info['seen'][0]}，复读 {info['seen'][1]}，"
+                         f"同挂单保留 {info['kept']}。两站最大请求起始差 {lag:.2f} 秒。美元单位待对照实价。</p>")
+        if 'independent' in r:
+            from bundle314 import card as bundle_card
+            parts.append(bundle_card(r))
         if 'reverse_price' in r:
             from price314 import card as price_card
             parts.append(price_card(r))
@@ -235,6 +249,9 @@ def write(folder, run, rounds, fx, extra, offline=False):
     folder.mkdir(exist_ok=True)
     dst = folder/(('replay314_' if offline else 'check314_')+run)
     obj = dict(format=VERSION, fx=fx, extra=extra, rounds=rounds, summary=stats(rounds))
+    if rounds and all('independent' in r for r in rounds):
+        from bundle314 import summary
+        obj['independent_summary'] = summary(rounds)
     for ext, text in [('.json',json.dumps(obj, ensure_ascii=False, allow_nan=False)),('.html',page(rounds,fx,extra))]:
         with tempfile.NamedTemporaryFile(mode='w', encoding='utf8', dir=folder, delete=False) as tmp:
             tmp.write(text)

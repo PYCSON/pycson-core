@@ -84,11 +84,12 @@ def venue_cost(spend):
     return c.SITE+c.BUY*spend+c.RESIDUAL*max(0.,5-1.03*spend)
 
 
-def optimize(rows, bids, extra=0, objective='gate', pins=(), slots=0, discount=0.):
+def optimize(rows, bids, extra=0, objective='gate', pins=(), slots=0, discount=0.,
+             flagged=frozenset(), limit=None):
     """Maximise net at one rank or min(net2-1,net3) with concentration control.
 
     Optional fixed domestic inputs displace copies before pruning. Optional
-    markdown slots choose any k observed items on a single venue. The discount
+    markdown slots choose any k observed items across venues. The discount
     follows the slot, so a cheaper, lower-wear substitute is still cheaper.
     Relax lower wear only for the bound and insist the witness itself clears it.
     """
@@ -100,10 +101,16 @@ def optimize(rows, bids, extra=0, objective='gate', pins=(), slots=0, discount=0
     exclude = {x[1] for x in pins}
     if len(exclude)!=len(pins) or (slots and pins):
         raise ValueError('incompatible pins')
-    items = prune([x for x in rows if x[1] not in exclude],dict.fromkeys(ce.SERIES,6))+list(pins)
+    if limit is not None and (pins or slots or not 0<=limit<=10):
+        raise ValueError('bad anomaly limit')
+    # Never use a limited quote to discard an ordinary substitute or vice versa.
+    batches = defaultdict(list)
+    for x in rows:
+        if x[1] not in exclude:
+            batches[limit is not None and x[1:3] in flagged].append(x)
+    items = [x for batch in batches.values()
+             for x in prune(batch,dict.fromkeys(ce.SERIES,6))]+list(pins)
     venues = sorted({x[2] for x in items})
-    if slots and len(venues)!=1:
-        raise ValueError('single site required for a markdown')
     original_count = len(items)
     if slots:
         items += [(s,i,v,p*(1-discount),w) for s,i,v,p,w in items]
@@ -121,6 +128,8 @@ def optimize(rows, bids, extra=0, objective='gate', pins=(), slots=0, discount=0
         hi.append(b)
 
     add([(j,1) for j in range(n)],10,10)
+    if limit is not None:
+        add([(j,1) for j,x in enumerate(items) if x[1:3] in flagged], b=limit)
     if slots:
         add([(j,1) for j in range(original_count,n)],slots,slots)
     for j in range(n-len(pins),n):

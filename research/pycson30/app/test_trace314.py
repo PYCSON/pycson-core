@@ -69,4 +69,4 @@ class TestTrace(unittest.TestCase):
             ui.run(8,'','',{},c.FX,0,t.clock,lambda *_:None,src=f,folder=Path(folder),tracking=True)
             self.assertEqual(len(t.calls),42)
             replay = next(Path(folder).glob('replay314_*.html'))
-            self.assertIn('3.14.6',replay.read_text(encoding='utf8'))
+            self.assertIn('3.14.7',replay.read_text(encoding='utf8'))

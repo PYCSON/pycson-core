@@ -66,6 +66,8 @@ def attach(r,history,fx,extra,timing=None):
     r['trajectory'] = summary
     from profit314 import compare
     compare(r,offers,extra,timing)
+    from bundle314 import attach as independent
+    independent(r,offers,extra,last)
 
 
 def card(rounds):
