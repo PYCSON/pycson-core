@@ -1,0 +1,963 @@
+{
+  "normal": {
+    "case": "normal",
+    "extra": 0.0,
+    "rounds": [
+      {
+        "round": 1,
+        "start": "2026-12-23 16:56:50",
+        "count": 400,
+        "first_seen": 400,
+        "returned": 0,
+        "continuing": 0,
+        "missing": null,
+        "cuts": 0,
+        "large_cuts": 0,
+        "chosen_new": null,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {},
+        "priced": 12,
+        "distinct": 0,
+        "gross_best": 4.7243,
+        "gross_mix": "F4 H2 M4",
+        "gross_input": 86.889,
+        "gross_peak": 0.46756748,
+        "full_same": -11.27999516,
+        "gross_capped": 4.66935,
+        "capped_mix": "A1 F3 M6",
+        "best": {
+          "mix": "F1 M4 Z5",
+          "cost": 47.22213913,
+          "net": [
+            -5.74667375,
+            -6.48673279,
+            -7.78847908
+          ],
+          "loss": 0.9,
+          "peak": 0.24670108,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "F1 M4 Z5",
+          "cost": 47.22213913,
+          "net": [
+            -5.74667375,
+            -6.48673279,
+            -7.78847908
+          ],
+          "loss": 0.9,
+          "peak": 0.24670108,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate_margin": -7.78847908,
+        "excluded": {
+          "mix": "M6 Z4",
+          "cost": 33.97912051,
+          "net": [
+            -7.4936095,
+            -7.63078365,
+            -8.26105796
+          ],
+          "loss": 1.0,
+          "peak": 0.31965511,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 4
+          }
+        },
+        "excluded_margin": -8.52715609,
+        "work": {
+          "regions": 2667,
+          "impossible": 396,
+          "priced": 6,
+          "milp": 4
+        },
+        "hold": null,
+        "hold_gate": null,
+        "individual_new": [],
+        "union_low": -7.78847908,
+        "union_first": -7.78847908,
+        "union_count": 400,
+        "anchors": []
+      }
+    ],
+    "span_s": 55.51105714,
+    "first_to_last_s": 0.0,
+    "unique": 400,
+    "common_all": 400,
+    "removed_group": "F",
+    "anchor_check": true
+  },
+  "st": {
+    "case": "st",
+    "extra": 0.0,
+    "rounds": [
+      {
+        "round": 1,
+        "start": "2026-12-23 14:08:44",
+        "count": 1255,
+        "first_seen": 1255,
+        "returned": 0,
+        "continuing": 0,
+        "missing": null,
+        "cuts": 0,
+        "large_cuts": 0,
+        "chosen_new": null,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {
+          "retries": 2,
+          "seed_count": 25
+        },
+        "priced": 28,
+        "distinct": 0,
+        "gross_best": -2.0845,
+        "gross_mix": "D3 P6 Z1",
+        "gross_input": 49.437,
+        "gross_peak": 0.3115147,
+        "full_same": -11.33131687,
+        "gross_capped": -2.0845,
+        "capped_mix": "D3 P6 Z1",
+        "best": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -10.09138979,
+            -10.89299552,
+            -11.33131687
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "G2 P6 Z2",
+          "cost": 49.5585117,
+          "net": [
+            -5.48927403,
+            -10.71406456,
+            -11.57717154
+          ],
+          "loss": 0.9,
+          "peak": 0.30303161,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 2,
+            "Battle-Scarred": 2,
+            "Well-Worn": 2
+          }
+        },
+        "gate_margin": -11.71406456,
+        "excluded": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "excluded_margin": -12.30129688,
+        "work": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 18,
+          "milp": 18
+        },
+        "hold": null,
+        "hold_gate": null,
+        "individual_new": [],
+        "union_low": -11.33131687,
+        "union_first": -11.33131687,
+        "union_count": 1255,
+        "anchors": []
+      },
+      {
+        "round": 2,
+        "start": "2026-12-23 14:21:14",
+        "count": 1366,
+        "first_seen": 119,
+        "returned": 0,
+        "continuing": 1247,
+        "missing": 8,
+        "cuts": 44,
+        "large_cuts": 0,
+        "chosen_new": 0,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {
+          "retries": 0,
+          "seed_count": 113
+        },
+        "priced": 28,
+        "distinct": 0,
+        "gross_best": -2.0845,
+        "gross_mix": "D3 P6 Z1",
+        "gross_input": 49.437,
+        "gross_peak": 0.3115147,
+        "full_same": -11.33131687,
+        "gross_capped": -2.0845,
+        "capped_mix": "D3 P6 Z1",
+        "best": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -9.96820559,
+            -10.76953879,
+            -11.33131687
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -9.96820559,
+            -10.76953879,
+            -11.33131687
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate_margin": -11.76953879,
+        "excluded": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "excluded_margin": -12.30129688,
+        "work": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "hold": {
+          "same": 10,
+          "old_net": -11.33131687,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 6,
+          "old_cost_mark": -11.33131687,
+          "repriced": -11.37635021,
+          "still_pass": false
+        },
+        "hold_gate": {
+          "same": 10,
+          "old_net": -11.57717154,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 5,
+          "old_thirds_still_top3": 5,
+          "old_cost_mark": -12.60488749,
+          "repriced": -12.64992083,
+          "still_pass": false
+        },
+        "individual_new": [],
+        "only_continuing": -11.33131687,
+        "without_new": -11.33131687,
+        "without_cuts": -11.33131687,
+        "union_low": -11.33131687,
+        "union_first": -11.33131687,
+        "union_count": 1374,
+        "anchors": []
+      },
+      {
+        "round": 3,
+        "start": "2026-12-23 14:33:37",
+        "count": 1392,
+        "first_seen": 33,
+        "returned": 1,
+        "continuing": 1358,
+        "missing": 8,
+        "cuts": 44,
+        "large_cuts": 0,
+        "chosen_new": 0,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {
+          "retries": 0,
+          "seed_count": 29
+        },
+        "priced": 28,
+        "distinct": 0,
+        "gross_best": -2.2204,
+        "gross_mix": "D3 P6 Z1",
+        "gross_input": 49.437,
+        "gross_peak": 0.30953309,
+        "full_same": -11.4547736,
+        "gross_capped": -2.2204,
+        "capped_mix": "D3 P6 Z1",
+        "best": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -9.92705335,
+            -11.0984842,
+            -11.4547736
+          ],
+          "loss": 1.0,
+          "peak": 0.30953309,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -9.92705335,
+            -11.0984842,
+            -11.4547736
+          ],
+          "loss": 1.0,
+          "peak": 0.30953309,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate_margin": -12.0984842,
+        "excluded": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "excluded_margin": -12.30129688,
+        "work": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "hold": {
+          "same": 10,
+          "old_net": -11.33131687,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 6,
+          "old_cost_mark": -11.4547736,
+          "repriced": -11.4547736,
+          "still_pass": false
+        },
+        "hold_gate": {
+          "same": 10,
+          "old_net": -11.33131687,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 6,
+          "old_cost_mark": -11.4547736,
+          "repriced": -11.4547736,
+          "still_pass": false
+        },
+        "individual_new": [],
+        "only_continuing": -11.4547736,
+        "without_new": -11.4547736,
+        "without_cuts": -11.4547736,
+        "union_low": -11.4547736,
+        "union_first": -11.4547736,
+        "union_count": 1407,
+        "anchors": []
+      },
+      {
+        "round": 4,
+        "start": "2026-12-23 14:50:57",
+        "count": 1378,
+        "first_seen": 0,
+        "returned": 5,
+        "continuing": 1373,
+        "missing": 19,
+        "cuts": 37,
+        "large_cuts": 0,
+        "chosen_new": 0,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {
+          "retries": 1,
+          "seed_count": 0
+        },
+        "priced": 28,
+        "distinct": 0,
+        "gross_best": -2.0926,
+        "gross_mix": "D4 P6",
+        "gross_input": 50.071,
+        "gross_peak": 0.30745085,
+        "full_same": -11.44251449,
+        "gross_capped": -2.0926,
+        "capped_mix": "D4 P6",
+        "best": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.40495686,
+          "net": [
+            -9.90157665,
+            -10.70318238,
+            -11.38814466
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.40495686,
+          "net": [
+            -9.90157665,
+            -10.70318238,
+            -11.38814466
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate_margin": -11.70318238,
+        "excluded": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "excluded_margin": -12.30129688,
+        "work": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "hold": {
+          "same": 10,
+          "old_net": -11.4547736,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 5,
+          "old_cost_mark": -11.33131687,
+          "repriced": -11.38814466,
+          "still_pass": false
+        },
+        "hold_gate": {
+          "same": 10,
+          "old_net": -11.4547736,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 5,
+          "old_cost_mark": -11.33131687,
+          "repriced": -11.38814466,
+          "still_pass": false
+        },
+        "individual_new": [],
+        "only_continuing": -11.38814466,
+        "without_new": -11.38814466,
+        "without_cuts": -11.38814466,
+        "union_low": -11.33131687,
+        "union_first": -11.33131687,
+        "union_count": 1407,
+        "anchors": []
+      },
+      {
+        "round": 5,
+        "start": "2026-12-23 15:03:21",
+        "count": 1442,
+        "first_seen": 70,
+        "returned": 11,
+        "continuing": 1361,
+        "missing": 17,
+        "cuts": 38,
+        "large_cuts": 1,
+        "chosen_new": 2,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {
+          "retries": 0,
+          "seed_count": 70
+        },
+        "priced": 28,
+        "distinct": 0,
+        "gross_best": -1.9115,
+        "gross_mix": "D3 P6 Z1",
+        "gross_input": 49.264,
+        "gross_peak": 0.3115147,
+        "full_same": -11.1458224,
+        "gross_capped": -1.9115,
+        "capped_mix": "D3 P6 Z1",
+        "best": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.1626346,
+          "net": [
+            -10.07023176,
+            -10.87183749,
+            -11.1458224
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.1626346,
+          "net": [
+            -10.07023176,
+            -10.87183749,
+            -11.1458224
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate_margin": -11.87183749,
+        "excluded": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.55082186,
+            -11.69004858,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "excluded_margin": -12.38316724,
+        "work": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 10,
+          "milp": 10
+        },
+        "hold": {
+          "same": 10,
+          "old_net": -11.38814466,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 6,
+          "old_cost_mark": -11.38814466,
+          "repriced": -11.433178,
+          "still_pass": false
+        },
+        "hold_gate": {
+          "same": 10,
+          "old_net": -11.38814466,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 6,
+          "old_cost_mark": -11.38814466,
+          "repriced": -11.433178,
+          "still_pass": false
+        },
+        "individual_new": [
+          {
+            "skin": "MP5-SD | Phosphor",
+            "alone": -11.27234464
+          },
+          {
+            "skin": "Zeus x27 | Olympus",
+            "alone": -11.15761684
+          }
+        ],
+        "only_continuing": -11.433178,
+        "without_new": -11.433178,
+        "without_cuts": -11.1458224,
+        "union_low": -11.1125835,
+        "union_first": -11.1125835,
+        "union_count": 1477,
+        "anchors": [
+          {
+            "skin": "AK-47 | The Outsiders",
+            "discount": 0.25806796,
+            "net": -71.94420503,
+            "mix": "D1 G1 P6 Z2",
+            "gate_margin": -72.56070791,
+            "chosen": false
+          }
+        ]
+      },
+      {
+        "round": 6,
+        "start": "2026-12-23 15:20:36",
+        "count": 1436,
+        "first_seen": 2,
+        "returned": 12,
+        "continuing": 1422,
+        "missing": 20,
+        "cuts": 48,
+        "large_cuts": 2,
+        "chosen_new": 0,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {
+          "retries": 1,
+          "seed_count": 1
+        },
+        "priced": 28,
+        "distinct": 0,
+        "gross_best": -2.0614,
+        "gross_mix": "D3 P6 Z1",
+        "gross_input": 49.278,
+        "gross_peak": 0.30953309,
+        "full_same": -11.28429024,
+        "gross_capped": -2.0614,
+        "capped_mix": "D3 P6 Z1",
+        "best": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.17764572,
+          "net": [
+            -9.92090643,
+            -10.92800084,
+            -11.28429024
+          ],
+          "loss": 1.0,
+          "peak": 0.30953309,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "D2 G1 P6 Z1",
+          "cost": 52.08466763,
+          "net": [
+            -9.07376027,
+            -10.54770099,
+            -11.78758264
+          ],
+          "loss": 0.95,
+          "peak": 0.30500026,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6,
+            "Battle-Scarred": 2
+          }
+        },
+        "gate_margin": -11.78758264,
+        "excluded": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54005686,
+            -11.54615199,
+            -12.06014623
+          ],
+          "loss": 0.9,
+          "peak": 0.27171943,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "excluded_margin": -12.19130512,
+        "work": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "hold": {
+          "same": 9,
+          "old_net": -11.1458224,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 6,
+          "old_cost_mark": -11.26927913,
+          "repriced": null,
+          "still_pass": null
+        },
+        "hold_gate": {
+          "same": 9,
+          "old_net": -11.1458224,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 6,
+          "old_cost_mark": -11.26927913,
+          "repriced": null,
+          "still_pass": null
+        },
+        "individual_new": [],
+        "only_continuing": -11.28429024,
+        "without_new": -11.28429024,
+        "without_cuts": -11.28429024,
+        "union_low": -11.23604023,
+        "union_first": -11.23604023,
+        "union_count": 1479,
+        "anchors": [
+          {
+            "skin": "USP-S | Jawbreaker",
+            "discount": 0.06895911,
+            "net": -11.72207048,
+            "mix": "D2 P6 Z2",
+            "gate_margin": -12.31100227,
+            "chosen": false
+          },
+          {
+            "skin": "Zeus x27 | Olympus",
+            "discount": 0.06894961,
+            "net": -14.16888195,
+            "mix": "D2 P6 Z2",
+            "gate_margin": -14.75781374,
+            "chosen": false
+          }
+        ]
+      },
+      {
+        "round": 7,
+        "start": "2026-12-23 15:33:02",
+        "count": 1494,
+        "first_seen": 60,
+        "returned": 12,
+        "continuing": 1422,
+        "missing": 14,
+        "cuts": 36,
+        "large_cuts": 6,
+        "chosen_new": 2,
+        "chosen_returned": 0,
+        "chosen_cuts": 0,
+        "audit": {
+          "retries": 0,
+          "seed_count": 60
+        },
+        "priced": 28,
+        "distinct": 0,
+        "gross_best": -1.93285,
+        "gross_mix": "D3 P6 Z1",
+        "gross_input": 49.157,
+        "gross_peak": 0.3094836,
+        "full_same": -11.14769263,
+        "gross_capped": -1.93285,
+        "capped_mix": "D3 P6 Z1",
+        "best": {
+          "mix": "D2 P6 Z2",
+          "cost": 53.4485345,
+          "net": [
+            -9.64410651,
+            -10.61686196,
+            -11.11005298
+          ],
+          "loss": 1.0,
+          "peak": 0.31358972,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "gate": {
+          "mix": "D2 G2 P1 Z5",
+          "cost": 49.17787275,
+          "net": [
+            -6.43095749,
+            -9.88102347,
+            -11.58012056
+          ],
+          "loss": 0.9,
+          "peak": 0.32343294,
+          "pass_model": false,
+          "grades": {
+            "Well-Worn": 3,
+            "Field-Tested": 2,
+            "Battle-Scarred": 3
+          }
+        },
+        "gate_margin": -11.58012056,
+        "excluded": {
+          "mix": "D2 G3 Z5",
+          "cost": 49.83192841,
+          "net": [
+            -6.15327367,
+            -10.07609081,
+            -11.61071518
+          ],
+          "loss": 0.85,
+          "peak": 0.31815713,
+          "pass_model": false,
+          "grades": {
+            "Well-Worn": 3,
+            "Field-Tested": 2,
+            "Battle-Scarred": 1
+          }
+        },
+        "excluded_margin": -11.61071518,
+        "work": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 5,
+          "milp": 5
+        },
+        "hold": {
+          "same": 10,
+          "old_net": -11.28429024,
+          "old_pass": false,
+          "exits": 6,
+          "old_thirds_seen": 6,
+          "old_thirds_still_top3": 5,
+          "old_cost_mark": -11.27743153,
+          "repriced": -11.35570377,
+          "still_pass": false
+        },
+        "hold_gate": {
+          "same": 10,
+          "old_net": -11.78758264,
+          "old_pass": false,
+          "exits": 8,
+          "old_thirds_seen": 8,
+          "old_thirds_still_top3": 7,
+          "old_cost_mark": -11.78072394,
+          "repriced": -11.85899617,
+          "still_pass": false
+        },
+        "individual_new": [
+          {
+            "skin": "MAC-10 | Disco Tech",
+            "alone": -11.19487041
+          },
+          {
+            "skin": "MAC-10 | Disco Tech",
+            "alone": -11.19487041
+          }
+        ],
+        "only_continuing": -11.31603154,
+        "without_new": -11.31603154,
+        "without_cuts": -11.11005298,
+        "union_low": -11.04679185,
+        "union_first": -11.04679185,
+        "union_count": 1539,
+        "anchors": [
+          {
+            "skin": "MAG-7 | Justice",
+            "discount": 0.1115894,
+            "net": -11.40808613,
+            "mix": "D2 G1 P6 Z1",
+            "gate_margin": -11.8811766,
+            "chosen": false
+          },
+          {
+            "skin": "MAG-7 | Justice",
+            "discount": 0.11057444,
+            "net": -11.57550936,
+            "mix": "D3 P6 Z1",
+            "gate_margin": -12.09078426,
+            "chosen": false
+          },
+          {
+            "skin": "MAG-7 | Justice",
+            "discount": 0.10997854,
+            "net": -11.38358155,
+            "mix": "D3 P6 Z1",
+            "gate_margin": -11.89885645,
+            "chosen": false
+          },
+          {
+            "skin": "UMP-45 | Neo-Noir",
+            "discount": 0.10980721,
+            "net": -13.58469756,
+            "mix": "D2 G1 P6 Z1",
+            "gate_margin": -13.96107056,
+            "chosen": false
+          },
+          {
+            "skin": "MP5-SD | Phosphor",
+            "discount": 0.05283883,
+            "net": -15.8813979,
+            "mix": "D2 G1 P6 Z1",
+            "gate_margin": -16.4139849,
+            "chosen": false
+          },
+          {
+            "skin": "Zeus x27 | Olympus",
+            "discount": 0.05228628,
+            "net": -11.28053633,
+            "mix": "D2 P6 Z2",
+            "gate_margin": -11.78734532,
+            "chosen": false
+          }
+        ]
+      }
+    ],
+    "span_s": 5143.90620899,
+    "first_to_last_s": 5057.66842985,
+    "unique": 1539,
+    "common_all": 1186,
+    "removed_group": "P",
+    "anchor_check": true
+  }
+}

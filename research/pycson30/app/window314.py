@@ -31,7 +31,7 @@ DEPTH_MODES = ['离线 · 导入原始 check314 JSON，扩展复算（已有报�
 DEPTH_CODES = (8,7,9,6)
 
 
-def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None):
+def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None,tracking=False):
     stamp = time.strftime('%Y%m%d_%H%M%S')+'_'+str(time.time_ns()%1000000).zfill(6)
     saved = ''
     def tell(t):
@@ -40,7 +40,7 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
         folder.mkdir(exist_ok=True)
         if mode in (3,8):
             tell('只在本机读取并重算，请稍候。')
-            runs = replay(src, manual, fx, extra)
+            runs = replay(src, manual, fx, extra,tracking=tracking)
             if mode==8:
                 from depthcheck314 import attach
                 for index,item in enumerate(runs,1):
@@ -71,7 +71,7 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                 previous = runs[-1]['analysis'].get('best') if runs else None
                 if mode>=4:
                     from speed314 import run_one
-                    result = run_one(key,show,stop,cache,c5key,ids,fx,extra,previous,batch=mode!=6)
+                    result = run_one(key,show,stop,cache,c5key,ids,fx,extra,previous,batch=mode!=6,tracking=tracking)
                 else:
                     raw = observe(key,show,stop,cache,c5key,ids)
                     show('正在比较补料、排除吞天巨蛇与原配方')
@@ -80,6 +80,10 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                     from depthcheck314 import attach
                     show('按当前盘口验证更多配比与材料依赖')
                     attach(result,fx,extra)
+                    result['timing']['ms']['to_result'] = round((time.monotonic()-begin)*1000,3)
+                if tracking:
+                    from trace314 import attach as trace
+                    trace(result,runs,fx,extra)
                     result['timing']['ms']['to_result'] = round((time.monotonic()-begin)*1000,3)
                 runs.append(result)
                 saved = write(folder,stamp,runs,fx,extra).name
@@ -131,9 +135,10 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
         emit('done',saved)
 
 
-def main(speed=False,deep=False,price=False):
+def main(speed=False,deep=False,price=False,tracking=False):
+    price = price or tracking
     deep=deep or price
-    version = "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
+    version = "3.14.5" if tracking else "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
     codes = DEPTH_CODES if deep else SPEED_CODES if speed else (0,1,2,3)
     root = tk.Tk()
     root.title(f'PYCSON {version} · 只读同步观测')
@@ -150,6 +155,8 @@ def main(speed=False,deep=False,price=False):
     mode = ttk.Combobox(box,state='readonly',values=DEPTH_MODES if deep else SPEED_MODES if speed else MODES,width=60)
     if price:
         mode.configure(values=['离线 · 最新轮反算第十件，导入 check314 JSON']+DEPTH_MODES[1:])
+    if tracking:
+        mode.configure(values=['离线 · 跨轮复盘，可选填第十件']+DEPTH_MODES[1:])
     mode.current(0)
     mode.grid(row=2,column=0,columnspan=3,sticky='ew',pady=7)
     def entry(text,row,hidden=False,default=''):
@@ -169,8 +176,8 @@ def main(speed=False,deep=False,price=False):
     line('仅授权用户填写，如 F=商品号,M=商品号。F 吞天巨蛇战痕，M 爆裂食物链久经，P 为破损，Z 奥林匹斯久经，其余见说明。',9)
     if price:
         merchants=[v for row in range(6,10) for v in box.grid_slaves(row=row)]
-        target=entry('反算目标　品种,磨损,平台',7,default='F,0.60,X')
-        line('例　F,0.60,X 或 Z,0.23,UU。用完整磨损减少重复。只复算最后一轮。',8)
+        target=entry('反算目标　品种,磨损,平台',7,default='' if tracking else 'F,0.60,X')
+        line('留空只做跨轮复盘。填入例如 F,0.60,X 可另外反算末轮的第十件。' if tracking else '例　F,0.60,X 或 Z,0.23,UU。用完整磨损减少重复。只复算最后一轮。',8)
         line('品种 F M P Z A S K H　平台 W BUFF UU C5 X。只计算假设价格，不自动读取国内平台。',9)
         price_fields=[v for row in range(7,10) for v in box.grid_slaves(row=row) if v not in merchants]
     bar = ttk.Frame(box)
@@ -208,7 +215,7 @@ def main(speed=False,deep=False,price=False):
             status.configure(text='请检查汇率和额外成本。')
             return
         query=None
-        if price and choice==8:
+        if price and choice==8 and (not tracking or target.get().strip()):
             from price314 import parse
             query=target.get()
             try:
@@ -247,7 +254,7 @@ def main(speed=False,deep=False,price=False):
         saved.configure(text='本次尚未写入新一轮。')
         def emit(a,b):
             messages.put((a,b))
-        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=({'query':query} if query else {}),daemon=True).start()
+        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=dict(query=query,tracking=tracking),daemon=True).start()
     def pump():
         nonlocal busy
         while not messages.empty():
@@ -277,4 +284,4 @@ def main(speed=False,deep=False,price=False):
 
 if __name__=='__main__':
     import sys
-    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:],'--price' in sys.argv[1:])
+    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:],'--price' in sys.argv[1:],'--track' in sys.argv[1:])

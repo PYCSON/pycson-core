@@ -146,6 +146,7 @@ class Meter(wx.Pace):
         self.new = Counter()
         self.bound = {}
         self.rejected = Counter()
+        self.old_tried = self.old_kept = 0
         self.current = set()
         self.cache_keys = set()
 
@@ -175,6 +176,7 @@ class Meter(wx.Pace):
 
     def discover(self,key,cache):
         refs = batch_seed(key,self,cache) if self.batch else obs.discover(key,self,cache)
+        self.old_tried = len(refs.keys()-self.current)
         self.new = Counter(v['name'] for k,v in refs.items() if k not in cache)
         return refs
 
@@ -193,6 +195,7 @@ class Meter(wx.Pace):
             return good
         good, second = bind(rows,self.bound)
         live = {asset(v['s'],v['w']) for i,v in second.items() if i in self.current}
+        self.old_kept = len(second.keys()-self.current)
         self.cache_keys = {asset(v['s'],v['w']) for i,v in second.items() if i not in self.current} - live
         return good
 
@@ -210,7 +213,7 @@ class Meter(wx.Pace):
                     new_seeds={k:self.new[n] for k,n in LOOKUP.items()})
 
 
-def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True):
+def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False):
     import report314
     m = Meter(notify,stop,batch)
     raw = obs.observe(key,notify,stop,cache,c5key,ids,meter=m)
@@ -222,4 +225,7 @@ def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True):
         best = result['analysis'].get('best')
         used = sum(1 for k,v,*_ in best['items'] if v=='W' and k in m.cache_keys) if best else None
         result['timing'].update(rechecked_extra=len(m.cache_keys), extra_used=used)
+        if tracking:
+            pos = [j for j,(s,w,v,p) in enumerate(result['offers']) if v=='W' and asset(s,w) in m.cache_keys]
+            result['timing']['old_trace'] = dict(tried=m.old_tried,kept=m.old_kept,indices=pos)
     return result

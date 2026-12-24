@@ -62,7 +62,7 @@ def review(r, fx, extra, previous=None, added=(), meter=None):
     return safe
 
 
-def replay(path, csv_file, fx, extra):
+def replay(path, csv_file, fx, extra,tracking=False):
     from observe314 import manual
     check(path.stat().st_size <= 30000000)
     src = json.loads(path.read_text(encoding='utf-8-sig'))
@@ -75,7 +75,11 @@ def replay(path, csv_file, fx, extra):
     result = []
     for r, added in zip(rounds, imports):
         last = result[-1]['analysis'].get('best') if result else None
-        result.append(review(r,fx,extra,last,added))
+        item = review(r,fx,extra,last,added)
+        if tracking:
+            from trace314 import attach
+            attach(item,result,fx,extra,r.get('timing'))
+        result.append(item)
     return result
 
 
@@ -163,6 +167,11 @@ details{margin:13px 0}summary{cursor:pointer}small{color:#52656a}</style>
         parts.insert(2,f"<p><b>扩展检查　可估值 {available} 轮，发现过线配比 {passes} 轮。</b>两套统计有重叠，不能相加。跨轮可能复用材料和买单。</p>")
     elif rounds and 'timing' in rounds[-1]:
         parts[0] = parts[0].replace('3.14','3.14.1')
+    if rounds and 'trajectory' in rounds[-1]:
+        from trace314 import card as trace_card
+        import re
+        parts[0] = re.sub(r'3[.]14(?:[.]\d+)?','3.14.5',parts[0])
+        parts.append(trace_card(rounds))
     for j, r in reversed(list(enumerate(rounds,1))):
         a = r['analysis']
         sources = Counter(t[2] for t in r['offers']+r['manual'])
