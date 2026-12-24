@@ -16,11 +16,13 @@ PATH = '/api/v2/search-list-items-by-hash-name-all'
 SIZE = 4_000_000
 
 
-def fetch(key):
+def fetch(key,names=None):
     if (wx.root/'OFFLINE_ONLY').is_file():
         raise wx.Problem('OFFLINE_FIXTURE')
     c.check(type(key) is str and 0<len(key)<=512)
-    query = urlencode({'key':key,'list_hash_name[]':list(NAMES),'with_alfaskins':0},doseq=True)
+    names=list(NAMES if names is None else names)
+    c.check(1<=len(names)<=50)
+    query = urlencode({'key':key,'list_hash_name[]':names,'with_alfaskins':0},doseq=True)
     conn = http.client.HTTPSConnection('market.csgo.com',timeout=12,context=ssl.create_default_context())
     try:
         conn.request('GET',PATH+'?'+query,headers={'Accept':'application/json','Cache-Control':'no-cache'})
@@ -41,18 +43,18 @@ def digits(v, zero=False):
     return str(v)
 
 
-def parse(payload):
+def parse(payload,profile=None):
     from observe314 import skin, PAINT
     if type(payload) is not dict or payload.get('success') is not True:
         raise wx.Problem('MARKET_REFUSED')
     if payload.get('currency')!='USD':
         raise wx.Problem('MARKET_CURRENCY')
     book = payload['data']
-    c.check(type(book) is dict and set(book)<=set(NAMES))
+    c.check(type(book) is dict and set(book)<=set(NAMES if profile is None else profile["inputs"]))
     rows = []
     ids, assets = Counter(),Counter()
     for name,offers in book.items():
-        code = NAMES[name]
+        code = NAMES[name] if profile is None else name
         c.check(type(offers) is list and len(offers)<=50)
         for x in offers:
             if type(x) is not dict or x.get('source')!='STEAM':
@@ -62,17 +64,23 @@ def parse(payload):
                 i,a = digits(x['id']),digits(e['asset'])
                 ids[i]+=1
                 assets[a]+=1
-                if str(e.get('paintindex',PAINT[code]))!=str(PAINT[code]):
+                if profile is None and str(e.get('paintindex',PAINT[code]))!=str(PAINT[code]):
                     continue
                 if not 90<=float(e['percent_success'])<=100:
                     continue
                 raw = e['float']
                 c.check(type(raw) is float or (type(raw) is str and re.fullmatch(r'0[.][0-9]{8,24}',raw)))
                 w = float(raw)
-                tag = skin(code,w)
+                if profile is None:
+                    tag = skin(code,w)
+                    key = c.asset(tag,w)
+                else:
+                    from target314 import material
+                    tag = name
+                    key = (material(profile,name,w,'Market',1.)[1],digits(e.get('paintindex',0),True))
                 milli = int(digits(x['price']))
                 c.check(10<=milli<=100_000_000)
-                signature = (i,a,digits(x['class']),digits(x['instance'],True),code,c.asset(tag,w))
+                signature = (i,a,digits(x['class']),digits(x['instance'],True),code,key)
                 rows.append((signature,(tag,w,milli)))
             except (KeyError,TypeError,ValueError,OverflowError):
                 continue

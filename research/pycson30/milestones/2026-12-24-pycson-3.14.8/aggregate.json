@@ -1,0 +1,2030 @@
+{
+  "version": "3.14.8",
+  "currency": "USD",
+  "as_of": "2026-12-24",
+  "extra": 0,
+  "evidence": "A-D first bid only (historical, not synchronized); 37 and 39 use their own same-sample three-order books. No 3.14.6 long run.",
+  "codes": {
+    "D": "Danger Zone",
+    "G": "Gallery",
+    "P": "Prisma 2",
+    "Z": "Kilowatt",
+    "A": "Clutch",
+    "M": "Snakebite"
+  },
+  "scopes": "codes apply to depth panels only. free_upper[k] = [rank3, joint gate margin]. half_upper is for two arbitrary halved asks.",
+  "wide": {
+    "A": {
+      "bounds": {
+        "Cla_Normal": {
+          "signatures": 99652,
+          "series": 63,
+          "intervals": 104,
+          "strict_top_upper": -5.59795561,
+          "by_source": {
+            "W": -5.88398533,
+            "Market": -5.59795561,
+            "both": -5.89783426
+          },
+          "no_prisma2_upper": -5.59795561,
+          "no_floor_upper": -5.59795561,
+          "half_top_upper": [
+            27.06058715,
+            74.64824029
+          ]
+        },
+        "Cla_ST": {
+          "signatures": 43883,
+          "series": 44,
+          "intervals": 104,
+          "strict_top_upper": -3.66711243,
+          "by_source": {
+            "W": -3.66711243,
+            "Market": -5.17452643,
+            "both": -4.01778366
+          },
+          "no_prisma2_upper": -4.50391705,
+          "no_floor_upper": -3.66711243,
+          "half_top_upper": [
+            6.45248456,
+            11.06304982
+          ]
+        },
+        "Res_Normal": {
+          "signatures": 143353,
+          "series": 76,
+          "intervals": 160,
+          "strict_top_upper": -4.92848125,
+          "by_source": {
+            "W": -4.92848125,
+            "Market": -6.12103669,
+            "both": -5.05291356
+          },
+          "no_prisma2_upper": -4.92848125,
+          "no_floor_upper": -1.44499182,
+          "half_top_upper": [
+            131.76310082,
+            251.0261513
+          ]
+        },
+        "Res_ST": {
+          "signatures": 71010,
+          "series": 44,
+          "intervals": 141,
+          "strict_top_upper": -4.07911921,
+          "by_source": {
+            "W": -4.07911921,
+            "Market": -4.22394545,
+            "both": -4.23946744
+          },
+          "no_prisma2_upper": -4.07911921,
+          "no_floor_upper": -1.67922262,
+          "half_top_upper": [
+            -1.70443577,
+            -0.42830585
+          ]
+        },
+        "Mil_Normal": {
+          "signatures": 187625,
+          "series": 87,
+          "intervals": 195,
+          "strict_top_upper": -11.57635986,
+          "by_source": {
+            "W": -11.57635986,
+            "Market": -14.02065062,
+            "both": -11.69328521
+          },
+          "no_prisma2_upper": -11.57635986,
+          "no_floor_upper": -1.14841049,
+          "half_top_upper": [
+            -3.71818771,
+            3.68584036
+          ]
+        },
+        "Mil_ST": {
+          "signatures": 94626,
+          "series": 44,
+          "intervals": 169,
+          "strict_top_upper": -10.23980908,
+          "by_source": {
+            "W": -10.23980908,
+            "Market": -11.5339151,
+            "both": -10.59048031
+          },
+          "no_prisma2_upper": -10.23980908,
+          "no_floor_upper": -1.00715162,
+          "half_top_upper": [
+            -6.45339636,
+            -2.10501737
+          ]
+        },
+        "Ind_Normal": {
+          "signatures": 102935,
+          "series": 45,
+          "intervals": 110,
+          "strict_top_upper": -18.95246945,
+          "by_source": {
+            "W": -18.95246945,
+            "Market": -21.29776474,
+            "both": -19.30314069
+          },
+          "no_prisma2_upper": -18.95246945,
+          "no_floor_upper": -1.23996299,
+          "half_top_upper": [
+            -14.45704141,
+            -10.43704769
+          ]
+        },
+        "Con_Normal": {
+          "signatures": 383367,
+          "series": 38,
+          "intervals": 119,
+          "strict_top_upper": -30.47565266,
+          "by_source": {
+            "W": -30.92648512,
+            "Market": -39.60472426,
+            "both": -30.47565266
+          },
+          "no_prisma2_upper": -30.47565266,
+          "no_floor_upper": 0.10250673,
+          "half_top_upper": [
+            -25.00827843,
+            -20.28184922
+          ]
+        }
+      },
+      "profiles": {
+        "weave": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 17.0862569,
+          "mean": 0.59559474,
+          "net": [
+            -2.32704578,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.16282517,
+            "2": 2.32565034
+          },
+          "watch_cost": 17.0862569,
+          "separate": {
+            "W": 17.0862569,
+            "Market": 17.59663475
+          },
+          "top": [
+            9.2,
+            36.349,
+            26.847,
+            4.856,
+            4.917,
+            3.484
+          ],
+          "inputs": {
+            "StatTrak™ P2000 | Obsidian (Battle-Scarred)": 6,
+            "StatTrak™ Tec-9 | Brother (Well-Worn)": 3,
+            "StatTrak™ MP5-SD | Kitbash (Field-Tested)": 1
+          }
+        },
+        "spectrum": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 21.80939648,
+          "mean": 0.49806615,
+          "net": [
+            -4.08879848,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.26093352,
+            "2": 2.51382537
+          },
+          "watch_cost": 21.80939648,
+          "separate": {
+            "W": 21.80939648,
+            "Market": 21.98952984
+          }
+        },
+        "gallery": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 55.25201254,
+          "mean": 0.61197881,
+          "net": [
+            -4.51429461,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.77544763,
+            "2": 5.55089527
+          },
+          "watch_cost": 55.25201254,
+          "separate": {
+            "W": 55.25201254,
+            "Market": 56.67485164
+          }
+        },
+        "prisma": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 51.63004534,
+          "mean": 0.53364137,
+          "net": [
+            -3.70112697,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.66983373,
+            "2": 5.33966746
+          },
+          "watch_cost": 51.63004534,
+          "separate": {
+            "W": 51.63004534,
+            "Market": 53.42601783
+          }
+        },
+        "normal": {
+          "venues": {
+            "Market": 10
+          },
+          "cost": 33.30790929,
+          "mean": 0.37816562,
+          "net": [
+            -5.6372046,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.69035858,
+            "2": 3.38071717
+          },
+          "watch_cost": 33.34436486,
+          "separate": {
+            "W": 34.36512056,
+            "Market": 33.30790929
+          }
+        }
+      }
+    },
+    "B": {
+      "bounds": {
+        "Cla_Normal": {
+          "signatures": 99035,
+          "series": 63,
+          "intervals": 104,
+          "strict_top_upper": -5.60331672,
+          "by_source": {
+            "W": -5.75397255,
+            "Market": -5.60331672,
+            "both": -5.79852982
+          },
+          "no_prisma2_upper": -5.60331672,
+          "no_floor_upper": -5.60331672,
+          "half_top_upper": [
+            26.98231492,
+            74.64931251
+          ]
+        },
+        "Cla_ST": {
+          "signatures": 43690,
+          "series": 44,
+          "intervals": 104,
+          "strict_top_upper": -3.66711243,
+          "by_source": {
+            "W": -3.66711243,
+            "Market": -5.17023754,
+            "both": -4.01778366
+          },
+          "no_prisma2_upper": -4.4824726,
+          "no_floor_upper": -3.66711243,
+          "half_top_upper": [
+            6.45248456,
+            11.06304982
+          ]
+        },
+        "Res_Normal": {
+          "signatures": 142331,
+          "series": 76,
+          "intervals": 160,
+          "strict_top_upper": -4.82042746,
+          "by_source": {
+            "W": -4.82042746,
+            "Market": -6.08456236,
+            "both": -4.94485977
+          },
+          "no_prisma2_upper": -4.82042746,
+          "no_floor_upper": -1.45038189,
+          "half_top_upper": [
+            131.77224577,
+            251.05620458
+          ]
+        },
+        "Res_ST": {
+          "signatures": 70642,
+          "series": 44,
+          "intervals": 141,
+          "strict_top_upper": -4.03436789,
+          "by_source": {
+            "W": -4.03436789,
+            "Market": -4.25265553,
+            "both": -4.24262699
+          },
+          "no_prisma2_upper": -4.03436789,
+          "no_floor_upper": -1.67922262,
+          "half_top_upper": [
+            -1.66733567,
+            -0.39243392
+          ]
+        },
+        "Mil_Normal": {
+          "signatures": 187309,
+          "series": 87,
+          "intervals": 195,
+          "strict_top_upper": -11.57635986,
+          "by_source": {
+            "W": -11.57635986,
+            "Market": -14.07146552,
+            "both": -11.69221299
+          },
+          "no_prisma2_upper": -11.57635986,
+          "no_floor_upper": -1.14895556,
+          "half_top_upper": [
+            -3.71711548,
+            3.68691258
+          ]
+        },
+        "Mil_ST": {
+          "signatures": 94396,
+          "series": 44,
+          "intervals": 169,
+          "strict_top_upper": -10.2312313,
+          "by_source": {
+            "W": -10.2312313,
+            "Market": -11.5339151,
+            "both": -10.58190253
+          },
+          "no_prisma2_upper": -10.2312313,
+          "no_floor_upper": -1.00715162,
+          "half_top_upper": [
+            -6.44481858,
+            -2.09643959
+          ]
+        },
+        "Ind_Normal": {
+          "signatures": 102752,
+          "series": 45,
+          "intervals": 110,
+          "strict_top_upper": -18.95246945,
+          "by_source": {
+            "W": -18.95246945,
+            "Market": -21.30419808,
+            "both": -19.30314069
+          },
+          "no_prisma2_upper": -18.95246945,
+          "no_floor_upper": -1.24057618,
+          "half_top_upper": [
+            -14.443324,
+            -10.42607376
+          ]
+        },
+        "Con_Normal": {
+          "signatures": 383786,
+          "series": 38,
+          "intervals": 119,
+          "strict_top_upper": -30.47565266,
+          "by_source": {
+            "W": -30.92648512,
+            "Market": -39.75483539,
+            "both": -30.47565266
+          },
+          "no_prisma2_upper": -30.47565266,
+          "no_floor_upper": 0.00969662,
+          "half_top_upper": [
+            -25.0018451,
+            -20.28184922
+          ]
+        }
+      },
+      "profiles": {
+        "weave": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 17.0862569,
+          "mean": 0.59559474,
+          "net": [
+            -2.32704578,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.16282517,
+            "2": 2.32565034
+          },
+          "watch_cost": 17.0862569,
+          "separate": {
+            "W": 17.0862569,
+            "Market": 17.5848403
+          },
+          "top": [
+            9.2,
+            36.349,
+            26.847,
+            4.856,
+            4.917,
+            3.484
+          ],
+          "inputs": {
+            "StatTrak™ P2000 | Obsidian (Battle-Scarred)": 6,
+            "StatTrak™ Tec-9 | Brother (Well-Worn)": 3,
+            "StatTrak™ MP5-SD | Kitbash (Field-Tested)": 1
+          }
+        },
+        "spectrum": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 21.76650759,
+          "mean": 0.49806615,
+          "net": [
+            -4.04590959,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.26093352,
+            "2": 2.51382537
+          },
+          "watch_cost": 21.76650759,
+          "separate": {
+            "W": 21.76650759,
+            "Market": 22.01955207
+          }
+        },
+        "gallery": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 55.24129032,
+          "mean": 0.61197881,
+          "net": [
+            -4.50357238,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.77544763,
+            "2": 5.55089527
+          },
+          "watch_cost": 55.24129032,
+          "separate": {
+            "W": 55.24129032,
+            "Market": 56.66627386
+          }
+        },
+        "prisma": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 51.63004534,
+          "mean": 0.53364137,
+          "net": [
+            -3.70112697,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.66983373,
+            "2": 5.33966746
+          },
+          "watch_cost": 51.63004534,
+          "separate": {
+            "W": 51.63004534,
+            "Market": 53.41422338
+          }
+        },
+        "normal": {
+          "venues": {
+            "Market": 10
+          },
+          "cost": 33.31327041,
+          "mean": 0.37816562,
+          "net": [
+            -5.64256572,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.69035858,
+            "2": 3.38071717
+          },
+          "watch_cost": 33.35079819,
+          "separate": {
+            "W": 34.33080945,
+            "Market": 33.31327041
+          }
+        }
+      }
+    },
+    "C": {
+      "bounds": {
+        "Cla_Normal": {
+          "signatures": 99359,
+          "series": 63,
+          "intervals": 104,
+          "strict_top_upper": -5.59511075,
+          "by_source": {
+            "W": -5.79194011,
+            "Market": -5.59511075,
+            "both": -5.79852982
+          },
+          "no_prisma2_upper": -5.59511075,
+          "no_floor_upper": -5.59511075,
+          "half_top_upper": [
+            26.98231492,
+            74.65038474
+          ]
+        },
+        "Cla_ST": {
+          "signatures": 43948,
+          "series": 44,
+          "intervals": 104,
+          "strict_top_upper": -3.66711243,
+          "by_source": {
+            "W": -3.66711243,
+            "Market": -5.15799416,
+            "both": -4.01778366
+          },
+          "no_prisma2_upper": -4.4824726,
+          "no_floor_upper": -3.66711243,
+          "half_top_upper": [
+            6.45248456,
+            11.06304982
+          ]
+        },
+        "Res_Normal": {
+          "signatures": 142724,
+          "series": 76,
+          "intervals": 160,
+          "strict_top_upper": -4.81935523,
+          "by_source": {
+            "W": -4.81935523,
+            "Market": -6.05132347,
+            "both": -4.94378755
+          },
+          "no_prisma2_upper": -4.81935523,
+          "no_floor_upper": -1.44600666,
+          "half_top_upper": [
+            132.14024354,
+            251.37989748
+          ]
+        },
+        "Res_ST": {
+          "signatures": 70863,
+          "series": 44,
+          "intervals": 141,
+          "strict_top_upper": -3.98933455,
+          "by_source": {
+            "W": -3.98933455,
+            "Market": -4.23013886,
+            "both": -4.20724366
+          },
+          "no_prisma2_upper": -3.98933455,
+          "no_floor_upper": -0.79071843,
+          "half_top_upper": [
+            -1.64162991,
+            -0.36672816
+          ]
+        },
+        "Mil_Normal": {
+          "signatures": 186751,
+          "series": 87,
+          "intervals": 195,
+          "strict_top_upper": -11.57178739,
+          "by_source": {
+            "W": -11.57178739,
+            "Market": -14.26873968,
+            "both": -11.83220091
+          },
+          "no_prisma2_upper": -11.57178739,
+          "no_floor_upper": -1.12719644,
+          "half_top_upper": [
+            -3.85710341,
+            3.5669872
+          ]
+        },
+        "Mil_ST": {
+          "signatures": 94494,
+          "series": 44,
+          "intervals": 169,
+          "strict_top_upper": -10.2312313,
+          "by_source": {
+            "W": -10.2312313,
+            "Market": -11.5339151,
+            "both": -10.58190253
+          },
+          "no_prisma2_upper": -10.2312313,
+          "no_floor_upper": -1.00513328,
+          "half_top_upper": [
+            -6.44481858,
+            -2.09643959
+          ]
+        },
+        "Ind_Normal": {
+          "signatures": 102368,
+          "series": 45,
+          "intervals": 110,
+          "strict_top_upper": -18.95246945,
+          "by_source": {
+            "W": -18.95246945,
+            "Market": -21.30419808,
+            "both": -19.30314069
+          },
+          "no_prisma2_upper": -18.95246945,
+          "no_floor_upper": -1.23994027,
+          "half_top_upper": [
+            -14.42960658,
+            -10.41509983
+          ]
+        },
+        "Con_Normal": {
+          "signatures": 383630,
+          "series": 38,
+          "intervals": 119,
+          "strict_top_upper": -30.46921933,
+          "by_source": {
+            "W": -30.92648512,
+            "Market": -39.74840206,
+            "both": -30.46921933
+          },
+          "no_prisma2_upper": -30.46921933,
+          "no_floor_upper": 0.00860649,
+          "half_top_upper": [
+            -24.98897843,
+            -20.27219922
+          ]
+        }
+      },
+      "profiles": {
+        "weave": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 17.0862569,
+          "mean": 0.59559474,
+          "net": [
+            -0.79233055,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.16282517,
+            "2": 2.32565034
+          },
+          "watch_cost": 17.0862569,
+          "separate": {
+            "W": 17.0862569,
+            "Market": 17.52908474
+          },
+          "top": [
+            9.2,
+            36.349,
+            35.294,
+            4.856,
+            4.917,
+            3.484
+          ],
+          "inputs": {
+            "StatTrak™ P2000 | Obsidian (Battle-Scarred)": 6,
+            "StatTrak™ Tec-9 | Brother (Well-Worn)": 3,
+            "StatTrak™ MP5-SD | Kitbash (Field-Tested)": 1
+          }
+        },
+        "spectrum": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 21.73005203,
+          "mean": 0.49806615,
+          "net": [
+            -4.00945403,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.26093352,
+            "2": 2.51382537
+          },
+          "watch_cost": 21.73005203,
+          "separate": {
+            "W": 21.73005203,
+            "Market": 21.99596318
+          }
+        },
+        "gallery": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 55.24129032,
+          "mean": 0.61197881,
+          "net": [
+            -4.50357238,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.77544763,
+            "2": 5.55089527
+          },
+          "watch_cost": 55.24129032,
+          "separate": {
+            "W": 55.24129032,
+            "Market": 56.65126275
+          }
+        },
+        "prisma": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 51.63004534,
+          "mean": 0.53364137,
+          "net": [
+            -3.70112697,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.66983373,
+            "2": 5.33966746
+          },
+          "watch_cost": 51.63004534,
+          "separate": {
+            "W": 51.63004534,
+            "Market": 53.38527338
+          }
+        },
+        "normal": {
+          "venues": {
+            "Market": 10
+          },
+          "cost": 33.30790929,
+          "mean": 0.37816562,
+          "net": [
+            -5.6372046,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.69035858,
+            "2": 3.38071717
+          },
+          "watch_cost": 33.33578708,
+          "separate": {
+            "W": 34.45518724,
+            "Market": 33.30790929
+          }
+        }
+      }
+    },
+    "D": {
+      "bounds": {
+        "Cla_Normal": {
+          "signatures": 98188,
+          "series": 63,
+          "intervals": 104,
+          "strict_top_upper": -5.61292676,
+          "by_source": {
+            "W": -5.87518856,
+            "Market": -5.61292676,
+            "both": -5.8118435
+          },
+          "no_prisma2_upper": -5.61292676,
+          "no_floor_upper": -5.61292676,
+          "half_top_upper": [
+            22.96320094,
+            65.71848321
+          ]
+        },
+        "Cla_ST": {
+          "signatures": 43355,
+          "series": 44,
+          "intervals": 104,
+          "strict_top_upper": -3.69317728,
+          "by_source": {
+            "W": -3.69317728,
+            "Market": -5.14062461,
+            "both": -4.04384851
+          },
+          "no_prisma2_upper": -4.4824726,
+          "no_floor_upper": -3.69317728,
+          "half_top_upper": [
+            6.45473253,
+            11.0516258
+          ]
+        },
+        "Res_Normal": {
+          "signatures": 140658,
+          "series": 76,
+          "intervals": 160,
+          "strict_top_upper": -4.81399412,
+          "by_source": {
+            "W": -4.81399412,
+            "Market": -5.93065136,
+            "both": -4.93842643
+          },
+          "no_prisma2_upper": -4.81399412,
+          "no_floor_upper": -1.4986121,
+          "half_top_upper": [
+            131.992572,
+            251.1051983
+          ]
+        },
+        "Res_ST": {
+          "signatures": 69743,
+          "series": 44,
+          "intervals": 141,
+          "strict_top_upper": -4.05338587,
+          "by_source": {
+            "W": -4.05338587,
+            "Market": -4.23100949,
+            "both": -4.23088967
+          },
+          "no_prisma2_upper": -4.05338587,
+          "no_floor_upper": -0.78990996,
+          "half_top_upper": [
+            -1.67870243,
+            -0.40257252
+          ]
+        },
+        "Mil_Normal": {
+          "signatures": 186251,
+          "series": 87,
+          "intervals": 195,
+          "strict_top_upper": -11.57371818,
+          "by_source": {
+            "W": -11.57371818,
+            "Market": -14.24205658,
+            "both": -11.8534317
+          },
+          "no_prisma2_upper": -11.57371818,
+          "no_floor_upper": -1.00426529,
+          "half_top_upper": [
+            -3.83036867,
+            3.66098746
+          ]
+        },
+        "Mil_ST": {
+          "signatures": 93744,
+          "series": 44,
+          "intervals": 169,
+          "strict_top_upper": -10.22265352,
+          "by_source": {
+            "W": -10.22265352,
+            "Market": -11.5339151,
+            "both": -10.57332475
+          },
+          "no_prisma2_upper": -10.22265352,
+          "no_floor_upper": -1.10306836,
+          "half_top_upper": [
+            -6.4362408,
+            -2.08786181
+          ]
+        },
+        "Ind_Normal": {
+          "signatures": 101879,
+          "series": 45,
+          "intervals": 110,
+          "strict_top_upper": -18.94149552,
+          "by_source": {
+            "W": -18.94149552,
+            "Market": -21.30419808,
+            "both": -19.29216676
+          },
+          "no_prisma2_upper": -18.94149552,
+          "no_floor_upper": -1.22155098,
+          "half_top_upper": [
+            -14.42960658,
+            -10.41509983
+          ]
+        },
+        "Con_Normal": {
+          "signatures": 382961,
+          "series": 38,
+          "intervals": 119,
+          "strict_top_upper": -30.44134155,
+          "by_source": {
+            "W": -31.17312605,
+            "Market": -39.95644298,
+            "both": -30.44134155
+          },
+          "no_prisma2_upper": -30.44134155,
+          "no_floor_upper": 0.03427309,
+          "half_top_upper": [
+            -24.93322287,
+            -20.23038254
+          ]
+        }
+      },
+      "profiles": {
+        "weave": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 17.08411245,
+          "mean": 0.59893541,
+          "net": [
+            -0.79018611,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.16282517,
+            "2": 2.32565034
+          },
+          "watch_cost": 17.08411245,
+          "separate": {
+            "W": 17.08411245,
+            "Market": 18.00944037
+          },
+          "top": [
+            9.2,
+            36.349,
+            35.294,
+            4.856,
+            4.917,
+            3.484
+          ],
+          "inputs": {
+            "StatTrak™ P2000 | Obsidian (Battle-Scarred)": 6,
+            "StatTrak™ Tec-9 | Brother (Well-Worn)": 4
+          }
+        },
+        "spectrum": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 21.78366315,
+          "mean": 0.49806615,
+          "net": [
+            -4.06306515,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.26093352,
+            "2": 2.51382537
+          },
+          "watch_cost": 21.78366315,
+          "separate": {
+            "W": 21.78366315,
+            "Market": 21.99381873
+          }
+        },
+        "gallery": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 55.24129032,
+          "mean": 0.61197881,
+          "net": [
+            -4.50357238,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.77544763,
+            "2": 5.55089527
+          },
+          "watch_cost": 55.24129032,
+          "separate": {
+            "W": 55.24129032,
+            "Market": 56.58478496
+          }
+        },
+        "prisma": {
+          "venues": {
+            "W": 10
+          },
+          "cost": 51.64076756,
+          "mean": 0.53316942,
+          "net": [
+            -3.7118492,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 2.66983373,
+            "2": 5.33966746
+          },
+          "watch_cost": 51.64076756,
+          "separate": {
+            "W": 51.64076756,
+            "Market": 53.28234003
+          }
+        },
+        "normal": {
+          "venues": {
+            "Market": 10
+          },
+          "cost": 33.33042596,
+          "mean": 0.37816562,
+          "net": [
+            -5.65972127,
+            null,
+            null
+          ],
+          "half_savings": {
+            "1": 1.69035858,
+            "2": 3.38071717
+          },
+          "watch_cost": 33.37331486,
+          "separate": {
+            "W": 34.41873168,
+            "Market": 33.33042596
+          }
+        }
+      }
+    }
+  },
+  "depth": {
+    "37": [
+      {
+        "half_upper": -3.53038469,
+        "two": {
+          "eight": {
+            "A": 3,
+            "M": 4,
+            "Z": 1
+          },
+          "pair": [
+            "M",
+            "M"
+          ],
+          "eight_ask": 22.45,
+          "cap": 0.39421648,
+          "sum_wear": [
+            0.0,
+            0.01226707
+          ],
+          "observed_pair": 73.081,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "inputs": 1525,
+        "eligible": 23,
+        "stats": {
+          "regions": 114,
+          "impossible": 0,
+          "priced": 7,
+          "milp": 7
+        },
+        "base": {
+          "mix": "M6 Z4",
+          "cost": 31.41329235,
+          "net": [
+            -6.1886025,
+            -6.59948902,
+            -6.85984736
+          ],
+          "loss": 1.0,
+          "peak": 0.32979999,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 2,
+            "Well-Worn": 2
+          }
+        },
+        "independent": null,
+        "free_upper": [
+          [
+            -6.79338217,
+            -7.23411836
+          ],
+          [
+            -2.8858468,
+            -3.19924356
+          ],
+          [
+            0.75762164,
+            0.4602733
+          ],
+          [
+            6.65899406,
+            6.34422888
+          ]
+        ],
+        "floor": true,
+        "asks": 28.047,
+        "weighted_bids": [
+          27.7671,
+          27.3148,
+          27.0282
+        ]
+      }
+    ],
+    "39": [
+      {
+        "half_upper": -5.35050337,
+        "two": {
+          "eight": {
+            "D": 3,
+            "G": 2,
+            "P": 3
+          },
+          "pair": [
+            "G",
+            "G"
+          ],
+          "eight_ask": 42.982,
+          "cap": 5.26677991,
+          "sum_wear": [
+            0.0,
+            0.00224817
+          ],
+          "observed_pair": null,
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          }
+        },
+        "inputs": 1255,
+        "eligible": 28,
+        "stats": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 18,
+          "milp": 18
+        },
+        "base": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -10.09138979,
+            -10.89299552,
+            -11.33131687
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "independent": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "free_upper": [
+          [
+            -11.23110701,
+            -11.69269322
+          ],
+          [
+            -4.30671742,
+            -4.86839607
+          ],
+          [
+            9.07368903,
+            6.66626055
+          ],
+          [
+            36.47733679,
+            35.55359685
+          ]
+        ],
+        "floor": true,
+        "asks": 49.437,
+        "weighted_bids": [
+          48.7174,
+          47.835,
+          47.3525
+        ]
+      },
+      {
+        "half_upper": -5.35050337,
+        "two": {
+          "eight": {
+            "D": 3,
+            "G": 2,
+            "P": 3
+          },
+          "pair": [
+            "G",
+            "G"
+          ],
+          "eight_ask": 42.982,
+          "cap": 5.32435039,
+          "sum_wear": [
+            0.0,
+            0.00224817
+          ],
+          "observed_pair": null,
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          }
+        },
+        "inputs": 1366,
+        "eligible": 28,
+        "stats": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "base": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -9.96820559,
+            -10.76953879,
+            -11.33131687
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "independent": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "free_upper": [
+          [
+            -11.23110701,
+            -11.66932893
+          ],
+          [
+            -4.30671742,
+            -4.74493934
+          ],
+          [
+            9.07368903,
+            6.66626055
+          ],
+          [
+            36.47733679,
+            35.55359685
+          ]
+        ],
+        "floor": true,
+        "asks": 49.437,
+        "weighted_bids": [
+          48.853,
+          47.9709,
+          47.3525
+        ]
+      },
+      {
+        "half_upper": -5.4739601,
+        "two": {
+          "eight": {
+            "D": 3,
+            "G": 2,
+            "P": 3
+          },
+          "pair": [
+            "G",
+            "G"
+          ],
+          "eight_ask": 42.982,
+          "cap": 5.17095618,
+          "sum_wear": [
+            0.0,
+            0.00224817
+          ],
+          "observed_pair": null,
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          }
+        },
+        "inputs": 1392,
+        "eligible": 28,
+        "stats": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "base": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.34812907,
+          "net": [
+            -9.92705335,
+            -11.0984842,
+            -11.4547736
+          ],
+          "loss": 1.0,
+          "peak": 0.30953309,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "independent": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "free_upper": [
+          [
+            -11.35456374,
+            -11.99827434
+          ],
+          [
+            -4.43017415,
+            -5.07388475
+          ],
+          [
+            9.69521776,
+            6.34335851
+          ],
+          [
+            36.15443475,
+            35.2306948
+          ]
+        ],
+        "floor": true,
+        "asks": 49.437,
+        "weighted_bids": [
+          48.8983,
+          47.6088,
+          47.2166
+        ]
+      },
+      {
+        "half_upper": -5.40733115,
+        "two": {
+          "eight": {
+            "D": 3,
+            "G": 2,
+            "P": 3
+          },
+          "pair": [
+            "G",
+            "G"
+          ],
+          "eight_ask": 42.96,
+          "cap": 5.40379379,
+          "sum_wear": [
+            0.0,
+            0.00224817
+          ],
+          "observed_pair": null,
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          }
+        },
+        "inputs": 1378,
+        "eligible": 28,
+        "stats": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "base": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.40495686,
+          "net": [
+            -9.90157665,
+            -10.70318238,
+            -11.38814466
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "independent": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54855076,
+            -11.70376599,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "free_upper": [
+          [
+            -11.2879348,
+            -11.60297252
+          ],
+          [
+            -4.36354521,
+            -4.67858293
+          ],
+          [
+            9.63950584,
+            6.48725509
+          ],
+          [
+            36.29833133,
+            35.37459138
+          ]
+        ],
+        "floor": true,
+        "asks": 49.49,
+        "weighted_bids": [
+          48.9889,
+          48.1065,
+          47.3525
+        ]
+      },
+      {
+        "half_upper": -5.00104304,
+        "two": {
+          "eight": {
+            "D": 4,
+            "G": 2,
+            "P": 2
+          },
+          "pair": [
+            "G",
+            "G"
+          ],
+          "eight_ask": 43.047,
+          "cap": 5.64273002,
+          "sum_wear": [
+            0.0,
+            0.00048451
+          ],
+          "observed_pair": null,
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          }
+        },
+        "inputs": 1442,
+        "eligible": 28,
+        "stats": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 10,
+          "milp": 10
+        },
+        "base": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.1626346,
+          "net": [
+            -10.07023176,
+            -10.87183749,
+            -11.1458224
+          ],
+          "loss": 1.0,
+          "peak": 0.3115147,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "independent": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.55082186,
+            -11.69004858,
+            -12.08072236
+          ],
+          "loss": 0.9,
+          "peak": 0.2718543,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "free_upper": [
+          [
+            -11.04140782,
+            -11.76742291
+          ],
+          [
+            -4.27847559,
+            -4.9701429
+          ],
+          [
+            9.69521776,
+            6.62235511
+          ],
+          [
+            36.43343135,
+            35.5096914
+          ]
+        ],
+        "floor": true,
+        "asks": 49.264,
+        "weighted_bids": [
+          48.5365,
+          47.6541,
+          47.3525
+        ]
+      },
+      {
+        "half_upper": -5.14701632,
+        "two": {
+          "eight": {
+            "D": 4,
+            "G": 2,
+            "P": 2
+          },
+          "pair": [
+            "G",
+            "G"
+          ],
+          "eight_ask": 43.047,
+          "cap": 5.62993657,
+          "sum_wear": [
+            0.0,
+            0.00048451
+          ],
+          "observed_pair": null,
+          "grades": {
+            "Field-Tested": 4,
+            "Minimal Wear": 2
+          }
+        },
+        "inputs": 1436,
+        "eligible": 28,
+        "stats": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 15,
+          "milp": 15
+        },
+        "base": {
+          "mix": "D3 P6 Z1",
+          "cost": 54.17764572,
+          "net": [
+            -9.92090643,
+            -10.92800084,
+            -11.28429024
+          ],
+          "loss": 1.0,
+          "peak": 0.30953309,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "independent": {
+          "mix": "D5 G2 Z3",
+          "cost": 53.53538451,
+          "net": [
+            -10.54005686,
+            -11.54615199,
+            -12.06014623
+          ],
+          "loss": 0.9,
+          "peak": 0.27171943,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 5,
+            "Battle-Scarred": 1
+          }
+        },
+        "free_upper": [
+          [
+            -11.1873811,
+            -11.75925408
+          ],
+          [
+            -4.40193232,
+            -5.03381169
+          ],
+          [
+            9.69521776,
+            7.13201515
+          ],
+          [
+            36.94309139,
+            36.01935144
+          ]
+        ],
+        "floor": true,
+        "asks": 49.278,
+        "weighted_bids": [
+          48.7174,
+          47.6088,
+          47.2166
+        ]
+      },
+      {
+        "half_upper": -4.95990418,
+        "two": {
+          "eight": {
+            "D": 1,
+            "G": 3,
+            "Z": 4
+          },
+          "pair": [
+            "G",
+            "G"
+          ],
+          "eight_ask": 107.774,
+          "cap": 7.98627139,
+          "sum_wear": [
+            0.0,
+            0.00179731
+          ],
+          "observed_pair": null,
+          "grades": {
+            "Minimal Wear": 2,
+            "Factory New": 4
+          }
+        },
+        "inputs": 1494,
+        "eligible": 28,
+        "stats": {
+          "regions": 2477,
+          "impossible": 0,
+          "priced": 5,
+          "milp": 5
+        },
+        "base": {
+          "mix": "D2 P6 Z2",
+          "cost": 53.4485345,
+          "net": [
+            -9.64410651,
+            -10.61686196,
+            -11.11005298
+          ],
+          "loss": 1.0,
+          "peak": 0.31358972,
+          "pass_model": false,
+          "grades": {
+            "Field-Tested": 6
+          }
+        },
+        "independent": {
+          "mix": "D2 G3 Z5",
+          "cost": 49.83192841,
+          "net": [
+            -6.15327367,
+            -10.07609081,
+            -11.61071518
+          ],
+          "loss": 0.85,
+          "peak": 0.31815713,
+          "pass_model": false,
+          "grades": {
+            "Well-Worn": 3,
+            "Field-Tested": 2,
+            "Battle-Scarred": 1
+          }
+        },
+        "free_upper": [
+          [
+            -11.00026897,
+            -11.56741073
+          ],
+          [
+            -4.25090906,
+            -4.75771805
+          ],
+          [
+            11.01162272,
+            11.01162272
+          ],
+          [
+            40.04573253,
+            39.89895901
+          ]
+        ],
+        "floor": true,
+        "asks": 48.598,
+        "weighted_bids": [
+          48.2195,
+          47.1487,
+          46.6058
+        ]
+      }
+    ]
+  },
+  "fixed_same_sample_39": [
+    {
+      "prisma": {
+        "cost": 51.63004534,
+        "complete": true,
+        "mean": 0.53309307,
+        "net": [
+          -3.74227922,
+          -11.29212607,
+          -11.88106645
+        ],
+        "passed": false,
+        "peak": 0.31092919,
+        "minimum": 23.04376077,
+        "loss": 0.8,
+        "half": {
+          "1": 2.66983373,
+          "2": 5.33966746
+        }
+      },
+      "gallery": {
+        "cost": 55.37317367,
+        "complete": true,
+        "mean": 0.61377838,
+        "net": [
+          -4.63545574,
+          -12.37707385,
+          -12.77415212
+        ],
+        "passed": false,
+        "peak": 0.4351902,
+        "minimum": 23.04376077,
+        "loss": 0.7,
+        "half": {
+          "1": 2.81511986,
+          "2": 5.59056749
+        }
+      }
+    },
+    {
+      "prisma": {
+        "cost": 51.63004534,
+        "complete": true,
+        "mean": 0.53364137,
+        "net": [
+          -3.70112697,
+          -12.4021465,
+          -12.9087824
+        ],
+        "passed": false,
+        "peak": 0.31918168,
+        "minimum": 23.04376077,
+        "loss": 0.8,
+        "half": {
+          "1": 2.66983373,
+          "2": 5.33966746
+        }
+      },
+      "gallery": {
+        "cost": 55.25201254,
+        "complete": true,
+        "mean": 0.61197881,
+        "net": [
+          -4.51429461,
+          -12.25591272,
+          -12.65299099
+        ],
+        "passed": false,
+        "peak": 0.4351902,
+        "minimum": 23.04376077,
+        "loss": 0.7,
+        "half": {
+          "1": 2.77544763,
+          "2": 5.55089527
+        }
+      }
+    },
+    {
+      "prisma": {
+        "cost": 51.63004534,
+        "complete": true,
+        "mean": 0.53364137,
+        "net": [
+          -3.70112697,
+          -12.4021465,
+          -12.9087824
+        ],
+        "passed": false,
+        "peak": 0.31918168,
+        "minimum": 23.04376077,
+        "loss": 0.8,
+        "half": {
+          "1": 2.66983373,
+          "2": 5.33966746
+        }
+      },
+      "gallery": {
+        "cost": 55.25201254,
+        "complete": true,
+        "mean": 0.61197881,
+        "net": [
+          -4.51429461,
+          -12.25591272,
+          -12.65299099
+        ],
+        "passed": false,
+        "peak": 0.4351902,
+        "minimum": 23.04376077,
+        "loss": 0.7,
+        "half": {
+          "1": 2.77544763,
+          "2": 5.55089527
+        }
+      }
+    },
+    {
+      "prisma": {
+        "cost": 51.63004534,
+        "complete": true,
+        "mean": 0.53364137,
+        "net": [
+          -3.70112697,
+          -12.4021465,
+          -12.9087824
+        ],
+        "passed": false,
+        "peak": 0.31918168,
+        "minimum": 23.04376077,
+        "loss": 0.8,
+        "half": {
+          "1": 2.66983373,
+          "2": 5.33966746
+        }
+      },
+      "gallery": {
+        "cost": 55.24129032,
+        "complete": true,
+        "mean": 0.61197881,
+        "net": [
+          -4.50357238,
+          -12.2451905,
+          -12.64226877
+        ],
+        "passed": false,
+        "peak": 0.4351902,
+        "minimum": 23.04376077,
+        "loss": 0.7,
+        "half": {
+          "1": 2.77544763,
+          "2": 5.55089527
+        }
+      }
+    },
+    {
+      "prisma": {
+        "cost": 51.64076756,
+        "complete": true,
+        "mean": 0.53316942,
+        "net": [
+          -3.7118492,
+          -12.41286873,
+          -12.91950462
+        ],
+        "passed": false,
+        "peak": 0.31918168,
+        "minimum": 23.04376077,
+        "loss": 0.8,
+        "half": {
+          "1": 2.66983373,
+          "2": 5.33966746
+        }
+      },
+      "gallery": {
+        "cost": 55.24129032,
+        "complete": true,
+        "mean": 0.61197881,
+        "net": [
+          -4.50357238,
+          -12.2451905,
+          -12.64226877
+        ],
+        "passed": false,
+        "peak": 0.4351902,
+        "minimum": 23.04376077,
+        "loss": 0.7,
+        "half": {
+          "1": 2.77544763,
+          "2": 5.55089527
+        }
+      }
+    },
+    {
+      "prisma": {
+        "cost": 51.64076756,
+        "complete": true,
+        "mean": 0.53316942,
+        "net": [
+          -3.99964237,
+          -11.7549779,
+          -13.04268882
+        ],
+        "passed": false,
+        "peak": 0.32020034,
+        "minimum": 23.04376077,
+        "loss": 0.8,
+        "half": {
+          "1": 2.66983373,
+          "2": 5.33966746
+        }
+      },
+      "gallery": {
+        "cost": 55.24129032,
+        "complete": true,
+        "mean": 0.61197881,
+        "net": [
+          -4.50357238,
+          -12.2451905,
+          -12.64226877
+        ],
+        "passed": false,
+        "peak": 0.4351902,
+        "minimum": 23.04376077,
+        "loss": 0.7,
+        "half": {
+          "1": 2.77544763,
+          "2": 5.55089527
+        }
+      }
+    },
+    {
+      "prisma": {
+        "cost": 51.67400646,
+        "complete": true,
+        "mean": 0.53415281,
+        "net": [
+          -4.03288126,
+          -11.78821679,
+          -13.07592771
+        ],
+        "passed": false,
+        "peak": 0.32020034,
+        "minimum": 23.04376077,
+        "loss": 0.8,
+        "half": {
+          "1": 2.66983373,
+          "2": 5.33966746
+        }
+      },
+      "gallery": {
+        "cost": 55.24129032,
+        "complete": true,
+        "mean": 0.61197881,
+        "net": [
+          -4.50357238,
+          -12.2451905,
+          -12.64226877
+        ],
+        "passed": false,
+        "peak": 0.4351902,
+        "minimum": 23.04376077,
+        "loss": 0.7,
+        "half": {
+          "1": 2.77544763,
+          "2": 5.55089527
+        }
+      }
+    }
+  ],
+  "independent_cost_checks": 40
+}

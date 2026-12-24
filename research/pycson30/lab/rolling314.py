@@ -156,7 +156,7 @@ def load(path):
     return cfg,extra,frames
 
 
-def regions(cfg,prices):
+def regions(cfg,prices,mapping=None,prefix=PREFIX):
     eligible = lambda name: len(prices.get(name,()))==3
     index = defaultdict(list)
     if cfg=='normal':
@@ -165,12 +165,12 @@ def regions(cfg,prices):
             if all(map(eligible,exits)):
                 index[group].append(Region(group,max(.1905,LOW[group]),.3795,exits))
         return index
-    for group,pairs in ST_OUT.items():
+    for group,pairs in (ST_OUT if mapping is None else mapping).items():
         choices = []
         for skin,start,end in pairs:
             allowed = []
             for j,grade in enumerate(GRADES):
-                name = PREFIX+skin+' ('+grade+')'
+                name = prefix+skin+' ('+grade+')'
                 if eligible(name):
                     lo = (EDGES[j]+(GUARD if j else 0)-start)/(end-start)
                     hi = (EDGES[j+1]-(GUARD if j<4 else 0)-start)/(end-start)
@@ -329,7 +329,7 @@ def value(picked,targets,prices,extra,gross=False):
     return Plan(picked,targets,[x-total for x in cash],total,peak,safety,loss)
 
 
-def optimize(items,cfg,prices,extra,independent=True,pin=None,gross=False):
+def optimize(items,cfg,prices,extra,independent=True,pin=None,gross=False,index=None):
     pool = Pool(items,cfg,pin)
     exclude = 'P' if cfg=='st' else 'F'
     metrics = ['third','gate']+(['independent','ind_gate'] if independent else [])
@@ -339,7 +339,7 @@ def optimize(items,cfg,prices,extra,independent=True,pin=None,gross=False):
     best = dict.fromkeys(metrics,-math.inf)
     candidates = []
     count = unreachable = 0
-    for pat,targets,lo,hi in shapes(regions(cfg,prices),pool.counts):
+    for pat,targets,lo,hi in shapes(regions(cfg,prices) if index is None else index,pool.counts):
         count += 1
         ask = pool.lower(pat,lo,hi)
         if math.isinf(ask):

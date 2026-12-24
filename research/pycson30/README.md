@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.14.7 market research
+# PYCSON · 2.0–3.14.8 market research
+
+[3.14.8 跨系列、产物磨损档与双站采购](milestones/2026-12-24-pycson-3.14.8/README.md) · [定向复核](app/README3148.txt) · [汇总](milestones/2026-12-24-pycson-3.14.8/aggregate.json)
 
 [3.14.7 排除 Falak、锁定一至三件和双平台同步](milestones/2026-12-24-pycson-3.14.7/README.md) · [使用说明](app/README3147.txt) · [汇总](milestones/2026-12-24-pycson-3.14.7/aggregate.json)
 
