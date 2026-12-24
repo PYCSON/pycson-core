@@ -20,7 +20,7 @@ MODES = ('W','Market','both')
 FLOOR = 12.
 
 
-def read(z,v,code,group):
+def read(z,v,code,group,*,verify_panel=False):
     stem='PYCSON_'+v+'_replay/'
     schema=json.loads(ab.read_member(z,stem+'app/schema.json'))
     tier,variant=group.split('_')
@@ -29,13 +29,24 @@ def read(z,v,code,group):
             for name,a,b in ins}
     outs={col:[(prefix+n,ab.Fraction(str(a)),ab.Fraction(str(b))) for n,a,b in items]
           for t,col,_,items in schema if t==tier}
-    book=json.loads(ab.read_member(z,stem+'lab/pair312'+code+'.gz'))['top']
+    info=json.loads(ab.read_member(z,stem+'lab/pair312'+code+'.gz'))
+    book=info['top']
+    if verify_panel:
+        if (not book or any(type(x) is not int or x<=0 for x in book.values())
+                or sum(len(ins) for t,_,ins,_ in schema if t==tier)!=len(inputs)):
+            raise ValueError('invalid panel schema or top quotes')
+        seen=set()
     rows=defaultdict(dict)
     with z.open(stem+'lab/'+code+'312_'+group+'.gz') as f,gzip.GzipFile(fileobj=f) as h:
         for j,line in enumerate(h):
             if j>=600000 or len(line)>512:
                 raise ValueError('oversized panel')
-            _,name,raw,p,q,r=line.decode().strip().split('\t')
+            identity,name,raw,p,q,r=line.decode().strip().split('\t')
+            if verify_panel:
+                if (not identity or identity in seen or int(p)<0 or int(q)<0
+                        or not 0<=float(r)<=100):
+                    raise ValueError('invalid or repeated offer')
+                seen.add(identity)
             base=name.rsplit(' (',1)[0]
             col,a,b=inputs[base]
             if col==BLOCK:
@@ -51,6 +62,8 @@ def read(z,v,code,group):
             for site,price in enumerate(asks):
                 if price>0:
                     item[site]=min(item[site],price/1000)
+    if verify_panel and len(seen)!=info['groups'][group]['assets']:
+        raise ValueError('partial panel')
     return {col:list(group.values()) for col,group in rows.items()}, {g:outs[g] for g in rows},book
 
 

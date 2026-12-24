@@ -1,0 +1,626 @@
+{
+  "scope": "Offline only. Negative controls and historical quotes are not realized P&L. No live latency measurements. USD.",
+  "environment": [
+    "3.12.16",
+    "2.3.5",
+    "1.17.0"
+  ],
+  "elapsed_seconds": {
+    "previous_D": 104.865393997,
+    "new_D": 23.749309758,
+    "warm_D": [
+      0.101875535,
+      0.113941574,
+      0.111180099
+    ],
+    "median_warm": 0.111180099,
+    "depth_screen": 0.423389552,
+    "depth_reference": 19.791502404
+  },
+  "previous_batch": {
+    "credit_before_fixed": 1.269146757,
+    "fixed_once": 1.340671233,
+    "shortfall": 0.071524476,
+    "excluded_before_fixed": {
+      "Mil_Normal": 0.751629021,
+      "Mil_ST": 0.437271435,
+      "Ind_Normal": 0.667731756
+    },
+    "action": "stop_under_model"
+  },
+  "D": {
+    "batch": {
+      "tiers": {
+        "Cla_Normal": {
+          "method": "compact",
+          "upper_excess": 0.0
+        },
+        "Cla_ST": {
+          "method": "compact",
+          "upper_excess": 0.06254871
+        },
+        "Con_Normal": {
+          "method": "compact",
+          "upper_excess": 0.0
+        },
+        "Ind_Normal": {
+          "method": "compact",
+          "upper_excess": 0.0
+        },
+        "Mil_Normal": {
+          "method": "compact",
+          "upper_excess": 0.0
+        },
+        "Mil_ST": {
+          "method": "compact",
+          "upper_excess": 0.0
+        },
+        "Res_Normal": {
+          "method": "compact",
+          "upper_excess": 0.0
+        },
+        "Res_ST": {
+          "method": "compact",
+          "upper_excess": 1.213530025
+        }
+      },
+      "verdict": {
+        "action": "stop_under_model",
+        "credit_before_fixed": 1.276078736,
+        "excluded_before_fixed": {},
+        "fixed_once": 1.340671233,
+        "shortfall": 0.064592497
+      }
+    },
+    "cache_hits": 0,
+    "elapsed_s": 23.749309758,
+    "panel": "D",
+    "scope": "historical rank one only",
+    "single": "watch_below_target",
+    "tiers": {
+      "Cla_Normal": {
+        "action": "stop_for_these_prices",
+        "batch_caps": [],
+        "checked": 2,
+        "first_upper": -0.340666233,
+        "items": 94669,
+        "method": "compact",
+        "over_one": 0,
+        "over_zero": 2,
+        "pre_fixed": 2,
+        "ruled_out": 2,
+        "stress": null,
+        "upper_excess": 0.0,
+        "windows": 206,
+        "witness": null
+      },
+      "Cla_ST": {
+        "action": "stop_for_these_prices",
+        "batch_caps": [
+          0.06254871,
+          -0.141397579
+        ],
+        "checked": 2,
+        "first_upper": -0.296950387,
+        "items": 41684,
+        "method": "compact",
+        "over_one": 0,
+        "over_zero": 0,
+        "pre_fixed": 7,
+        "ruled_out": 0,
+        "stress": null,
+        "upper_excess": 0.06254871,
+        "windows": 201,
+        "witness": {
+          "cash": -0.296955387,
+          "legs": {
+            "StatTrak™ AK-47 | Asiimov (Well-Worn)": [
+              0.2,
+              62.895
+            ],
+            "StatTrak™ AWP | Neo-Noir (Field-Tested)": [
+              0.2,
+              51.432
+            ],
+            "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": [
+              0.3,
+              40.422
+            ],
+            "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+              0.3,
+              69.532
+            ]
+          },
+          "mean": 0.611978806,
+          "min_net_gain_to_target": 1.296955387,
+          "mix": {
+            "Danger Zone": 4,
+            "Gallery": 6
+          },
+          "output_below_floor": 0,
+          "paid": {
+            "W": 50.27
+          },
+          "ranks": [
+            -0.296955387,
+            null,
+            null
+          ]
+        }
+      },
+      "Con_Normal": {
+        "action": "stop_for_these_prices",
+        "batch_caps": [],
+        "checked": 1,
+        "first_upper": -0.340666233,
+        "items": 382961,
+        "method": "compact",
+        "over_one": 0,
+        "over_zero": 1,
+        "pre_fixed": 1,
+        "ruled_out": 1,
+        "stress": null,
+        "upper_excess": 0.0,
+        "windows": 157,
+        "witness": null
+      },
+      "Ind_Normal": {
+        "action": "stop_for_these_prices",
+        "batch_caps": [],
+        "checked": 0,
+        "first_upper": -0.672939477,
+        "items": 101879,
+        "method": "compact",
+        "over_one": 0,
+        "over_zero": 0,
+        "pre_fixed": 0,
+        "ruled_out": 0,
+        "stress": null,
+        "upper_excess": 0.0,
+        "windows": 206,
+        "witness": null
+      },
+      "Mil_Normal": {
+        "action": "stop_for_these_prices",
+        "batch_caps": [],
+        "checked": 0,
+        "first_upper": -0.589042212,
+        "items": 181813,
+        "method": "compact",
+        "over_one": 0,
+        "over_zero": 0,
+        "pre_fixed": 0,
+        "ruled_out": 0,
+        "stress": null,
+        "upper_excess": 0.0,
+        "windows": 399,
+        "witness": null
+      },
+      "Mil_ST": {
+        "action": "stop_for_these_prices",
+        "batch_caps": [],
+        "checked": 0,
+        "first_upper": -0.903399798,
+        "items": 90382,
+        "method": "compact",
+        "over_one": 0,
+        "over_zero": 0,
+        "pre_fixed": 0,
+        "ruled_out": 0,
+        "stress": null,
+        "upper_excess": 0.0,
+        "windows": 334,
+        "witness": null
+      },
+      "Res_Normal": {
+        "action": "stop_for_these_prices",
+        "batch_caps": [],
+        "checked": 8,
+        "first_upper": -0.340666233,
+        "items": 137919,
+        "method": "compact",
+        "over_one": 6,
+        "over_zero": 6,
+        "pre_fixed": 8,
+        "ruled_out": 8,
+        "stress": null,
+        "upper_excess": 0.0,
+        "windows": 321,
+        "witness": null
+      },
+      "Res_ST": {
+        "action": "watch_below_target",
+        "batch_caps": [
+          0.918246527,
+          1.213530025,
+          0.472294805,
+          -0.504787961
+        ],
+        "checked": 1,
+        "first_upper": 0.528494067,
+        "items": 67962,
+        "method": "compact",
+        "over_one": 0,
+        "over_zero": 25,
+        "pre_fixed": 25,
+        "ruled_out": 0,
+        "stress": {
+          "one_output_minus_8pct": {
+            "StatTrak™ Glock-18 | Vogue (Well-Worn)": {
+              "active_upper": 0.507364976,
+              "fixed": 0.503739084,
+              "verdict": "survives"
+            },
+            "StatTrak™ M4A1-S | Leaded Glass (Well-Worn)": {
+              "active_upper": 0.518688667,
+              "fixed": 0.466221657,
+              "verdict": "survives"
+            },
+            "StatTrak™ M4A4 | Tooth Fairy (Well-Worn)": {
+              "active_upper": 0.507286472,
+              "fixed": 0.50342818,
+              "verdict": "survives"
+            },
+            "StatTrak™ PP-Bizon | High Roller (Battle-Scarred)": {
+              "active_upper": 0.518688667,
+              "fixed": 0.494666808,
+              "verdict": "survives"
+            },
+            "StatTrak™ R8 Revolver | Llama Cannon (Well-Worn)": {
+              "active_upper": 0.518688667,
+              "fixed": 0.493897194,
+              "verdict": "survives"
+            },
+            "StatTrak™ SG 553 | Colony IV (Battle-Scarred)": {
+              "active_upper": 0.388183076,
+              "fixed": 0.387817828,
+              "verdict": "survives"
+            },
+            "StatTrak™ SSG 08 | Bloodshot (Well-Worn)": {
+              "active_upper": -0.02693469,
+              "fixed": -0.027299938,
+              "verdict": "stopped"
+            },
+            "StatTrak™ Tec-9 | Decimator (Well-Worn)": {
+              "active_upper": -0.010803369,
+              "fixed": -0.011168617,
+              "verdict": "stopped"
+            },
+            "StatTrak™ XM1014 | Entombed (Field-Tested)": {
+              "active_upper": 0.511097119,
+              "fixed": 0.510731871,
+              "verdict": "survives"
+            }
+          },
+          "removal_active_upper": {
+            "Fracture": 0.50356882,
+            "Shattered Web": -0.931171157,
+            "Spectrum 2": 0.518688667
+          },
+          "stress_model_upper": -0.790136789
+        },
+        "upper_excess": 1.213530025,
+        "windows": 287,
+        "witness": {
+          "cash": 0.528489067,
+          "legs": {
+            "StatTrak™ Glock-18 | Vogue (Well-Worn)": [
+              0.066666667,
+              4.856
+            ],
+            "StatTrak™ M4A1-S | Leaded Glass (Well-Worn)": [
+              0.066666667,
+              12.217
+            ],
+            "StatTrak™ M4A4 | Tooth Fairy (Well-Worn)": [
+              0.066666667,
+              4.917
+            ],
+            "StatTrak™ PP-Bizon | High Roller (Battle-Scarred)": [
+              0.066666667,
+              6.636
+            ],
+            "StatTrak™ R8 Revolver | Llama Cannon (Well-Worn)": [
+              0.066666667,
+              6.787
+            ],
+            "StatTrak™ SG 553 | Colony IV (Battle-Scarred)": [
+              0.2,
+              9.2
+            ],
+            "StatTrak™ SSG 08 | Bloodshot (Well-Worn)": [
+              0.2,
+              36.349
+            ],
+            "StatTrak™ Tec-9 | Decimator (Well-Worn)": [
+              0.2,
+              35.294
+            ],
+            "StatTrak™ XM1014 | Entombed (Field-Tested)": [
+              0.066666667,
+              3.484
+            ]
+          },
+          "mean": 0.598798347,
+          "min_net_gain_to_target": 0.471510933,
+          "mix": {
+            "Fracture": 2,
+            "Shattered Web": 6,
+            "Spectrum 2": 2
+          },
+          "output_below_floor": 0.6,
+          "paid": {
+            "W": 15.428
+          },
+          "ranks": [
+            0.528489067,
+            null,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "other_Res_ST": {
+    "A": {
+      "items": 69158,
+      "windows": 287,
+      "over_zero": 0,
+      "over_one": 0,
+      "pre_fixed": 0,
+      "checked": 0,
+      "ruled_out": 0,
+      "first_upper": -0.937044218,
+      "action": "stop_for_these_prices",
+      "witness": null,
+      "stress": null,
+      "batch_caps": [],
+      "upper_excess": 0.0,
+      "two_quotes": {
+        "StatTrak™ SSG 08 | Bloodshot (Well-Worn)": 36.349,
+        "StatTrak™ Tec-9 | Decimator (Well-Worn)": 26.847
+      }
+    },
+    "B": {
+      "items": 68810,
+      "windows": 287,
+      "over_zero": 0,
+      "over_one": 0,
+      "pre_fixed": 0,
+      "checked": 0,
+      "ruled_out": 0,
+      "first_upper": -0.950024051,
+      "action": "stop_for_these_prices",
+      "witness": null,
+      "stress": null,
+      "batch_caps": [],
+      "upper_excess": 0.0,
+      "two_quotes": {
+        "StatTrak™ SSG 08 | Bloodshot (Well-Worn)": 36.349,
+        "StatTrak™ Tec-9 | Decimator (Well-Worn)": 26.847
+      }
+    },
+    "C": {
+      "items": 69026,
+      "windows": 287,
+      "over_zero": 25,
+      "over_one": 0,
+      "pre_fixed": 25,
+      "checked": 5,
+      "ruled_out": 0,
+      "first_upper": 0.527761397,
+      "action": "watch_below_target",
+      "witness": {
+        "cash": 0.527756397,
+        "legs": {
+          "StatTrak™ M4A1-S | Leaded Glass (Well-Worn)": [
+            0.1,
+            12.217
+          ],
+          "StatTrak™ PP-Bizon | High Roller (Battle-Scarred)": [
+            0.1,
+            6.847
+          ],
+          "StatTrak™ R8 Revolver | Llama Cannon (Well-Worn)": [
+            0.1,
+            6.787
+          ],
+          "StatTrak™ Glock-18 | Vogue (Well-Worn)": [
+            0.033333333,
+            4.856
+          ],
+          "StatTrak™ M4A4 | Tooth Fairy (Well-Worn)": [
+            0.033333333,
+            4.917
+          ],
+          "StatTrak™ XM1014 | Entombed (Field-Tested)": [
+            0.033333333,
+            3.484
+          ],
+          "StatTrak™ SG 553 | Colony IV (Battle-Scarred)": [
+            0.2,
+            9.2
+          ],
+          "StatTrak™ SSG 08 | Bloodshot (Well-Worn)": [
+            0.2,
+            36.349
+          ],
+          "StatTrak™ Tec-9 | Decimator (Well-Worn)": [
+            0.2,
+            35.294
+          ]
+        },
+        "paid": {
+          "W": 15.827
+        },
+        "mean": 0.599047976,
+        "mix": {
+          "Spectrum 2": 3,
+          "Fracture": 1,
+          "Shattered Web": 6
+        },
+        "output_below_floor": 0.6,
+        "ranks": [
+          0.527756397,
+          null,
+          null
+        ],
+        "min_net_gain_to_target": 0.472243603
+      },
+      "stress": {
+        "removal_active_upper": {
+          "Spectrum 2": 0.515515251,
+          "Fracture": 0.530454356,
+          "Shattered Web": -0.953910858
+        },
+        "one_output_minus_8pct": {
+          "StatTrak™ M4A1-S | Leaded Glass (Well-Worn)": {
+            "fixed": 0.434355282,
+            "active_upper": 0.515515251,
+            "verdict": "survives"
+          },
+          "StatTrak™ PP-Bizon | High Roller (Battle-Scarred)": {
+            "fixed": 0.475409877,
+            "active_upper": 0.515515251,
+            "verdict": "survives"
+          },
+          "StatTrak™ R8 Revolver | Llama Cannon (Well-Worn)": {
+            "fixed": 0.475868587,
+            "active_upper": 0.515515251,
+            "verdict": "survives"
+          },
+          "StatTrak™ Glock-18 | Vogue (Well-Worn)": {
+            "fixed": 0.515381405,
+            "active_upper": 0.530454356,
+            "verdict": "survives"
+          },
+          "StatTrak™ M4A4 | Tooth Fairy (Well-Worn)": {
+            "fixed": 0.515225953,
+            "active_upper": 0.530454356,
+            "verdict": "survives"
+          },
+          "StatTrak™ XM1014 | Entombed (Field-Tested)": {
+            "fixed": 0.518877799,
+            "active_upper": 0.530531375,
+            "verdict": "survives"
+          },
+          "StatTrak™ SG 553 | Colony IV (Battle-Scarred)": {
+            "fixed": 0.387085158,
+            "active_upper": 0.398194622,
+            "verdict": "survives"
+          },
+          "StatTrak™ SSG 08 | Bloodshot (Well-Worn)": {
+            "fixed": -0.028032608,
+            "active_upper": -0.016923145,
+            "verdict": "stopped"
+          },
+          "StatTrak™ Tec-9 | Decimator (Well-Worn)": {
+            "fixed": -0.011901287,
+            "active_upper": -0.000791823,
+            "verdict": "stopped"
+          }
+        },
+        "stress_model_upper": -0.791100759
+      },
+      "batch_caps": [
+        0.924397128,
+        1.221167951,
+        0.506242343,
+        -0.417181974
+      ],
+      "upper_excess": 1.221167951,
+      "two_quotes": {
+        "StatTrak™ SSG 08 | Bloodshot (Well-Worn)": 36.349,
+        "StatTrak™ Tec-9 | Decimator (Well-Worn)": 35.294
+      }
+    }
+  },
+  "shared_risk": [
+    {
+      "tier": "Res_ST",
+      "exposed_outputs": [
+        "StatTrak™ SSG 08 | Bloodshot (Well-Worn)",
+        "StatTrak™ Tec-9 | Decimator (Well-Worn)"
+      ],
+      "observations": [
+        {
+          "panel": "C",
+          "first": 0.527756397,
+          "mix": {
+            "Spectrum 2": 3,
+            "Fracture": 1,
+            "Shattered Web": 6
+          },
+          "status": "watch_below_target"
+        },
+        {
+          "panel": "D",
+          "first": 0.528489067,
+          "mix": {
+            "Fracture": 2,
+            "Shattered Web": 6,
+            "Spectrum 2": 2
+          },
+          "status": "watch_below_target"
+        }
+      ]
+    }
+  ],
+  "depth": {
+    "base": {
+      "decisions": {
+        "stop_by_bound": 19
+      },
+      "best_by_series": {
+        "PYCSON31": -1.713508947,
+        "PYCSON314.1": -5.973928361,
+        "PYCSON32": -1.67991659,
+        "PYCSON37": -4.650874825,
+        "PYCSON39": -8.14991643
+      }
+    },
+    "one20": {
+      "decisions": {
+        "stop_by_bound": 19
+      },
+      "best_by_series": {
+        "PYCSON31": -1.709218287,
+        "PYCSON314.1": -5.32247519,
+        "PYCSON32": -1.65319748,
+        "PYCSON37": -4.021282499,
+        "PYCSON39": -7.024811625
+      }
+    },
+    "two20": {
+      "decisions": {
+        "stop_by_bound": 19
+      },
+      "best_by_series": {
+        "PYCSON31": -1.707072957,
+        "PYCSON314.1": -4.671022019,
+        "PYCSON32": -1.62706346,
+        "PYCSON37": -3.391690173,
+        "PYCSON39": -5.91240693
+      }
+    },
+    "target20": {
+      "decisions": {
+        "stop_by_bound": 10,
+        "no_covered_band": 9
+      },
+      "best_by_series": {
+        "PYCSON31": null,
+        "PYCSON314.1": -4.887957209,
+        "PYCSON32": null,
+        "PYCSON37": -3.719553664,
+        "PYCSON39": -5.91240693
+      }
+    }
+  },
+  "controls": {
+    "positive": 31,
+    "solved": 33,
+    "negative": 17,
+    "skipped": 15
+  }
+}

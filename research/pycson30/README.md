@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.14.11 market research
 
+[审核与快速筛选 · 共同出口风险、两件折扣及回归基准](milestones/2026-12-25-review-loop/README.md) · [离线检查入口](lab/reviewcheck.py) · [审核汇总](milestones/2026-12-25-review-loop/aggregate.json)
+
 [成本与资金循环审计 · 19 次逐笔观察、八类材料及跨炉库存](milestones/2026-12-24-cost-audit/README.md) · [复核汇总](milestones/2026-12-24-cost-audit/aggregate.json)
 
 [3.14.11　43 个受限 ST 系列与 Spectrum / Wildfire 专项](milestones/2026-12-24-pycson-3.14.11/README.md) · [全磨损档核验说明](app/README31411.txt) · [汇总](milestones/2026-12-24-pycson-3.14.11/aggregate.json)

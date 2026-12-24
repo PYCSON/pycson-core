@@ -8,6 +8,7 @@ import argparse
 import json
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.sparse import coo_matrix
 import ladder314 as l
 import surface314 as s
 
@@ -23,7 +24,7 @@ EPS=1e-6
 def load(folder,code,group):
     v='313' if code=='D' else '312'
     with ZipFile(folder/('PYCSON_'+v+'_replay.zip')) as arc:
-        raw,o,b=s.read(arc,v,code,group)
+        raw,o,b=s.read(arc,v,code,group,verify_panel=True)
     def label(g):
         return g.removeprefix('The ').removesuffix(' Collection')
     rows={label(g):z for g,z in raw.items() if g not in s.ab.EXCLUDE}
@@ -87,7 +88,7 @@ def eligible_rows(source,window):
     return blocks
 
 
-def resolve(rows,source,book,window,basis=CARD):
+def resolve(rows,source,book,window,basis=CARD,*,review=None):
     blocks=eligible_rows(source,window)
     if len(blocks)<10:
         return None
@@ -95,22 +96,27 @@ def resolve(rows,source,book,window,basis=CARD):
     lo,hi=window['lo'],window['hi']
     groups,keys,price,wear,weights=zip(*blocks)
     groups=np.array(groups)
-    gs=np.unique(groups)
-    mat=np.array([np.ones(count),np.array(wear)*10000,*[groups==g for g in gs]])
+    gs,ids=np.unique(groups,return_inverse=True)
+    # Three entries per item regardless of how many collections are active.
+    ij=np.r_[np.zeros(count,int),np.ones(count,int),2+ids]
+    mat=coo_matrix((np.r_[np.ones(count),np.array(wear)*10000,np.ones(count)],
+                    (ij,np.tile(np.arange(count),3))),shape=(2+len(gs),count)).tocsc()
     box=LinearConstraint(mat,[10,lo*1e5,*[0]*len(gs)],[10,hi*1e5,*[6]*len(gs)])
     # Inclusive high endpoint is an upper relaxation. Recheck witnesses.
     sol=milp(-np.array(weights),integrality=1,bounds=Bounds(0,1),constraints=box,
              options={'time_limit':20.,'mip_rel_gap':0.})
     if sol.status==2:
         return None
-    if sol.status!=0 or abs(sol.fun-sol.mip_dual_bound)>1e-6:
+    if (sol.status!=0 or getattr(sol,'mip_dual_bound',None) is None
+            or not np.isfinite([sol.fun,sol.mip_dual_bound]).all()
+            or abs(sol.fun-sol.mip_dual_bound)>EPS):
         raise ArithmeticError('unresolved +1 test')
-    if -sol.fun*basis.buy-basis.fixed-basis.site<1.-EPS:
+    if -sol.mip_dual_bound*basis.buy-basis.fixed-basis.site<1.-EPS:
         return None
     picks=[blocks[i] for i in np.flatnonzero(sol.x>.5)]
     mix=Counter(r[0] for r in picks)
     mean=float(np.mean([r[3] for r in picks]))
-    if len(picks)!=10 or max(mix.values())>6 or not lo<=mean<hi:
+    if len(picks)!=10 or max(mix.values())>6 or not (lo<=mean<hi or mean==hi==1.):
         raise ArithmeticError('recheck the wear boundary')
     asks=Counter()
     materials=Counter()
@@ -123,13 +129,17 @@ def resolve(rows,source,book,window,basis=CARD):
     gross=sum(prob*q for prob,q in legs.values())
     net=gross*basis.sell-basis.cost(asks.values())
     optimistic=gross*basis.sell-sum(asks.values())*basis.buy-basis.fixed-basis.site
-    assert abs(optimistic-(-sol.fun*basis.buy-basis.fixed-basis.site))<EPS
-    assert optimistic<=window['cap']+EPS
-    return dict(interval=[lo,hi],mean=mean,mix=dict(mix),materials=dict(materials),paid=dict(asks),
+    if (abs(optimistic-(-sol.fun*basis.buy-basis.fixed-basis.site))>EPS
+            or optimistic>window['cap']+EPS or abs(sum(p for p,_ in legs.values())-1)>EPS):
+        raise ArithmeticError('recheck first bid and payout weights')
+    result=dict(interval=[lo,hi],mean=mean,mix=dict(mix),materials=dict(materials),paid=dict(asks),
                 top_gross=gross,first_scenario=net,relaxed=optimistic,
                 share=max(w*q for w,q in legs.values())/gross,
                 under12=sum(w for w,q in legs.values() if q*.9506*.98<12.),
                 ranks=[net,None,None])
+    if review is not None:
+        review(result,[(g,int(j)) for g,j,*_ in picks])
+    return result
 
 
 def screen(rows,ex,book,mode,basis=CARD):

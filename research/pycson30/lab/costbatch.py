@@ -109,13 +109,10 @@ if __name__=='__main__':
     ap.add_argument('output',type=Path)
     ap.add_argument('screen',type=Path)
     args=ap.parse_args()
-    observed=json.loads(args.screen.read_text(encoding='utf8'))
-    result={}
-    for group in cs.s.ab.GROUPS:
-        cap=observed[group]['pooled_bound']['upper']
-        if cap is not None and cap+cs.CARD.fixed+cs.CARD.site<1.:
-            continue
-        result[group]=audit(*cs.load(args.folder,'D',group))
-        print(group,result[group]['upper_excess'],result[group]['viable'],flush=True)
-    delivery=dict(tiers=result,verdict=classify(observed,result))
+    # Old JSON carried no binding to the panel or pricing model. Keep the
+    # positional argument for compatibility but never use it to omit a tier.
+    # Preserve the original detailed schema for explicit reference runs.
+    # For incremental work use reviewloop.py, which does not take a screen file.
+    result={g:audit(*cs.load(args.folder,'D',g)) for g in cs.s.ab.GROUPS}
+    delivery=dict(tiers=result,verdict=classify({},result))
     args.output.write_text(json.dumps(delivery,allow_nan=False,indent=2)+'\n',encoding='utf8')
