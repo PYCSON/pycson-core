@@ -188,7 +188,8 @@ def observe(key, notify, stop, cache, c5key='', ids=None, meter=None, market_key
                     raise wx.Problem('MARKET_NO_WAX')
                 task = executor.submit(market.read,market_key)
                 start = time.time()
-            offers = pace.call(key, header+' · 逐件复核', ids=list(fresh)) if fresh else []
+            from connect314 import availability
+            offers = availability(pace,key,header+' · 逐件复核',list(fresh)) if fresh else []
             if market_key:
                 other.append((start,time.time(),*task.result()))
             tick = time.monotonic()

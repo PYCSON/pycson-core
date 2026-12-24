@@ -54,8 +54,9 @@ def plan(rows,allocation,lo,hi,extra=0,budget=LIMIT):
         if g not in allocation:
             continue
         c.check(site in ('W','Market') and c.real(p,0,100000) and c.real(w,0,1))
-        if (key,site) not in by or p<by[key,site][3]:
-            by[key,site]=row
+        # Keep discount and regular quotas separate until the distinct-key check.
+        if (g,key,site) not in by or p<by[g,key,site][3]:
+            by[g,key,site]=row
     best=inf
     chosen=None
     work=budget

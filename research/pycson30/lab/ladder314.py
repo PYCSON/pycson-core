@@ -128,11 +128,18 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction):
     return sorted(caps,key=lambda v:-v[0])
 
 
-def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=()):
+def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,mixed=False):
     """Exact per-band integer selection, max 6/series. Optional coupons on real wears.
     For fixed binary picks the optimal continuous rebates fill the priciest picks first.
     """
     c.check(k>=1 and (not strict or k==3) and 0<=coupons<=10 and 0<=fraction<=1)
+    # A mixed-only solve activates both sites. Last key element denotes the
+    # site. Two quotes with the same preceding identity share one slot.
+    # Rebates would be nonlinear across separate site thresholds.
+    if mixed:
+        c.check(not coupons and all(x.key[-1] in ('W','Market') for x in items))
+    def identity(x):
+        return x.key[:-1] if mixed else x.key
     winner=None
     eligible={g:v for g,v in exits.items() if g not in without}
     for cap,lo,hi,active in rank_windows(items,eligible,bids,k,strict,coupons,fraction):
@@ -144,7 +151,7 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=()):
             continue
         n=len(pool)
         rebates=n if coupons else 0
-        dim=n+rebates+2
+        dim=n+rebates+2+int(mixed)
         p=np.array([x.price for x in pool])
         groups={g:[i for i,x in enumerate(pool) if x.group==g] for g in active}
         credit=lambda g,j:sum(bids[t][j-1] for t in active[g])*c.SELL/(10*len(active[g]))
@@ -172,15 +179,28 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=()):
             for i,z in enumerate(p):
                 add([(i,1),(i+n,-1)],a=0.)
                 price.append((i+n,-fraction*z))
-        add([(i,1.03*v) for i,v in price]+[(dim-2,1)],a=5.)
+        if mixed:
+            same=defaultdict(list)
+            for i,x in enumerate(pool):
+                same[identity(x)].append((i,1))
+            for ids in same.values():
+                if len(ids)>1:
+                    add(ids,b=1)
+            for j,site in enumerate(('W','Market')):
+                ids=[i for i,x in enumerate(pool) if x.key[-1]==site]
+                add([(i,1) for i in ids],a=1)
+                add([(i,1.03*p[i]) for i in ids]+[(dim-2-j,1)],a=5.)
+        else:
+            add([(i,1.03*v) for i,v in price]+[(dim-2,1)],a=5.)
         target=np.zeros(dim)
         for i,v in price:
             target[i]=c.BUY*v
-        target[-2:]=c.RESIDUAL,-1.
+        target[-2-int(mixed):-1]=c.RESIDUAL
+        target[-1]=-1.
         aa,bb,vv=zip(*entries)
         mat=coo_matrix((vv,(aa,bb)),shape=(len(low),dim)).tocsc()
         res=milp(target,integrality=[1]*n+[0]*(dim-n),bounds=Bounds([0.]*(dim-1)+[-np.inf],
-            [1.]*(dim-2)+[5.,np.inf]),constraints=LinearConstraint(mat,low,high),
+            [1.]*(n+rebates)+[5.]*(1+int(mixed))+[np.inf]),constraints=LinearConstraint(mat,low,high),
             options={'time_limit':24.,'mip_rel_gap':0.})
         if res.status==2:
             continue
@@ -189,17 +209,23 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=()):
         chosen=sorted((r for r,x in zip(pool,res.x) if x>.5),key=lambda r:-r.price)
         mix=Counter(x.group for x in chosen)
         mean=sum(x.wear for x in chosen)/10
-        c.check(len(chosen)==len({x.key for x in chosen})==10 and max(mix.values())<=6 and
+        c.check(len(chosen)==len({identity(x) for x in chosen})==10 and max(mix.values())<=6 and
                 lo-1.e-10<=mean and (mean<hi or mean==hi==1.))
         ask=sum(x.price for x in chosen)
         eligible=sum(x.price for x in chosen[:coupons])
         cost=ro.cost(ask-fraction*eligible,0.)
+        if mixed:
+            paid=Counter()
+            for x in chosen:
+                paid[x.key[-1]]+=x.price
+            c.check(len(paid)==2)
+            cost=.99+sum(c.SITE+c.BUY*v+c.RESIDUAL*max(0.,5-1.03*v) for v in paid.values())
         outcomes=[(name,mix[g]/(10*len(active[g]))) for g in mix for name in active[g]]
         c.check(abs(sum(prob for name,prob in outcomes)-1.)<1.e-8)
         nets=[sum(bids[name][i]*prob*c.SELL for name,prob in outcomes)-cost if
               all(len(bids[name])>i for name,prob in outcomes) else None for i in range(max(k,5))]
         score=min(nets[2],nets[1]-1) if strict else nets[k-1]
-        c.check(abs(score+res.fun+.99+c.SITE)<2e-5)
+        c.check(abs(score+res.fun+.99+c.SITE*(1+int(mixed)))<2e-5)
         c.check(score<=cap+1e-6)
         if winner is not None and winner['score']>=score-1e-8:
             continue
@@ -210,6 +236,8 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=()):
         winner=dict(score=score,mix=dict(mix),mean=mean,net=nets,cost=cost,ask=ask,eligible=eligible,
                     peak=peak,floor=floor,grades=dict(Counter(t.rsplit(' (',1)[1][:-1] for t,q in outcomes)),
                     inputs=dict(Counter(r.key[0] for r in chosen)),depth={t:[q,bids[t][:5]] for t,q in outcomes})
+        if mixed:
+            winner['paid']=dict(paid)
     return winner
 
 

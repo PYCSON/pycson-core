@@ -135,11 +135,16 @@ def evaluate(name,rows,books,distinct,extra):
     return result
 
 
-def run(key,other,name,extra,notify,stop,dynamic=False):
+def run(key,other,name,extra,notify,stop,dynamic=False,diagnostic=False):
     import flex314 as flex
-    check(key and key!=other and name in (flex.TITLES if dynamic else TITLES) and real(extra,0,10000))
-    p=flex.SETS[name] if dynamic else model.PROFILES[name]
+    modes=set(flex.TITLES) if dynamic else set(TITLES)
+    if diagnostic:
+        check(dynamic)
+        modes.add('normal_alt')
+    check(key and key!=other and name in modes and real(extra,0,10000))
+    p=flex.profile(name) if dynamic else model.PROFILES[name]
     pace=obs.Spaced(notify,stop)
+    pace.restart_availability=diagnostic and not other
     pace.check()
     notify('预搜八种挂牌')
     refs=discover(key,p)
@@ -164,7 +169,8 @@ def run(key,other,name,extra,notify,stop,dynamic=False):
             if other:
                 job=thread.submit(parallel_book,other,p)
             start=time.time()
-            offers=pace.call(key,stage+' · 逐件复核',ids=list(refs)) if refs else []
+            from connect314 import availability
+            offers=availability(pace,key,stage+' · 逐件复核',list(refs)) if refs else []
             end=time.time()
             if other:
                 m,n,rows=job.result()
@@ -190,12 +196,18 @@ def run(key,other,name,extra,notify,stop,dynamic=False):
         result=flex.evaluate(name,pool,books,distinct,extra,stop)
     else:
         result=evaluate(name,pool,books,distinct,extra)
-    return dict(format='depth3149' if dynamic else 'focus3148',profile=name,extra_usd=extra,stamps=stamps,
+    data=dict(format='depth3149' if dynamic else 'focus3148',profile=name,extra_usd=extra,stamps=stamps,
                 bjt=list(map(obs.label,clock)),clock=clock,
                 gross_asks=[[x[5],x[2],x[3],x[4]] for x in pool],
                 unique=len({x[1] for x in pool}),seen_w=list(map(len,asks)),
                 seen_market=list(map(len,parallel)),orders=books,
                 known_buyer_orders=distinct,result=result)
+    if diagnostic:
+        import margin314
+        notify('反算一件与两件降价，核对第三笔缺口')
+        data['diagnostic']=margin314.diagnose(name,pool,books,result,extra,stop)
+        data['format']='depth31410_sample'
+    return data
 
 
 def summary(data):
@@ -207,9 +219,9 @@ def summary(data):
                       str(data['unique'])+' 件去重挂牌'))
 
 
-def main(dynamic=False):
+def main(dynamic=False,rotation=None):
     import flex314 as flex
-    titles=flex.TITLES if dynamic else TITLES
+    titles=rotation[0] if rotation else (flex.TITLES if dynamic else TITLES)
     import tkinter as tk
     from tkinter import ttk
     from queue import Queue,Empty
@@ -218,10 +230,13 @@ def main(dynamic=False):
     import os
     root=tk.Tk()
     root.title('PYCSON 3.14.9 · 跨系列动态配平' if dynamic else 'PYCSON 3.14.8 · 混合磨损档')
+    if rotation:
+        root.title('PYCSON 3.14.10 · 买单深度与降价反算')
     pad=ttk.Frame(root,padding=20)
     pad.pack(fill='both',expand=True)
     pad.columnconfigure(1,weight=1)
-    ttk.Label(pad,text='无 Falak 定向复核   /   单轮双读',font=('Microsoft YaHei UI',15,'bold')).grid(
+    heading='十系列分组双读   /   约十分钟启动一组' if rotation else '无 Falak 定向复核   /   单轮双读'
+    ttk.Label(pad,text=heading,font=('Microsoft YaHei UI',15,'bold')).grid(
         row=0,column=0,columnspan=3,sticky='w')
     ttk.Label(pad,text='仅读 api.waxpeer.com。选填 Market 后另读 market.csgo.com。无交易。\n'
                        '请先结束其他采集。密钥仅本次使用。保留每个产物 12 美元回款门槛。').grid(
@@ -244,22 +259,27 @@ def main(dynamic=False):
     def worker(key,other,name,extra):
         try:
             folder.mkdir(exist_ok=True)
-            data=run(key,other,name,extra,lambda t:q.put((False,t)),stop,dynamic)
-            prefix='depth3149_' if dynamic else 'focus3148_'
-            path=folder/(prefix+datetime.now().strftime('%Y%m%d_%H%M%S_%f')+'.json')
-            payload=json.dumps(data,ensure_ascii=False,allow_nan=False,indent=2)
-            with path.open('x',encoding='utf8') as f:
-                f.write(payload)
-            msg=(flex.summary(data) if dynamic else summary(data))+'\n已保存 '+path.name
+            if rotation:
+                msg=rotation[1](key,other,name,extra,folder,lambda t:q.put((False,t)),stop)
+            else:
+                data=run(key,other,name,extra,lambda t:q.put((False,t)),stop,dynamic)
+                prefix='depth3149_' if dynamic else 'focus3148_'
+                path=folder/(prefix+datetime.now().strftime('%Y%m%d_%H%M%S_%f')+'.json')
+                payload=json.dumps(data,ensure_ascii=False,allow_nan=False,indent=2)
+                with path.open('x',encoding='utf8') as f:
+                    f.write(payload)
+                msg=(flex.summary(data) if dynamic else summary(data))+'\n已保存 '+path.name
         except wx.Limited as exc:
             msg=f'遇到限流，至少等待 {max(260,exc.seconds+2)} 秒。未自动重试。'
         except (ConnectionError,TimeoutError):
-            msg='连接失败。先使用 Start3149 的第 8 项检查连接。'
+            msg='连接失败。先用 '+('Start31410' if rotation else 'Start3149')+' 的第 8 项检查连接。'
         except wx.Problem as exc:
             msg={'STOPPED':'已停止。','CLOCK':'跨站采集超时，已丢弃。','NO_LISTINGS':'未取得可复核挂牌。'
                  }.get(str(exc),'接口或数据不完整，本轮未计入。')
         except Exception:
             msg='未完成。请检查连接、授权、数据格式和 Reports 写权限。'
+        if rotation and '已保存' not in msg:
+            msg+=' 已完成的组会保留在 Reports。'
         q.put((True,msg))
     def start():
         try:

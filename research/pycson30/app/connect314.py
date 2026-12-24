@@ -19,3 +19,33 @@ def probe(stop):
         return round((time.monotonic()-start)*1000)
     finally:
         conn.close()
+
+
+class AvailabilityLost(ConnectionError):
+    """Transient failure only in the read-only item check."""
+
+
+def availability(pace,key,stage,ids):
+    try:
+        return pace.call(key,stage,ids=ids)
+    except (TimeoutError,ConnectionError,http.client.IncompleteRead) as error:
+        # No query, key, IDs or original exception text in status messages.
+        if not getattr(pace,'restart_availability',False):
+            raise
+        raise AvailabilityLost() from None
+
+
+def recollect(collect,notify,stop):
+    """Retry once, including discovery and both reads. No partial data survive."""
+    try:
+        return collect(),0
+    except AvailabilityLost:
+        pass
+    notify('逐件核验连接中断，丢弃本轮。等待 65 秒后检查安全连接。')
+    if stop.wait(65) or stop.is_set():
+        raise wx.Problem('STOPPED')
+    probe(stop)
+    if stop.is_set():
+        raise wx.Problem('STOPPED')
+    notify('安全连接通过，重新预搜并双读同一组。仅重采一次。')
+    return collect(),1

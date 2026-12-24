@@ -37,7 +37,7 @@ TRACK_MODES = ['离线 · 五系列重配与跨轮复盘，可锁定 1–3 件']
     '离线 · 检查 Reports 写入与旧编号文件，无需密钥']
 
 
-def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None,tracking=False,market_key='',recover=False):
+def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, folder=REPORTS,query=None,tracking=False,market_key='',recover=False,repair=False):
     stamp = time.strftime('%Y%m%d_%H%M%S')+'_'+str(time.time_ns()%1000000).zfill(6)
     saved = ''
     def tell(t):
@@ -106,7 +106,7 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
                 if mode>=4:
                     from speed314 import run_one
                     result = run_one(key,show,stop,cache,c5key,ids,fx,extra,previous,batch=mode!=6,tracking=tracking,
-                                     market_key=market_key,recover=recover,rotate=(True,False,'fever')[j%3] if mode==11 else mode==10)
+                                     market_key=market_key,recover=recover,repair=repair,rotate=(True,False,'fever')[j%3] if mode==11 else mode==10)
                 else:
                     raw = observe(key,show,stop,cache,c5key,ids)
                     show('正在比较补料、排除吞天巨蛇与原配方')
@@ -150,9 +150,11 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
             if mode in (7,9,10,11):
                 extra_found = last['depthcheck']['trial']['passing']
                 result_note = '扩展检查找到过线配比。' if extra_found else '扩展检查未找到过线配比。'
-                tell(f"最近一轮 {sec:.1f} 秒，Waxpeer {calls} 次请求，双读 {n} 条，第三笔覆盖 {depth}/12。{hint}{result_note}")
+                prefix='本轮重采一次，以下仅统计成功段。' if t.get('availability_restarts') else ''
+                tell(prefix+f"最近一轮 {sec:.1f} 秒，Waxpeer {calls} 次请求，双读 {n} 条，第三笔覆盖 {depth}/12。{hint}{result_note}")
             else:
-                tell(f"最近一轮 {sec:.1f} 秒，Waxpeer {calls} 次请求，双读 {n} 条，第三笔覆盖 {depth}/12。已存 {len(runs)} 轮。{hint}")
+                prefix='本轮重采一次，以下仅统计成功段。' if t.get('availability_restarts') else ''
+                tell(prefix+f"最近一轮 {sec:.1f} 秒，Waxpeer {calls} 次请求，双读 {n} 条，第三笔覆盖 {depth}/12。已存 {len(runs)} 轮。{hint}")
             return
         tell(f"已保存 {len(runs)} 轮，有第三笔估值 {s['covered']} 轮，第三笔为正 {s['positive']} 轮。请查看同名 HTML。")
     except wx.Limited as e:
@@ -172,11 +174,12 @@ def run(mode, key, c5key, ids, fx, extra, stop, emit, src=None, manual=None, fol
         emit('done',saved)
 
 
-def main(speed=False,deep=False,price=False,tracking=False,recover=False):
+def main(speed=False,deep=False,price=False,tracking=False,recover=False,repair=False):
+    recover=recover or repair
     tracking=tracking or recover
     price = price or tracking
     deep=deep or price
-    version = "3.14.9" if recover else "3.14.7" if tracking else "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
+    version = "3.14.10" if repair else "3.14.9" if recover else "3.14.7" if tracking else "3.14.3" if price else "3.14.2" if deep else "3.14.1" if speed else "3.14"
     codes = TRACK_CODES if tracking else DEPTH_CODES if deep else SPEED_CODES if speed else (0,1,2,3)
     if recover:
         codes=codes+(13,)
@@ -191,7 +194,9 @@ def main(speed=False,deep=False,price=False,tracking=False,recover=False):
         w.grid(row=row,column=0,columnspan=3,sticky='ew',pady=4)
         return w
     line(f'六系列补料与第三笔买单　/　{version}',0,font=('Microsoft YaHei UI',15,'bold'))
-    line('只读。默认仅访问 api.waxpeer.com，启用 C5 后另访问 openapi.c5game.com。\n不会交易。密钥仅在本次运行使用，启动后清空输入框。',1)
+    line('只读。默认仅访问 api.waxpeer.com，启用 C5 后另访问 openapi.c5game.com。\n'
+         '不会交易。密钥仅在本次运行使用，启动后清空输入框。'
+         + ('\n只用 Waxpeer 时，逐件核验断线会等待 65 秒，检查连接后整轮重采一次。' if repair else ''),1)
     mode = ttk.Combobox(box,state='readonly',values=DEPTH_MODES if deep else SPEED_MODES if speed else MODES,width=60)
     if price:
         mode.configure(values=['离线 · 最新轮反算第十件，导入 check314 JSON']+DEPTH_MODES[1:])
@@ -309,7 +314,7 @@ def main(speed=False,deep=False,price=False,tracking=False,recover=False):
         saved.configure(text='自检不保存报告。' if choice in (12,13) else '本次尚未写入新一轮。')
         def emit(a,b):
             messages.put((a,b))
-        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=dict(query=query,tracking=tracking,market_key=mk,recover=recover),daemon=True).start()
+        threading.Thread(target=run,args=(choice,k,c,ids,rate,fee,stop,emit,src,manual),kwargs=dict(query=query,tracking=tracking,market_key=mk,recover=recover,repair=repair),daemon=True).start()
     def pump():
         nonlocal busy
         while not messages.empty():
@@ -342,4 +347,4 @@ def main(speed=False,deep=False,price=False,tracking=False,recover=False):
 
 if __name__=='__main__':
     import sys
-    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:],'--price' in sys.argv[1:],'--track' in sys.argv[1:],'--recover' in sys.argv[1:])
+    main('--timed' in sys.argv[1:],'--depth' in sys.argv[1:],'--price' in sys.argv[1:],'--track' in sys.argv[1:],'--recover' in sys.argv[1:],'--repair' in sys.argv[1:])

@@ -76,3 +76,16 @@ SETS = {'violet': {'group': 'Res_ST',
                         'USP-S | Printstream (Well-Worn)': ('Recoil', 0.0, 0.85, 3),
                         'AK-47 | Head Shot (Battle-Scarred)': ('Revolution', 0.0, 1.0, 4),
                         'M4A4 | Temukau (Well-Worn)': ('Revolution', 0.0, 0.8, 3)}}}
+
+
+def profile(name):
+    """Keep the 3.14.9 controls unchanged. Only two ordinary input slots rotate."""
+    if name!='normal_alt':
+        return SETS[name]
+    base=SETS['normal']
+    inputs=dict(base['inputs'])
+    del inputs['AWP | Duality (Field-Tested)']
+    del inputs['Sawed-Off | Kiss♥Love (Field-Tested)']
+    inputs['P250 | Visions (Field-Tested)']=('Recoil',0.,.7)
+    inputs['P2000 | Wicked Sick (Battle-Scarred)']=('Revolution',0.,1.)
+    return dict(base,inputs=inputs)

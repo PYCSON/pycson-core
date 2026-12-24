@@ -1,0 +1,1709 @@
+{
+  "panels": [
+    {
+      "panel": "A",
+      "pool": "violet",
+      "scope": "watch",
+      "value": {
+        "items": 546,
+        "groups": {
+          "Spectrum": 220,
+          "Wildfire": 122,
+          "Operation Broken Fang": 204
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.08879848,
+          "Market": -4.26893184
+        },
+        "mixed_ceiling": -4.35583637,
+        "net1": -4.08879848,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.80939648,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.88074427,
+        "necessary_to_gate": 4.74602897,
+        "two_half_upper1": -1.46185365,
+        "one_free_upper1": -1.40502587,
+        "two_free_upper1": 1.23371341
+      }
+    },
+    {
+      "panel": "A",
+      "pool": "violet",
+      "scope": "full",
+      "value": {
+        "items": 3890,
+        "groups": {
+          "Spectrum": 1141,
+          "Wildfire": 1277,
+          "Operation Broken Fang": 1472
+        },
+        "unique_titles": 72,
+        "venue": "W",
+        "first": {
+          "W": -4.08879848,
+          "Market": -4.26893184
+        },
+        "mixed_ceiling": -4.23947744,
+        "net1": -4.08879848,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.80939648,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.88074427,
+        "necessary_to_gate": 4.74602897
+      }
+    },
+    {
+      "panel": "A",
+      "pool": "pink",
+      "scope": "watch",
+      "value": {
+        "items": 708,
+        "groups": {
+          "Gallery": 275,
+          "Danger Zone": 193,
+          "Recoil": 67,
+          "Kilowatt": 173
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.52501683,
+          "Market": -5.93713371
+        },
+        "mixed_ceiling": -4.87568806,
+        "net1": -4.52501683,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.26273476,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 6
+        },
+        "mean": 0.60722265,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.28757998,
+        "necessary_to_gate": 5.15286468,
+        "two_half_upper1": 1.02587844,
+        "one_free_upper1": 1.06126177,
+        "two_free_upper1": 6.62770008
+      }
+    },
+    {
+      "panel": "A",
+      "pool": "pink",
+      "scope": "full",
+      "value": {
+        "items": 8123,
+        "groups": {
+          "Gallery": 1670,
+          "Danger Zone": 2011,
+          "Recoil": 1708,
+          "Kilowatt": 2734
+        },
+        "unique_titles": 60,
+        "venue": "W",
+        "first": {
+          "W": -4.51429461,
+          "Market": -5.73691108
+        },
+        "mixed_ceiling": -4.86496584,
+        "net1": -4.51429461,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.25201254,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5,
+          "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1
+        },
+        "mean": 0.61197881,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.27757998,
+        "necessary_to_gate": 5.14286468
+      }
+    },
+    {
+      "panel": "A",
+      "pool": "normal",
+      "scope": "watch",
+      "value": {
+        "items": 1212,
+        "groups": {
+          "Dead Hand": 281,
+          "Recoil": 157,
+          "Genesis": 416,
+          "Revolution": 358
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -7.74437316,
+          "Market": -7.06064126,
+          "both": -6.82863101
+        },
+        "mixed_ceiling": -6.82863101,
+        "net1": -6.82863101,
+        "mix": {
+          "Recoil": 6,
+          "Revolution": 4
+        },
+        "total": 33.97166946,
+        "inputs": {
+          "Sawed-Off | Kiss♥Love (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 4,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 5
+        },
+        "mean": 0.4450038,
+        "peak1": 0.31347644,
+        "necessary_to_minus_one": 5.43602811,
+        "necessary_to_gate": 7.30131281,
+        "two_half_upper1": -2.46199822,
+        "one_free_upper1": -1.30615049,
+        "two_free_upper1": 3.81788151
+      }
+    },
+    {
+      "panel": "A",
+      "pool": "normal",
+      "scope": "full",
+      "value": {
+        "items": 10988,
+        "groups": {
+          "Dead Hand": 3141,
+          "Recoil": 3393,
+          "Genesis": 2784,
+          "Revolution": 1670
+        },
+        "unique_titles": 60,
+        "venue": "W",
+        "first": {
+          "W": -6.46187644,
+          "Market": -6.78519886
+        },
+        "mixed_ceiling": -6.52184865,
+        "net1": -6.46187644,
+        "mix": {
+          "Recoil": 6,
+          "Revolution": 4
+        },
+        "total": 33.60491489,
+        "inputs": {
+          "Sawed-Off | Kiss♥Love (Field-Tested)": 1,
+          "P250 | Visions (Field-Tested)": 3,
+          "Sawed-Off | Kiss♥Love (Well-Worn)": 1,
+          "UMP-45 | Wild Child (Battle-Scarred)": 1,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 1,
+          "P2000 | Wicked Sick (Battle-Scarred)": 3
+        },
+        "mean": 0.44613995,
+        "peak1": 0.31347644,
+        "necessary_to_minus_one": 5.09397727,
+        "necessary_to_gate": 6.95926197
+      }
+    },
+    {
+      "panel": "A",
+      "pool": "normal",
+      "scope": "alt",
+      "value": {
+        "items": 1083,
+        "groups": {
+          "Dead Hand": 281,
+          "Recoil": 221,
+          "Genesis": 416,
+          "Revolution": 165
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -6.7760376,
+          "Market": -6.78519886,
+          "both": -6.56748148
+        },
+        "mixed_ceiling": -6.56748148,
+        "net1": -6.56748148,
+        "mix": {
+          "Recoil": 5,
+          "Revolution": 5
+        },
+        "total": 33.49131384,
+        "inputs": {
+          "P250 | Visions (Field-Tested)": 2,
+          "UMP-45 | Wild Child (Field-Tested)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 3,
+          "P2000 | Wicked Sick (Battle-Scarred)": 2
+        },
+        "mean": 0.44547161,
+        "peak1": 0.26335723,
+        "necessary_to_minus_one": 5.19246901,
+        "necessary_to_gate": 7.0577537,
+        "two_half_upper1": -2.21645929,
+        "one_free_upper1": -1.07764037,
+        "two_free_upper1": 4.06616437
+      }
+    },
+    {
+      "panel": "B",
+      "pool": "violet",
+      "scope": "watch",
+      "value": {
+        "items": 541,
+        "groups": {
+          "Spectrum": 216,
+          "Wildfire": 123,
+          "Operation Broken Fang": 202
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.04590959,
+          "Market": -4.29895407
+        },
+        "mixed_ceiling": -4.30865859,
+        "net1": -4.04590959,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.76650759,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.84074427,
+        "necessary_to_gate": 4.70602897,
+        "two_half_upper1": -1.41467587,
+        "one_free_upper1": -1.37714808,
+        "two_free_upper1": 1.24550786
+      }
+    },
+    {
+      "panel": "B",
+      "pool": "violet",
+      "scope": "full",
+      "value": {
+        "items": 3853,
+        "groups": {
+          "Spectrum": 1105,
+          "Wildfire": 1275,
+          "Operation Broken Fang": 1473
+        },
+        "unique_titles": 72,
+        "venue": "W",
+        "first": {
+          "W": -4.04590959,
+          "Market": -4.29895407
+        },
+        "mixed_ceiling": -4.27164412,
+        "net1": -4.04590959,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.76650759,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.84074427,
+        "necessary_to_gate": 4.70602897
+      }
+    },
+    {
+      "panel": "B",
+      "pool": "pink",
+      "scope": "watch",
+      "value": {
+        "items": 717,
+        "groups": {
+          "Gallery": 291,
+          "Danger Zone": 191,
+          "Recoil": 64,
+          "Kilowatt": 171
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.51429461,
+          "Market": -5.92855593
+        },
+        "mixed_ceiling": -4.86496584,
+        "net1": -4.51429461,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.25201254,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 6
+        },
+        "mean": 0.60722265,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.27757998,
+        "necessary_to_gate": 5.14286468,
+        "two_half_upper1": 1.03660066,
+        "one_free_upper1": 1.08270622,
+        "two_free_upper1": 6.64110704
+      }
+    },
+    {
+      "panel": "B",
+      "pool": "pink",
+      "scope": "full",
+      "value": {
+        "items": 8101,
+        "groups": {
+          "Gallery": 1687,
+          "Danger Zone": 2003,
+          "Recoil": 1692,
+          "Kilowatt": 2719
+        },
+        "unique_titles": 60,
+        "venue": "W",
+        "first": {
+          "W": -4.50357238,
+          "Market": -5.7339575
+        },
+        "mixed_ceiling": -4.85424362,
+        "net1": -4.50357238,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.24129032,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5,
+          "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1
+        },
+        "mean": 0.61197881,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.26757998,
+        "necessary_to_gate": 5.13286468
+      }
+    },
+    {
+      "panel": "B",
+      "pool": "normal",
+      "scope": "watch",
+      "value": {
+        "items": 1204,
+        "groups": {
+          "Dead Hand": 280,
+          "Recoil": 156,
+          "Genesis": 413,
+          "Revolution": 355
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -7.39042102,
+          "Market": -7.04777459,
+          "both": -6.51339763
+        },
+        "mixed_ceiling": -6.51339763,
+        "net1": -6.51339763,
+        "mix": {
+          "Recoil": 6,
+          "Revolution": 4
+        },
+        "total": 33.65643608,
+        "inputs": {
+          "Sawed-Off | Kiss♥Love (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 4,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 5
+        },
+        "mean": 0.44416751,
+        "peak1": 0.31347644,
+        "necessary_to_minus_one": 5.14202811,
+        "necessary_to_gate": 7.00731281,
+        "two_half_upper1": -2.19561433,
+        "one_free_upper1": -1.01021712,
+        "two_free_upper1": 4.05425117
+      }
+    },
+    {
+      "panel": "B",
+      "pool": "normal",
+      "scope": "full",
+      "value": {
+        "items": 10891,
+        "groups": {
+          "Dead Hand": 3129,
+          "Recoil": 3356,
+          "Genesis": 2764,
+          "Revolution": 1642
+        },
+        "unique_titles": 60,
+        "venue": "both",
+        "first": {
+          "W": -6.21419307,
+          "Market": -6.77876552,
+          "both": -6.20661527
+        },
+        "mixed_ceiling": -6.20661527,
+        "net1": -6.20661527,
+        "mix": {
+          "Recoil": 4,
+          "Revolution": 6
+        },
+        "total": 32.91124153,
+        "inputs": {
+          "P250 | Visions (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 3,
+          "P2000 | Wicked Sick (Battle-Scarred)": 3
+        },
+        "mean": 0.44642876,
+        "peak1": 0.29707921,
+        "necessary_to_minus_one": 4.8559099,
+        "necessary_to_gate": 6.72119459
+      }
+    },
+    {
+      "panel": "B",
+      "pool": "normal",
+      "scope": "alt",
+      "value": {
+        "items": 1065,
+        "groups": {
+          "Dead Hand": 280,
+          "Recoil": 219,
+          "Genesis": 413,
+          "Revolution": 153
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -6.52882696,
+          "Market": -6.77876552,
+          "both": -6.20661527
+        },
+        "mixed_ceiling": -6.20661527,
+        "net1": -6.20661527,
+        "mix": {
+          "Recoil": 4,
+          "Revolution": 6
+        },
+        "total": 32.91124153,
+        "inputs": {
+          "P250 | Visions (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 3,
+          "P2000 | Wicked Sick (Battle-Scarred)": 3
+        },
+        "mean": 0.44642876,
+        "peak1": 0.29707921,
+        "necessary_to_minus_one": 4.8559099,
+        "necessary_to_gate": 6.72119459,
+        "two_half_upper1": -2.00154208,
+        "one_free_upper1": -0.75335648,
+        "two_free_upper1": 4.35613715
+      }
+    },
+    {
+      "panel": "C",
+      "pool": "violet",
+      "scope": "watch",
+      "value": {
+        "items": 541,
+        "groups": {
+          "Spectrum": 216,
+          "Wildfire": 123,
+          "Operation Broken Fang": 202
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.00945403,
+          "Market": -4.27536518
+        },
+        "mixed_ceiling": -4.29043081,
+        "net1": -4.00945403,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.73005203,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.80674427,
+        "necessary_to_gate": 4.67202897,
+        "two_half_upper1": -1.39644809,
+        "one_free_upper1": -1.3492703,
+        "two_free_upper1": 1.26373564
+      }
+    },
+    {
+      "panel": "C",
+      "pool": "violet",
+      "scope": "full",
+      "value": {
+        "items": 3884,
+        "groups": {
+          "Spectrum": 1141,
+          "Wildfire": 1279,
+          "Operation Broken Fang": 1464
+        },
+        "unique_titles": 72,
+        "venue": "W",
+        "first": {
+          "W": -4.00945403,
+          "Market": -4.27536518
+        },
+        "mixed_ceiling": -4.256633,
+        "net1": -4.00945403,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.73005203,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.80674427,
+        "necessary_to_gate": 4.67202897
+      }
+    },
+    {
+      "panel": "C",
+      "pool": "pink",
+      "scope": "watch",
+      "value": {
+        "items": 718,
+        "groups": {
+          "Gallery": 288,
+          "Danger Zone": 192,
+          "Recoil": 66,
+          "Kilowatt": 172
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.51429461,
+          "Market": -5.91354481
+        },
+        "mixed_ceiling": -4.86496584,
+        "net1": -4.51429461,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.25201254,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 6
+        },
+        "mean": 0.60722265,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.27757998,
+        "necessary_to_gate": 5.14286468,
+        "two_half_upper1": 1.03660066,
+        "one_free_upper1": 1.08270622,
+        "two_free_upper1": 6.65182927
+      }
+    },
+    {
+      "panel": "C",
+      "pool": "pink",
+      "scope": "full",
+      "value": {
+        "items": 8158,
+        "groups": {
+          "Gallery": 1691,
+          "Danger Zone": 2018,
+          "Recoil": 1709,
+          "Kilowatt": 2740
+        },
+        "unique_titles": 60,
+        "venue": "W",
+        "first": {
+          "W": -4.50357238,
+          "Market": -5.72001861
+        },
+        "mixed_ceiling": -4.85424362,
+        "net1": -4.50357238,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.24129032,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5,
+          "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1
+        },
+        "mean": 0.61197881,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.26757998,
+        "necessary_to_gate": 5.13286468
+      }
+    },
+    {
+      "panel": "C",
+      "pool": "normal",
+      "scope": "watch",
+      "value": {
+        "items": 1216,
+        "groups": {
+          "Dead Hand": 279,
+          "Recoil": 157,
+          "Genesis": 419,
+          "Revolution": 361
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -7.39042102,
+          "Market": -7.04884681,
+          "both": -6.51018096
+        },
+        "mixed_ceiling": -6.51018096,
+        "net1": -6.51018096,
+        "mix": {
+          "Recoil": 6,
+          "Revolution": 4
+        },
+        "total": 33.65321942,
+        "inputs": {
+          "Sawed-Off | Kiss♥Love (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 4,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 5
+        },
+        "mean": 0.44416751,
+        "peak1": 0.31347644,
+        "necessary_to_minus_one": 5.13902811,
+        "necessary_to_gate": 7.00431281,
+        "two_half_upper1": -2.19239767,
+        "one_free_upper1": -1.00700045,
+        "two_free_upper1": 4.05746784
+      }
+    },
+    {
+      "panel": "C",
+      "pool": "normal",
+      "scope": "full",
+      "value": {
+        "items": 10978,
+        "groups": {
+          "Dead Hand": 3139,
+          "Recoil": 3393,
+          "Genesis": 2776,
+          "Revolution": 1670
+        },
+        "unique_titles": 60,
+        "venue": "both",
+        "first": {
+          "W": -6.23670974,
+          "Market": -6.77554885,
+          "both": -6.2033986
+        },
+        "mixed_ceiling": -6.2033986,
+        "net1": -6.2033986,
+        "mix": {
+          "Recoil": 4,
+          "Revolution": 6
+        },
+        "total": 32.90802486,
+        "inputs": {
+          "P250 | Visions (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 3,
+          "P2000 | Wicked Sick (Battle-Scarred)": 3
+        },
+        "mean": 0.44642876,
+        "peak1": 0.29707921,
+        "necessary_to_minus_one": 4.8529099,
+        "necessary_to_gate": 6.71819459
+      }
+    },
+    {
+      "panel": "C",
+      "pool": "normal",
+      "scope": "alt",
+      "value": {
+        "items": 1079,
+        "groups": {
+          "Dead Hand": 279,
+          "Recoil": 220,
+          "Genesis": 419,
+          "Revolution": 161
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -6.55194312,
+          "Market": -6.77554885,
+          "both": -6.2033986
+        },
+        "mixed_ceiling": -6.2033986,
+        "net1": -6.2033986,
+        "mix": {
+          "Recoil": 4,
+          "Revolution": 6
+        },
+        "total": 32.90802486,
+        "inputs": {
+          "P250 | Visions (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 3,
+          "P2000 | Wicked Sick (Battle-Scarred)": 3
+        },
+        "mean": 0.44642876,
+        "peak1": 0.29707921,
+        "necessary_to_minus_one": 4.8529099,
+        "necessary_to_gate": 6.71819459,
+        "two_half_upper1": -2.04657542,
+        "one_free_upper1": -0.75013981,
+        "two_free_upper1": 4.35935381
+      }
+    },
+    {
+      "panel": "D",
+      "pool": "violet",
+      "scope": "watch",
+      "value": {
+        "items": 534,
+        "groups": {
+          "Spectrum": 215,
+          "Wildfire": 120,
+          "Operation Broken Fang": 199
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.06306515,
+          "Market": -4.27322073
+        },
+        "mixed_ceiling": -4.30973081,
+        "net1": -4.06306515,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.78366315,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.85674427,
+        "necessary_to_gate": 4.72202897,
+        "two_half_upper1": -1.41574809,
+        "one_free_upper1": -1.37393142,
+        "two_free_upper1": 1.25730231
+      }
+    },
+    {
+      "panel": "D",
+      "pool": "violet",
+      "scope": "full",
+      "value": {
+        "items": 3818,
+        "groups": {
+          "Spectrum": 1086,
+          "Wildfire": 1266,
+          "Operation Broken Fang": 1466
+        },
+        "unique_titles": 72,
+        "venue": "W",
+        "first": {
+          "W": -4.06306515,
+          "Market": -4.27322073
+        },
+        "mixed_ceiling": -4.23089967,
+        "net1": -4.06306515,
+        "mix": {
+          "Wildfire": 4,
+          "Spectrum": 6
+        },
+        "total": 21.78366315,
+        "inputs": {
+          "StatTrak™ MAG-7 | Praetorian (Field-Tested)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Well-Worn)": 4,
+          "StatTrak™ UMP-45 | Scaffold (Battle-Scarred)": 2
+        },
+        "mean": 0.49806615,
+        "peak1": 0.24278879,
+        "necessary_to_minus_one": 2.85674427,
+        "necessary_to_gate": 4.72202897
+      }
+    },
+    {
+      "panel": "D",
+      "pool": "pink",
+      "scope": "watch",
+      "value": {
+        "items": 711,
+        "groups": {
+          "Gallery": 290,
+          "Danger Zone": 189,
+          "Recoil": 65,
+          "Kilowatt": 167
+        },
+        "unique_titles": 8,
+        "venue": "W",
+        "first": {
+          "W": -4.51429461,
+          "Market": -5.84706703
+        },
+        "mixed_ceiling": -4.86496584,
+        "net1": -4.51429461,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.25201254,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 6
+        },
+        "mean": 0.60800078,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.27757998,
+        "necessary_to_gate": 5.14286468,
+        "two_half_upper1": 1.03660066,
+        "one_free_upper1": 1.06876733,
+        "two_free_upper1": 6.65182927
+      }
+    },
+    {
+      "panel": "D",
+      "pool": "pink",
+      "scope": "full",
+      "value": {
+        "items": 8064,
+        "groups": {
+          "Gallery": 1681,
+          "Danger Zone": 1991,
+          "Recoil": 1697,
+          "Kilowatt": 2695
+        },
+        "unique_titles": 60,
+        "venue": "W",
+        "first": {
+          "W": -4.50357238,
+          "Market": -5.70822416
+        },
+        "mixed_ceiling": -4.85424362,
+        "net1": -4.50357238,
+        "mix": {
+          "Danger Zone": 4,
+          "Gallery": 6
+        },
+        "total": 55.24129032,
+        "inputs": {
+          "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5,
+          "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1
+        },
+        "mean": 0.61197881,
+        "peak1": 0.37348259,
+        "necessary_to_minus_one": 3.26757998,
+        "necessary_to_gate": 5.13286468
+      }
+    },
+    {
+      "panel": "D",
+      "pool": "normal",
+      "scope": "watch",
+      "value": {
+        "items": 1208,
+        "groups": {
+          "Dead Hand": 292,
+          "Recoil": 161,
+          "Genesis": 400,
+          "Revolution": 355
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -7.07197097,
+          "Market": -6.78179781,
+          "both": -6.56593652
+        },
+        "mixed_ceiling": -6.56593652,
+        "net1": -6.56593652,
+        "mix": {
+          "Recoil": 6,
+          "Revolution": 4
+        },
+        "total": 33.70897498,
+        "inputs": {
+          "Sawed-Off | Kiss♥Love (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 4,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 5
+        },
+        "mean": 0.44642042,
+        "peak1": 0.31347644,
+        "necessary_to_minus_one": 5.19102811,
+        "necessary_to_gate": 7.05631281,
+        "two_half_upper1": -2.03101031,
+        "one_free_upper1": -0.823295,
+        "two_free_upper1": 4.56975371
+      }
+    },
+    {
+      "panel": "D",
+      "pool": "normal",
+      "scope": "full",
+      "value": {
+        "items": 10737,
+        "groups": {
+          "Dead Hand": 3088,
+          "Recoil": 3352,
+          "Genesis": 2670,
+          "Revolution": 1627
+        },
+        "unique_titles": 60,
+        "venue": "W",
+        "first": {
+          "W": -6.24850418,
+          "Market": -6.57645271
+        },
+        "mixed_ceiling": -6.28595973,
+        "net1": -6.24850418,
+        "mix": {
+          "Recoil": 6,
+          "Revolution": 4
+        },
+        "total": 33.39154264,
+        "inputs": {
+          "Sawed-Off | Kiss♥Love (Field-Tested)": 1,
+          "Sawed-Off | Kiss♥Love (Well-Worn)": 3,
+          "P250 | Visions (Field-Tested)": 1,
+          "UMP-45 | Wild Child (Well-Worn)": 1,
+          "P2000 | Wicked Sick (Battle-Scarred)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 1
+        },
+        "mean": 0.44643511,
+        "peak1": 0.31347644,
+        "necessary_to_minus_one": 4.89497727,
+        "necessary_to_gate": 6.76026197
+      }
+    },
+    {
+      "panel": "D",
+      "pool": "normal",
+      "scope": "alt",
+      "value": {
+        "items": 1057,
+        "groups": {
+          "Dead Hand": 292,
+          "Recoil": 221,
+          "Genesis": 400,
+          "Revolution": 144
+        },
+        "unique_titles": 8,
+        "venue": "both",
+        "first": {
+          "W": -6.62961586,
+          "Market": -6.69939972,
+          "both": -6.40986479
+        },
+        "mixed_ceiling": -6.40986479,
+        "net1": -6.40986479,
+        "mix": {
+          "Recoil": 5,
+          "Revolution": 5
+        },
+        "total": 33.33369715,
+        "inputs": {
+          "P250 | Visions (Field-Tested)": 2,
+          "UMP-45 | Wild Child (Field-Tested)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 3,
+          "P2000 | Wicked Sick (Battle-Scarred)": 2
+        },
+        "mean": 0.44626146,
+        "peak1": 0.26335723,
+        "necessary_to_minus_one": 5.04546901,
+        "necessary_to_gate": 6.9107537,
+        "two_half_upper1": -2.02564388,
+        "one_free_upper1": -0.65726357,
+        "two_free_upper1": 4.67360155
+      }
+    }
+  ],
+  "depth39": [
+    {
+      "round": 1,
+      "value": {
+        "available": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt"
+        ],
+        "items": 119,
+        "known_three": 0,
+        "coverage": [
+          10,
+          10,
+          10,
+          9,
+          8
+        ],
+        "raw3": -12.08072236,
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117,
+          null,
+          null
+        ],
+        "score": -12.30129688,
+        "cost": 49.85122841,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "weighted_drop": {
+          "StatTrak™ AK-47 | Asiimov (Well-Worn)": 2.2402082,
+          "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.34938527,
+          "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 1.42497591,
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.13699246,
+          "StatTrak™ AK-47 | Inheritance (Well-Worn)": 1.67856639,
+          "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.3081876
+        },
+        "peak": 0.30693869,
+        "floor": 19.39007263,
+        "one_free": {
+          "score": -6.39486405,
+          "net": [
+            -0.15390332,
+            -5.39486405,
+            -6.2100055,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_half": {
+          "score": -6.48117795,
+          "net": [
+            -0.24021722,
+            -5.48117795,
+            -6.2963194,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_free": {
+          "score": -0.6005743,
+          "net": [
+            5.64038643,
+            0.3994257,
+            -0.41571575,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "value": {
+        "available": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt"
+        ],
+        "items": 196,
+        "known_three": 0,
+        "coverage": [
+          10,
+          10,
+          10,
+          9,
+          8
+        ],
+        "raw3": -12.08072236,
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117,
+          null,
+          null
+        ],
+        "score": -12.30129688,
+        "cost": 49.85122841,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "weighted_drop": {
+          "StatTrak™ AK-47 | Asiimov (Well-Worn)": 2.2402082,
+          "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.34938527,
+          "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 1.42497591,
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.13699246,
+          "StatTrak™ AK-47 | Inheritance (Well-Worn)": 1.67856639,
+          "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.3081876
+        },
+        "peak": 0.30693869,
+        "floor": 19.39007263,
+        "one_free": {
+          "score": -6.39486405,
+          "net": [
+            -0.15390332,
+            -5.39486405,
+            -6.2100055,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_half": {
+          "score": -6.48117795,
+          "net": [
+            -0.24021722,
+            -5.48117795,
+            -6.2963194,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_free": {
+          "score": -0.6005743,
+          "net": [
+            5.64038643,
+            0.3994257,
+            -0.41571575,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "value": {
+        "available": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt"
+        ],
+        "items": 200,
+        "known_three": 0,
+        "coverage": [
+          10,
+          10,
+          10,
+          9,
+          8
+        ],
+        "raw3": -12.08072236,
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117,
+          null,
+          null
+        ],
+        "score": -12.30129688,
+        "cost": 49.85122841,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "weighted_drop": {
+          "StatTrak™ AK-47 | Asiimov (Well-Worn)": 2.2402082,
+          "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.34938527,
+          "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 1.42497591,
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.13699246,
+          "StatTrak™ AK-47 | Inheritance (Well-Worn)": 1.67856639,
+          "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.3081876
+        },
+        "peak": 0.30693869,
+        "floor": 19.39007263,
+        "one_free": {
+          "score": -6.39486405,
+          "net": [
+            -0.15390332,
+            -5.39486405,
+            -6.2100055,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_half": {
+          "score": -6.48117795,
+          "net": [
+            -0.24021722,
+            -5.48117795,
+            -6.2963194,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_free": {
+          "score": -0.6005743,
+          "net": [
+            5.64038643,
+            0.3994257,
+            -0.41571575,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "value": {
+        "available": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt"
+        ],
+        "items": 201,
+        "known_three": 0,
+        "coverage": [
+          10,
+          10,
+          10,
+          9,
+          8
+        ],
+        "raw3": -12.08072236,
+        "net": [
+          -5.99188535,
+          -11.30129688,
+          -12.13020117,
+          null,
+          null
+        ],
+        "score": -12.30129688,
+        "cost": 49.85122841,
+        "mix": {
+          "Danger Zone": 3,
+          "Gallery": 2,
+          "Kilowatt": 5
+        },
+        "weighted_drop": {
+          "StatTrak™ AK-47 | Asiimov (Well-Worn)": 2.2402082,
+          "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.34938527,
+          "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 1.42497591,
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.13699246,
+          "StatTrak™ AK-47 | Inheritance (Well-Worn)": 1.67856639,
+          "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.3081876
+        },
+        "peak": 0.30693869,
+        "floor": 19.39007263,
+        "one_free": {
+          "score": -6.39486405,
+          "net": [
+            -0.15390332,
+            -5.39486405,
+            -6.2100055,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_half": {
+          "score": -6.48117795,
+          "net": [
+            -0.24021722,
+            -5.48117795,
+            -6.2963194,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_free": {
+          "score": -0.6005743,
+          "net": [
+            5.64038643,
+            0.3994257,
+            -0.41571575,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "value": {
+        "available": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt"
+        ],
+        "items": 270,
+        "known_three": 0,
+        "coverage": [
+          10,
+          10,
+          10,
+          9,
+          8
+        ],
+        "raw3": -12.08072236,
+        "net": [
+          -5.69670849,
+          -11.38316724,
+          -12.10919092,
+          null,
+          null
+        ],
+        "score": -12.38316724,
+        "cost": 50.66611742,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 4,
+          "Kilowatt": 4
+        },
+        "weighted_drop": {
+          "StatTrak™ AK-47 | Asiimov (Well-Worn)": 1.49347213,
+          "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.23292351,
+          "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 2.84995181,
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.27398491,
+          "StatTrak™ AK-47 | Inheritance (Well-Worn)": 1.34285311,
+          "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.21929694
+        },
+        "peak": 0.32054209,
+        "floor": 19.39007263,
+        "one_free": {
+          "score": -6.43668072,
+          "net": [
+            -0.22978642,
+            -5.43668072,
+            -6.25182217,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_half": {
+          "score": -6.55623352,
+          "net": [
+            -0.34933921,
+            -5.55623352,
+            -6.37137497,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_free": {
+          "score": -0.55789163,
+          "net": [
+            1.93280977,
+            0.44210837,
+            -0.38684134,
+            -1.07888943,
+            -4.07941485
+          ],
+          "mix": {
+            "Danger Zone": 3,
+            "Gallery": 4,
+            "Kilowatt": 3
+          }
+        }
+      }
+    },
+    {
+      "round": 6,
+      "value": {
+        "available": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt"
+        ],
+        "items": 267,
+        "known_three": 0,
+        "coverage": [
+          10,
+          10,
+          10,
+          9,
+          8
+        ],
+        "raw3": -12.06014623,
+        "net": [
+          -5.68235517,
+          -11.19130512,
+          -12.08175609,
+          null,
+          null
+        ],
+        "score": -12.19130512,
+        "cost": 50.66611742,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 4,
+          "Kilowatt": 4
+        },
+        "weighted_drop": {
+          "StatTrak™ AK-47 | Asiimov (Well-Worn)": 1.49347213,
+          "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.23292351,
+          "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 2.84995181,
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.27398491,
+          "StatTrak™ AK-47 | Inheritance (Well-Worn)": 1.34285311,
+          "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.20621543
+        },
+        "peak": 0.32031417,
+        "floor": 19.53074242,
+        "one_free": {
+          "score": -6.22825086,
+          "net": [
+            -0.22256699,
+            -5.2075753,
+            -6.22825086,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_half": {
+          "score": -6.33708143,
+          "net": [
+            -0.33139756,
+            -5.31640588,
+            -6.33708143,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_free": {
+          "score": -0.35783333,
+          "net": [
+            5.64785054,
+            0.66284223,
+            -0.35783333,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        }
+      }
+    },
+    {
+      "round": 7,
+      "value": {
+        "available": [
+          "Danger Zone",
+          "Gallery",
+          "Kilowatt"
+        ],
+        "items": 268,
+        "known_three": 0,
+        "coverage": [
+          10,
+          10,
+          10,
+          9,
+          8
+        ],
+        "raw3": -11.61071518,
+        "net": [
+          -6.15327367,
+          -10.07609081,
+          -11.61071518,
+          null,
+          null
+        ],
+        "score": -11.61071518,
+        "cost": 49.83192841,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 3,
+          "Kilowatt": 5
+        },
+        "weighted_drop": {
+          "StatTrak™ AK-47 | Asiimov (Well-Worn)": 1.49347213,
+          "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.23292351,
+          "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 2.13746386,
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.20548868,
+          "StatTrak™ AK-47 | Inheritance (Well-Worn)": 1.13032403,
+          "StatTrak™ AWP | Chrome Cannon (Battle-Scarred)": 0.25776929
+        },
+        "peak": 0.31815713,
+        "floor": 19.53074242,
+        "one_free": {
+          "score": -5.64594208,
+          "net": [
+            -0.18850056,
+            -4.1113177,
+            -5.64594208,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_half": {
+          "score": -5.75477265,
+          "net": [
+            -0.29733114,
+            -4.22014827,
+            -5.75477265,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "two_free": {
+          "score": 0.22447546,
+          "net": [
+            5.68191697,
+            1.75909983,
+            0.22447546,
+            null,
+            null
+          ],
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          }
+        },
+        "boundary": {
+          "discount": 0.98141872,
+          "cap": 0.20935532,
+          "mix": {
+            "Danger Zone": 2,
+            "Gallery": 3,
+            "Kilowatt": 5
+          },
+          "net": [
+            5.45744151,
+            1.53462438,
+            0.0
+          ]
+        }
+      }
+    }
+  ]
+}

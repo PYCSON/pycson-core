@@ -4,7 +4,7 @@ from itertools import product
 from time import monotonic
 import core314 as c
 import target314 as m
-from sets314 import SETS
+from sets314 import SETS, profile
 
 TITLES={'violet':'受限 ST · Spectrum / Wildfire / Broken Fang',
         'pink':'保密 ST · Gallery / Danger Zone / Recoil / Kilowatt',
@@ -67,7 +67,7 @@ def candidates(p,rows,books,extra):
 
 
 def evaluate(name,rows,books,distinct,extra,stop=None,seconds=20):
-    p=SETS[name]
+    p=profile(name)
     start=monotonic()
     cases=list(candidates(p,rows,books,extra))
     cases.sort(key=lambda x:-x[0])

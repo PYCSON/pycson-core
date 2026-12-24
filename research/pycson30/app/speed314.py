@@ -231,16 +231,27 @@ class Meter(wx.Pace):
                     new_seeds={k:self.new[n] for k,n in CATALOG.items() if k in LOOKUP or self.new[n]})
 
 
-def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False,rotate=False,market_key='',recover=False):
+def run_one(key,notify,stop,cache,c5key,ids,fx,extra,previous,batch=True,tracking=False,rotate=False,market_key='',recover=False,repair=False):
     import report314
-    m = Meter(notify,stop,batch)
-    m.recover = recover
-    m.catalog = FEVER if rotate=='fever' else ROTATE if rotate else LOOKUP
-    raw = obs.observe(key,notify,stop,cache,c5key,ids,meter=m,market_key=market_key)
+    from connect314 import recollect
+    def collect():
+        meter = Meter(notify,stop,batch)
+        meter.recover = recover
+        meter.restart_availability = repair and not c5key and not market_key
+        meter.catalog = FEVER if rotate=='fever' else ROTATE if rotate else LOOKUP
+        # Only a completed two-pass observation may update the previous cache.
+        pending = dict(cache)
+        raw = obs.observe(key,notify,stop,pending,c5key,ids,meter=meter,market_key=market_key)
+        cache.clear()
+        cache.update(pending)
+        return meter,raw
+    (m,raw),restarts = recollect(collect,notify,stop)
     m.mark('collect')
     notify('正在去重，重算完整成本与第三笔')
     result = report314.review(raw,fx,extra,previous,meter=m)
     result['timing'] = m.report()
+    if restarts:
+        result['timing']['availability_restarts']=restarts
     if batch:
         best = result['analysis'].get('best')
         used = sum(1 for k,v,*_ in best['items'] if v=='W' and k in m.cache_keys) if best else None
