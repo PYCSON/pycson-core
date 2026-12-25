@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.14.11 market research
 
+[独立路线 · Spy Tech 动态配平、第一笔与第三笔的落差](milestones/2026-12-25-independent/README.md) · [配料与报价界限](lab/spy_pairs.py) · [研究汇总](milestones/2026-12-25-independent/aggregate.json)
+
 [审核与快速筛选 · 共同出口风险、两件折扣及回归基准](milestones/2026-12-25-review-loop/README.md) · [离线检查入口](lab/reviewcheck.py) · [审核汇总](milestones/2026-12-25-review-loop/aggregate.json)
 
 [成本与资金循环审计 · 19 次逐笔观察、八类材料及跨炉库存](milestones/2026-12-24-cost-audit/README.md) · [复核汇总](milestones/2026-12-24-cost-audit/aggregate.json)

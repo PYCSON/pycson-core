@@ -77,20 +77,20 @@ def outputs_at(outputs,book,mean):
     return data
 
 
-def shortlist(p,w):
+def shortlist(p,w,limit=6):
     # For nonnegative and nonpositive slopes retain the union of two
-    # six-deep frontiers. Each physical signature occurs once in this mode.
+    # limit-deep frontiers. Each physical signature occurs once in this mode.
     from bisect import insort
     low,high,keep=[],[],[]
     for i in np.argsort(p,kind='stable'):
         if not np.isfinite(p[i]):
             break
-        if len(low)==6 and low[-1]<=w[i] and high[-1]<=-w[i]:
+        if len(low)==limit and low[-1]<=w[i] and high[-1]<=-w[i]:
             continue
         keep.append(i)
         for bucket,value in ((low,w[i]),(high,-w[i])):
             insort(bucket,value)
-            if len(bucket)>6:
+            if len(bucket)>limit:
                 bucket.pop()
     return keep
 

@@ -42,26 +42,28 @@ def prices(rows,mode):
             yield g,(price[valid],w[valid],np.flatnonzero(valid))
 
 
-def curves(source):
+def curves(source,max_per=6):
     result={}
     for g,(p,w,_) in source.items():
-        # Only for lower bounds. Six cheaper rows on each side dominate a row
+        # Only for lower bounds. max_per cheaper rows on each side dominate a row
         # for every single slope. Do not remove it from the integer problem.
-        keys=s.shortlist(p,w)
+        keys=s.shortlist(p,w,max_per)
         z=SLOPES[:,None]*w[keys]+p[keys]
-        k=min(len(keys),6)
+        k=min(len(keys),max_per)
         result[g]=np.partition(z,k-1,axis=1)[:,:k]
     return result
 
 
-def envelopes(source,ex,book,basis=CARD):
+def envelopes(source,ex,book,basis=CARD,*,max_per=6,target=1.):
     # Optimize gross - proportional cost less one fixed fee. A pooled quote is
     # optimistic: charge only one site, ignore trapped change and residuals.
-    cc=curves(source)
+    if type(max_per) is not int or not 1<=max_per<=10 or not np.isfinite(target):
+        raise ValueError('unsupported panel policy')
+    cc=curves(source,max_per)
     rate=basis.sell/basis.buy
-    for lo,hi,active in l.windows(ex,book,1,False):
+    for lo,hi,active in l.windows(ex,book,1,False,allow_single=max_per==10):
         names={g:v for g,v in active.items() if g in source}
-        if len(names)<2:
+        if len(names)*max_per<10:
             continue
         credits={g:sum(book[n][0] for n in v)*rate/(10*len(v)) for g,v in names.items()}
         arr=np.concatenate([credits[g]-cc[g] for g in names],axis=1)
@@ -71,11 +73,11 @@ def envelopes(source,ex,book,basis=CARD):
         z=10*SLOPES*np.where(SLOPES>=0,hi,lo)+top.sum(axis=1)
         lim=z*basis.buy-basis.fixed-basis.site
         yield dict(lo=lo,hi=hi,names=names,credits=credits,cap=float(lim.min())+EPS,
-                   threshold=top.min(axis=1)+(1.-lim-EPS)/basis.buy)
+                   max_per=max_per,target=target,threshold=top.min(axis=1)+(target-lim-EPS)/basis.buy)
 
 
 def eligible_rows(source,window):
-    # Only answers whether +1 at rank one is possible. Forcing an item with
+    # Only answers whether the specified target at rank one is possible. Forcing an item with
     # lower reduced credit displaces at least the 10th provisional credit.
     blocks=[]
     for g,credit in window['credits'].items():
@@ -89,6 +91,8 @@ def eligible_rows(source,window):
 
 
 def resolve(rows,source,book,window,basis=CARD,*,review=None):
+    max_per=window['max_per']
+    target=window['target']
     blocks=eligible_rows(source,window)
     if len(blocks)<10:
         return None
@@ -101,7 +105,7 @@ def resolve(rows,source,book,window,basis=CARD,*,review=None):
     ij=np.r_[np.zeros(count,int),np.ones(count,int),2+ids]
     mat=coo_matrix((np.r_[np.ones(count),np.array(wear)*10000,np.ones(count)],
                     (ij,np.tile(np.arange(count),3))),shape=(2+len(gs),count)).tocsc()
-    box=LinearConstraint(mat,[10,lo*1e5,*[0]*len(gs)],[10,hi*1e5,*[6]*len(gs)])
+    box=LinearConstraint(mat,[10,lo*1e5,*[0]*len(gs)],[10,hi*1e5,*[max_per]*len(gs)])
     # Inclusive high endpoint is an upper relaxation. Recheck witnesses.
     sol=milp(-np.array(weights),integrality=1,bounds=Bounds(0,1),constraints=box,
              options={'time_limit':20.,'mip_rel_gap':0.})
@@ -110,13 +114,13 @@ def resolve(rows,source,book,window,basis=CARD,*,review=None):
     if (sol.status!=0 or getattr(sol,'mip_dual_bound',None) is None
             or not np.isfinite([sol.fun,sol.mip_dual_bound]).all()
             or abs(sol.fun-sol.mip_dual_bound)>EPS):
-        raise ArithmeticError('unresolved +1 test')
-    if -sol.mip_dual_bound*basis.buy-basis.fixed-basis.site<1.-EPS:
+        raise ArithmeticError('unresolved first-bid test')
+    if -sol.mip_dual_bound*basis.buy-basis.fixed-basis.site<target-EPS:
         return None
     picks=[blocks[i] for i in np.flatnonzero(sol.x>.5)]
     mix=Counter(r[0] for r in picks)
     mean=float(np.mean([r[3] for r in picks]))
-    if len(picks)!=10 or max(mix.values())>6 or not (lo<=mean<hi or mean==hi==1.):
+    if len(picks)!=10 or max(mix.values())>max_per or not (lo<=mean<hi or mean==hi==1.):
         raise ArithmeticError('recheck the wear boundary')
     asks=Counter()
     materials=Counter()

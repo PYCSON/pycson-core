@@ -60,7 +60,7 @@ def unpack(sample,schema):
     return list(items.values()),{g:x for g,x in exits.items() if g in groups},bids,known
 
 
-def windows(exits,bids,k,strict):
+def windows(exits,bids,k,strict,*,allow_single=False):
     """Partition the normalized wear axis using all outputs with sufficient depth."""
     by=defaultdict(list)
     cuts={0.,1.}
@@ -90,7 +90,7 @@ def windows(exits,bids,k,strict):
         mid=(a+b)/2
         active={g:(lo,hi,names) for g,regions in by.items() for lo,hi,names in regions if lo<=mid<hi}
         ident=tuple(sorted(active.items()))
-        if len(active)<2 or ident in seen:
+        if len(active)<(1 if allow_single else 2) or ident in seen:
             continue
         seen.add(ident)
         yield max(t[0] for t in active.values()),min(t[1] for t in active.values()),{g:t[2] for g,t in active.items()}
@@ -122,8 +122,9 @@ class CostBasis:
 LEGACY=CostBasis()
 
 
-def rank_windows(items,exits,bids,k,strict,coupons,fraction,*,basis=LEGACY):
+def rank_windows(items,exits,bids,k,strict,coupons,fraction,*,basis=LEGACY,max_per=6):
     """Admissible net ceilings. The lists may overlap only in this relaxation."""
+    c.check(type(max_per) is int and 1<=max_per<=10)
     slopes=np.r_[-np.geomspace(.02,10000,44),0.,np.geomspace(.02,10000,44)]
     by=defaultdict(list)
     for r in items:
@@ -134,11 +135,11 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction,*,basis=LEGACY):
         price=np.array([x.price for x in group])*basis.buy
         for scale in {1.,1-fraction}:
             z=slopes[:,None]*wear+scale*price
-            m=min(len(group),6)
+            m=min(len(group),max_per)
             curves[g,scale]=np.partition(z,m-1,axis=1)[:,:m]
     caps=[]
-    for lo,hi,active in windows(exits,bids,k,strict):
-        if sum(min(6,len(by[g])) for g in active)<10:
+    for lo,hi,active in windows(exits,bids,k,strict,allow_single=max_per==10):
+        if sum(min(max_per,len(by[g])) for g in active)<10:
             continue
         limits=[]
         for rank in ([3,2] if strict else [k]):
@@ -155,8 +156,8 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction,*,basis=LEGACY):
     return sorted(caps,key=lambda v:-v[0])
 
 
-def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,mixed=False,allocation=None,detail=False,basis=LEGACY):
-    """Exact per-band integer selection, max 6/series. Optional coupons on real wears.
+def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,mixed=False,allocation=None,detail=False,basis=LEGACY,max_per=6):
+    """Exact per-band integer selection, default 6/series. Optional coupons on real wears.
     For fixed binary picks the optimal continuous rebates fill the priciest picks first.
     """
     c.check(k>=1 and (not strict or k==3) and 0<=coupons<=10 and 0<=fraction<=1)
@@ -168,18 +169,18 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
     def identity(x):
         return x.key[:-1] if mixed else x.key
     if allocation is not None:
-        c.check(sum(allocation.values())==10 and all(type(x) is int and 1<=x<=6 for x in allocation.values()))
+        c.check(sum(allocation.values())==10 and all(type(x) is int and 1<=x<=max_per for x in allocation.values()))
         exits={g:o for g,o in exits.items() if g in allocation}
     winner=None
     eligible={g:v for g,v in exits.items() if g not in without}
-    for cap,lo,hi,active in rank_windows(items,eligible,bids,k,strict,coupons,fraction,basis=basis):
+    for cap,lo,hi,active in rank_windows(items,eligible,bids,k,strict,coupons,fraction,basis=basis,max_per=max_per):
         if winner and cap<winner['score']:
             break
         if allocation is not None and set(active)!=set(allocation):
             continue
         pool=[x for x in items if x.group in active]
         counts=Counter(x.group for x in pool)
-        if sum(min(6,n) for n in counts.values())<10:
+        if sum(min(max_per,n) for n in counts.values())<10:
             continue
         n=len(pool)
         rebates=n if coupons else 0
@@ -197,7 +198,7 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
         add([(i,1) for i in range(n)],10,10)
         for g,ids in groups.items():
             if allocation is None:
-                add([(i,1) for i in ids],b=6)
+                add([(i,1) for i in ids],b=max_per)
             else:
                 add([(i,1) for i in ids],allocation[g],allocation[g])
         add([(i,10000*x.wear) for i,x in enumerate(pool)],lo*100000,hi*100000-(.00001 if hi<1 else 0))
@@ -244,7 +245,7 @@ def solve(items,exits,bids,k=3,strict=False,coupons=0,fraction=0.,without=(),*,m
         chosen=sorted((r for r,x in zip(pool,res.x) if x>.5),key=lambda r:-r.price)
         mix=Counter(x.group for x in chosen)
         mean=sum(x.wear for x in chosen)/10
-        c.check(len(chosen)==len({identity(x) for x in chosen})==10 and max(mix.values())<=6 and
+        c.check(len(chosen)==len({identity(x) for x in chosen})==10 and max(mix.values())<=max_per and
                 lo-1.e-10<=mean and (mean<hi or mean==hi==1.))
         ask=sum(x.price for x in chosen)
         eligible=sum(x.price for x in chosen[:coupons])

@@ -1,0 +1,2045 @@
+{
+  "also_remove_DZ_Gallery_simulate_two_20pct": {
+    "Cla_Normal": {
+      "bands": 190,
+      "checked": 6,
+      "status": "audit_only",
+      "top_bound": 9.02913147,
+      "witness": {
+        "discounted": [
+          [
+            "M4A1-S | Fatal Glitch (Well-Worn)",
+            21.339
+          ],
+          [
+            "M4A1-S | Fatal Glitch (Well-Worn)",
+            20.776
+          ]
+        ],
+        "first": 5.29907144,
+        "interval": [
+          0.37625,
+          0.3795
+        ],
+        "legs": {
+          "AK-47 | AUTOEXEC (Field-Tested)": [
+            0.1,
+            271.493
+          ],
+          "AK-47 | Head Shot (Field-Tested)": [
+            0.2,
+            30.769
+          ],
+          "AWP | Chromatic Aberration (Field-Tested)": [
+            0.05,
+            30.467
+          ],
+          "Glock-18 | Ghost Protocol (Field-Tested)": [
+            0.1,
+            185.52
+          ],
+          "M4A4 | In Living Color (Field-Tested)": [
+            0.15,
+            30.618
+          ],
+          "M4A4 | Temukau (Field-Tested)": [
+            0.2,
+            29.11
+          ],
+          "USP-S | Printstream (Field-Tested)": [
+            0.05,
+            31.221
+          ],
+          "USP-S | The Traitor (Field-Tested)": [
+            0.15,
+            31.372
+          ]
+        },
+        "materials": {
+          "M4A1-S | Fatal Glitch (Well-Worn)": 2,
+          "MP9 | Food Chain (Well-Worn)": 3,
+          "Sawed-Off | Kiss♥Love (Battle-Scarred)": 1,
+          "UMP-45 | Wild Child (Field-Tested)": 4
+        },
+        "mean": 0.37864052,
+        "mix": {
+          "Recoil": 1,
+          "Revolution": 4,
+          "Snakebite": 3,
+          "Spy Tech": 2
+        },
+        "relaxed": 5.64974268,
+        "spend": {
+          "Market": 38.3442,
+          "W": 19.2568
+        }
+      }
+    },
+    "Cla_ST": {
+      "bands": 184,
+      "checked": 0,
+      "status": "below_target",
+      "top_bound": 0.38659587,
+      "witness": null
+    },
+    "Con_Normal": {
+      "bands": 7,
+      "checked": 0,
+      "status": "below_target",
+      "top_bound": -21.36629758,
+      "witness": null
+    },
+    "Ind_Normal": {
+      "bands": 64,
+      "checked": 0,
+      "status": "below_target",
+      "top_bound": -10.49165659,
+      "witness": null
+    },
+    "Mil_Normal": {
+      "bands": 95,
+      "checked": 0,
+      "status": "below_target",
+      "top_bound": -1.8016203,
+      "witness": null
+    },
+    "Mil_ST": {
+      "bands": 18,
+      "checked": 0,
+      "status": "below_target",
+      "top_bound": -6.32168666,
+      "witness": null
+    },
+    "Res_Normal": {
+      "bands": 165,
+      "checked": 17,
+      "status": "below_target",
+      "top_bound": 66.51170591,
+      "witness": null
+    },
+    "Res_ST": {
+      "bands": 149,
+      "checked": 0,
+      "status": "below_target",
+      "top_bound": -0.42124113,
+      "witness": null
+    }
+  },
+  "excluded": [
+    "Arabesque",
+    "Prisma 2",
+    "Shattered Web"
+  ],
+  "hypothetical_fresh_pair_37": {
+    "cheapest": 3.27,
+    "lowest_wears": [
+      [
+        0.15798683,
+        6.391
+      ],
+      [
+        0.20284656,
+        4.732
+      ]
+    ],
+    "scenarios": [
+      {
+        "example_wears": [
+          0.151,
+          0.152
+        ],
+        "policy": {
+          "at_1_10": [
+            1.2432837,
+            1.098981,
+            0.2562437,
+            -0.20538159,
+            -0.96177619
+          ],
+          "discount": 0.64906983,
+          "exits": 6,
+          "inputs": {
+            "Galil AR | Chromatic Aberration": 3,
+            "MP9 | Food Chain": 1,
+            "USP-S | Cortex": 1,
+            "XM1014 | XOXO": 4,
+            "Zeus x27 | Olympus": 1
+          },
+          "mean": 0.37862105,
+          "mix": {
+            "Clutch": 1,
+            "Kilowatt": 1,
+            "Snakebite": 8
+          },
+          "net": [
+            1.1443027,
+            1.0,
+            0.15726269,
+            -0.30436259,
+            -1.06075719
+          ],
+          "one_at_mill": -1.25951434,
+          "other8": 23.01,
+          "pair_limit": 2.29508329,
+          "peak": 0.41211776,
+          "three_quotes": 6
+        },
+        "third": {
+          "at_1_10": [
+            1.12172805,
+            0.97790318,
+            0.61762426,
+            -0.1034114,
+            -0.6075152
+          ],
+          "discount": 0.57288942,
+          "exits": 2,
+          "inputs": {
+            "MP9 | Food Chain": 4,
+            "XM1014 | XOXO": 6
+          },
+          "mean": 0.44898553,
+          "mix": {
+            "Snakebite": 10
+          },
+          "net": [
+            0.50410379,
+            0.36027892,
+            0.0,
+            -0.72103566,
+            -1.22513945
+          ],
+          "one_at_mill": -0.59200915,
+          "other8": 22.365,
+          "pair_limit": 2.79330321,
+          "peak": 0.51570744,
+          "three_quotes": 2
+        }
+      },
+      {
+        "example_wears": [
+          0.18,
+          0.19
+        ],
+        "policy": {
+          "at_1_10": [
+            1.06839694,
+            0.92409425,
+            0.08135694,
+            -0.38026834,
+            -1.13666294
+          ],
+          "discount": 0.67475791,
+          "exits": 6,
+          "inputs": {
+            "Galil AR | Chromatic Aberration": 4,
+            "USP-S | Cortex": 1,
+            "XM1014 | XOXO": 4,
+            "Zeus x27 | Olympus": 1
+          },
+          "mean": 0.37903711,
+          "mix": {
+            "Clutch": 1,
+            "Kilowatt": 1,
+            "Snakebite": 8
+          },
+          "net": [
+            1.1443027,
+            1.0,
+            0.15726269,
+            -0.30436259,
+            -1.06075719
+          ],
+          "one_at_mill": -1.34451663,
+          "other8": 23.178,
+          "pair_limit": 2.12708329,
+          "peak": 0.41211776,
+          "three_quotes": 6
+        },
+        "third": {
+          "at_1_10": [
+            1.03948963,
+            0.89566476,
+            0.53538584,
+            -0.18564982,
+            -0.68975361
+          ],
+          "discount": 0.58496893,
+          "exits": 2,
+          "inputs": {
+            "MP9 | Food Chain": 4,
+            "XM1014 | XOXO": 6
+          },
+          "mean": 0.44854273,
+          "mix": {
+            "Snakebite": 10
+          },
+          "net": [
+            0.50410379,
+            0.36027892,
+            0.0,
+            -0.72103566,
+            -1.22513945
+          ],
+          "one_at_mill": -0.59200915,
+          "other8": 22.444,
+          "pair_limit": 2.71430321,
+          "peak": 0.51570744,
+          "three_quotes": 2
+        }
+      },
+      {
+        "example_wears": [
+          0.26,
+          0.27
+        ],
+        "policy": {
+          "at_1_10": [
+            0.71133648,
+            0.56703378,
+            -0.27570352,
+            -0.73732881,
+            -1.49372341
+          ],
+          "discount": 0.72720439,
+          "exits": 6,
+          "inputs": {
+            "AWP | Mortis": 1,
+            "Galil AR | Chromatic Aberration": 4,
+            "MP9 | Food Chain": 1,
+            "XM1014 | XOXO": 3,
+            "Zeus x27 | Olympus": 1
+          },
+          "mean": 0.37925403,
+          "mix": {
+            "Clutch": 1,
+            "Kilowatt": 1,
+            "Snakebite": 8
+          },
+          "net": [
+            1.1443027,
+            1.0,
+            0.15726269,
+            -0.30436259,
+            -1.06075719
+          ],
+          "one_at_mill": -1.51940338,
+          "other8": 23.521,
+          "pair_limit": 1.78408329,
+          "peak": 0.41211776,
+          "three_quotes": 6
+        },
+        "third": {
+          "at_1_10": [
+            0.73864277,
+            0.5948179,
+            0.23453898,
+            -0.48649668,
+            -0.99060047
+          ],
+          "discount": 0.62915853,
+          "exits": 2,
+          "inputs": {
+            "Galil AR | Chromatic Aberration": 2,
+            "MP9 | Food Chain": 2,
+            "XM1014 | XOXO": 6
+          },
+          "mean": 0.44892018,
+          "mix": {
+            "Snakebite": 10
+          },
+          "net": [
+            0.50410379,
+            0.36027892,
+            0.0,
+            -0.72103566,
+            -1.22513945
+          ],
+          "one_at_mill": -0.77834682,
+          "other8": 22.733,
+          "pair_limit": 2.42530321,
+          "peak": 0.51570744,
+          "three_quotes": 2
+        }
+      }
+    ],
+    "stock": 31
+  },
+  "locked_DZ_gallery": {
+    "by_observation": [
+      {
+        "dynamic_two": [
+          -4.35036949,
+          -5.565618,
+          -5.96216372
+        ],
+        "posted": [
+          -0.42499748,
+          -8.56892565,
+          -8.98663895
+        ],
+        "two_at_80pct": [
+          1.74609669,
+          -6.39783147,
+          -6.81554478
+        ]
+      },
+      {
+        "dynamic_two": [
+          -4.48798871,
+          -5.70323722,
+          -6.09978294
+        ],
+        "posted": [
+          -0.42499748,
+          -8.56892565,
+          -8.98663895
+        ],
+        "two_at_80pct": [
+          1.74609669,
+          -6.39783147,
+          -6.81554478
+        ]
+      },
+      {
+        "dynamic_two": [
+          -4.48798871,
+          -5.70323722,
+          -6.09978294
+        ],
+        "posted": [
+          -0.30736531,
+          -8.45129348,
+          -8.86900679
+        ],
+        "two_at_80pct": [
+          1.84832217,
+          -6.295606,
+          -6.7133193
+        ]
+      },
+      {
+        "dynamic_two": [
+          -4.48798871,
+          -5.70323722,
+          -6.09978294
+        ],
+        "posted": [
+          -0.30736531,
+          -8.45129348,
+          -8.86900679
+        ],
+        "two_at_80pct": [
+          1.84832217,
+          -6.295606,
+          -6.7133193
+        ]
+      },
+      {
+        "dynamic_two": [
+          -4.48798871,
+          -5.70323722,
+          -6.09978294
+        ],
+        "posted": [
+          -0.29695539,
+          -8.44088356,
+          -8.85859686
+        ],
+        "two_at_80pct": [
+          1.85873209,
+          -6.28519607,
+          -6.70290938
+        ]
+      },
+      {
+        "dynamic_two": [
+          -4.49037783,
+          -5.68880695,
+          -6.09978294
+        ],
+        "posted": [
+          -0.29695539,
+          -8.44088356,
+          -8.85859686
+        ],
+        "two_at_80pct": [
+          1.85873209,
+          -6.28519607,
+          -6.70290938
+        ]
+      },
+      {
+        "dynamic_two": [
+          -4.47905342,
+          -5.53743247,
+          -6.07813754
+        ],
+        "posted": [
+          -0.29695539,
+          -8.44088356,
+          -8.85859686
+        ],
+        "two_at_80pct": [
+          1.85873209,
+          -6.28519607,
+          -6.70290938
+        ]
+      },
+      {
+        "dynamic_two": [
+          0.35816643,
+          -4.54315591,
+          -5.91240693
+        ],
+        "posted": [
+          -0.29695539,
+          -8.44088356,
+          -8.85859686
+        ],
+        "two_at_80pct": [
+          1.85873209,
+          -6.28519607,
+          -6.70290938
+        ]
+      }
+    ],
+    "loss": {
+      "StatTrak™ AK-47 | Asiimov (Well-Worn)": 3.14216734,
+      "StatTrak™ AWP | Neo-Noir (Field-Tested)": 0.49005578,
+      "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": 4.49708365,
+      "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": 0.4323347
+    },
+    "quotes": {
+      "StatTrak™ AK-47 | Asiimov (Well-Worn)": [
+        62.895,
+        47.36,
+        46.455
+      ],
+      "StatTrak™ AWP | Neo-Noir (Field-Tested)": [
+        51.432,
+        49.019,
+        48.868
+      ],
+      "StatTrak™ Glock-18 | Gold Toof (Well-Worn)": [
+        40.422,
+        25.188,
+        24.736
+      ],
+      "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+        69.532,
+        68.325,
+        68.024
+      ]
+    }
+  },
+  "low_tier_ex_fixed": {
+    "ask": 1.064,
+    "even_if_every_basket_as_good": 0.2074383,
+    "exits": 7,
+    "fixed": 1.34067123,
+    "gross3": 1.16735,
+    "inputs": {
+      "MP9 | Cobalt Paisley": 7,
+      "MP9 | Shredded": 1,
+      "P90 | Aeolian Light": 1,
+      "P90 | Reef Grief": 1
+    },
+    "legs": {
+      "AK-47 | Breakthrough (Well-Worn)": [
+        0.05,
+        [
+          1.689,
+          1.674,
+          1.568,
+          1.523,
+          1.508
+        ]
+      ],
+      "AK-47 | Midnight Laminate (Well-Worn)": [
+        0.4,
+        [
+          2.081,
+          2.066,
+          2.051,
+          1.975,
+          1.96
+        ]
+      ],
+      "Desert Eagle | Mulberry (Well-Worn)": [
+        0.03333333,
+        [
+          1.447,
+          1.432,
+          1.417,
+          1.387,
+          1.357
+        ]
+      ],
+      "Glock-18 | Trace Lock (Well-Worn)": [
+        0.05,
+        [
+          0.603,
+          0.588,
+          0.573,
+          0.316
+        ]
+      ],
+      "M4A1-S | Glitched Paint (Well-Worn)": [
+        0.03333333,
+        [
+          1.025,
+          0.995,
+          0.98,
+          0.965,
+          0.799
+        ]
+      ],
+      "USP-S | Bleeding Edge (Field-Tested)": [
+        0.03333333,
+        [
+          0.678,
+          0.663,
+          0.648,
+          0.633,
+          0.618
+        ]
+      ],
+      "USP-S | Royal Guard (Field-Tested)": [
+        0.4,
+        [
+          0.392,
+          0.361,
+          0.346,
+          0.331,
+          0.3
+        ]
+      ]
+    },
+    "marginal": 0.0079584,
+    "max_baskets": 26,
+    "mean": 0.59558305,
+    "mix": {
+      "Achroma": 1,
+      "Ascent": 8,
+      "Radiant": 1
+    },
+    "old_cap": 0.00639567,
+    "peak": 0.70278837,
+    "ranks": [
+      0.04756996,
+      0.02664129,
+      0.0079584,
+      -0.04316872,
+      null
+    ],
+    "remove": {
+      "Achroma": 0.00665418,
+      "Ascent": -0.03106006,
+      "Radiant": -0.00131166
+    },
+    "stock": 267,
+    "verified_thirds": 0,
+    "wallet": 0.080151,
+    "without_main_skin": -0.01352394
+  },
+  "observed_depth": {
+    "PYCSON31": {
+      "best_mix": {
+        "Lake": 1,
+        "Safehouse": 9
+      },
+      "best_without_fixed": -0.04968765,
+      "n": 1,
+      "one": null,
+      "policy": null,
+      "prospective80_synthetic": {
+        "1": [
+          -1.69427236
+        ],
+        "2": [
+          -1.68894472
+        ]
+      },
+      "records": 848,
+      "third": [
+        -1.71232921
+      ],
+      "two": null
+    },
+    "PYCSON314.1": {
+      "best_mix": {
+        "Kilowatt": 3,
+        "Snakebite": 7
+      },
+      "best_without_fixed": -4.4047896,
+      "n": 1,
+      "one": null,
+      "policy": {
+        "discounted": [
+          [
+            "UMP-45 | K.O. Factory",
+            4.574
+          ],
+          [
+            "UMP-45 | K.O. Factory",
+            4.397
+          ]
+        ],
+        "fraction": 0.71333168,
+        "mix": {
+          "Fever": 2,
+          "Snakebite": 8
+        },
+        "new_total": 2.57170147,
+        "observation": 1,
+        "original": 8.971,
+        "peak": 0.38076544,
+        "ranks": [
+          1.1443027,
+          1.0,
+          0.20738638
+        ],
+        "tested_below": 0.71323168
+      },
+      "prospective80_synthetic": {
+        "1": [
+          -4.78044762
+        ],
+        "2": [
+          -4.09763023
+        ]
+      },
+      "records": 350,
+      "third": [
+        -5.74546083
+      ],
+      "two": {
+        "discounted": [
+          [
+            "UMP-45 | K.O. Factory",
+            4.574
+          ],
+          [
+            "UMP-45 | K.O. Factory",
+            4.397
+          ]
+        ],
+        "fraction": 0.69112459,
+        "mix": {
+          "Fever": 2,
+          "Snakebite": 8
+        },
+        "new_total": 2.77092131,
+        "observation": 1,
+        "original": 8.971,
+        "peak": 0.38076544,
+        "ranks": [
+          0.93691632,
+          0.79261362,
+          0.0
+        ],
+        "tested_below": 0.69102459
+      }
+    },
+    "PYCSON32": {
+      "best_mix": {
+        "Achroma": 5,
+        "Ascent": 2,
+        "Harlequin": 2,
+        "Radiant": 1
+      },
+      "best_without_fixed": -0.08366715,
+      "n": 8,
+      "one": null,
+      "policy": null,
+      "prospective80_synthetic": {
+        "1": [
+          -1.65703957,
+          -1.66122784,
+          -1.66122784,
+          -1.66122784,
+          -1.66122784,
+          -1.65831409,
+          -1.64096422,
+          -1.64096422
+        ],
+        "2": [
+          -1.62335691,
+          -1.62873487,
+          -1.62873487,
+          -1.62873487,
+          -1.62873487,
+          -1.62730432,
+          -1.61217682,
+          -1.61217682
+        ]
+      },
+      "records": 4371,
+      "third": [
+        -1.69085192,
+        -1.6947964,
+        -1.6947964,
+        -1.6947964,
+        -1.6947964,
+        -1.69064324,
+        -1.67991659,
+        -1.67991659
+      ],
+      "two": null
+    },
+    "PYCSON37": {
+      "best_mix": {
+        "Snakebite": 10
+      },
+      "best_without_fixed": -2.76156497,
+      "n": 1,
+      "one": null,
+      "policy": {
+        "discounted": [
+          [
+            "MP9 | Food Chain",
+            3.707
+          ],
+          [
+            "MP9 | Food Chain",
+            3.707
+          ]
+        ],
+        "fraction": 0.70868515,
+        "mix": {
+          "Clutch": 2,
+          "Snakebite": 8
+        },
+        "new_total": 2.15980831,
+        "observation": 1,
+        "original": 7.414,
+        "peak": 0.41158443,
+        "ranks": [
+          1.16713168,
+          1.02282898,
+          0.0
+        ],
+        "tested_below": 0.70858515
+      },
+      "prospective80_synthetic": {
+        "1": [
+          -3.3142048
+        ],
+        "2": [
+          -2.53866531
+        ]
+      },
+      "records": 1525,
+      "third": [
+        -4.1022362
+      ],
+      "two": {
+        "discounted": [
+          [
+            "MP9 | Food Chain",
+            3.707
+          ],
+          [
+            "MP9 | Food Chain",
+            3.696
+          ]
+        ],
+        "fraction": 0.62700213,
+        "mix": {
+          "Snakebite": 10
+        },
+        "new_total": 2.76130321,
+        "observation": 1,
+        "original": 7.403,
+        "peak": 0.51570744,
+        "ranks": [
+          0.50410379,
+          0.36027892,
+          0.0
+        ],
+        "tested_below": 0.62690213
+      }
+    },
+    "PYCSON39": {
+      "best_mix": {
+        "Danger Zone": 2,
+        "Gallery": 4,
+        "Kilowatt": 4
+      },
+      "best_without_fixed": -6.8092452,
+      "n": 8,
+      "one": null,
+      "policy": {
+        "discounted": [
+          [
+            "StatTrak™ MP5-SD | Phosphor",
+            5.702
+          ],
+          [
+            "StatTrak™ MP5-SD | Phosphor",
+            5.565
+          ]
+        ],
+        "fraction": 0.72048643,
+        "mix": {
+          "Danger Zone": 2,
+          "Gallery": 3,
+          "Kilowatt": 5
+        },
+        "new_total": 3.14927934,
+        "observation": 8,
+        "original": 11.267,
+        "peak": 0.31815713,
+        "ranks": [
+          5.74104935,
+          1.61437448,
+          0.0
+        ],
+        "tested_below": 0.72038643
+      },
+      "prospective80_synthetic": {
+        "1": [
+          -6.77309696,
+          -6.88385857,
+          -6.88385857,
+          -6.88385857,
+          -6.83139255,
+          -6.88385857,
+          -6.86221317,
+          -6.79593352
+        ],
+        "2": [
+          -5.27982693,
+          -5.39877124,
+          -5.39877124,
+          -5.39877124,
+          -5.35213477,
+          -5.47094589,
+          -5.40838614,
+          -5.401171
+        ]
+      },
+      "records": 7943,
+      "third": [
+        -8.27504109,
+        -8.40620616,
+        -8.40620616,
+        -8.40620616,
+        -8.40620616,
+        -8.40620616,
+        -8.38456075,
+        -8.14991643
+      ],
+      "two": {
+        "discounted": [
+          [
+            "StatTrak™ MP5-SD | Phosphor",
+            5.565
+          ],
+          [
+            "StatTrak™ MP5-SD | Phosphor",
+            5.544
+          ]
+        ],
+        "fraction": 0.71556246,
+        "mix": {
+          "Danger Zone": 5,
+          "Gallery": 2,
+          "Kilowatt": 3
+        },
+        "new_total": 3.15981663,
+        "observation": 1,
+        "original": 11.109,
+        "peak": 0.2718543,
+        "ranks": [
+          1.61179423,
+          0.39654572,
+          0.0
+        ],
+        "tested_below": 0.71546246
+      }
+    },
+    "archive32": {
+      "best_mix": {
+        "Ascent": 8,
+        "Harlequin": 1,
+        "Radiant": 1
+      },
+      "best_without_fixed": 0.0079584,
+      "n": 1,
+      "one": null,
+      "policy": null,
+      "prospective80_synthetic": {
+        "1": [
+          -1.56281863
+        ],
+        "2": [
+          -1.52906576
+        ]
+      },
+      "records": 267,
+      "third": [
+        -1.591725
+      ],
+      "two": null
+    }
+  },
+  "price_map": {
+    "Market": {
+      "anchors": 26,
+      "by_raw_wear_sum": {
+        "0.77": {
+          "even": 38.90026496,
+          "even_if_all_bids_fall_5pct": 35.68445782,
+          "first_one": 37.93964334,
+          "mean": 0.37166477,
+          "other": 24.128
+        },
+        "0.8": {
+          "even": 38.90026496,
+          "even_if_all_bids_fall_5pct": 35.68445782,
+          "first_one": 37.93964334,
+          "mean": 0.37466477,
+          "other": 24.128
+        },
+        "0.82": {
+          "even": 38.90026496,
+          "even_if_all_bids_fall_5pct": 35.68445782,
+          "first_one": 37.93964334,
+          "mean": 0.37666477,
+          "other": 24.128
+        },
+        "0.84": {
+          "even": 38.90026496,
+          "even_if_all_bids_fall_5pct": 35.68445782,
+          "first_one": 37.93964334,
+          "mean": 0.37866477,
+          "other": 24.128
+        },
+        "0.86": {
+          "even": 38.61726496,
+          "even_if_all_bids_fall_5pct": 35.40145782,
+          "first_one": 37.65664334,
+          "mean": 0.37916203,
+          "other": 24.411
+        },
+        "0.89": {
+          "even": 38.57226496,
+          "even_if_all_bids_fall_5pct": 35.35645782,
+          "first_one": 37.61164334,
+          "mean": 0.37821798,
+          "other": 24.456
+        }
+      },
+      "feasible_pairs": 325,
+      "first_one_pairs": [
+        0,
+        0,
+        205
+      ],
+      "frontier": 43,
+      "gross": 70.06,
+      "observed_best": -3.87013468,
+      "single_best": 0.5663676,
+      "two_best": 5.00286987
+    },
+    "W": {
+      "anchors": 42,
+      "by_raw_wear_sum": {
+        "0.77": {
+          "even": 37.23726496,
+          "even_if_all_bids_fall_5pct": 34.02145782,
+          "first_one": 36.27664334,
+          "mean": 0.3749666,
+          "other": 25.791
+        },
+        "0.8": {
+          "even": 37.23726496,
+          "even_if_all_bids_fall_5pct": 34.02145782,
+          "first_one": 36.27664334,
+          "mean": 0.3779666,
+          "other": 25.791
+        },
+        "0.82": {
+          "even": 37.22826496,
+          "even_if_all_bids_fall_5pct": 34.01245782,
+          "first_one": 36.26764334,
+          "mean": 0.37920576,
+          "other": 25.8
+        },
+        "0.84": {
+          "even": 37.22626496,
+          "even_if_all_bids_fall_5pct": 34.01045782,
+          "first_one": 36.26564334,
+          "mean": 0.37774931,
+          "other": 25.802
+        },
+        "0.86": {
+          "even": 37.21726496,
+          "even_if_all_bids_fall_5pct": 34.00145782,
+          "first_one": 36.25664334,
+          "mean": 0.37837783,
+          "other": 25.811
+        },
+        "0.89": {
+          "even": 37.20626496,
+          "even_if_all_bids_fall_5pct": 33.99045782,
+          "first_one": 36.24564334,
+          "mean": 0.37716054,
+          "other": 25.822
+        }
+      },
+      "feasible_pairs": 861,
+      "first_one_pairs": [
+        0,
+        0,
+        27
+      ],
+      "frontier": 99,
+      "gross": 70.06,
+      "observed_best": -5.75433129,
+      "single_best": -1.1781278,
+      "two_best": 3.14740466
+    },
+    "both": {
+      "anchors": 50,
+      "by_raw_wear_sum": {
+        "0.77": {
+          "even": 38.78240259,
+          "even_if_all_bids_fall_5pct": 35.56659546,
+          "first_one": 37.82178097,
+          "mean": 0.37343808,
+          "other": 23.909
+        },
+        "0.8": {
+          "even": 38.78240259,
+          "even_if_all_bids_fall_5pct": 35.56659546,
+          "first_one": 37.82178097,
+          "mean": 0.37643808,
+          "other": 23.909
+        },
+        "0.82": {
+          "even": 38.78240259,
+          "even_if_all_bids_fall_5pct": 35.56659546,
+          "first_one": 37.82178097,
+          "mean": 0.37843808,
+          "other": 23.909
+        },
+        "0.84": {
+          "even": 38.56340259,
+          "even_if_all_bids_fall_5pct": 35.34759546,
+          "first_one": 37.60278097,
+          "mean": 0.37866477,
+          "other": 24.128
+        },
+        "0.86": {
+          "even": 38.51240259,
+          "even_if_all_bids_fall_5pct": 35.29659546,
+          "first_one": 37.55178097,
+          "mean": 0.37893639,
+          "other": 24.179
+        },
+        "0.89": {
+          "even": 38.26840259,
+          "even_if_all_bids_fall_5pct": 35.05259546,
+          "first_one": 37.30778097,
+          "mean": 0.378076,
+          "other": 24.423
+        }
+      },
+      "feasible_pairs": 1225,
+      "first_one_pairs": [
+        0,
+        0,
+        365
+      ],
+      "frontier": 132,
+      "gross": 70.06,
+      "observed_best": -3.46920925,
+      "single_best": 0.97353898,
+      "two_best": 5.29907144
+    }
+  },
+  "q1_only": {
+    "A": {
+      "Cla_Normal": {
+        "assets": 94127,
+        "bands": 206,
+        "checked": 2,
+        "decision": "eliminated",
+        "groups": 61,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Cla_ST": {
+        "assets": 41856,
+        "bands": 201,
+        "checked": 2,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.30735531,
+        "witness": {
+          "first_scenario": -0.30736531,
+          "interval": [
+            0.59453125,
+            0.61461538
+          ],
+          "materials": {
+            "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+            "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1,
+            "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+          },
+          "mean": 0.61197881,
+          "mix": {
+            "Danger Zone": 4,
+            "Gallery": 6
+          },
+          "paid": {
+            "W": 50.28
+          },
+          "ranks": [
+            -0.30736531,
+            null,
+            null
+          ],
+          "relaxed": -0.30736531,
+          "share": 0.37348259,
+          "top_gross": 55.8516,
+          "under12": 0
+        }
+      },
+      "Con_Normal": {
+        "assets": 383367,
+        "bands": 158,
+        "checked": 1,
+        "decision": "eliminated",
+        "groups": 38,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Ind_Normal": {
+        "assets": 102935,
+        "bands": 186,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 45,
+        "upper": -1.05125184,
+        "witness": null
+      },
+      "Mil_Normal": {
+        "assets": 181504,
+        "bands": 386,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 85,
+        "upper": -0.84615709,
+        "witness": null
+      },
+      "Mil_ST": {
+        "assets": 90079,
+        "bands": 334,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.82421131,
+        "witness": null
+      },
+      "Res_Normal": {
+        "assets": 137298,
+        "bands": 313,
+        "checked": 8,
+        "decision": "eliminated",
+        "groups": 74,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Res_ST": {
+        "assets": 67914,
+        "bands": 281,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.94067935,
+        "witness": null
+      }
+    },
+    "B": {
+      "Cla_Normal": {
+        "assets": 93549,
+        "bands": 206,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 61,
+        "upper": -0.56458243,
+        "witness": null
+      },
+      "Cla_ST": {
+        "assets": 41673,
+        "bands": 201,
+        "checked": 2,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.29694539,
+        "witness": {
+          "first_scenario": -0.29695539,
+          "interval": [
+            0.59453125,
+            0.61461538
+          ],
+          "materials": {
+            "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+            "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1,
+            "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+          },
+          "mean": 0.61197881,
+          "mix": {
+            "Danger Zone": 4,
+            "Gallery": 6
+          },
+          "paid": {
+            "W": 50.27
+          },
+          "ranks": [
+            -0.29695539,
+            null,
+            null
+          ],
+          "relaxed": -0.29695539,
+          "share": 0.37348259,
+          "top_gross": 55.8516,
+          "under12": 0
+        }
+      },
+      "Con_Normal": {
+        "assets": 383786,
+        "bands": 158,
+        "checked": 1,
+        "decision": "eliminated",
+        "groups": 38,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Ind_Normal": {
+        "assets": 102752,
+        "bands": 186,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 45,
+        "upper": -1.06242787,
+        "witness": null
+      },
+      "Mil_Normal": {
+        "assets": 181191,
+        "bands": 386,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 85,
+        "upper": -0.84673048,
+        "witness": null
+      },
+      "Mil_ST": {
+        "assets": 89864,
+        "bands": 334,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.82421131,
+        "witness": null
+      },
+      "Res_Normal": {
+        "assets": 136352,
+        "bands": 313,
+        "checked": 8,
+        "decision": "eliminated",
+        "groups": 74,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Res_ST": {
+        "assets": 67569,
+        "bands": 281,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.95495585,
+        "witness": null
+      }
+    },
+    "C": {
+      "Cla_Normal": {
+        "assets": 93830,
+        "bands": 206,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 61,
+        "upper": -0.56458243,
+        "witness": null
+      },
+      "Cla_ST": {
+        "assets": 41915,
+        "bands": 201,
+        "checked": 2,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.29694539,
+        "witness": {
+          "first_scenario": -0.29695539,
+          "interval": [
+            0.59453125,
+            0.61461538
+          ],
+          "materials": {
+            "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+            "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1,
+            "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+          },
+          "mean": 0.61197881,
+          "mix": {
+            "Danger Zone": 4,
+            "Gallery": 6
+          },
+          "paid": {
+            "W": 50.27
+          },
+          "ranks": [
+            -0.29695539,
+            null,
+            null
+          ],
+          "relaxed": -0.29695539,
+          "share": 0.37348259,
+          "top_gross": 55.8516,
+          "under12": 0
+        }
+      },
+      "Con_Normal": {
+        "assets": 383630,
+        "bands": 158,
+        "checked": 1,
+        "decision": "eliminated",
+        "groups": 38,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Ind_Normal": {
+        "assets": 102368,
+        "bands": 186,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 45,
+        "upper": -1.05837863,
+        "witness": null
+      },
+      "Mil_Normal": {
+        "assets": 180793,
+        "bands": 386,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 85,
+        "upper": -0.83582479,
+        "witness": null
+      },
+      "Mil_ST": {
+        "assets": 89950,
+        "bands": 334,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.82259692,
+        "witness": null
+      },
+      "Res_Normal": {
+        "assets": 136698,
+        "bands": 313,
+        "checked": 8,
+        "decision": "eliminated",
+        "groups": 74,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Res_ST": {
+        "assets": 67783,
+        "bands": 281,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.95391486,
+        "witness": null
+      }
+    },
+    "D": {
+      "Cla_Normal": {
+        "assets": 92738,
+        "bands": 206,
+        "checked": 2,
+        "decision": "eliminated",
+        "groups": 61,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Cla_ST": {
+        "assets": 41362,
+        "bands": 201,
+        "checked": 2,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.29694539,
+        "witness": {
+          "first_scenario": -0.29695539,
+          "interval": [
+            0.59453125,
+            0.61461538
+          ],
+          "materials": {
+            "StatTrak™ MP5-SD | Phosphor (Battle-Scarred)": 4,
+            "StatTrak™ P250 | Epicenter (Battle-Scarred)": 1,
+            "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+          },
+          "mean": 0.61197881,
+          "mix": {
+            "Danger Zone": 4,
+            "Gallery": 6
+          },
+          "paid": {
+            "W": 50.27
+          },
+          "ranks": [
+            -0.29695539,
+            null,
+            null
+          ],
+          "relaxed": -0.29695539,
+          "share": 0.37348259,
+          "top_gross": 55.8516,
+          "under12": 0
+        }
+      },
+      "Con_Normal": {
+        "assets": 382961,
+        "bands": 157,
+        "checked": 1,
+        "decision": "eliminated",
+        "groups": 38,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Ind_Normal": {
+        "assets": 101879,
+        "bands": 206,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 45,
+        "upper": -0.67293948,
+        "witness": null
+      },
+      "Mil_Normal": {
+        "assets": 180216,
+        "bands": 399,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 85,
+        "upper": -0.58904221,
+        "witness": null
+      },
+      "Mil_ST": {
+        "assets": 89243,
+        "bands": 334,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.9033998,
+        "witness": null
+      },
+      "Res_Normal": {
+        "assets": 134755,
+        "bands": 315,
+        "checked": 8,
+        "decision": "eliminated",
+        "groups": 74,
+        "upper": -0.49999,
+        "witness": null
+      },
+      "Res_ST": {
+        "assets": 66735,
+        "bands": 281,
+        "checked": 0,
+        "decision": "eliminated",
+        "groups": 42,
+        "upper": -0.93117516,
+        "witness": null
+      }
+    }
+  },
+  "scope": "Historical, USD, modelled values only. No trading. No identifiers or raw data.",
+  "spy": {
+    "A": {
+      "Market": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 58.2314
+        },
+        "first_posted": -3.87950361,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37934511,
+        "model_all_drop8": -0.36270937,
+        "model_core_drop10": 0.62606992,
+        "model_core_drop15": -1.5576456,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.55699867,
+        "other_eight": 24.137,
+        "pair": 42.618,
+        "pair_even": 38.89126496,
+        "pair_for_one": 37.93064334,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 66.755
+        },
+        "ranks": [
+          4.99350094,
+          null,
+          null
+        ],
+        "second_pair_min": 415.22454736,
+        "third_gross_min": 64.83474325,
+        "third_pair_min": 404.76043247,
+        "two_discount_simulation": "missing_depth"
+      },
+      "W": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "W": 60.2378
+        },
+        "first_posted": -5.99688256,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37768298,
+        "model_all_drop8": -2.45135692,
+        "model_core_drop10": -1.46257764,
+        "model_core_drop15": -3.64629315,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": -1.42067908,
+        "other_eight": 26.033,
+        "pair": 42.756,
+        "pair_even": 36.99526496,
+        "pair_for_one": 36.03464334,
+        "peak": 0.38751499,
+        "posted": {
+          "W": 68.789
+        },
+        "ranks": [
+          2.90485338,
+          null,
+          null
+        ],
+        "second_pair_min": 437.08039537,
+        "third_gross_min": 67.02032805,
+        "third_pair_min": 426.61628048,
+        "two_discount_simulation": "missing_depth"
+      },
+      "both": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 41.1842,
+          "W": 16.6208
+        },
+        "first_posted": -3.67532578,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37880011,
+        "model_all_drop8": -0.26950135,
+        "model_core_drop10": 0.71927793,
+        "model_core_drop15": -1.46443758,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.76117649,
+        "other_eight": 24.137,
+        "pair": 42.085,
+        "pair_even": 38.55440259,
+        "pair_for_one": 37.59378097,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 45.446,
+          "W": 20.776
+        },
+        "ranks": [
+          5.08670895,
+          null,
+          null
+        ],
+        "second_pair_min": 414.249208,
+        "third_gross_min": 64.73720931,
+        "third_pair_min": 403.78509312,
+        "two_discount_simulation": "missing_depth"
+      }
+    },
+    "B": {
+      "Market": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 58.2254
+        },
+        "first_posted": -3.87325765,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37940245,
+        "model_all_drop8": -0.35646341,
+        "model_core_drop10": 0.63231587,
+        "model_core_drop15": -1.55139964,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.56324462,
+        "other_eight": 24.131,
+        "pair": 42.618,
+        "pair_even": 38.89726496,
+        "pair_for_one": 37.93664334,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 66.749
+        },
+        "ranks": [
+          4.9997469,
+          null,
+          null
+        ],
+        "second_pair_min": 415.15918896,
+        "third_gross_min": 64.82820741,
+        "third_pair_min": 404.69507408,
+        "two_discount_simulation": "missing_depth"
+      },
+      "W": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "W": 60.0908
+        },
+        "first_posted": -5.84385665,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37580564,
+        "model_all_drop8": -2.29833101,
+        "model_core_drop10": -1.30955173,
+        "model_core_drop15": -3.49326724,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": -1.26765317,
+        "other_eight": 25.886,
+        "pair": 42.756,
+        "pair_even": 37.14226496,
+        "pair_for_one": 36.18164334,
+        "peak": 0.38751499,
+        "posted": {
+          "W": 68.642
+        },
+        "ranks": [
+          3.05787929,
+          null,
+          null
+        ],
+        "second_pair_min": 435.47911464,
+        "third_gross_min": 66.86019998,
+        "third_pair_min": 425.01499975,
+        "two_discount_simulation": "missing_depth"
+      },
+      "both": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 38.3442,
+          "W": 19.2568
+        },
+        "first_posted": -3.46920925,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37864052,
+        "model_all_drop8": -0.05713886,
+        "model_core_drop10": 0.93164042,
+        "model_core_drop15": -1.25207509,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.97353898,
+        "other_eight": 23.909,
+        "pair": 42.115,
+        "pair_even": 38.78240259,
+        "pair_for_one": 37.82178097,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 42.612,
+          "W": 23.412
+        },
+        "ranks": [
+          5.29907144,
+          null,
+          null
+        ],
+        "second_pair_min": 412.0270225,
+        "third_gross_min": 64.51499076,
+        "third_pair_min": 401.56290761,
+        "two_discount_simulation": "missing_depth"
+      }
+    },
+    "C": {
+      "Market": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 58.2224
+        },
+        "first_posted": -3.87013468,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37934511,
+        "model_all_drop8": -0.35334043,
+        "model_core_drop10": 0.63543885,
+        "model_core_drop15": -1.54827666,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.5663676,
+        "other_eight": 24.128,
+        "pair": 42.618,
+        "pair_even": 38.90026496,
+        "pair_for_one": 37.93964334,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 66.746
+        },
+        "ranks": [
+          5.00286987,
+          null,
+          null
+        ],
+        "second_pair_min": 415.12650976,
+        "third_gross_min": 64.82493949,
+        "third_pair_min": 404.66239488,
+        "two_discount_simulation": "missing_depth"
+      },
+      "W": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "W": 60.0908
+        },
+        "first_posted": -5.84385665,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37580564,
+        "model_all_drop8": -2.29833101,
+        "model_core_drop10": -1.30955173,
+        "model_core_drop15": -3.49326724,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": -1.26765317,
+        "other_eight": 25.886,
+        "pair": 42.756,
+        "pair_even": 37.14226496,
+        "pair_for_one": 36.18164334,
+        "peak": 0.38751499,
+        "posted": {
+          "W": 68.642
+        },
+        "ranks": [
+          3.05787929,
+          null,
+          null
+        ],
+        "second_pair_min": 435.47911464,
+        "third_gross_min": 66.86019998,
+        "third_pair_min": 425.01499975,
+        "two_discount_simulation": "missing_depth"
+      },
+      "both": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 38.3442,
+          "W": 19.2568
+        },
+        "first_posted": -3.46920925,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37864052,
+        "model_all_drop8": -0.05713886,
+        "model_core_drop10": 0.93164042,
+        "model_core_drop15": -1.25207509,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.97353898,
+        "other_eight": 23.909,
+        "pair": 42.115,
+        "pair_even": 38.78240259,
+        "pair_for_one": 37.82178097,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 42.612,
+          "W": 23.412
+        },
+        "ranks": [
+          5.29907144,
+          null,
+          null
+        ],
+        "second_pair_min": 412.0270225,
+        "third_gross_min": 64.51499076,
+        "third_pair_min": 401.56290761,
+        "two_discount_simulation": "missing_depth"
+      }
+    },
+    "D": {
+      "Market": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 58.2224
+        },
+        "first_posted": -3.87013468,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37934511,
+        "model_all_drop8": -0.35334043,
+        "model_core_drop10": 0.63543885,
+        "model_core_drop15": -1.54827666,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.5663676,
+        "other_eight": 24.128,
+        "pair": 42.618,
+        "pair_even": 38.90026496,
+        "pair_for_one": 37.93964334,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 66.746
+        },
+        "ranks": [
+          5.00286987,
+          null,
+          null
+        ],
+        "second_pair_min": 415.12650976,
+        "third_gross_min": 64.82493949,
+        "third_pair_min": 404.66239488,
+        "two_discount_simulation": "missing_depth"
+      },
+      "W": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "W": 60.0048
+        },
+        "first_posted": -5.75433129,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.3794082,
+        "model_all_drop8": -2.20880565,
+        "model_core_drop10": -1.22002637,
+        "model_core_drop15": -3.40374188,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": -1.1781278,
+        "other_eight": 25.8,
+        "pair": 42.756,
+        "pair_even": 37.22826496,
+        "pair_for_one": 36.26764334,
+        "peak": 0.38751499,
+        "posted": {
+          "W": 68.556
+        },
+        "ranks": [
+          3.14740466,
+          null,
+          null
+        ],
+        "second_pair_min": 434.54231095,
+        "third_gross_min": 66.76651961,
+        "third_pair_min": 424.07819606,
+        "two_discount_simulation": "missing_depth"
+      },
+      "both": {
+        "combined": 0.65231659,
+        "critical_pair_bids": 457.013,
+        "discounted": {
+          "Market": 38.3442,
+          "W": 19.2568
+        },
+        "first_posted": -3.46920925,
+        "gross": 70.06,
+        "interval": [
+          0.215,
+          0.3795
+        ],
+        "loss_probability": 0.8,
+        "mean": 0.37864052,
+        "model_all_drop8": -0.05713886,
+        "model_core_drop10": 0.93164042,
+        "model_core_drop15": -1.25207509,
+        "observed_action": "stop_for_these_prices",
+        "one_discount": 0.97353898,
+        "other_eight": 23.909,
+        "pair": 42.115,
+        "pair_even": 38.78240259,
+        "pair_for_one": 37.82178097,
+        "peak": 0.38751499,
+        "posted": {
+          "Market": 42.612,
+          "W": 23.412
+        },
+        "ranks": [
+          5.29907144,
+          null,
+          null
+        ],
+        "second_pair_min": 412.0270225,
+        "third_gross_min": 64.51499076,
+        "third_pair_min": 401.56290761,
+        "two_discount_simulation": "missing_depth"
+      }
+    },
+    "different_ww_pairs": 2,
+    "without_spy": {
+      "bands": 190,
+      "checked": 0,
+      "status": "below_target",
+      "top_bound": -0.71792806,
+      "witness": null
+    }
+  }
+}
