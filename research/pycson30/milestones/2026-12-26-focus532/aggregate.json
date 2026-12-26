@@ -1,0 +1,647 @@
+{
+  "asks": {
+    "total": 228,
+    "matched": 227,
+    "internal": 0,
+    "retained": 1,
+    "channels": {
+      "Aim": 1
+    }
+  },
+  "sales": {
+    "total": 24,
+    "matched": 3,
+    "internal": 0,
+    "retained": 21,
+    "channels": {
+      "undated": 21
+    }
+  },
+  "size": 1285,
+  "plain": {
+    "cash": 78.87457676712327,
+    "net": [
+      -3.6078643198232783,
+      -4.905155122323279,
+      -6.09421890207328,
+      -7.326860185023278
+    ],
+    "used": 0
+  },
+  "dated": {
+    "cash": 77.34211435616436,
+    "net": [
+      -2.0754019088643645,
+      -3.3726927113643654,
+      -4.561756491114366,
+      -5.794397774064365
+    ],
+    "used": 2
+  },
+  "cross_prices": {
+    "cash": 77.3216752328767,
+    "net": [
+      -2.0549627855767056,
+      -3.3522535880767066,
+      -4.541317367826707,
+      -5.773958650776706
+    ],
+    "used": 2
+  },
+  "no_target": {
+    "cash": 77.12258801095889,
+    "net": [
+      -1.8558755636588984,
+      -3.1531663661588993,
+      -4.3422301459089,
+      -5.5748714288588985
+    ],
+    "used": 2
+  },
+  "one": {
+    "cash": 77.07042334246574,
+    "net": [
+      -1.8037108951657501,
+      -3.101001697665751,
+      -4.290065477415752,
+      -5.52270676036575
+    ],
+    "used": 1
+  },
+  "reference": {
+    "actual": {
+      "held": 8.247658082191782,
+      "rest": 69.0944562739726,
+      "paid": 77.34211435616437,
+      "net": [
+        -2.0754019088643787,
+        -3.3726927113643796,
+        -4.56175649111438,
+        -5.794397774064379
+      ],
+      "headroom": 0.0020503570899865764,
+      "relaxed": {},
+      "blocks": {
+        "Dreams & Nightmares": 14.920559999999998,
+        "Breakout": 38.27225835616437,
+        "Glove": 15.901637917808216
+      },
+      "basket": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      }
+    },
+    "single": {
+      "held": 8.247658082191782,
+      "rest": 67.25493517808218,
+      "paid": 75.50259326027395,
+      "net": [
+        -0.23588081297396002,
+        -1.533171615473961,
+        -2.7222353952239615,
+        -3.95487667817396
+      ],
+      "headroom": 0.00973501777510652,
+      "relaxed": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+      },
+      "blocks": {
+        "Dreams & Nightmares": 14.920559999999998,
+        "Breakout": 37.894134575342456,
+        "Glove": 14.440240602739726
+      },
+      "basket": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      }
+    },
+    "two": {
+      "held": 8.247658082191782,
+      "rest": 66.2840768219178,
+      "paid": 74.53173490410957,
+      "net": [
+        0.7349775431904249,
+        -0.5623132593095761,
+        -1.7513770390595766,
+        -2.9840183220095753
+      ],
+      "headroom": 5.713708998655864e-05,
+      "relaxed": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "blocks": {
+        "Dreams & Nightmares": 13.571577863013697,
+        "Breakout": 38.27225835616437,
+        "Glove": 14.440240602739726
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      }
+    },
+    "per_grade": {
+      "held": 8.247658082191782,
+      "rest": 65.27234021917808,
+      "paid": 73.51999830136985,
+      "net": [
+        1.7467141459301416,
+        0.4494233434301407,
+        -0.7396404363198599,
+        -1.9722817192698585
+      ],
+      "headroom": 0.017460737032443108,
+      "relaxed": {
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "blocks": {
+        "Dreams & Nightmares": 13.438723561643833,
+        "Breakout": 38.06786712328767,
+        "Glove": 13.765749534246574
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      }
+    },
+    "repeat": {
+      "held": 8.247658082191782,
+      "rest": 64.5058730958904,
+      "paid": 72.75353117808217,
+      "net": [
+        2.5131812692178244,
+        1.2158904667178234,
+        0.026826686967822866,
+        -1.2058145959821758
+      ],
+      "headroom": 0.14350647802437,
+      "relaxed": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 2
+      },
+      "blocks": {
+        "Dreams & Nightmares": 12.93796504109589,
+        "Breakout": 37.894134575342456,
+        "Glove": 13.673773479452054
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 2
+      }
+    },
+    "seen_min": {
+      "held": 8.247658082191782,
+      "rest": 64.65916652054793,
+      "paid": 72.9068246027397,
+      "net": [
+        2.3598878445602907,
+        1.0625970420602897,
+        -0.12646673768971084,
+        -1.3591080206397095
+      ],
+      "headroom": 0.06976727733924992,
+      "relaxed": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 2
+      },
+      "blocks": {
+        "Dreams & Nightmares": 12.93796504109589,
+        "Breakout": 38.04742799999999,
+        "Glove": 13.673773479452054
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 2
+      }
+    },
+    "break_even": [
+      0.06602203327320721,
+      0.08386197803031396
+    ],
+    "cases": {
+      "0": [
+        -2.0754019088643787,
+        -3.3726927113643796,
+        -4.56175649111438,
+        -5.794397774064379
+      ],
+      "0.04": [
+        0.688376342094525,
+        -0.6089144604054759,
+        -1.7979782401554765,
+        -3.030619523105475
+      ],
+      "0.05": [
+        1.3793209048342514,
+        0.08203010233425045,
+        -1.10703367741575,
+        -2.3396749603657487
+      ],
+      "0.0521": [
+        1.5244192630095936,
+        0.22712846050959268,
+        -0.9619353192404079,
+        -2.1945766021904065
+      ],
+      "0.06": [
+        2.070265467573977,
+        0.7729746650739759,
+        -0.4160891146760246,
+        -1.6487303976260232
+      ],
+      "0.0708": [
+        2.816485595332881,
+        1.51919479283288,
+        0.3301310130828794,
+        -0.9025102698671192
+      ]
+    }
+  },
+  "alternative": {
+    "actual": {
+      "held": 10.51576405479452,
+      "rest": 65.6811226849315,
+      "paid": 76.19688673972601,
+      "net": [
+        -0.9301742924260168,
+        -2.2274650949260177,
+        -3.4165288746760183,
+        -4.649170157626017
+      ],
+      "headroom": 0.010199709765806642,
+      "relaxed": {},
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 38.02698887671232,
+        "Glove": 7.603353863013699
+      },
+      "basket": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      }
+    },
+    "single": {
+      "held": 10.51576405479452,
+      "rest": 63.862040712328756,
+      "paid": 74.37780476712328,
+      "net": [
+        0.8889076801767146,
+        -0.40838312232328633,
+        -1.5974469020732869,
+        -2.8300881850232855
+      ],
+      "headroom": 0.004335051108439653,
+      "relaxed": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+      },
+      "blocks": {
+        "Dreams & Nightmares": 19.13101939726027,
+        "Breakout": 37.894134575342456,
+        "Glove": 6.836886739726027
+      },
+      "basket": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+      }
+    },
+    "two": {
+      "held": 10.51576405479452,
+      "rest": 63.167110520547936,
+      "paid": 73.68287457534245,
+      "net": [
+        1.5838378719575417,
+        0.2865470694575407,
+        -0.9025167102924598,
+        -2.1351579932424585
+      ],
+      "headroom": 0.00465677110843965,
+      "relaxed": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "blocks": {
+        "Dreams & Nightmares": 18.43608920547945,
+        "Breakout": 37.894134575342456,
+        "Glove": 6.836886739726027
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      }
+    },
+    "per_grade": {
+      "held": 10.51576405479452,
+      "rest": 62.59481506849314,
+      "paid": 73.11057912328766,
+      "net": [
+        2.1561333240123304,
+        0.8588425215123294,
+        -0.3302212582376711,
+        -1.5628625411876698
+      ],
+      "headroom": 0.02607099926598,
+      "relaxed": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "blocks": {
+        "Dreams & Nightmares": 17.71050032876712,
+        "Breakout": 38.04742799999999,
+        "Glove": 6.836886739726027
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 2,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      }
+    },
+    "repeat": {
+      "held": 10.51576405479452,
+      "rest": 62.03273917808218,
+      "paid": 72.5485032328767,
+      "net": [
+        2.7182092144232968,
+        1.4209184119232958,
+        0.23185463217329527,
+        -1.0007866507767034
+      ],
+      "headroom": 0.16082243802437013,
+      "relaxed": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 3
+      },
+      "blocks": {
+        "Dreams & Nightmares": 17.301717863013696,
+        "Breakout": 37.894134575342456,
+        "Glove": 6.836886739726027
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 3
+      }
+    },
+    "seen_min": {
+      "held": 10.51576405479452,
+      "rest": 62.186032602739715,
+      "paid": 72.70179665753423,
+      "net": [
+        2.564915789765763,
+        1.2676249872657621,
+        0.07856120751576157,
+        -1.154080075434237
+      ],
+      "headroom": 0.07450147896499981,
+      "relaxed": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 3
+      },
+      "blocks": {
+        "Dreams & Nightmares": 17.301717863013696,
+        "Breakout": 38.04742799999999,
+        "Glove": 6.836886739726027
+      },
+      "basket": {
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 3
+      }
+    },
+    "break_even": [
+      0.05201690737024864,
+      0.07078396299539237
+    ],
+    "cases": {
+      "0": [
+        -0.9301742924260168,
+        -2.2274650949260177,
+        -3.4165288746760183,
+        -4.649170157626017
+      ],
+      "0.04": [
+        1.697070614971243,
+        0.39977981247124195,
+        -0.7892839672787586,
+        -2.0219252502287572
+      ],
+      "0.05": [
+        2.353881841820558,
+        1.056591039320557,
+        -0.13247274042944346,
+        -1.365114023379442
+      ],
+      "0.0521": [
+        2.491812199458914,
+        1.1945213969589132,
+        0.005457617208912691,
+        -1.227183665741086
+      ],
+      "0.06": [
+        3.0106930686698727,
+        1.7134022661698718,
+        0.5243384864198712,
+        -0.7083027965301274
+      ],
+      "0.0708": [
+        3.7200491936671334,
+        2.4227583911671324,
+        1.2336946114171319,
+        0.001053328467133241
+      ]
+    }
+  },
+  "no_prior_relaxed": [
+    2.104870639080829,
+    0.8075798365808282,
+    -0.38148394316917233,
+    -1.614125226119171
+  ],
+  "p90_grid": {
+    "0.151": {
+      "rest": 65.00663161643834,
+      "room": 0.0077607904233198965,
+      "blocks": {
+        "Dreams & Nightmares": 19.13101939726027,
+        "Breakout": 38.27225835616437,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.17": {
+      "rest": 65.17014460273973,
+      "room": 0.003879953390876434,
+      "blocks": {
+        "Dreams & Nightmares": 19.13101939726027,
+        "Breakout": 38.43577134246575,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.18": {
+      "rest": 65.20080328767122,
+      "room": 0.00826968598104294,
+      "blocks": {
+        "Dreams & Nightmares": 19.325191068493147,
+        "Breakout": 38.27225835616437,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.2": {
+      "rest": 65.36431627397259,
+      "room": 0.003055515615266291,
+      "blocks": {
+        "Dreams & Nightmares": 19.325191068493147,
+        "Breakout": 38.43577134246575,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.22": {
+      "rest": 65.54826838356163,
+      "room": 0.002024423776359807,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 37.894134575342456,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.23": {
+      "rest": 65.54826838356163,
+      "room": 0.003626419999496644,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 37.894134575342456,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.24": {
+      "rest": 65.6811226849315,
+      "room": 0.009726376432473316,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 38.02698887671232,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.247": {
+      "rest": 65.6811226849315,
+      "room": 0.0003930430991396783,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 38.02698887671232,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.248": {
+      "rest": 65.711781369863,
+      "room": 0.004350689757906423,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 38.057647561643826,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.25": {
+      "rest": 65.711781369863,
+      "room": 0.009976352647709685,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 38.057647561643826,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.275": {
+      "rest": 65.90595304109588,
+      "room": 0.007526251982296284,
+      "blocks": {
+        "Dreams & Nightmares": 20.244951616438353,
+        "Breakout": 38.057647561643826,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.3": {
+      "rest": 65.92639216438356,
+      "room": 0.006884585981043134,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 38.27225835616437,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.33": {
+      "rest": 66.2840768219178,
+      "room": 0.0013692250088230828,
+      "blocks": {
+        "Dreams & Nightmares": 20.244951616438353,
+        "Breakout": 38.43577134246575,
+        "Glove": 7.603353863013699
+      }
+    },
+    "0.375": {
+      "rest": 66.62132235616437,
+      "room": 0.013967519314376453,
+      "blocks": {
+        "Dreams & Nightmares": 20.050779945205477,
+        "Breakout": 38.27225835616437,
+        "Glove": 8.298284054794518
+      }
+    }
+  },
+  "exit": {
+    "fx_assumed": 6.70726068,
+    "top_usd": 80.6405,
+    "via_one": [
+      75.21184224298125,
+      73.9694216448,
+      72.78035786505
+    ],
+    "net_receipts": {
+      "0": 78.94039090784227,
+      "0.01": 78.16430358272582,
+      "0.02": 77.36607607146111,
+      "0.03": 76.56711055399147,
+      "0.04": 75.80578335297383,
+      "0.05": 75.00755584170913
+    },
+    "actual_depth": null,
+    "sell_one_percent": 78.16430358272582
+  }
+}
