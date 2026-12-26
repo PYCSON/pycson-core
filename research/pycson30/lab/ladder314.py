@@ -139,7 +139,8 @@ def rank_windows(items,exits,bids,k,strict,coupons,fraction,*,basis=LEGACY,max_p
             curves[g,scale]=np.partition(z,m-1,axis=1)[:,:m]
     caps=[]
     for lo,hi,active in windows(exits,bids,k,strict,allow_single=max_per==10):
-        if sum(min(max_per,len(by[g])) for g in active)<10:
+        # Looking up an absent series must not create a phantom price curve.
+        if sum(min(max_per,len(by.get(g,()))) for g in active)<10:
             continue
         limits=[]
         for rank in ([3,2] if strict else [k]):

@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15 market research
 
+[3.15　第三笔买单反向配平、独立双路线和采购预算](milestones/2026-12-26-reverse/README.md) · [单份复核文件离线求解](lab/reverse315.py) · [汇总](milestones/2026-12-26-reverse/aggregate.json)
+
 [3.15　独立路线、逆向配料与合并查单](milestones/2026-12-26-pycson-3.15/README.md) · [操作说明](app/README315.txt) · [复核数据](milestones/2026-12-26-pycson-3.15/aggregate.json)
 
 [独立路线 · Spy Tech 动态配平、第一笔与第三笔的落差](milestones/2026-12-25-independent/README.md) · [配料与报价界限](lab/spy_pairs.py) · [研究汇总](milestones/2026-12-25-independent/aggregate.json)

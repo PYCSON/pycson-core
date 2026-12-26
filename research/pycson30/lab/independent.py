@@ -6,6 +6,7 @@ import argparse
 from collections import defaultdict
 from pathlib import Path
 import json
+import math
 from zipfile import ZipFile
 
 import costaudit as audit
@@ -65,24 +66,24 @@ def pick(data, slots=0, discount=0., strict=False, limit=10, rate=cs.CARD):
     return out
 
 
-def solve_cut(data,slots,strict,ceiling=1.):
+def solve_cut(data,slots,strict,ceiling=1.,*,goal=0.):
     """Solve on real identities and reoptimize after each repricing.
     Given a successful basket, reduce the offered discount until that
-    basket alone is at break-even. Repeat on the new best basket.
+    basket alone is at the specified net goal. Repeat on the new best basket.
     """
-    if slots not in (1,2) or not 0 < ceiling <= 1:
+    if slots not in (1,2) or not 0 < ceiling <= 1 or not math.isfinite(goal):
         raise ValueError('invalid trial')
     discount=ceiling
     for _ in range(24):
         win=pick(data,slots,discount,strict)
-        if win is None or win['score'] < -TOL:
+        if win is None or win['score'] < goal-TOL:
             return None
-        if discount==0 or win['score']<=TOL:
+        if discount==0 or win['score']<=goal+TOL:
             return dict(fraction=discount,original=win['eligible'],
                         new_total=win['eligible']*(1-discount),mix=win['mix'],
                         discounted=win['discounted'],inputs=win['inputs'],peak=win['peak'],
                         ranks=win['net'][:3],interval=win['interval'],mean=win['mean'])
-        target=win['cost']+win['score']
+        target=win['cost']+win['score']-goal
         if cs.CARD.cost([win['ask']])<=target:
             discount=0.
             continue
