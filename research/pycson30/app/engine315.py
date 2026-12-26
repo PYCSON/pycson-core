@@ -203,7 +203,7 @@ def split_limit(paid,anchors,proceeds,extra):
 
 class Engine:
     """Inputs are simultaneous cleaned rows. No price/book carry across snapshots."""
-    def __init__(self,code,rows,flex=True,limit=2400000,focus=None):
+    def __init__(self,code,rows,flex=True,limit=2400000,focus=None,six=False):
         self.code=code
         self.p=p=profile(code)
         self.names=list(p['inputs'])
@@ -219,6 +219,14 @@ class Engine:
         self.hits=0
         self.refresh(rows)
         self.mixes=[]
+        if six:
+            if code!='fowl' or p['inputs'][self.core][0]!='Glove':
+                raise ValueError('wrong six-P90 profile')
+            # All six mixes share Glove as the tightest band at both ends.
+            ranges={'Glove':(6,), 'Dreams & Nightmares':(2,3,4),
+                    'Breakout':(0,1,2), 'Snakebite':(0,1,2)}
+            self.mixes=[ns for ns in product(*(ranges[g] for g in self.alloc)) if sum(ns)==10]
+            return
         for ns in product(*[range(max(1,n-1),n+2) if flex else [n] for n in self.alloc.values()]):
             if sum(ns)==10:
                 self.mixes.append(ns)
@@ -267,7 +275,7 @@ class Engine:
         fixed_cost={}
         for site in ('W','Market','both'):
             if site!='both' and any(r.site!=site for r in locked):continue
-            if any(not self.opts[site,n] for n in self.names[1:]):continue
+            if any(not self.opts[site,n] and all(ns[j] for ns in self.mixes) for j,n in enumerate(self.names[1:],1)):continue
             if site=='both' and any(all(self.opts[site,n]==self.opts[x,n] for n in self.names)
                                     and all(r.site==x for r in locked) for x in ('W','Market')):continue
             seq=[x for x in self.opts[site,self.core] if x.key not in {r.key for r in locked}]
@@ -303,7 +311,7 @@ class Engine:
         for ns,(cost,picks) in by_mix.items():
             if len(picks)!=len({r.key for r in picks}) or len(picks)!=10:raise ArithmeticError('identity')
             mix=dict(zip(self.alloc,ns))
-            if Counter(p['inputs'][r.skin][0] for r in picks)!=mix:raise ArithmeticError('count')
+            if Counter(p['inputs'][r.skin][0] for r in picks)!=Counter(mix):raise ArithmeticError('count')
             mean=sum(r.norm for r in picks)/UNIT/10
             for n,(g,a,b,k) in p['outputs'].items():
                 x=a+mean*(b-a)
@@ -334,7 +342,8 @@ class Engine:
         complete=[z for z in results if z['score'] is not None]
         top=best([z for z in results if z['net'][0] is not None],lambda z:z['net'][0])
         third=best(complete,lambda z:z['net'][2])
-        risk=best([z for z in complete if z['floor'] and z['peak']<=.45],lambda z:z['score'])
+        guarded=[z for z in complete if z['floor'] and z['peak']<=.45]
+        risk=best(guarded,lambda z:z['score'])
         chosen=risk if risk and risk['action']=='review' else third or top
         certified=all(r['cost']-r['lower']<EPS for r in results)
         status='missing' if results and not chosen else 'unfilled' if not results else chosen['action']
@@ -345,7 +354,7 @@ class Engine:
                sum(x[0]==self.core for x in r['inputs'])>=2]
         preferred=best(plans,lambda r:r['net'][0])
         pair=sorted([x for x in preferred['inputs'] if x[0]==self.core],key=lambda x:-x[3])[:2] if preferred else []
-        return dict(pair=pair,q1_upper=upper,action=status,conditional=bool(locked),unique=self.unique,feasible=len(results),
+        return dict(safe_third=best(guarded,lambda z:z['net'][2]),pair=pair,q1_upper=upper,action=status,conditional=bool(locked),unique=self.unique,feasible=len(results),
                     certified=certified,best=chosen,q1=top,q3=third,risk=risk,
                     policy_pass=bool(certified and risk and risk['action']=='review'),
                     diverse_pass=bool(certified and risk and risk['action']=='review'

@@ -43,7 +43,8 @@ def save(folder,d):
             src.unlink(missing_ok=True)
 
 
-def capture(code,key,other,extra,notify,stop,full=False):
+def capture(code,key,other,extra,notify,stop,full=False,widen=False):
+    if widen and (code!="fowl" or not full):raise ValueError("B full only")
     p=e.profile(code)
     if not key or other==key or len(key)>512 or len(other)>512:raise ValueError('credentials')
     e.amount(extra)
@@ -54,14 +55,18 @@ def capture(code,key,other,extra,notify,stop,full=False):
     notify('一次预搜本组全部品名')
     refs=w.discover(key,p)
     pace.count+=1
-    if not refs and not other:raise wx.Problem('NO_LISTINGS')
     pace.pause(4)
+    coverage={}
+    if widen:
+        from width315 import discover
+        refs,coverage=discover(key,refs,pace)
+    if not refs and not other:raise wx.Problem('NO_LISTINGS')
     clock,stamps,offers,orders=[],[],[],[]
     syncbase=time.monotonic()
     engine=None
     def result(kind,rows,book,known,reason):
         pace.check()
-        return dict(format='check315',kind=kind,code=code,rows=rows,book=book,known=known,
+        return dict(**({'width':coverage} if coverage else {}),format='check315',kind=kind,code=code,rows=rows,book=book,known=known,
                     extra=extra,reason=reason,wx_calls=pace.count,market_calls=len(stamps),
                     started=datetime.fromtimestamp(clock[0],ZONE).isoformat(timespec='seconds'),
                     elapsed=round(time.monotonic()-base,3),pass_seconds=[round(t-clock[0],3) for t in clock])

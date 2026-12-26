@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.15 market research
+# PYCSON · 2.0–3.15.1 market research
+
+[3.15.1　定向扩搜、八件预算与第二炉](milestones/2026-12-26-width/README.md) · [库存补位](lab/basket315.py) · [容量测算](lab/coverage315.py) · [汇总](milestones/2026-12-26-width/aggregate.json)
 
 [3.15　跨站采购与分批库存](milestones/2026-12-26-stock/README.md) · [六件 P90 反推补料](lab/p90_315.py) · [汇总](milestones/2026-12-26-stock/aggregate.json)
 

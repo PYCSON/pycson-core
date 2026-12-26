@@ -15,7 +15,7 @@ ROUTES={'djinn':'A　Djinn · Chroma 2 / CS20 / Prisma',
         'xiang':'A 变体　Xiangliu · Spectrum / CS20 / Prisma',
         'fowl':'B　Fowl Play · Breakout / Glove 等',
         'spy':'旧线　Fatal Glitch · Spy Tech 等'}
-MODES=['离线 · 内置历史样本 D','离线 · 打开 check315 JSON','联网 · 先筛再复核一次','联网 · 完整复核一次','联网 · 合查三套产物买单']
+MODES=['离线 · 内置历史样本 D','离线 · 打开 check315 JSON','联网 · 先筛再复核一次','联网 · 完整复核一次','联网 · 合查三套产物买单','联网 · B 定向扩搜并完整复核一次']
 LABEL={'review':'价格条件达到，另查独立买家','watch':'未通过第二笔或风险条件','negative_top':'第一笔也未盈利',
        'negative_depth':'第三笔未盈利','missing':'买单不足，暂不能确认','unfilled':'当前材料无法配齐',
        'refine_sites':'两站成本最优性待核，暂不通过'}
@@ -93,7 +93,7 @@ def main():
     from tkinter import ttk,filedialog
     from tkinter.scrolledtext import ScrolledText
     win=tk.Tk()
-    win.title('PYCSON 3.15　·　独立路线与逆向配料')
+    win.title('PYCSON 3.15.1　·　独立路线与逆向配料')
     win.geometry(f"860x{min(790,max(500,win.winfo_screenheight()-100))}")
     frame=ttk.Frame(win,padding=14)
     frame.pack(fill='both',expand=True)
@@ -113,7 +113,7 @@ def main():
         b.pack(side='left',padx=(0,7))
         b.insert(0,value)
         return b
-    ttk.Label(line(),text='独立路线与逆向配料    /    3.15',font=('Microsoft YaHei UI',16,'bold')).pack(side='left')
+    ttk.Label(line(),text='独立路线与逆向配料    /    3.15.1',font=('Microsoft YaHei UI',16,'bold')).pack(side='left')
     label(line(),'只读。联网仅使用 api.waxpeer.com，填写 Market 后另用 market.csgo.com。密钥只在本机输入。')
     f=line()
     mode=box(f,MODES,28)
@@ -134,6 +134,9 @@ def main():
         for _,a,b in lines:a.delete(0,'end');b.delete(0,'end')
     route.bind('<<ComboboxSelected>>',reset)
     def modechange(*_):
+        if mode.current()==5 and route.current()!=2:
+            route.current(2)
+            reset()
         for v in (key,other):
             v.configure(state='normal')
             v.delete(0,'end')
@@ -158,7 +161,7 @@ def main():
     f=line()
     text=ScrolledText(frame,height=14,wrap='word',font=('Microsoft YaHei UI',10),padx=10,pady=8)
     text.pack(fill='both',expand=True,pady=6)
-    status=tk.StringVar(value='默认离线。读取配料快照后可继续试算。合查仅使用 Waxpeer。')
+    status=tk.StringVar(value='默认离线。原 B 完整报告可直接复算。定向扩搜最多增加 3 次预搜请求。')
     ttk.Label(frame,textvariable=status,foreground='#006758',wraplength=760).pack(anchor='w')
     q=Queue()
     stop=Event()
@@ -187,6 +190,9 @@ def main():
                 if not selected:return
                 path=Path(selected)
             live=not reuse and choice>=2
+            if live and choice==5 and code!='fowl':
+                status.set('定向扩搜只用于 B 路线。')
+                return
             if live and choice==4 and m:
                 status.set('合查只需 Waxpeer，Market 栏请留空。')
                 return
@@ -218,7 +224,7 @@ def main():
                 elif live:
                     health.preflight(REPORTS)
                     phase='联网核验'
-                    d=c.exits(k,msg,stop) if choice==4 else c.capture(code,k,m,amount or 0.,msg,stop,full=choice==3)
+                    d=c.exits(k,msg,stop) if choice==4 else c.capture(code,k,m,amount or 0.,msg,stop,full=choice in (3,5),widen=choice==5)
                 else:d=load(path or ROOT/'demo315'/(code+'.json'))
                 if d['kind']=='exits':
                     result=depth_view(d)
@@ -236,8 +242,19 @@ def main():
                 phase='配平'
                 msg('核对十件材料、磨损和各档买单')
                 t=time.perf_counter()
-                engine,r=c.evaluate(d,chosen,quotes,amount,cache[1],cut)
-                result=show(d,r,time.perf_counter()-t)+'\n每炉另加 '+str(d['extra'] if amount is None else amount)+' 美元'
+                try:
+                    engine,r=c.evaluate(d,chosen,quotes,amount,cache[1],cut)
+                except e.Budget:
+                    if not (code=='fowl' and d['kind']=='double' and cut is None and not quotes):
+                        raise
+                    engine,r=None,None
+                result=(show(d,r,time.perf_counter()-t) if r else '原配方计算超限，未输出其结论。')+'\n每炉另加 '+str(d['extra'] if amount is None else amount)+' 美元'
+                if code=='fowl' and d['kind']=='double':
+                    from width315 import view
+                    try:
+                        result=view(d,d['extra'] if amount is None else amount)+'\n'+result
+                    except e.Budget:
+                        result='B 专项超出计算限额，没有输出专项结论。\n'+result
                 if cut is not None and not r['quotes']:result+='\n未找到能放入两件指定材料且有第一笔报价的组合。'
                 if stop.is_set():raise c.wx.Problem('STOPPED')
                 if live:
