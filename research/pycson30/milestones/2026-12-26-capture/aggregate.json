@@ -1,0 +1,104 @@
+{
+  "events": 23,
+  "spot": 2345,
+  "baseline": [
+    5.3540626502465685,
+    2.334648171396573,
+    -3.7173687149034293,
+    -5.1676586021034225
+  ],
+  "comparisons": {
+    "singles": {
+      "tried": 23,
+      "filled": 23,
+      "improved": 7,
+      "improved_by_one": 0,
+      "comparable": 23,
+      "max_same_mix_reduction": 0.020783081322980495,
+      "best_net": [
+        -2.1660373964904096,
+        -2.6994795518904056,
+        -3.030993496190405,
+        -3.9679098149904135
+      ],
+      "best_mix": {
+        "Snakebite": 6,
+        "Dreams & Nightmares": 4
+      },
+      "best_across_days": null
+    },
+    "pairs": {
+      "tried": 253,
+      "filled": 177,
+      "improved": 21,
+      "improved_by_one": 1,
+      "comparable": 177,
+      "max_same_mix_reduction": 0.03645002180983602,
+      "best_net": [
+        -1.5758840196383517,
+        -2.1021110401883547,
+        -2.404860009788358,
+        -3.3777564381383556
+      ],
+      "best_mix": {
+        "Snakebite": 7,
+        "Dreams & Nightmares": 3
+      },
+      "best_across_days": -2.827102431706173
+    }
+  },
+  "thresholds": [
+    {
+      "cut": 0.04986196860777293,
+      "other": 28.9520181369863,
+      "printed": 8,
+      "margin": -1.0,
+      "mix": {
+        "Snakebite": 6,
+        "Dreams & Nightmares": 4
+      }
+    },
+    {
+      "cut": 0.06602203327320735,
+      "other": 69.09445627397258,
+      "printed": 8,
+      "margin": 1.4210854715202004e-14,
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      }
+    },
+    {
+      "cut": 0.06602203327320712,
+      "other": 69.09445627397258,
+      "printed": 8,
+      "margin": 0.0,
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      }
+    },
+    {
+      "cut": 0.08386197803031398,
+      "other": 69.0944562739726,
+      "printed": 8,
+      "margin": 0.0,
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      }
+    }
+  ],
+  "holdout": {
+    "total": 20,
+    "matched": 12,
+    "internal": 0,
+    "retained": 8,
+    "channels": {
+      "JJSKIN": 8
+    }
+  }
+}

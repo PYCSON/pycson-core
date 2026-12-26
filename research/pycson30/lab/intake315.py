@@ -45,7 +45,7 @@ def parse(rec, groups, schema, asof, sale=False):
     when = dt.date.fromisoformat(date)
     if not 0 <= (asof-when).days <= (6 if sale else 0):
         raise ValueError('observation outside the intake window')
-    if source not in (('CSFloat',) if sale else ('Aim','SIH','buycs2','SkinSwap','haloskins')):
+    if source not in (('CSFloat',) if sale else ('Aim','SIH','buycs2','SkinSwap','haloskins','JJSKIN')):
         raise ValueError('unknown channel or mixed evidence types')
     if type(usd) not in (int,float) or not .001 <= usd <= 1e6:
         raise ValueError('USD price')

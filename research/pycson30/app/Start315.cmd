@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 set PYTHONUTF8=1
 chcp 65001 >nul
-echo PYCSON 3.15 - Use the separate window. Do NOT paste a key here.
+echo PYCSON 3.15.2 - Use the separate window. Do NOT paste a key here.
 py -3 -E -s -c "import sys, tkinter;sys.exit(sys.version_info[:2] < (3,10))" >nul 2>&1
 if not errorlevel 1 (
   py -3 -E -s -X utf8 window315.py

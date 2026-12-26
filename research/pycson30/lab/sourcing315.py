@@ -154,8 +154,10 @@ def inspect(picks,book,load=0.,days=0.,fixed=0.):
 
 def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
           lower=None,forced=None,limits=None,factor=1.,events=0,discount=(0,0.),guard_goal=0.,
-          staged=False,prior_limit=None):
-    """Highest third-bid net, or maximize min(q2-1,q3) with guard=True.
+          staged=False,prior_limit=None,rank=3,require_prior=False):
+    """Highest rank-3/4 net or maximize min(q2-1,q_rank) with guard=True.
+    Keep concentration on the original third order even when optimizing rank 4.
+    With require_prior, prior_limit is an exact number of marked offers.
     Variable venue fees, venue activation, idle wallet balance and cross-site
     duplicate constraints are optimized together. The lower bound, when used,
     must be a known feasible result with identical costs and constraints.
@@ -178,8 +180,11 @@ def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
     if (type(slots)!=int or not 0<=slots<=(9 if staged else 2) or not 0<=rate<1 or
         bool(slots)!=bool(rate) or (prior_limit is None and any(x.marked for x in pool))):
         raise ValueError('invalid discount')
+    if (type(rank)!=int or rank not in (3,4) or (rank==4 and events)
+            or (require_prior and prior_limit is None)):
+        raise ValueError('rank / exact earlier count')
     limits=limits or {}
-    active={g:z for g,z in groups(book).items() if g not in exclude}
+    active={g:z for g,z in groups(book).items() if g not in exclude and all(len(book[t])>=rank for t in z[2])}
     if forced and not set(forced)<=active.keys():
         return None
     if any(type(v)!=int or not 0<=v<=10 for v in chain(limits.values(),(forced or {}).values())):
@@ -195,7 +200,7 @@ def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
     def cash(g,j):
         names=active[g][2]
         return sum(book[t][j-1] for t in names)*C.sell/(10*len(names))
-    credits={g:cash(g,3) for g in active}
+    credits={g:cash(g,rank) for g in active}
     # In one title a single incoming bid can move rank three no higher
     # than rank two. Upper bounds may allow every title to improve.
     optimistic={g:cash(g,2) if events else v for g,v in credits.items()}
@@ -247,11 +252,11 @@ def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
                 continue
             keep=[o for o,v in zip(pool,row_cap) if v>=best-1e-6]
             candidate=_window(keep,book,load,days,fixed,cap,guard,forced,limits,
-                              active,credits,cash,lo,hi,factor,events,slots,guard_goal,prior_limit)
+                              active,credits,cash,lo,hi,factor,events,slots,guard_goal,prior_limit,rank,require_prior)
             if candidate is None:
                 continue
             z=candidate[0]
-            score=(min(z['net'][1]-1+guard_goal,z['net'][2]) if guard else z['net'][2])+(1-factor)*(z['cost']-C.fixed)
+            score=(min(z['net'][1]-1+guard_goal,z['net'][rank-1]) if guard else z['net'][rank-1])+(1-factor)*(z['cost']-C.fixed)
             if score>=best-1.e-7 and (not result or score>best):
                 best=score
                 result=candidate
@@ -262,7 +267,7 @@ def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
     return None
 
 
-def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,cash,lo,hi,factor,events,slots,guard_goal,prior_limit):
+def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,cash,lo,hi,factor,events,slots,guard_goal,prior_limit,rank=3,require_prior=False):
     n=len(items)
     if n<10:
         return None
@@ -291,7 +296,7 @@ def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,ca
     if slots:
         add(ones(i for i,o in enumerate(items) if o.marked),slots,slots)
     elif prior_limit is not None:
-        add(ones(i for i,o in enumerate(items) if o.marked),z=prior_limit)
+        add(ones(i for i,o in enumerate(items) if o.marked),a=prior_limit if require_prior else 0,z=prior_limit)
     add(ones(i for i,o in enumerate(items) if o.name==P90),z=cap)
     for idx in conflicts(items):
         add(ones(idx),z=1)
@@ -306,6 +311,7 @@ def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,ca
             score.append((bonus[t],1.))
     add([(i,1e4*(x.wear-x.uncertainty)) for i,x in enumerate(items)],a=1e5*lo)
     add([(i,1e4*(x.wear+x.uncertainty)) for i,x in enumerate(items)],z=1e5*hi-1e-5)
+    concentration=score if rank==3 else [(i,cash(o.group,3)) for i,o in enumerate(items)]
     for g,ids in by.items():
         titles=active[g][2]
         if forced:
@@ -314,7 +320,7 @@ def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,ca
         for t in titles:
             peak=book[t][2]*C.sell/(10*len(titles))
             change=[(bonus[t],-1.)] if t in bonus else []
-            add([(i,v*.45) for i,v in score]+[(i,-peak) for i in ids]+change,a=0)
+            add([(i,v*.45) for i,v in concentration]+[(i,-peak) for i in ids]+change,a=0)
     add(score+[(size-1,-1.)],a=0)
     if guard:
         add([(i,cash(o.group,2)) for i,o in enumerate(items)]+[(size-1,-1.)],a=1-guard_goal)
@@ -356,7 +362,7 @@ def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,ca
         check['hypothetical_bids']=orders
     if prior_limit is not None:
         check['earlier_slots']=sum(x.marked for x in parts)
-        if check['earlier_slots']>prior_limit:
+        if check['earlier_slots']>prior_limit or (require_prior and check['earlier_slots']!=prior_limit):
             raise ArithmeticError('early count')
     elif sum(x.marked for x in parts)!=slots:
         raise ArithmeticError('discount count')
@@ -366,7 +372,7 @@ def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,ca
         (forced and Counter(check['mix'])!=Counter(forced)) or
         any(check['mix'].get(k,0)>q for k,q in limits.items())):
         raise ArithmeticError('allocation')
-    score=(min(check['net'][1]-1+guard_goal,check['net'][2]) if guard else check['net'][2])+(1-factor)*(check['cost']-C.fixed)
+    score=(min(check['net'][1]-1+guard_goal,check['net'][rank-1]) if guard else check['net'][rank-1])+(1-factor)*(check['cost']-C.fixed)
     if abs(score+result.fun+C.fixed)>1e-5:
         raise ArithmeticError('inconsistent witness')
     return check,parts

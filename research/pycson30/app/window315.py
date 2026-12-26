@@ -15,7 +15,7 @@ ROUTES={'djinn':'A　Djinn · Chroma 2 / CS20 / Prisma',
         'xiang':'A 变体　Xiangliu · Spectrum / CS20 / Prisma',
         'fowl':'B　Fowl Play · Breakout / Glove 等',
         'spy':'旧线　Fatal Glitch · Spy Tech 等'}
-MODES=['离线 · 内置历史样本 D','离线 · 打开 check315 JSON','联网 · 先筛再复核一次','联网 · 完整复核一次','联网 · 合查三套产物买单','联网 · B 定向扩搜并完整复核一次']
+MODES=['离线 · 内置历史样本 D','离线 · 打开 check315 JSON','联网 · 先筛再复核一次','联网 · 完整复核一次','联网 · 合查三套产物买单','联网 · B 定向扩搜并完整复核一次','联网 · 低价捕获与动态补料一次']
 LABEL={'review':'价格条件达到，另查独立买家','watch':'未通过第二笔或风险条件','negative_top':'第一笔也未盈利',
        'negative_depth':'第三笔未盈利','missing':'买单不足，暂不能确认','unfilled':'当前材料无法配齐',
        'refine_sites':'两站成本最优性待核，暂不通过'}
@@ -93,7 +93,7 @@ def main():
     from tkinter import ttk,filedialog
     from tkinter.scrolledtext import ScrolledText
     win=tk.Tk()
-    win.title('PYCSON 3.15.1　·　独立路线与逆向配料')
+    win.title('PYCSON 3.15.2　·　独立路线与逆向配料')
     win.geometry(f"860x{min(790,max(500,win.winfo_screenheight()-100))}")
     frame=ttk.Frame(win,padding=14)
     frame.pack(fill='both',expand=True)
@@ -113,7 +113,7 @@ def main():
         b.pack(side='left',padx=(0,7))
         b.insert(0,value)
         return b
-    ttk.Label(line(),text='独立路线与逆向配料    /    3.15.1',font=('Microsoft YaHei UI',16,'bold')).pack(side='left')
+    ttk.Label(line(),text='独立路线与逆向配料    /    3.15.2',font=('Microsoft YaHei UI',16,'bold')).pack(side='left')
     label(line(),'只读。联网仅使用 api.waxpeer.com，填写 Market 后另用 market.csgo.com。密钥只在本机输入。')
     f=line()
     mode=box(f,MODES,28)
@@ -134,7 +134,8 @@ def main():
         for _,a,b in lines:a.delete(0,'end');b.delete(0,'end')
     route.bind('<<ComboboxSelected>>',reset)
     def modechange(*_):
-        if mode.current()==5 and route.current()!=2:
+        route.configure(state='disabled' if mode.current()==6 else 'readonly')
+        if mode.current() in (5,6) and route.current()!=2:
             route.current(2)
             reset()
         for v in (key,other):
@@ -161,7 +162,7 @@ def main():
     f=line()
     text=ScrolledText(frame,height=14,wrap='word',font=('Microsoft YaHei UI',10),padx=10,pady=8)
     text.pack(fill='both',expand=True,pady=6)
-    status=tk.StringVar(value='默认离线。原 B 完整报告可直接复算。定向扩搜最多增加 3 次预搜请求。')
+    status=tk.StringVar(value='默认离线。选「联网 · 低价捕获与动态补料一次」可检查四系列和第三、第四笔。')
     ttk.Label(frame,textvariable=status,foreground='#006758',wraplength=760).pack(anchor='w')
     q=Queue()
     stop=Event()
@@ -184,7 +185,7 @@ def main():
             quotes=[]
             cut=None
             if reuse:
-                if not cache[0] or cache[0]['code']!=code:raise ValueError()
+                if not cache[0] or cache[0]['code'] not in (code,'pulse'):raise ValueError()
             elif choice==1:
                 selected=filedialog.askopenfilename(filetypes=[('check315','*.json')])
                 if not selected:return
@@ -224,7 +225,7 @@ def main():
                 elif live:
                     health.preflight(REPORTS)
                     phase='联网核验'
-                    d=c.exits(k,msg,stop) if choice==4 else c.capture(code,k,m,amount or 0.,msg,stop,full=choice in (3,5),widen=choice==5)
+                    d=c.exits(k,msg,stop) if choice==4 else c.capture('pulse' if choice==6 else code,k,m,amount or 0.,msg,stop,full=choice in (3,5),widen=choice==5)
                 else:d=load(path or ROOT/'demo315'/(code+'.json'))
                 if d['kind']=='exits':
                     result=depth_view(d)
@@ -234,6 +235,30 @@ def main():
                         dest=c.save(REPORTS,d)
                         note=f"已保存 {dest.name}　{d['elapsed']:.1f} 秒　{d['wx_calls']} 次请求"
                     cache[:]=[None,None]
+                    q.put(('ok',(result,note)))
+                    return
+                if d['code']=='pulse' or (d['code']=='fowl' and d['kind']=='double' and
+                                         not live and not quotes and cut is None):
+                    if d['code']=='fowl' and code!='fowl':
+                        q.put(('error','请先选择 B 路线。'))
+                        return
+                    if cut is not None or quotes:
+                        q.put(('error','动态补料仅使用原价，不接受试算折扣。'))
+                        return
+                    import pulse315
+                    phase='动态配平'
+                    msg('对照不用低价、用一件和用两件，分别计算第三、第四笔')
+                    t=time.perf_counter()
+                    z=pulse315.verify(d,amount)
+                    result=pulse315.delta(cache[0],d)+pulse315.display(d,z)
+                    note=f"计算 {time.perf_counter()-t:.2f} 秒"
+                    if stop.is_set():raise c.wx.Problem('STOPPED')
+                    if live:
+                        phase='保存'
+                        dest=c.save(REPORTS,d)
+                        note+=f"　采集 {d['elapsed']:.1f} 秒　已保存 {dest.name}"
+                    else:note+='　离线复算，没有发出请求。'
+                    cache[:]=[d,None]
                     q.put(('ok',(result,note)))
                     return
                 if d['code']!=code:
@@ -292,7 +317,9 @@ def main():
         except Empty:pass
         win.after(90,drain)
     drain()
-    render('内置 4 条历史配方，可离线查看。先选择路线，再点击「读取并核验」。\n\n'
+    render('3.15.2　可直接离线打开旧的 check315_fowl 完整双次文件，无需重跑。\n'
+           '新采集选择下拉菜单最后一项。只读一次，自动选取低价材料，无需填写试算。\n\n'
+           '内置 4 条历史配方，可离线查看。先选择路线，再点击「读取并核验」。\n\n'
            '选择「两件按比例降价」将使用选中品名的一组可行挂单。\n'
            '如需指定实际磨损，请选「手输一件或两件」。所有模拟报价独立标识。')
     win.mainloop()

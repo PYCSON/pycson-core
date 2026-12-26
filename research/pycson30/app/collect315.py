@@ -45,7 +45,12 @@ def save(folder,d):
 
 def capture(code,key,other,extra,notify,stop,full=False,widen=False):
     if widen and (code!="fowl" or not full):raise ValueError("B full only")
-    p=e.profile(code)
+    pulse_mode=code=='pulse'
+    if pulse_mode:
+        import pulse315 as pulse
+        p=pulse.P
+        full=True
+    else:p=e.profile(code)
     if not key or other==key or len(key)>512 or len(other)>512:raise ValueError('credentials')
     e.amount(extra)
     pace=Meter(notify,stop)
@@ -66,7 +71,7 @@ def capture(code,key,other,extra,notify,stop,full=False,widen=False):
     engine=None
     def result(kind,rows,book,known,reason):
         pace.check()
-        return dict(**({'width':coverage} if coverage else {}),format='check315',kind=kind,code=code,rows=rows,book=book,known=known,
+        return dict(**({'first':first} if pulse_mode else {}),**({'width':coverage} if coverage else {}),format='check315',kind=kind,code=code,rows=rows,book=book,known=known,
                     extra=extra,reason=reason,wx_calls=pace.count,market_calls=len(stamps),
                     started=datetime.fromtimestamp(clock[0],ZONE).isoformat(timespec='seconds'),
                     elapsed=round(time.monotonic()-base,3),pass_seconds=[round(t-clock[0],3) for t in clock])
@@ -96,6 +101,15 @@ def capture(code,key,other,extra,notify,stop,full=False,widen=False):
             orders.append(wx.read(key,list(p['outputs']),False,pace,stage+' · 买单'))
             clock.append(time.time())
             if i==1:
+                if pulse_mode:
+                    first=clean(pool.values())
+                    typed=pulse.prices(first)
+                    bids,_=w.depth(p,orders[0],orders[0],set(),5)
+                    upper=pulse.optimistic(typed,bids,extra)
+                    hits=len(pulse.flags(typed,pulse.references(typed)))
+                    notify(f'第一批可见 {len(e.merge(typed))} 件，候选低价 {hits} 件')
+                    if upper is None or (not hits and upper < -1.):
+                        return result('prefilter',[],bids,{},'no_depth' if upper is None else 'far')
                 if not full:
                     # Common two-pass assets form a subset, with asks only increasing.
                     # Excluding own bids and taking the lower of both prices can only

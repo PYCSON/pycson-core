@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.15.1 market research
+# PYCSON · 2.0–3.15.2 market research
+
+[3.15.2　低价捕获与动态补料](milestones/2026-12-26-capture/README.md) · [实时筛选](app/pulse315.py) · [按日回放](lab/capture315.py) · [汇总](milestones/2026-12-26-capture/aggregate.json)
 
 [3.15　挂牌去重、成交回放与两件补料](milestones/2026-12-26-intake/README.md) · [货源核算](lab/intake315.py) · [补料界限](lab/refill315.py) · [汇总](milestones/2026-12-26-intake/aggregate.json)
 
