@@ -1,0 +1,1019 @@
+{
+  "depth_panels": 20,
+  "best_depth_coverage": {
+    "spy": 2,
+    "djinn": 0,
+    "xiang": 0,
+    "fowl": 0
+  },
+  "first": {
+    "1": {
+      "bands": 872,
+      "upper": 2e-05
+    },
+    "2": {
+      "bands": 872,
+      "upper": 0.31374639255067355
+    }
+  },
+  "rejected": {
+    "gross": 188.49104999999997,
+    "mean": 0.08677199101963716,
+    "observed_anchor_counts": [
+      38,
+      91
+    ],
+    "top": -0.7215088935267602,
+    "upper": -0.370837660650011,
+    "band": [
+      0.0705,
+      0.08687500000000001
+    ],
+    "discount": 30,
+    "near": false
+  },
+  "bench": {
+    "djinn": {
+      "A": {
+        "raw": 454,
+        "unique": 357,
+        "base": {
+          "net": -2.5770495278835526,
+          "mix": {
+            "Chroma 2": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 53.436105044383545,
+          "mean": 0.5387183193044336,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.1419473488773946,
+          "mix": {
+            "Chroma 2": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 52.6720164739726,
+          "mean": 0.540245638407913,
+          "certified": true,
+          "cap": 12.390357692171698
+        }
+      },
+      "B": {
+        "raw": 436,
+        "unique": 338,
+        "base": {
+          "net": -2.5770495278835526,
+          "mix": {
+            "Chroma 2": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 53.436105044383545,
+          "mean": 0.5387183193044336,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.1419473488773946,
+          "mix": {
+            "Chroma 2": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 52.6720164739726,
+          "mean": 0.540245638407913,
+          "certified": true,
+          "cap": 12.390357692171698
+        }
+      },
+      "C": {
+        "raw": 448,
+        "unique": 352,
+        "base": {
+          "net": -2.5770495278835526,
+          "mix": {
+            "Chroma 2": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 53.436105044383545,
+          "mean": 0.5387183193044336,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.1419473488773946,
+          "mix": {
+            "Chroma 2": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 52.6720164739726,
+          "mean": 0.540245638407913,
+          "certified": true,
+          "cap": 12.390357692171698
+        }
+      },
+      "D": {
+        "raw": 412,
+        "unique": 319,
+        "base": {
+          "net": -2.5554041233335525,
+          "mix": {
+            "Chroma 2": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 53.436105044383545,
+          "mean": 0.5387183193044336,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.1635927534273947,
+          "mix": {
+            "Chroma 2": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 52.6720164739726,
+          "mean": 0.540245638407913,
+          "certified": true,
+          "cap": 12.41115073574668
+        },
+        "fixed": {
+          "net": -3.098230962189035,
+          "mix": {
+            "Chroma 2": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 56.93384018958903,
+          "mean": 0.5382278349177511,
+          "certified": true,
+          "cap": null
+        },
+        "cold_ms": 937.2663499998453,
+        "caps": {
+          "q1": 12.41115073574668
+        },
+        "observed": {
+          "1": {
+            "events": 72,
+            "uncertain": 0,
+            "top": {
+              "20": {
+                "q1": -0.8554632030595872,
+                "mix": {
+                  "Chroma 2": 1,
+                  "CS20": 6,
+                  "Prisma": 3
+                },
+                "cost": 51.73616412410958,
+                "peak": 0.4053837044522056,
+                "first_gross": 53.242149999999995,
+                "raw_total": 8.169,
+                "cut_total": 6.536,
+                "fraction_to_q2": -0.03646693479986944,
+                "fraction_to_q3": -0.016813117499835214
+              },
+              "25": {
+                "q1": -0.4296972285390397,
+                "mix": {
+                  "Chroma 2": 1,
+                  "CS20": 6,
+                  "Prisma": 3
+                },
+                "cost": 51.31039814958903,
+                "peak": 0.4053837044522056,
+                "first_gross": 53.242149999999995,
+                "raw_total": 8.169,
+                "cut_total": 6.127,
+                "fraction_to_q2": -0.028099008124071574,
+                "fraction_to_q3": -0.008445190824037342
+              },
+              "30": {
+                "q1": -0.004972246621231413,
+                "mix": {
+                  "Chroma 2": 1,
+                  "CS20": 6,
+                  "Prisma": 3
+                },
+                "cost": 50.88567316767122,
+                "peak": 0.4053837044522056,
+                "first_gross": 53.242149999999995,
+                "raw_total": 8.169,
+                "cut_total": 5.719,
+                "fraction_to_q2": -0.019751540926698626,
+                "fraction_to_q3": -9.77236266643947e-05
+              }
+            },
+            "median_ms": 3.8361469996743836,
+            "p95_ms": 7.084501998178894
+          },
+          "2": {
+            "events": 2556,
+            "uncertain": 0,
+            "top": {
+              "20": {
+                "q1": 0.3016508783589096,
+                "mix": {
+                  "Chroma 2": 2,
+                  "CS20": 5,
+                  "Prisma": 3
+                },
+                "cost": 53.533958349041086,
+                "peak": 0.3192776324151226,
+                "first_gross": 56.334199999999996,
+                "raw_total": 16.338,
+                "cut_total": 13.072,
+                "fraction_to_q2": -0.01297188109623288,
+                "fraction_to_q3": 0.0056031850050167606
+              },
+              "25": {
+                "q1": 1.1531828274000047,
+                "mix": {
+                  "Chroma 2": 2,
+                  "CS20": 5,
+                  "Prisma": 3
+                },
+                "cost": 52.6824264,
+                "peak": 0.3192776324151226,
+                "first_gross": 56.334199999999996,
+                "raw_total": 16.338,
+                "cut_total": 12.254,
+                "fraction_to_q2": 0.0028453811445314013,
+                "fraction_to_q3": 0.021420447245781044
+              },
+              "30": {
+                "q1": 2.002632791235621,
+                "mix": {
+                  "Chroma 2": 2,
+                  "CS20": 5,
+                  "Prisma": 3
+                },
+                "cost": 51.83297643616437,
+                "peak": 0.3192776324151226,
+                "first_gross": 56.334199999999996,
+                "raw_total": 16.338,
+                "cut_total": 11.438,
+                "fraction_to_q2": 0.018623970372482097,
+                "fraction_to_q3": 0.03719903647373174
+              }
+            },
+            "median_ms": 1.462926000385778,
+            "p95_ms": 4.374003998236731
+          }
+        }
+      }
+    },
+    "xiang": {
+      "A": {
+        "raw": 461,
+        "unique": 352,
+        "base": {
+          "net": -4.451546883639033,
+          "mix": {
+            "Spectrum": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 59.973538589589026,
+          "mean": 0.5373325136550167,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 2.1502888318869893,
+          "mix": {
+            "Spectrum": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 60.989547369863004,
+          "mean": 0.5376961168893077,
+          "certified": true,
+          "cap": 21.348992320655896
+        }
+      },
+      "B": {
+        "raw": 443,
+        "unique": 333,
+        "base": {
+          "net": -4.451546883639033,
+          "mix": {
+            "Spectrum": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 59.973538589589026,
+          "mean": 0.5373325136550167,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 2.1502888318869893,
+          "mix": {
+            "Spectrum": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 60.989547369863004,
+          "mean": 0.5376961168893077,
+          "certified": true,
+          "cap": 21.348992320655896
+        }
+      },
+      "C": {
+        "raw": 456,
+        "unique": 348,
+        "base": {
+          "net": -4.451546883639033,
+          "mix": {
+            "Spectrum": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 59.973538589589026,
+          "mean": 0.5373325136550167,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 2.1502888318869893,
+          "mix": {
+            "Spectrum": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 60.989547369863004,
+          "mean": 0.5376961168893077,
+          "certified": true,
+          "cap": 21.348992320655896
+        }
+      },
+      "D": {
+        "raw": 424,
+        "unique": 317,
+        "base": {
+          "net": -4.4299014790890325,
+          "mix": {
+            "Spectrum": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "cost": 59.973538589589026,
+          "mean": 0.5373325136550167,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 2.1719342364369894,
+          "mix": {
+            "Spectrum": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 60.989547369863004,
+          "mean": 0.5376961168893077,
+          "certified": true,
+          "cap": 21.36978536423088
+        },
+        "fixed": {
+          "net": -6.857635599727395,
+          "mix": {
+            "Spectrum": 2,
+            "CS20": 5,
+            "Prisma": 3
+          },
+          "cost": 70.01911720602739,
+          "mean": 0.5374967207260826,
+          "certified": true,
+          "cap": null
+        },
+        "cold_ms": 953.5219009994762,
+        "caps": {
+          "q1": 21.36978536423088
+        },
+        "observed": {
+          "1": {
+            "events": 70,
+            "uncertain": 0,
+            "top": {
+              "20": {
+                "q1": -1.4203918645684923,
+                "mix": {
+                  "Spectrum": 1,
+                  "CS20": 6,
+                  "Prisma": 3
+                },
+                "cost": 56.96402897506848,
+                "peak": 0.3713513932021713,
+                "first_gross": 58.1215,
+                "raw_total": 14.459,
+                "cut_total": 11.568,
+                "fraction_to_q2": -0.04357640209540654,
+                "fraction_to_q3": -0.025572539690599066
+              },
+              "25": {
+                "q1": -0.6677542127876706,
+                "mix": {
+                  "Spectrum": 1,
+                  "CS20": 6,
+                  "Prisma": 3
+                },
+                "cost": 56.21139132328766,
+                "peak": 0.3713513932021713,
+                "first_gross": 58.1215,
+                "raw_total": 14.459,
+                "cut_total": 10.845,
+                "fraction_to_q2": -0.030026017372067223,
+                "fraction_to_q3": -0.012022154967259752
+              },
+              "30": {
+                "q1": 0.08488343899315165,
+                "mix": {
+                  "Spectrum": 1,
+                  "CS20": 6,
+                  "Prisma": 3
+                },
+                "cost": 55.458753671506834,
+                "peak": 0.3713513932021713,
+                "first_gross": 58.1215,
+                "raw_total": 14.459,
+                "cut_total": 10.122,
+                "fraction_to_q2": -0.0164756326487279,
+                "fraction_to_q3": 0.0015282297560795717
+              }
+            },
+            "median_ms": 5.355075998522807,
+            "p95_ms": 6.176653998409165
+          },
+          "2": {
+            "events": 2415,
+            "uncertain": 15,
+            "top": {
+              "20": {
+                "q1": -0.8386163706862861,
+                "mix": {
+                  "Spectrum": 2,
+                  "CS20": 5,
+                  "Prisma": 3
+                },
+                "cost": 64.00009797698628,
+                "peak": 0.28754223222161535,
+                "first_gross": 66.0929,
+                "raw_total": 28.918,
+                "cut_total": 23.136,
+                "fraction_to_q2": -0.029109772664086694,
+                "fraction_to_q3": -0.013277338487934377
+              },
+              "25": {
+                "q1": 0.6666589328753574,
+                "mix": {
+                  "Spectrum": 2,
+                  "CS20": 5,
+                  "Prisma": 3
+                },
+                "cost": 62.49482267342464,
+                "peak": 0.28754223222161535,
+                "first_gross": 66.0929,
+                "raw_total": 28.918,
+                "cut_total": 21.69,
+                "fraction_to_q2": -0.0052776005034592755,
+                "fraction_to_q3": 0.010554833672693041
+              },
+              "30": {
+                "q1": 2.171934236437002,
+                "mix": {
+                  "Spectrum": 2,
+                  "CS20": 5,
+                  "Prisma": 3
+                },
+                "cost": 60.989547369863004,
+                "peak": 0.28754223222161535,
+                "first_gross": 66.0929,
+                "raw_total": 28.918,
+                "cut_total": 20.244,
+                "fraction_to_q2": 0.01855457165716816,
+                "fraction_to_q3": 0.03438700583332047
+              }
+            },
+            "median_ms": 1.9468649988994002,
+            "p95_ms": 2.2547259977727663
+          }
+        }
+      }
+    },
+    "fowl": {
+      "A": {
+        "raw": 654,
+        "unique": 519,
+        "base": {
+          "net": -5.996252035571899,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 2,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 76.55238678082189,
+          "mean": 0.29827096280124454,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.9289474026849405,
+          "mix": {
+            "Breakout": 2,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 77.34770512931506,
+          "mean": 0.29888410535123616,
+          "certified": true,
+          "cap": 20.8263669584588
+        }
+      },
+      "B": {
+        "raw": 655,
+        "unique": 514,
+        "base": {
+          "net": -5.996252035571899,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 2,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 76.55238678082189,
+          "mean": 0.29827096280124454,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.9289474026849405,
+          "mix": {
+            "Breakout": 2,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 77.34770512931506,
+          "mean": 0.29888410535123616,
+          "certified": true,
+          "cap": 20.8263669584588
+        }
+      },
+      "C": {
+        "raw": 654,
+        "unique": 520,
+        "base": {
+          "net": -5.996252035571899,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 2,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 76.55238678082189,
+          "mean": 0.29827096280124454,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.9289474026849405,
+          "mix": {
+            "Breakout": 2,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 77.34770512931506,
+          "mean": 0.29888410535123616,
+          "certified": true,
+          "cap": 20.8263669584588
+        }
+      },
+      "D": {
+        "raw": 645,
+        "unique": 509,
+        "base": {
+          "net": -6.001456998585596,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 2,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 76.55759174383559,
+          "mean": 0.298296713994609,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 1.8727338021370201,
+          "mix": {
+            "Breakout": 2,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 77.40391872986298,
+          "mean": 0.29888410535123616,
+          "certified": true,
+          "cap": 20.772366958458804
+        },
+        "fixed": {
+          "net": -7.041285855123263,
+          "mix": {
+            "Breakout": 2,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "cost": 86.31793838712326,
+          "mean": 0.29854562398460177,
+          "certified": true,
+          "cap": null
+        },
+        "cold_ms": 2629.822572998819,
+        "caps": {
+          "q1": 20.772366958458804
+        },
+        "observed": {
+          "1": {
+            "events": 34,
+            "uncertain": 0,
+            "top": {
+              "20": {
+                "q1": -3.0377510585855965,
+                "mix": {
+                  "Breakout": 1,
+                  "Dreams & Nightmares": 2,
+                  "Snakebite": 1,
+                  "Glove": 6
+                },
+                "cost": 73.59388580383559,
+                "peak": 0.3769161223473959,
+                "first_gross": 73.83075,
+                "raw_total": 14.238,
+                "cut_total": 11.391,
+                "fraction_to_q2": -0.05722749797964844,
+                "fraction_to_q3": -0.043054385980095165
+              },
+              "25": {
+                "q1": -2.2965643254349115,
+                "mix": {
+                  "Breakout": 1,
+                  "Dreams & Nightmares": 2,
+                  "Snakebite": 1,
+                  "Glove": 6
+                },
+                "cost": 72.8526990706849,
+                "peak": 0.3769161223473959,
+                "first_gross": 73.83075,
+                "raw_total": 14.238,
+                "cut_total": 10.679,
+                "fraction_to_q2": -0.046722575398120775,
+                "fraction_to_q3": -0.032549463398567506
+              },
+              "30": {
+                "q1": -1.555377592284227,
+                "mix": {
+                  "Breakout": 1,
+                  "Dreams & Nightmares": 2,
+                  "Snakebite": 1,
+                  "Glove": 6
+                },
+                "cost": 72.11151233753424,
+                "peak": 0.3769161223473959,
+                "first_gross": 73.83075,
+                "raw_total": 14.238,
+                "cut_total": 9.967,
+                "fraction_to_q2": -0.03621765281659312,
+                "fraction_to_q3": -0.02204454081703985
+              }
+            },
+            "median_ms": 4.144610000366811,
+            "p95_ms": 5.009432999941055
+          },
+          "2": {
+            "events": 561,
+            "uncertain": 0,
+            "top": {
+              "20": {
+                "q1": -1.1138739751232647,
+                "mix": {
+                  "Breakout": 2,
+                  "Dreams & Nightmares": 1,
+                  "Snakebite": 1,
+                  "Glove": 6
+                },
+                "cost": 80.39052650712327,
+                "peak": 0.3354549399681759,
+                "first_gross": 82.956,
+                "raw_total": 28.476,
+                "cut_total": 22.782,
+                "fraction_to_q2": -0.026664521111937716,
+                "fraction_to_q3": -0.01405046680892145
+              },
+              "25": {
+                "q1": 0.3684994911781052,
+                "mix": {
+                  "Breakout": 2,
+                  "Dreams & Nightmares": 1,
+                  "Snakebite": 1,
+                  "Glove": 6
+                },
+                "cost": 78.9081530408219,
+                "peak": 0.3354549399681759,
+                "first_gross": 82.956,
+                "raw_total": 28.476,
+                "cut_total": 21.358,
+                "fraction_to_q2": -0.007965781710661785,
+                "fraction_to_q3": 0.0046482725923544825
+              },
+              "30": {
+                "q1": 1.8508729574794742,
+                "mix": {
+                  "Breakout": 2,
+                  "Dreams & Nightmares": 1,
+                  "Snakebite": 1,
+                  "Glove": 6
+                },
+                "cost": 77.42577957452052,
+                "peak": 0.3354549399681759,
+                "first_gross": 82.956,
+                "raw_total": 28.476,
+                "cut_total": 19.934,
+                "fraction_to_q2": 0.010732957690614138,
+                "fraction_to_q3": 0.023347011993630404
+              }
+            },
+            "median_ms": 1.5127520018722862,
+            "p95_ms": 1.7788219993235543
+          }
+        }
+      }
+    },
+    "spy": {
+      "A": {
+        "raw": 435,
+        "unique": 370,
+        "base": {
+          "net": -3.5960597177486306,
+          "mix": {
+            "Spy Tech": 1,
+            "Revolution": 4,
+            "Snakebite": 4,
+            "Recoil": 1
+          },
+          "cost": 51.673561293698626,
+          "mean": 0.3793338567018509,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 5.398856104871925,
+          "mix": {
+            "Spy Tech": 3,
+            "Revolution": 4,
+            "Snakebite": 2,
+            "Recoil": 1
+          },
+          "cost": 80.42889995917807,
+          "mean": 0.37537853717803954,
+          "certified": true,
+          "cap": 37.91763627569959
+        }
+      },
+      "B": {
+        "raw": 424,
+        "unique": 359,
+        "base": {
+          "net": -3.4430338051458875,
+          "mix": {
+            "Spy Tech": 1,
+            "Revolution": 4,
+            "Snakebite": 4,
+            "Recoil": 1
+          },
+          "cost": 51.52053538109588,
+          "mean": 0.3774565190076828,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 5.551882017474668,
+          "mix": {
+            "Spy Tech": 3,
+            "Revolution": 4,
+            "Snakebite": 2,
+            "Recoil": 1
+          },
+          "cost": 80.27587404657532,
+          "mean": 0.37350119948387145,
+          "certified": true,
+          "cap": 38.0646362756996
+        }
+      },
+      "C": {
+        "raw": 426,
+        "unique": 363,
+        "base": {
+          "net": -3.4430338051458875,
+          "mix": {
+            "Spy Tech": 1,
+            "Revolution": 4,
+            "Snakebite": 4,
+            "Recoil": 1
+          },
+          "cost": 51.52053538109588,
+          "mean": 0.3774565190076828,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 5.551882017474668,
+          "mix": {
+            "Spy Tech": 3,
+            "Revolution": 4,
+            "Snakebite": 2,
+            "Recoil": 1
+          },
+          "cost": 80.27587404657532,
+          "mean": 0.37350119948387145,
+          "certified": true,
+          "cap": 38.0646362756996
+        }
+      },
+      "D": {
+        "raw": 419,
+        "unique": 355,
+        "base": {
+          "net": -3.4430338051458875,
+          "mix": {
+            "Spy Tech": 1,
+            "Revolution": 4,
+            "Snakebite": 4,
+            "Recoil": 1
+          },
+          "cost": 51.52053538109588,
+          "mean": 0.3774565190076828,
+          "certified": true,
+          "cap": null
+        },
+        "scenario": {
+          "net": 5.551882017474668,
+          "mix": {
+            "Spy Tech": 3,
+            "Revolution": 4,
+            "Snakebite": 2,
+            "Recoil": 1
+          },
+          "cost": 80.27587404657532,
+          "mean": 0.37350119948387145,
+          "certified": true,
+          "cap": 38.0646362756996
+        },
+        "fixed": {
+          "net": -3.4692092490410715,
+          "mix": {
+            "Spy Tech": 2,
+            "Revolution": 4,
+            "Snakebite": 3,
+            "Recoil": 1
+          },
+          "cost": 70.42183806904107,
+          "mean": 0.3786405175924301,
+          "certified": true,
+          "cap": null
+        },
+        "cold_ms": 446.7087299999548,
+        "caps": {
+          "q1": 38.0646362756996
+        },
+        "observed": {
+          "1": {
+            "events": 50,
+            "uncertain": 0,
+            "top": {
+              "20": {
+                "q1": 0.9727061868493383,
+                "mix": {
+                  "Spy Tech": 2,
+                  "Revolution": 4,
+                  "Snakebite": 3,
+                  "Recoil": 1
+                },
+                "cost": 65.97992263315068,
+                "peak": 0.3875149871538681,
+                "first_gross": 70.06,
+                "raw_total": 21.339,
+                "cut_total": 17.072,
+                "fraction_to_q2": -0.0004076585734077783,
+                "fraction_to_q3": 0.014528274751756614
+              },
+              "25": {
+                "q1": 2.083445293972626,
+                "mix": {
+                  "Spy Tech": 2,
+                  "Revolution": 4,
+                  "Snakebite": 3,
+                  "Recoil": 1
+                },
+                "cost": 64.86918352602738,
+                "peak": 0.3875149871538681,
+                "first_gross": 70.06,
+                "raw_total": 21.339,
+                "cut_total": 16.005,
+                "fraction_to_q2": 0.016182266672238276,
+                "fraction_to_q3": 0.03111819999740267
+              },
+              "30": {
+                "q1": 3.1941844010959137,
+                "mix": {
+                  "Spy Tech": 2,
+                  "Revolution": 4,
+                  "Snakebite": 3,
+                  "Recoil": 1
+                },
+                "cost": 63.7584444189041,
+                "peak": 0.3875149871538681,
+                "first_gross": 70.06,
+                "raw_total": 21.339,
+                "cut_total": 14.938,
+                "fraction_to_q2": 0.03277219191788433,
+                "fraction_to_q3": 0.047708125243048724
+              }
+            },
+            "median_ms": 3.380989999641315,
+            "p95_ms": 4.291276996809756
+          },
+          "2": {
+            "events": 1225,
+            "uncertain": 10,
+            "top": {
+              "20": {
+                "q1": 5.298030451232899,
+                "mix": {
+                  "Spy Tech": 2,
+                  "Revolution": 4,
+                  "Snakebite": 3,
+                  "Recoil": 1
+                },
+                "cost": 61.65459836876712,
+                "peak": 0.3875149871538681,
+                "first_gross": 70.06,
+                "raw_total": 42.115,
+                "cut_total": 33.693,
+                "fraction_to_q2": 0.06419509624914081,
+                "fraction_to_q3": 0.0791310295743052
+              },
+              "25": {
+                "q1": 7.490360872602762,
+                "mix": {
+                  "Spy Tech": 2,
+                  "Revolution": 4,
+                  "Snakebite": 3,
+                  "Recoil": 1
+                },
+                "cost": 59.46226794739726,
+                "peak": 0.3875149871538681,
+                "first_gross": 70.06,
+                "raw_total": 42.115,
+                "cut_total": 31.587,
+                "fraction_to_q2": 0.09693959724945064,
+                "fraction_to_q3": 0.11187553057461504
+              },
+              "30": {
+                "q1": 9.681650301369885,
+                "mix": {
+                  "Spy Tech": 2,
+                  "Revolution": 4,
+                  "Snakebite": 3,
+                  "Recoil": 1
+                },
+                "cost": 57.27097851863012,
+                "peak": 0.3875149871538681,
+                "first_gross": 70.06,
+                "raw_total": 42.115,
+                "cut_total": 29.482,
+                "fraction_to_q2": 0.12966855005365396,
+                "fraction_to_q3": 0.14460448337881834
+              }
+            },
+            "median_ms": 1.5701390002504922,
+            "p95_ms": 2.5995359974331222
+          }
+        }
+      }
+    }
+  }
+}
