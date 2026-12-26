@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15.1 market research
 
+[3.15　四站采购与两套补料](milestones/2026-12-26-reserve/README.md) · [反向配平](lab/reserve315.py) · [样本汇总](milestones/2026-12-26-reserve/aggregate.json)
+
 [3.15　跨时库存与梦魇八加二](milestones/2026-12-26-inventory/README.md) · [研究程序](lab/inventory315.py) · [汇总](milestones/2026-12-26-inventory/aggregate.json)
 
 [3.15　三站采购、两件低价材料与第三笔买单](milestones/2026-12-26-supply/README.md) · [反向配料](lab/sourcing315.py) · [汇总](milestones/2026-12-26-supply/aggregate.json)
