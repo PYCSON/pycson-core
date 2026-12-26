@@ -1,0 +1,332 @@
+{
+  "scope": "cross_time_upper_and_hypotheses",
+  "eligible_for_review": false,
+  "span": 2700.0,
+  "first_to_last_w": 2604.0,
+  "appearances": {
+    "4": 8008,
+    "3": 282,
+    "2": 67,
+    "1": 102
+  },
+  "stock": 8459,
+  "vs_last": 291,
+  "better_prices": 314,
+  "sites": {
+    "W": {
+      "count": 8123,
+      "ask": 62.805,
+      "net": [
+        -1.8002439969451842,
+        -2.4560567506951827,
+        -3.7533475531951837,
+        -4.683239866545186,
+        -5.698901498145183
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 3,
+        "Snakebite": 1
+      }
+    },
+    "Market": {
+      "count": 2562,
+      "ask": 37.620000000000005,
+      "net": [
+        -4.900757351145209,
+        -5.426984371695212,
+        -5.729733341295216,
+        -6.702629769645213,
+        -7.459119934845212
+      ],
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Snakebite": 7
+      }
+    },
+    "relaxed": {
+      "count": 8459,
+      "ask": 62.657000000000004,
+      "net": [
+        -1.646177091739716,
+        -2.3019898454897145,
+        -3.5992806479897155,
+        -4.529172961339718,
+        -5.544834592939715
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 3,
+        "Snakebite": 1
+      }
+    }
+  },
+  "mixed_upper": -3.949951880866428,
+  "matches": {
+    "rows": 38,
+    "unique": 32,
+    "matched": 7,
+    "counts": {
+      "StatTrak™ MP5-SD | Phosphor": 5,
+      "StatTrak™ UMP-45 | Neo-Noir": 2
+    },
+    "venues": {
+      "X": 7
+    },
+    "wx": [
+      35.619,
+      35.619,
+      35.619,
+      35.619
+    ],
+    "cny": 232.83,
+    "fx": 6.70726068,
+    "zero_fee_parity": 6.536679861871473,
+    "raw_delta": 0.025432263075322536,
+    "funded_delta": 0.0620137276952093
+  },
+  "side": {
+    "before": {
+      "mix": {
+        "Danger Zone": 2,
+        "Gallery": 4,
+        "Kilowatt": 4
+      },
+      "local": 0,
+      "cost": 49.229453936712325,
+      "net": [
+        -1.8793430748123257,
+        -6.780665408412325,
+        -8.149916430012325,
+        null,
+        null
+      ],
+      "peak": 0.3164930058786445
+    },
+    "after": {
+      "mix": {
+        "Danger Zone": 4,
+        "Gallery": 5,
+        "Kilowatt": 1
+      },
+      "local": 4,
+      "cost": 52.09755985234531,
+      "net": [
+        -5.340953559795324,
+        -6.297603989145323,
+        -7.191277281195319,
+        -8.092261272795326,
+        -8.344313169045328
+      ],
+      "peak": 0.3619033229092294
+    },
+    "local_only": {
+      "mix": {
+        "Danger Zone": 6,
+        "Gallery": 4
+      },
+      "local": 10,
+      "cost": 52.07581395301855,
+      "net": [
+        1.716504465281453,
+        -6.571439706918547,
+        -7.018109114718548,
+        null,
+        null
+      ],
+      "peak": 0.310938325178318
+    }
+  },
+  "hypothetical": {
+    "0": {
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 3,
+        "Snakebite": 1
+      },
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "shifted": {},
+      "nominal": 62.805,
+      "replaced": 0,
+      "delivered": 0.0,
+      "rest": 62.805,
+      "cost": 66.72021164794518,
+      "net": [
+        -1.8002439969451842,
+        -2.4560567506951827,
+        -3.7533475531951837,
+        -4.683239866545186,
+        -5.698901498145183
+      ],
+      "mean": 0.298935911224948,
+      "peak": 0.4326441718489739
+    },
+    "2": {
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 3,
+        "Snakebite": 1
+      },
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "shifted": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+      },
+      "nominal": 62.805,
+      "replaced": 15.065000000000001,
+      "delivered": 14.681862956770267,
+      "rest": 47.739999999999995,
+      "cost": 65.74767804189283,
+      "net": [
+        -0.8277103908928325,
+        -1.483523144642831,
+        -2.780813947142832,
+        -3.7107062604928345,
+        -4.726367892092831
+      ],
+      "mean": 0.298935911224948,
+      "peak": 0.4326441718489739
+    },
+    "4": {
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 3,
+        "Snakebite": 1
+      },
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "shifted": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4
+      },
+      "nominal": 62.805,
+      "replaced": 29.739,
+      "delivered": 28.982669928402984,
+      "rest": 33.066,
+      "cost": 64.80038576607389,
+      "net": [
+        0.11958188492610589,
+        -0.5362308688238926,
+        -1.8335216713238935,
+        -2.763413984673896,
+        -3.779075616273893
+      ],
+      "mean": 0.298935911224948,
+      "peak": 0.4326441718489739
+    },
+    "6": {
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 3,
+        "Snakebite": 1
+      },
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "shifted": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6
+      },
+      "nominal": 62.805,
+      "replaced": 44.303,
+      "delivered": 43.176274448973984,
+      "rest": 18.502000000000002,
+      "cost": 63.86019463175283,
+      "net": [
+        1.0597730192471602,
+        0.4039602654971617,
+        -0.8933305370028393,
+        -1.8232228503528418,
+        -2.8388844819528387
+      ],
+      "mean": 0.298935911224948,
+      "peak": 0.4326441718489739
+    },
+    "8": {
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 3,
+        "Snakebite": 1
+      },
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "shifted": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 2
+      },
+      "nominal": 62.805,
+      "replaced": 54.436,
+      "delivered": 53.05156932723174,
+      "rest": 8.369,
+      "cost": 63.20605038813327,
+      "net": [
+        1.7139172628667083,
+        1.0581045091167098,
+        -0.23918629338329112,
+        -1.1690786067332937,
+        -2.1847402383332906
+      ],
+      "mean": 0.298935911224948,
+      "peak": 0.4326441718489739
+    },
+    "10": {
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 3
+      },
+      "shifted": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 3
+      },
+      "nominal": 63.751000000000005,
+      "replaced": 63.751000000000005,
+      "delivered": 62.12966779668512,
+      "rest": 0.0,
+      "cost": 63.2388205842404,
+      "net": [
+        2.6901191693595976,
+        2.027091280759599,
+        0.7010355035596021,
+        -0.19287670024040438,
+        -1.2445662237403994
+      ],
+      "mean": 0.29850933204094565,
+      "peak": 0.42606049555056696
+    }
+  },
+  "curve_points": 524,
+  "last_six": {
+    "mean_raw": 0.2648349677522977,
+    "assumed_bill": 43.24839246150641,
+    "reference": 44.377,
+    "support": 18.502,
+    "counts": [
+      0,
+      3,
+      1
+    ],
+    "end_raw": 0.26491507872111264,
+    "net": -0.9655868580524398,
+    "seven_extra": -1.007057919316898,
+    "q3_down_one": -1.59525549899994
+  }
+}

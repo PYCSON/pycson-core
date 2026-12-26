@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PYCSON 3.15 · 六件 P90 的采购预算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f1;color:#19343d;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;margin:auto;padding:32px 24px 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.5vw,37px);line-height:1.35;letter-spacing:-.03em;padding:8px 0 14px}h2{font-size:21px;margin-bottom:12px}h3{font-size:17px;margin:16px 0 6px}p+p{margin-top:10px}header,section{border-radius:16px;padding:clamp(18px,3vw,32px);margin-bottom:18px;background:#fff;border:1px solid #dce6e2}header{background:#11383d;color:white;border:none}header p{color:#dcf0ec}small,.note{font-size:14px;color:#506872}header small{color:#92e4cb;font-weight:650;letter-spacing:.075em}b,.accent{color:#007364}.warn{color:#a34620}.sub{font-size:14px;font-weight:500;color:#536974}.split{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;margin-top:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:#374d55;font-size:14px}input,button{min-width:0;font:inherit;border:1px solid #bdcdcc;border-radius:7px;padding:9px 10px}input{margin-top:5px;width:100%;color:#19343d;font-size:16px;background:#f8fafa}button{cursor:pointer;color:#164845;background:#ebf6f2;border-color:#c2ded4;font-size:14px;font-weight:600}button:hover{background:#d4ebe4}input:focus,button:focus-visible{outline:3px solid #93d6ca}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.result{padding:20px;background:#eff8f5;border:1px solid #cfe9df;border-radius:11px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row strong{display:block;font-size:clamp(21px,3.4vw,30px);font-weight:670;letter-spacing:-.02em}.rule{border-top:1px solid #cee4da;margin:13px 0;padding-top:12px}.line{display:flex;justify-content:space-between;gap:15px;margin-top:6px}.hint{background:#fff5e9;color:#754b23;border-left:3px solid #d09344;padding:11px 14px;font-size:14px;margin-top:18px}.scroll{overflow:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #e3ebea}th{color:#365760;background:#f1f5f5;font-weight:600}td:first-child,th:first-child{text-align:left}tr.key{background:#e7f5ef;color:#005b50;font-weight:650}summary{cursor:pointer;color:#176058;font-weight:bold}details p{font-size:14px;margin-top:12px}footer{color:#506872;font-size:14px;padding-left:8px}a{color:#12625a}#signal{font-weight:600}#choose{font-size:15px}noscript{color:#97421d} @media(max-width:760px){main{padding:12px}.split{grid-template-columns:1fr;gap:16px}input{padding:8px}td,th{padding:8px}section,header{border-radius:12px}.result{padding:14px}.fields{gap:10px}body{font-size:15px}}@media print{main{padding:0}header{background:white;color:#143f43}header p,header small{color:#143f43}.pills{display:none}section,table{break-inside:avoid}body{background:#fff;font-size:11pt}.scroll{overflow:visible}}
+</style>
+<main>
+<header><small>PYCSON　/　3.15　　 2026.12.26　·　离线研究</small>
+<h1>六件 P90，多少钱能把亏损压到一美元？</h1>
+<p>已观察到的跨站价差来自另外两款材料。假设差价能复制到六件 P90，按最后一批报价推算，每炉约亏 0.97 美元。提前持有七天，就会略超目标。尚未找到同一时段的盈利证据。</p></header>
+<section>
+<h2>01　调一调价格和磨损</h2>
+<p class="note">六件 StatTrak P90 Shallow Grave 久经沙场，加四件历史 D 批 Waxpeer 久经材料。自动按第三笔净期望最高选择补料。仅可试算，页面不会访问市场。</p>
+<div class="split">
+<div><div class="fields">
+<label>六件平均原始磨损<input id="wear" type="number" min="0.2" max="0.379999" step="0.001" value="0.264835"></label>
+<label>每件实付均价（元）<input id="unit" type="number" min="0.01" step="0.01" value="48.346374"></label>
+<label>人民币 / 美元（假设）<input id="fx" type="number" min="0.01" step="0.01" value="6.70726068"></label>
+<label>提前持有天数<input id="days" type="number" min="0" max="365" step="1" value="0"></label>
+<label>卖出回款再跌（%）<input id="drop" type="number" min="0" max="100" step="0.5" value="0"></label>
+<label>每炉其他成本（美元）<input id="fee" type="number" min="0" step="0.1" value="0"></label>
+</div>
+<div class="pills"><button id="first">还原试算</button><button id="week">提前七天</button><button id="stress">回款跌 1%</button></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="row"><div><span class="sub">第三笔净期望</span><strong id="third">−$0.97</strong></div><div><span class="sub">同配方第四笔</span><strong id="fourth">−$1.90</strong></div></div>
+<div class="rule"><span id="signal">假设下接近目标</span><div id="choose">补料为 MP7 × 3 和 XM1014 × 1</div></div>
+<div class="line"><span>亏损 ≤ $1 的每件上限</span><b id="cap">约 ¥48.38</b></div>
+<div class="line"><span>第三笔回本临界均价</span><b id="even">约 ¥47.26</b></div>
+<div class="line"><span>整炉完整成本</span><b id="cost">约 $63.93</b></div>
+<div class="line"><span>第二笔净期望</span><b id="second">约 $0.33</b></div>
+</div></div>
+<noscript>当前预览不支持调整参数。下载后用浏览器打开即可试算。</noscript>
+<div class="hint">实付均价要包括买入、充值、换汇和支付费用。初始均价为假设。0.264835 接近本组上限 0.264915，改到 0.265 就会换补料。价格上限向下取整到分。</div>
+<h3>磨损降低时，要同时核对价格</h3>
+<p class="note">例如，平均磨损调到 0.24，保留初始均价会显示盈利。但 D 批实际找出六件平均磨损不超过 0.24 的 P90，最低挂牌均价折合约 ¥54.51，比该点的回本价 ¥48.58 高得多。调低磨损不会自动带来低价货源。</p>
+</section>
+<section><h2>02　哪些是观察，哪些是推算</h2>
+<p><b>跨时间。</b> 两站合计覆盖 45 分钟。8,459 件去重记录中 8,008 件四批都出现。假设事后能拿到每件最低价，主配方单站合计从 $62.879 降到 $62.805，节省 0.12%。扣掉第二站固定费后，两站混购净期望上限为 −$3.95，单站则为 −$3.75。七天内有多少新货仍然未知。</p>
+<p><b>跨平台。</b> 国内截图中 38 条完整可读样本按同款、同版本、同磨损合并为 32 件。5 件磷光体和 2 件黑色魅影和海外样本的磨损相同。七件集中于同一橙色界面，平台未核实。它们合计 ¥232.83，对应 Waxpeer $35.619。按原假设汇率，裸价低 2.54%。若国内标价已含全部买方费用，和海外卡费 3.9% 对比后差距为 6.20%，未计固定费。实际汇率、费用、报价时点和供货能力均可能改变结果。</p>
+<p><b>旧路线。</b> 将这些材料按截图价格放入历史 3.9 末轮重新配料，混合采购方案从亏 $8.15 改善到亏 $7.19。只用国内样本约亏 $7.02。它们没有给主线提供直接报价。</p>
+</section>
+<section><h2>03　假设能复制同样的价差</h2>
+<p class="note">本表固定使用四批历史低价的乐观组合及本次买单。不同于上方只用 D 批的交互试算。每一行都重新配料，不随输入框变化。</p>
+<div class="scroll"><table><thead><tr><th>假设换渠道的件数</th><th>采购成本降幅</th><th>第三笔净期望</th><th>第四笔净期望</th></tr></thead>
+<tbody><tr><td>0 件</td><td>基准</td><td>−$3.75</td><td>−$4.68</td></tr>
+<tr><td>2 件 P90</td><td>1.48%</td><td>−$2.78</td><td>−$3.71</td></tr>
+<tr><td>4 件 P90</td><td>2.92%</td><td>−$1.83</td><td>−$2.76</td></tr>
+<tr class="key"><td>6 件 P90</td><td>4.35%</td><td>−$0.89</td><td>−$1.82</td></tr>
+<tr><td>6 件 P90 ＋ 2 件 MP7</td><td>5.35%</td><td>−$0.24</td><td>−$1.17</td></tr>
+<tr><td>全部 10 件，重新配料</td><td>5.30%</td><td>+$0.70</td><td>−$0.19</td></tr></tbody></table></div>
+<p>采购降幅按材料、入金及占资成本计算，不含卖出固定费用。全部替换时，最优配方改为六件 P90、三件 MP7 和一件双持贝瑞塔，产出概率也变了。模型没有观察到十件实际供应。</p>
+<h3>库存何时才算可用</h3><p>旧挂单不能自动进入库存。研究程序只接受真实购入记录，并按每件的实付金额、持有时长和解锁时间检查。若最后四件刚刚购入，仍要等它们可用，再核对买单。</p>
+</section>
+<section><details><summary>成本假设与数据限制</summary>
+<p>研究沿用 3.15 费用模型。四件海外补料按 3.9% 加成、每站 $0.35、最低入金 $5 及余款回收计费。六件 P90 用全包实付金额。基础资金占用 14 天，按年化 5% 估算，六件先买的材料另加提前持有时间。卖出回款乘 0.98 × 0.985 × 0.99，每炉另减 $0.99。以上均是试算参数。</p>
+<p>出口采用 12 月 26 日的双次买单观察，材料来自 12 月 23 日。买单按订单计，不能确认三个不同买家。每种产物均须有第三笔，并延续原模型单项回款与集中度限制。平均原始磨损试算范围为 0.20 至低于 0.38。每件都必须是久经沙场。页面没有检查实物、库存归属或实时可买性。</p>
+<p><a href="https://help.steampowered.com/en/faqs/view/365F-4BEE-2AE2-7BDD" target="_blank" rel="noopener noreferrer">Steam 交易保护说明</a>　·　<a href="https://faq.waxpeer.com/faq/fees-withdraw" target="_blank" rel="noopener noreferrer">Waxpeer 提现费说明</a></p>
+</details></section><footer>PYCSON 3.15　·　历史材料与条件试算　·　无自动交易</footer>
+</main>
+<script>
+'use strict';
+const options=__DATA__;
+const by=id=>document.getElementById(id), fields=['wear','unit','fx','days','drop','fee'];
+const defaults=fields.map(key=>by(key).value);
+const put=(id,t)=>{by(id).textContent=t};
+const dollars=x=>(x<0?'−':'+')+'$'+Math.abs(x).toFixed(2);
+const cap=x=>x<0?'无可行价':'¥'+(Math.floor(x*100+1e-8)/100).toFixed(2);
+function draw(){
+ const [w,p,fx,days,drop,extra]=fields.map(k=>by(k).valueAsNumber);
+ const valid=[w,p,fx,days,drop,extra].every(Number.isFinite)&&w>=.2&&w<.38&&p>0&&fx>0&&days>=0&&days<=365&&extra>=0&&drop>=0&&drop<=100;
+ let win=null,limit=-Infinity;
+ const scale=1-drop/100;
+ if(valid)for(const o of options){
+  const score=o.returns[1]*scale-o.support_cost-extra;
+  if(w+1e-8<o.end && score>limit){limit=score;win=o}
+ }
+ if(!win){
+  for(const i of ['cost','third','fourth','cap','even','second'])put(i,'—');
+  put('signal',valid?'现有补料无法配齐':'请检查输入值');
+  put('choose',valid?'放宽预算也无法满足目标磨损。':'磨损至少 0.20 且低于 0.38，均价和汇率需为正。');return
+ }
+ const units=6/fx*(1+.05*(14+days)/365);
+ const cost=win.support_cost+extra+units*p;
+ const [q2,q3,q4]=win.returns.map(x=>x==null?null:x*scale-cost);
+ for(const [i,v] of [['second',q2],['third',q3],['fourth',q4]]){
+  put(i,v==null?'缺买单':dollars(v));by(i).className=v<0?'warn':'accent'
+ }
+ put('cost','$'+cost.toFixed(2));put('cap',cap((limit+1)/units));put('even',cap(limit/units));
+ const titles=['Fowl Play','MP7','XM1014'];
+ put('choose','补料为 '+win.counts.map((n,i)=>n?titles[i]+' × '+n:'').filter(Boolean).join(' 和 '));
+ put('signal',q3< -1?'亏损超出一美元':q3<=0?'落入一美元以内，仍未盈利':q2<1?'第三笔转正，第二笔未到一美元':'价格试算转正，仍需核实供货和买家');
+}
+for(const key of fields)by(key).addEventListener('input',draw);
+by('first').onclick=()=>{fields.forEach((key,i)=>by(key).value=defaults[i]);draw()};
+by('week').onclick=()=>{by('days').value=7;draw()};
+by('stress').onclick=()=>{by('drop').value=1;draw()};
+draw()
+</script></html>
