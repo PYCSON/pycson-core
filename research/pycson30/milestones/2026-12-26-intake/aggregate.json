@@ -1,0 +1,1932 @@
+{
+  "counts": {
+    "asks": {
+      "total": 289,
+      "matched": 185,
+      "internal": 32,
+      "retained": 72,
+      "channels": {
+        "SIH": 62,
+        "SkinSwap": 6,
+        "Aim": 4
+      }
+    },
+    "sales": {
+      "total": 88,
+      "matched": 1,
+      "internal": 0,
+      "retained": 87,
+      "channels": {
+        "CSFloat": 87
+      }
+    }
+  },
+  "cases": {
+    "open_old": {
+      "cost": 67.220448169,
+      "q": [
+        -1.291508416,
+        -1.954536304,
+        -3.280592082,
+        -4.174504285
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 0,
+      "incoming": {},
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.7,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3
+      },
+      "room": 0.000643001,
+      "mean": 0.298356963,
+      "peak": 0.426060496,
+      "days": 0,
+      "need_both": 3.280592082
+    },
+    "open_asks": {
+      "cost": 67.215945551,
+      "q": [
+        -1.287005797,
+        -1.950033686,
+        -3.276089463,
+        -4.170001667
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 0,
+      "incoming": {
+        "Aim": 1
+      },
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.7,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "room": 0.00197926,
+      "mean": 0.297020592,
+      "peak": 0.426060496,
+      "days": 0,
+      "need_both": 3.276089463
+    },
+    "open_incl": {
+      "cost": 67.215945551,
+      "q": [
+        -1.287005797,
+        -1.950033686,
+        -3.276089463,
+        -4.170001667
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 0,
+      "incoming": {
+        "Aim": 1
+      },
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.7,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "room": 0.00197926,
+      "mean": 0.297020592,
+      "peak": 0.426060496,
+      "days": 0,
+      "need_both": 3.276089463
+    },
+    "open_week": {
+      "cost": 38.506214471,
+      "q": [
+        -0.886214669,
+        -1.426871959,
+        -1.787150878,
+        -2.688087088
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 23.433658526,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.426871959
+    },
+    "apart_old": {
+      "cost": 49.48182,
+      "q": [
+        5.016817116,
+        1.997402637,
+        -4.054614249,
+        -5.504904136
+      ],
+      "mix": {
+        "CS20": 7,
+        "Prisma": 2,
+        "Chroma 2": 1
+      },
+      "printed": 0,
+      "incoming": {},
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.55,
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 2,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 1
+      },
+      "room": 0.001359764,
+      "mean": 0.540782824,
+      "peak": 0.449763388,
+      "days": 0,
+      "need_both": 4.054614249
+    },
+    "apart_asks": {
+      "cost": 49.144574466,
+      "q": [
+        5.35406265,
+        2.334648171,
+        -3.717368715,
+        -5.167658602
+      ],
+      "mix": {
+        "CS20": 7,
+        "Prisma": 2,
+        "Chroma 2": 1
+      },
+      "printed": 0,
+      "incoming": {
+        "Aim": 1
+      },
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.55,
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 1,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1
+      },
+      "room": 0.000806063,
+      "mean": 0.541336345,
+      "peak": 0.449763388,
+      "days": 0,
+      "need_both": 3.717368715
+    },
+    "apart_incl": {
+      "cost": 49.144574466,
+      "q": [
+        5.35406265,
+        2.334648171,
+        -3.717368715,
+        -5.167658602
+      ],
+      "mix": {
+        "CS20": 7,
+        "Prisma": 2,
+        "Chroma 2": 1
+      },
+      "printed": 0,
+      "incoming": {
+        "Aim": 1
+      },
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.55,
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 1,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1
+      },
+      "room": 0.000806063,
+      "mean": 0.541336345,
+      "peak": 0.449763388,
+      "days": 0,
+      "need_both": 3.717368715
+    },
+    "apart_week": {
+      "cost": 44.706772915,
+      "q": [
+        5.881547806,
+        2.26805537,
+        -3.248321373,
+        -4.69373746
+      ],
+      "mix": {
+        "CS20": 6,
+        "Prisma": 4
+      },
+      "printed": 3,
+      "incoming": {
+        "Aim": 1
+      },
+      "printed_face": 12.21,
+      "printed_paid": 12.587988148,
+      "loss": 0.7,
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 6,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 4
+      },
+      "room": 0.000256066,
+      "mean": 0.537213582,
+      "peak": 0.422415899,
+      "days": 2,
+      "need_both": 3.248321373
+    },
+    "quiet_old": {
+      "cost": 38.546889041,
+      "q": [
+        -2.944833444,
+        -3.471060465,
+        -3.773809434,
+        -4.746705863
+      ],
+      "mix": {
+        "Snakebite": 7,
+        "Dreams & Nightmares": 3
+      },
+      "printed": 0,
+      "incoming": {},
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.35,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 2,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+      },
+      "room": 0.001332775,
+      "mean": 0.378167095,
+      "peak": 0.409117829,
+      "days": 0,
+      "need_both": 4.471060465
+    },
+    "quiet_asks": {
+      "cost": 38.546889041,
+      "q": [
+        -2.944833444,
+        -3.471060465,
+        -3.773809434,
+        -4.746705863
+      ],
+      "mix": {
+        "Snakebite": 7,
+        "Dreams & Nightmares": 3
+      },
+      "printed": 0,
+      "incoming": {},
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.35,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 2,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+      },
+      "room": 0.00131222,
+      "mean": 0.378187651,
+      "peak": 0.409117829,
+      "days": 0,
+      "need_both": 4.471060465
+    },
+    "quiet_incl": {
+      "cost": 38.546889041,
+      "q": [
+        -2.944833444,
+        -3.471060465,
+        -3.773809434,
+        -4.746705863
+      ],
+      "mix": {
+        "Snakebite": 7,
+        "Dreams & Nightmares": 3
+      },
+      "printed": 0,
+      "incoming": {},
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.35,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 2,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+      },
+      "room": 0.00131222,
+      "mean": 0.378187651,
+      "peak": 0.409117829,
+      "days": 0,
+      "need_both": 4.471060465
+    },
+    "quiet_week": {
+      "cost": 38.506214471,
+      "q": [
+        -0.886214669,
+        -1.426871959,
+        -1.787150878,
+        -2.688087088
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 23.433658526,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.426871959
+    },
+    "cap1": {
+      "cost": 66.403726318,
+      "q": [
+        -0.474786564,
+        -1.137814453,
+        -2.46387023,
+        -3.357782434
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 1,
+      "incoming": {},
+      "printed_face": 4,
+      "printed_paid": 4.123829041,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001588829,
+      "mean": 0.297411023,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 2.46387023
+    },
+    "cap2": {
+      "cost": 66.043208704,
+      "q": [
+        -0.11426895,
+        -0.777296839,
+        -2.103352616,
+        -2.99726482
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 2,
+      "incoming": {},
+      "printed_face": 8,
+      "printed_paid": 8.247658082,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.000631992,
+      "mean": 0.29836776,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 2.103352616
+    },
+    "cap3": {
+      "cost": 65.874752556,
+      "q": [
+        0.054187197,
+        -0.608840691,
+        -1.934896469,
+        -2.828808672
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 12.94,
+      "printed_paid": 13.340586948,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001219415,
+      "mean": 0.297780237,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 1.934896469
+    },
+    "cap4": {
+      "cost": 36.691299545,
+      "q": [
+        -1.089243948,
+        -1.615470969,
+        -1.918219939,
+        -2.891116367
+      ],
+      "mix": {
+        "Snakebite": 7,
+        "Dreams & Nightmares": 3
+      },
+      "printed": 4,
+      "incoming": {},
+      "printed_face": 14.11,
+      "printed_paid": 14.546806942,
+      "loss": 0.35,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+      },
+      "room": 0.00030755,
+      "mean": 0.379191923,
+      "peak": 0.409117829,
+      "days": 3,
+      "need_both": 2.615470969
+    },
+    "cap5": {
+      "cost": 37.609066581,
+      "q": [
+        -0.998038881,
+        -1.531481037,
+        -1.862994981,
+        -2.7999113
+      ],
+      "mix": {
+        "Snakebite": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 5,
+      "incoming": {},
+      "printed_face": 18.43,
+      "printed_paid": 19.000542307,
+      "loss": 0.3,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3
+      },
+      "room": 0.000124496,
+      "mean": 0.379374879,
+      "peak": 0.341127279,
+      "days": 4,
+      "need_both": 2.531481037
+    },
+    "cap6": {
+      "cost": 38.506214471,
+      "q": [
+        -0.886214669,
+        -1.426871959,
+        -1.787150878,
+        -2.688087088
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 23.433658526,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.426871959
+    },
+    "pair": {
+      "cost": 38.506214471,
+      "q": [
+        -0.886214669,
+        -1.426871959,
+        -1.787150878,
+        -2.688087088
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 23.433658526,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.426871959
+    },
+    "same": {
+      "cost": 40.632726621,
+      "q": [
+        -3.012726819,
+        -3.553384109,
+        -3.913663028,
+        -4.814599237
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 0,
+      "incoming": {},
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.5,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+        "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 4,
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 2,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1
+      },
+      "room": 0.000264712,
+      "mean": 0.379235222,
+      "peak": 0.291464153,
+      "days": 0,
+      "need_both": 4.553384109
+    },
+    "pair_old": {
+      "cost": 40.632726621,
+      "q": [
+        -3.012726819,
+        -3.553384109,
+        -3.913663028,
+        -4.814599237
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 0,
+      "incoming": {},
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.5,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+        "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 4,
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 2,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1
+      },
+      "room": 0.000302368,
+      "mean": 0.379197567,
+      "peak": 0.291464153,
+      "days": 0,
+      "need_both": 4.553384109
+    },
+    "stress": {
+      "cost": 39.107970585,
+      "q": [
+        -1.487970783,
+        -2.028628073,
+        -2.388906992,
+        -3.289843201
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 24.03541464,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 3.028628073
+    },
+    "free_prints": {
+      "cost": 37.867943616,
+      "q": [
+        -0.247943814,
+        -0.788601105,
+        -1.148880024,
+        -2.049816233
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 22.795387671,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 1.788601105
+    },
+    "joint": {
+      "cost": 65.874752556,
+      "q": [
+        0.054187197,
+        -0.608840691,
+        -1.934896469,
+        -2.828808672
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 12.94,
+      "printed_paid": 13.340586948,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001219415,
+      "mean": 0.297780237,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 1.934896469
+    },
+    "recent": {
+      "cost": 38.506214471,
+      "q": [
+        -0.886214669,
+        -1.426871959,
+        -1.787150878,
+        -2.688087088
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 23.433658526,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.426871959
+    },
+    "recent_asks": {
+      "cost": 49.144574466,
+      "q": [
+        5.35406265,
+        2.334648171,
+        -3.717368715,
+        -5.167658602
+      ],
+      "mix": {
+        "CS20": 7,
+        "Prisma": 2,
+        "Chroma 2": 1
+      },
+      "printed": 0,
+      "incoming": {
+        "Aim": 1
+      },
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.55,
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 1,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1
+      },
+      "room": 0.000806063,
+      "mean": 0.541336345,
+      "peak": 0.449763388,
+      "days": 0,
+      "need_both": 3.717368715
+    },
+    "recent_same": {
+      "cost": 40.730809364,
+      "q": [
+        -3.110809562,
+        -3.651466853,
+        -4.011745772,
+        -4.912681981
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 0,
+      "incoming": {
+        "SIH": 1
+      },
+      "printed_face": 0,
+      "printed_paid": 0.0,
+      "loss": 0.75,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1
+      },
+      "room": 0.000685238,
+      "mean": 0.378814634,
+      "peak": 0.291464153,
+      "days": 0,
+      "need_both": 4.651466853
+    },
+    "recent_pair": {
+      "cost": 38.506214471,
+      "q": [
+        -0.886214669,
+        -1.426871959,
+        -1.787150878,
+        -2.688087088
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.73,
+      "printed_paid": 23.433658526,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001419186,
+      "mean": 0.37808009,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.426871959
+    },
+    "no_older": {
+      "cost": 65.874752556,
+      "q": [
+        0.054187197,
+        -0.608840691,
+        -1.934896469,
+        -2.828808672
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 12.94,
+      "printed_paid": 13.340586948,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001219415,
+      "mean": 0.297780237,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 1.934896469
+    },
+    "skip_2026-12-21": {
+      "cost": 65.874752556,
+      "q": [
+        0.054187197,
+        -0.608840691,
+        -1.934896469,
+        -2.828808672
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 12.94,
+      "printed_paid": 13.340586948,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001219415,
+      "mean": 0.297780237,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 1.934896469
+    },
+    "skip_2026-12-23": {
+      "cost": 65.874752556,
+      "q": [
+        0.054187197,
+        -0.608840691,
+        -1.934896469,
+        -2.828808672
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 12.94,
+      "printed_paid": 13.340586948,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001219415,
+      "mean": 0.297780237,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 1.934896469
+    },
+    "skip_2026-12-24": {
+      "cost": 38.567226756,
+      "q": [
+        -1.956199057,
+        -2.489641212,
+        -2.821155156,
+        -3.758071475
+      ],
+      "mix": {
+        "Snakebite": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 5,
+      "incoming": {},
+      "printed_face": 19.29,
+      "printed_paid": 19.887165551,
+      "loss": 0.3,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3
+      },
+      "room": 8.8815e-05,
+      "mean": 0.379410559,
+      "peak": 0.341127279,
+      "days": 3,
+      "need_both": 3.489641212
+    },
+    "skip_2026-12-25": {
+      "cost": 36.691299545,
+      "q": [
+        -1.089243948,
+        -1.615470969,
+        -1.918219939,
+        -2.891116367
+      ],
+      "mix": {
+        "Snakebite": 7,
+        "Dreams & Nightmares": 3
+      },
+      "printed": 4,
+      "incoming": {},
+      "printed_face": 14.11,
+      "printed_paid": 14.546806942,
+      "loss": 0.35,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+      },
+      "room": 0.00030755,
+      "mean": 0.379191923,
+      "peak": 0.409117829,
+      "days": 3,
+      "need_both": 2.615470969
+    },
+    "miss_1": {
+      "cost": 65.874752556,
+      "q": [
+        0.054187197,
+        -0.608840691,
+        -1.934896469,
+        -2.828808672
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 12.94,
+      "printed_paid": 13.340586948,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001219415,
+      "mean": 0.297780237,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 1.934896469
+    },
+    "miss_2": {
+      "cost": 65.874752556,
+      "q": [
+        0.054187197,
+        -0.608840691,
+        -1.934896469,
+        -2.828808672
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 12.94,
+      "printed_paid": 13.340586948,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001219415,
+      "mean": 0.297780237,
+      "peak": 0.426060496,
+      "days": 1,
+      "need_both": 1.934896469
+    },
+    "miss_3": {
+      "cost": 39.021693101,
+      "q": [
+        -1.401693299,
+        -1.94235059,
+        -2.302629509,
+        -3.203565718
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 23.23,
+      "printed_paid": 23.949137156,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.000908586,
+      "mean": 0.37859069,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.94235059
+    },
+    "miss_4": {
+      "cost": 66.018596827,
+      "q": [
+        -0.089657074,
+        -0.752684962,
+        -2.07874074,
+        -2.972652943
+      ],
+      "mix": {
+        "Glove": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 3,
+      "incoming": {},
+      "printed_face": 13.44,
+      "printed_paid": 13.856065578,
+      "loss": 0.4,
+      "materials": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.000993844,
+      "mean": 0.298005808,
+      "peak": 0.426060496,
+      "days": 2,
+      "need_both": 2.07874074
+    },
+    "miss_5": {
+      "cost": 37.609066581,
+      "q": [
+        -0.998038881,
+        -1.531481037,
+        -1.862994981,
+        -2.7999113
+      ],
+      "mix": {
+        "Snakebite": 6,
+        "Dreams & Nightmares": 4
+      },
+      "printed": 5,
+      "incoming": {},
+      "printed_face": 18.43,
+      "printed_paid": 19.000542307,
+      "loss": 0.3,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3
+      },
+      "room": 0.000124496,
+      "mean": 0.379374879,
+      "peak": 0.341127279,
+      "days": 4,
+      "need_both": 2.531481037
+    },
+    "miss_6": {
+      "cost": 38.568071907,
+      "q": [
+        -0.948072105,
+        -1.488729395,
+        -1.849008314,
+        -2.749944523
+      ],
+      "mix": {
+        "Snakebite": 5,
+        "Dreams & Nightmares": 5
+      },
+      "printed": 6,
+      "incoming": {},
+      "printed_face": 22.79,
+      "printed_paid": 23.495515962,
+      "loss": 0.25,
+      "materials": {
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+        "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4
+      },
+      "room": 0.001638908,
+      "mean": 0.377860368,
+      "peak": 0.291464153,
+      "days": 4,
+      "need_both": 2.488729395
+    }
+  },
+  "bounds": {
+    "broad": {
+      "count": 112,
+      "spot1": {
+        "rank": {
+          "score": -1.921398952,
+          "cut": 0.0,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 6,
+            "Dreams & Nightmares": 3
+          },
+          "cost_before_new": 60.800438389,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.15,
+              0.38
+            ]
+          ],
+          "low": 0.15,
+          "high": 0.152123449,
+          "new_bill": 4.087824658,
+          "ceiling": 2.166425705
+        },
+        "rank0": {
+          "score": 0.0,
+          "cut": 0.199721677,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 6,
+            "Dreams & Nightmares": 2,
+            "Breakout": 1
+          },
+          "cost_before_new": 60.800438389,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              12.73,
+              0.15,
+              0.38
+            ]
+          ],
+          "low": 0.15,
+          "high": 0.152123449,
+          "new_bill": 13.009501973,
+          "ceiling": 10.411222416
+        }
+      },
+      "spot2": {
+        "rank": {
+          "score": -0.841985807,
+          "cut": 0.0,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 6,
+            "Dreams & Nightmares": 3
+          },
+          "cost_before_new": 55.633200587,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.15,
+              0.38
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.15,
+              0.38
+            ]
+          ],
+          "low": 0.3,
+          "high": 0.308357863,
+          "new_bill": 8.175649315,
+          "ceiling": 7.333663508
+        },
+        "rank0": {
+          "score": 0.0,
+          "cut": 0.060191609,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 7,
+            "Dreams & Nightmares": 1,
+            "Breakout": 1
+          },
+          "cost_before_new": 55.813292307,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              12.73,
+              0.15,
+              0.38
+            ],
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.35,
+          "high": 0.350342659,
+          "new_bill": 20.349191145,
+          "ceiling": 19.124340586
+        },
+        "rank-1": {
+          "score": -0.841985807,
+          "cut": 0.0,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 6,
+            "Dreams & Nightmares": 3
+          },
+          "cost_before_new": 55.633200587,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.15,
+              0.38
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.15,
+              0.38
+            ]
+          ],
+          "low": 0.3,
+          "high": 0.308357863,
+          "new_bill": 8.175649315,
+          "ceiling": 7.333663508
+        },
+        "both": {
+          "score": -0.841985807,
+          "cut": 0.0,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 6,
+            "Dreams & Nightmares": 3
+          },
+          "cost_before_new": 55.633200587,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.15,
+              0.38
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.15,
+              0.38
+            ]
+          ],
+          "low": 0.3,
+          "high": 0.308357863,
+          "new_bill": 8.175649315,
+          "ceiling": 7.333663508
+        },
+        "both0": {
+          "score": 0.0,
+          "cut": 0.060191609,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 7,
+            "Dreams & Nightmares": 1,
+            "Breakout": 1
+          },
+          "cost_before_new": 55.813292307,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              12.73,
+              0.15,
+              0.38
+            ],
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.35,
+          "high": 0.354468969,
+          "new_bill": 20.349191145,
+          "ceiling": 19.124340586
+        }
+      },
+      "hist1": {
+        "rank": {
+          "score": -0.625021588,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 57.225188503,
+          "prior": 4,
+          "floors": [
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.2,
+          "high": 0.207795011,
+          "new_bill": 7.339689173,
+          "ceiling": 6.714667585
+        },
+        "rank0": {
+          "score": 0.0,
+          "cut": 0.085156411,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 57.225188503,
+          "prior": 4,
+          "floors": [
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.2,
+          "high": 0.207795011,
+          "new_bill": 7.339689173,
+          "ceiling": 6.714667585
+        }
+      },
+      "hist2": {
+        "rank": {
+          "score": 0.416028426,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 48.844449317,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ],
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.4,
+          "high": 0.401018969,
+          "new_bill": 14.679378345,
+          "ceiling": 15.095406771
+        },
+        "rank0": {
+          "score": 0.416028426,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 48.844449317,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ],
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.4,
+          "high": 0.401018969,
+          "new_bill": 14.679378345,
+          "ceiling": 15.095406771
+        },
+        "rank-1": {
+          "score": 0.416028426,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 48.844449317,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ],
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.4,
+          "high": 0.401018969,
+          "new_bill": 14.679378345,
+          "ceiling": 15.095406771
+        },
+        "both": {
+          "score": 0.416028426,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 48.844449317,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ],
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.4,
+          "high": 0.401018969,
+          "new_bill": 14.679378345,
+          "ceiling": 15.095406771
+        },
+        "both0": {
+          "score": 0.416028426,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 48.844449317,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ],
+            [
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+              7.182,
+              0.2,
+              0.506666667
+            ]
+          ],
+          "low": 0.4,
+          "high": 0.401018969,
+          "new_bill": 14.679378345,
+          "ceiling": 15.095406771
+        }
+      }
+    },
+    "cells": {
+      "count": 1496,
+      "spot1": {
+        "rank": {
+          "score": -2.307110705,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 62.159142135,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.22,
+          "high": 0.223099141,
+          "new_bill": 4.087824658,
+          "ceiling": 1.780713953
+        },
+        "rank0": {
+          "score": 0.0,
+          "cut": 0.231540365,
+          "mix": {
+            "Glove": 7,
+            "Dreams & Nightmares": 2,
+            "Breakout": 1
+          },
+          "cost_before_new": 65.54424168,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              13.2,
+              0.16,
+              0.17
+            ]
+          ],
+          "low": 0.16,
+          "high": 0.162631,
+          "new_bill": 13.48982137,
+          "ceiling": 10.366383206
+        }
+      },
+      "spot2": {
+        "rank": {
+          "score": -1.528544422,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 57.292751195,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.447598238,
+          "new_bill": 8.175649315,
+          "ceiling": 6.647104893
+        },
+        "rank0": {
+          "score": 0.0,
+          "cut": 0.118380424,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 6,
+            "Dreams & Nightmares": 1,
+            "Breakout": 2
+          },
+          "cost_before_new": 55.670676321,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              13.2,
+              0.16,
+              0.17
+            ],
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              13.2,
+              0.16,
+              0.17
+            ]
+          ],
+          "low": 0.32,
+          "high": 0.325546253,
+          "new_bill": 26.97964274,
+          "ceiling": 23.785781195
+        },
+        "rank-1": {
+          "score": -1.0,
+          "cut": 0.064648617,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 57.292751195,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.447598238,
+          "new_bill": 8.175649315,
+          "ceiling": 6.647104893
+        },
+        "both": {
+          "score": -1.528544422,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 4
+          },
+          "cost_before_new": 57.292751195,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.447598238,
+          "new_bill": 8.175649315,
+          "ceiling": 6.647104893
+        },
+        "both0": {
+          "score": 0.0,
+          "cut": 0.118380424,
+          "mix": {
+            "Snakebite": 1,
+            "Glove": 6,
+            "Dreams & Nightmares": 1,
+            "Breakout": 2
+          },
+          "cost_before_new": 55.670676321,
+          "prior": 0,
+          "floors": [
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              13.2,
+              0.16,
+              0.17
+            ],
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              13.2,
+              0.16,
+              0.17
+            ]
+          ],
+          "low": 0.32,
+          "high": 0.325546253,
+          "new_bill": 26.97964274,
+          "ceiling": 23.785781195
+        }
+      },
+      "hist1": {
+        "rank": {
+          "score": -1.124321081,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 5,
+            "Dreams & Nightmares": 5
+          },
+          "cost_before_new": 57.250380423,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.22,
+          "high": 0.23,
+          "new_bill": 4.087824658,
+          "ceiling": 2.963503576
+        },
+        "rank0": {
+          "score": 0.0,
+          "cut": 0.151930591,
+          "mix": {
+            "Glove": 6,
+            "Dreams & Nightmares": 3,
+            "Breakout": 1
+          },
+          "cost_before_new": 60.744347957,
+          "prior": 2,
+          "floors": [
+            [
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+              13.2,
+              0.16,
+              0.17
+            ]
+          ],
+          "low": 0.16,
+          "high": 0.163367881,
+          "new_bill": 13.48982137,
+          "ceiling": 11.440304841
+        }
+      },
+      "hist2": {
+        "rank": {
+          "score": -0.394871815,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 5,
+            "Dreams & Nightmares": 5
+          },
+          "cost_before_new": 52.433106499,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.444421814,
+          "new_bill": 8.175649315,
+          "ceiling": 7.7807775
+        },
+        "rank0": {
+          "score": 0.0,
+          "cut": 0.048298526,
+          "mix": {
+            "Glove": 5,
+            "Dreams & Nightmares": 5
+          },
+          "cost_before_new": 52.433106499,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.456921464,
+          "new_bill": 8.175649315,
+          "ceiling": 7.7807775
+        },
+        "rank-1": {
+          "score": -0.394871815,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 5,
+            "Dreams & Nightmares": 5
+          },
+          "cost_before_new": 52.433106499,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.444421814,
+          "new_bill": 8.175649315,
+          "ceiling": 7.7807775
+        },
+        "both": {
+          "score": -0.394871815,
+          "cut": 0.0,
+          "mix": {
+            "Glove": 5,
+            "Dreams & Nightmares": 5
+          },
+          "cost_before_new": 52.433106499,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.440295504,
+          "new_bill": 8.175649315,
+          "ceiling": 7.7807775
+        },
+        "both0": {
+          "score": 0.0,
+          "cut": 0.048298526,
+          "mix": {
+            "Glove": 5,
+            "Dreams & Nightmares": 5
+          },
+          "cost_before_new": 52.433106499,
+          "prior": 3,
+          "floors": [
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ],
+            [
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+              4,
+              0.22,
+              0.23
+            ]
+          ],
+          "low": 0.44,
+          "high": 0.456921464,
+          "new_bill": 8.175649315,
+          "ceiling": 7.7807775
+        }
+      }
+    }
+  },
+  "scope": "offline cross-date; sale prints and refill bounds are counterfactual, not inventory"
+}
