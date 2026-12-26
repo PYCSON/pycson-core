@@ -153,11 +153,14 @@ def inspect(picks,book,load=0.,days=0.,fixed=0.):
 
 
 def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
-          lower=None,forced=None,limits=None,factor=1.,events=0,discount=(0,0.),guard_goal=0.):
+          lower=None,forced=None,limits=None,factor=1.,events=0,discount=(0,0.),guard_goal=0.,
+          staged=False,prior_limit=None):
     """Highest third-bid net, or maximize min(q2-1,q3) with guard=True.
     Variable venue fees, venue activation, idle wallet balance and cross-site
     duplicate constraints are optimized together. The lower bound, when used,
     must be a known feasible result with identical costs and constraints.
+    staged allows 1..9 hypothetical repricings. prior_limit uses the mark
+    for archived observations instead. These modes cannot be combined.
     """
     if any(not 0<=v<1e6 for v in (load,days,fixed)) or type(cap)!=int or not 0<=cap<=10:
         raise ValueError('bad scenario')
@@ -170,8 +173,10 @@ def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
     if not isinstance(pool,(list,tuple)):
         pool=list(pool)
     slots,rate=discount
-    if (type(slots)!=int or not 0<=slots<=2 or not 0<=rate<1 or
-        bool(slots)!=bool(rate) or any(x.marked for x in pool)):
+    if prior_limit is not None and (type(prior_limit)!=int or not 0<=prior_limit<=10 or slots):
+        raise ValueError('bad earlier-offer limit')
+    if (type(slots)!=int or not 0<=slots<=(9 if staged else 2) or not 0<=rate<1 or
+        bool(slots)!=bool(rate) or (prior_limit is None and any(x.marked for x in pool))):
         raise ValueError('invalid discount')
     limits=limits or {}
     active={g:z for g,z in groups(book).items() if g not in exclude}
@@ -242,7 +247,7 @@ def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
                 continue
             keep=[o for o,v in zip(pool,row_cap) if v>=best-1e-6]
             candidate=_window(keep,book,load,days,fixed,cap,guard,forced,limits,
-                              active,credits,cash,lo,hi,factor,events,slots,guard_goal)
+                              active,credits,cash,lo,hi,factor,events,slots,guard_goal,prior_limit)
             if candidate is None:
                 continue
             z=candidate[0]
@@ -257,7 +262,7 @@ def solve(pool,book,*,load=0.,days=0.,fixed=0.,cap=10,exclude=(),guard=False,
     return None
 
 
-def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,cash,lo,hi,factor,events,slots,guard_goal):
+def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,cash,lo,hi,factor,events,slots,guard_goal,prior_limit):
     n=len(items)
     if n<10:
         return None
@@ -285,6 +290,8 @@ def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,ca
     add(ones(range(n)),10,10)
     if slots:
         add(ones(i for i,o in enumerate(items) if o.marked),slots,slots)
+    elif prior_limit is not None:
+        add(ones(i for i,o in enumerate(items) if o.marked),z=prior_limit)
     add(ones(i for i,o in enumerate(items) if o.name==P90),z=cap)
     for idx in conflicts(items):
         add(ones(idx),z=1)
@@ -347,7 +354,11 @@ def _window(items,book,load,days,fixed,cap,guard,forced,limits,active,credits,ca
     check=inspect(parts,scenario,load,days,fixed)
     if events:
         check['hypothetical_bids']=orders
-    if sum(x.marked for x in parts)!=slots:
+    if prior_limit is not None:
+        check['earlier_slots']=sum(x.marked for x in parts)
+        if check['earlier_slots']>prior_limit:
+            raise ArithmeticError('early count')
+    elif sum(x.marked for x in parts)!=slots:
         raise ArithmeticError('discount count')
     if slots:
         check['simulated_slots']=dict(Counter(x.title for x in parts if x.marked))
