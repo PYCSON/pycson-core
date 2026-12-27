@@ -43,7 +43,7 @@ def save(folder,d):
             src.unlink(missing_ok=True)
 
 
-def capture(code,key,other,extra,notify,stop,full=False,widen=False):
+def capture(code,key,other,extra,notify,stop,full=False,widen=False,confirm_all=False):
     if widen and (code!="fowl" or not full):raise ValueError("B full only")
     pulse_mode=code=='pulse'
     if pulse_mode:
@@ -65,7 +65,7 @@ def capture(code,key,other,extra,notify,stop,full=False,widen=False):
     if widen:
         from width315 import discover
         refs,coverage=discover(key,refs,pace)
-    if not refs and not other:raise wx.Problem('NO_LISTINGS')
+    if not refs and not other and not (pulse_mode and confirm_all):raise wx.Problem('NO_LISTINGS')
     clock,stamps,offers,orders=[],[],[],[]
     syncbase=time.monotonic()
     engine=None
@@ -108,7 +108,7 @@ def capture(code,key,other,extra,notify,stop,full=False,widen=False):
                     upper=pulse.optimistic(typed,bids,extra)
                     hits=len(pulse.flags(typed,pulse.references(typed)))
                     notify(f'第一批可见 {len(e.merge(typed))} 件，候选低价 {hits} 件')
-                    if upper is None or (not hits and upper < -1.):
+                    if not confirm_all and (upper is None or (not hits and upper < -1.)):
                         return result('prefilter',[],bids,{},'no_depth' if upper is None else 'far')
                 if not full:
                     # Common two-pass assets form a subset, with asks only increasing.

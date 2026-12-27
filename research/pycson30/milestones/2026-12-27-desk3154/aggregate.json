@@ -1,0 +1,376 @@
+{
+  "offers": 699,
+  "usable_sales": 31,
+  "titles": 5,
+  "overlapping": 0,
+  "order_routes": 243,
+  "buyer_routes": 0,
+  "focus": {
+    "1612": {
+      "mix": "1612",
+      "cost": 93.2426051457534,
+      "net": [
+        -15.632005518236411,
+        -16.417024135503908,
+        -17.3800969905174
+      ],
+      "margin": -17.3800969905174,
+      "risk4": 0.8,
+      "mean": 0.29728237411805564
+    },
+    "0703": {
+      "mix": "0703",
+      "cost": 109.63927963150682,
+      "net": [
+        -19.18583219092534,
+        -20.12785453164632,
+        -21.31202874352084
+      ],
+      "margin": -21.31202874352084,
+      "risk4": 0.85,
+      "mean": 0.2988765319898015
+    }
+  },
+  "outcomes": [
+    {
+      "substitutions": 0,
+      "q3": {
+        "mix": "3070",
+        "cost": 40.69017558164383,
+        "margin": -8.344597408395828,
+        "net": [
+          -7.344597408395828,
+          -7.872563228662337,
+          -8.079709750205836
+        ],
+        "past": {}
+      },
+      "q4": {
+        "mix": "3070",
+        "cost": 40.69017558164383,
+        "margin": -8.344597408395828,
+        "net": [
+          -7.344597408395828,
+          -7.872563228662337,
+          -8.079709750205836
+        ],
+        "past": {}
+      },
+      "solves": 78
+    },
+    {
+      "substitutions": 1,
+      "q3": {
+        "mix": "3070",
+        "cost": 39.445071950958905,
+        "margin": -7.099493777710904,
+        "net": [
+          -6.099493777710904,
+          -6.627459597977413,
+          -6.834606119520913
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+        }
+      },
+      "q4": {
+        "mix": "3070",
+        "cost": 39.445071950958905,
+        "margin": -7.099493777710904,
+        "net": [
+          -6.099493777710904,
+          -6.627459597977413,
+          -6.834606119520913
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+        }
+      },
+      "solves": 46
+    },
+    {
+      "substitutions": 2,
+      "q3": {
+        "mix": "3070",
+        "cost": 38.42065875205479,
+        "margin": -6.075080578806791,
+        "net": [
+          -5.075080578806791,
+          -5.6030463990733,
+          -5.8101929206167995
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+        }
+      },
+      "q4": {
+        "mix": "3070",
+        "cost": 38.42065875205479,
+        "margin": -6.075080578806791,
+        "net": [
+          -5.075080578806791,
+          -5.6030463990733,
+          -5.8101929206167995
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+        }
+      },
+      "solves": 15
+    },
+    {
+      "substitutions": 3,
+      "q3": {
+        "mix": "3070",
+        "cost": 37.577780931780815,
+        "margin": -5.232202758532814,
+        "net": [
+          -4.232202758532814,
+          -4.760168578799323,
+          -4.967315100342823
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3
+        }
+      },
+      "q4": {
+        "mix": "3070",
+        "cost": 37.577780931780815,
+        "margin": -5.232202758532814,
+        "net": [
+          -4.232202758532814,
+          -4.760168578799323,
+          -4.967315100342823
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3
+        }
+      },
+      "solves": 6
+    },
+    {
+      "substitutions": 4,
+      "q3": {
+        "mix": "3070",
+        "cost": 37.05156461424657,
+        "margin": -4.705986440998572,
+        "net": [
+          -3.705986440998572,
+          -4.233952261265081,
+          -4.441098782808581
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 1
+        }
+      },
+      "q4": {
+        "mix": "3070",
+        "cost": 37.05156461424657,
+        "margin": -4.705986440998572,
+        "net": [
+          -3.705986440998572,
+          -4.233952261265081,
+          -4.441098782808581
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 1
+        }
+      },
+      "solves": 5
+    },
+    {
+      "substitutions": 5,
+      "q3": {
+        "mix": "3070",
+        "cost": 36.6778718309589,
+        "margin": -4.332293657710899,
+        "net": [
+          -3.332293657710899,
+          -3.860259477977408,
+          -4.067405999520908
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 2
+        }
+      },
+      "q4": {
+        "mix": "3070",
+        "cost": 36.6778718309589,
+        "margin": -4.332293657710899,
+        "net": [
+          -3.332293657710899,
+          -3.860259477977408,
+          -4.067405999520908
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 2
+        }
+      },
+      "solves": 4
+    },
+    {
+      "substitutions": 6,
+      "q3": {
+        "mix": "4060",
+        "cost": 37.31517929424657,
+        "margin": -3.9921003854025727,
+        "net": [
+          -2.9921003854025727,
+          -3.577162769154576,
+          -3.805738241202576
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 2
+        }
+      },
+      "q4": {
+        "mix": "4060",
+        "cost": 37.31517929424657,
+        "margin": -3.9921003854025727,
+        "net": [
+          -2.9921003854025727,
+          -3.577162769154576,
+          -3.805738241202576
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 2
+        }
+      },
+      "solves": 1
+    },
+    {
+      "substitutions": 7,
+      "q3": {
+        "mix": "5050",
+        "cost": 38.29848092958903,
+        "margin": -3.997901285149034,
+        "net": [
+          -2.997901285149034,
+          -3.6400602323865385,
+          -3.8900646549390387
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 2
+        }
+      },
+      "q4": {
+        "mix": "5050",
+        "cost": 38.29848092958903,
+        "margin": -3.997901285149034,
+        "net": [
+          -2.997901285149034,
+          -3.6400602323865385,
+          -3.8900646549390387
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 2
+        }
+      },
+      "solves": 2
+    },
+    {
+      "substitutions": 8,
+      "q3": {
+        "mix": "5050",
+        "cost": 38.33218072931506,
+        "margin": -4.031601084875064,
+        "net": [
+          -3.0316010848750636,
+          -3.6737600321125683,
+          -3.9237644546650685
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 3
+        }
+      },
+      "q4": {
+        "mix": "5050",
+        "cost": 38.33218072931506,
+        "margin": -4.031601084875064,
+        "net": [
+          -3.0316010848750636,
+          -3.6737600321125683,
+          -3.9237644546650685
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 3
+        }
+      },
+      "solves": 2
+    },
+    {
+      "substitutions": 9,
+      "q3": {
+        "mix": "5050",
+        "cost": 38.50868174178082,
+        "margin": -4.20810209734082,
+        "net": [
+          -3.20810209734082,
+          -3.8502610445783247,
+          -4.100265467130825
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 4
+        }
+      },
+      "q4": {
+        "mix": "5050",
+        "cost": 38.50868174178082,
+        "margin": -4.20810209734082,
+        "net": [
+          -3.20810209734082,
+          -3.8502610445783247,
+          -4.100265467130825
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 4
+        }
+      },
+      "solves": 4
+    },
+    {
+      "substitutions": 10,
+      "q3": {
+        "mix": "5050",
+        "cost": 38.14044082191781,
+        "margin": -3.8398611774778075,
+        "net": [
+          -2.8398611774778075,
+          -3.482020124715312,
+          -3.7320245472678124
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 5
+        }
+      },
+      "q4": {
+        "mix": "5050",
+        "cost": 38.14044082191781,
+        "margin": -3.8398611774778075,
+        "net": [
+          -2.8398611774778075,
+          -3.482020124715312,
+          -3.7320245472678124
+        ],
+        "past": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+          "StatTrak™ MP9 | Food Chain (Well-Worn)": 5
+        }
+      },
+      "solves": 4
+    }
+  ]
+}
