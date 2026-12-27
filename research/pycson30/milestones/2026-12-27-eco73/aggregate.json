@@ -1,0 +1,3335 @@
+{
+  "state": "asynchronous public indications, never a trade signal",
+  "cny_per_usd": 6.6791024,
+  "reserve_usd": 1,
+  "stress": [
+    0.01,
+    0.35
+  ],
+  "1612": {
+    "orders": {
+      "by_title": {
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": {
+          "visible": 10,
+          "units": 17,
+          "restricted": 0,
+          "groups": 10
+        },
+        "StatTrak™ P90 | Asiimov (Field-Tested)": {
+          "visible": 9,
+          "units": 14,
+          "restricted": 0,
+          "groups": 9
+        },
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": {
+          "visible": 10,
+          "units": 17,
+          "restricted": 2,
+          "groups": 8
+        },
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": {
+          "visible": 10,
+          "units": 19,
+          "restricted": 0,
+          "groups": 10
+        },
+        "StatTrak™ M4A4 | In Living Color (Field-Tested)": {
+          "visible": 10,
+          "units": 24,
+          "restricted": 0,
+          "groups": 10
+        },
+        "StatTrak™ USP-S | The Traitor (Field-Tested)": {
+          "visible": 10,
+          "units": 17,
+          "restricted": 0,
+          "groups": 10
+        },
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": {
+          "visible": 10,
+          "units": 19,
+          "restricted": 0,
+          "groups": 10
+        },
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": {
+          "visible": 10,
+          "units": 20,
+          "restricted": 0,
+          "groups": 9
+        }
+      },
+      "groups": 17,
+      "spanning_titles": 11,
+      "max_titles": 8
+    },
+    "comparison": {
+      "total": 40,
+      "matched": 37,
+      "internal": 0,
+      "retained": 3,
+      "channels": {
+        "ECO": 3
+      }
+    },
+    "same_wear": {
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 7,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 10,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 10,
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 10
+    },
+    "raw_additions": {
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3
+    },
+    "main": {
+      "original": {
+        "cost": 85.6555183,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.2984525,
+        "room": 0.0005106,
+        "sources": {
+          "LIS": 7,
+          "CSMoney": 3
+        },
+        "materials": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "breakout": 27.4530285
+      },
+      "selected": {
+        "cost": 85.5892021,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.2982269,
+        "room": 0.0007363,
+        "sources": {
+          "LIS": 6,
+          "CSMoney": 3,
+          "ECO": 1
+        },
+        "materials": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "breakout": 27.4530285
+      },
+      "independent_additions_only": {
+        "cost": 85.5892021,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.2982269,
+        "room": 0.0007363,
+        "sources": {
+          "LIS": 6,
+          "CSMoney": 3,
+          "ECO": 1
+        },
+        "materials": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "breakout": 27.4530285
+      },
+      "eco_alone": null,
+      "baseline": {
+        "wax": {
+          "net": [
+            -5.854171,
+            -7.3172187,
+            -8.4129636
+          ],
+          "peak": 0.3442515,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.8051784
+        },
+        "eco": {
+          "net": [
+            -4.1102299,
+            -5.762922,
+            -6.5040396
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.021664
+        },
+        "separate": {
+          "net": [
+            -4.1102299,
+            -5.762922,
+            -6.5040396
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.021664
+        },
+        "one": {
+          "net": [
+            -4.4344618,
+            -5.854171,
+            -7.3172187
+          ],
+          "peak": 0.3504079,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.5175287
+        },
+        "pool": {
+          "net": [
+            -3.9272329,
+            -4.5642295,
+            -5.3238038
+          ],
+          "peak": 0.3453636,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -62.9403179
+        }
+      },
+      "stress": {
+        "wax": {
+          "net": [
+            -7.0015213,
+            -8.4499386,
+            -9.534726
+          ],
+          "peak": 0.3442515,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -64.3730187
+        },
+        "eco": {
+          "net": [
+            -5.2750196,
+            -6.9111848,
+            -7.6448912
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.5973394
+        },
+        "separate": {
+          "net": [
+            -5.2750196,
+            -6.9111848,
+            -7.6448912
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.5973394
+        },
+        "one": {
+          "net": [
+            -5.5960092,
+            -7.0015213,
+            -8.4499386
+          ],
+          "peak": 0.3504079,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -64.0882454
+        },
+        "pool": {
+          "net": [
+            -5.0938526,
+            -5.7244792,
+            -6.4764578
+          ],
+          "peak": 0.3453636,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.5168067
+        }
+      },
+      "drop1": {
+        "cases": 17,
+        "ok3": 0,
+        "ok4": 0,
+        "worst": [
+          -5.7171421,
+          -6.4745772,
+          -7.2071049
+        ]
+      },
+      "drop2": {
+        "cases": 136,
+        "ok3": 0,
+        "ok4": 0,
+        "worst": [
+          -6.2052549,
+          -6.9638818,
+          -7.4739606
+        ]
+      },
+      "reprice": {
+        "pool": {
+          "max_bill": [
+            79.4953495,
+            79.1127443
+          ],
+          "any1": [
+            {
+              "state": "boundary",
+              "cut": 0.4246128,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.0432153,
+              "budget": 8.0802858,
+              "net_cost": 79.4953495
+            },
+            {
+              "state": "boundary",
+              "cut": 0.4512723,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.0432153,
+              "budget": 7.7059007,
+              "net_cost": 79.1127443
+            }
+          ],
+          "ECO1": [
+            {
+              "state": "boundary",
+              "cut": 0.4575792,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.5558481,
+              "budget": 7.8953944,
+              "net_cost": 79.4953495
+            },
+            {
+              "state": "boundary",
+              "cut": 0.4832998,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.5558481,
+              "budget": 7.5210092,
+              "net_cost": 79.1127443
+            }
+          ],
+          "any2": [
+            {
+              "state": "boundary",
+              "cut": 0.2219738,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 26.8632153,
+              "budget": 20.9002858,
+              "net_cost": 79.4953495
+            },
+            {
+              "state": "boundary",
+              "cut": 0.2359105,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 26.8632153,
+              "budget": 20.5259007,
+              "net_cost": 79.1127443
+            }
+          ],
+          "ECO2": [
+            {
+              "state": "boundary",
+              "cut": 0.2388813,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 27.1353828,
+              "budget": 20.6532466,
+              "net_cost": 79.4953495
+            },
+            {
+              "state": "boundary",
+              "cut": 0.2526783,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 27.1353828,
+              "budget": 20.2788615,
+              "net_cost": 79.1127443
+            }
+          ]
+        },
+        "separate": {
+          "max_bill": [
+            78.6780172,
+            77.9443109
+          ],
+          "any1": [
+            {
+              "state": "boundary",
+              "cut": 0.4815636,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.0432153,
+              "budget": 7.2805134,
+              "net_cost": 78.6780172
+            },
+            {
+              "state": "boundary",
+              "cut": 0.5326875,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.0432153,
+              "budget": 6.5625704,
+              "net_cost": 77.9443109
+            }
+          ],
+          "ECO1": [
+            {
+              "state": "boundary",
+              "cut": 0.5125243,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.5558481,
+              "budget": 7.095622,
+              "net_cost": 78.6780172
+            },
+            {
+              "state": "boundary",
+              "cut": 0.5618477,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "face": 14.5558481,
+              "budget": 6.377679,
+              "net_cost": 77.9443109
+            }
+          ],
+          "any2": [
+            {
+              "state": "boundary",
+              "cut": 0.2517458,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 26.8632153,
+              "budget": 20.1005134,
+              "net_cost": 78.6780172
+            },
+            {
+              "state": "boundary",
+              "cut": 0.2784717,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 26.8632153,
+              "budget": 19.3825704,
+              "net_cost": 77.9443109
+            }
+          ],
+          "ECO2": [
+            {
+              "state": "boundary",
+              "cut": 0.2683547,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 27.1353828,
+              "budget": 19.8534742,
+              "net_cost": 78.6780172
+            },
+            {
+              "state": "boundary",
+              "cut": 0.2948126,
+              "special": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "face": 27.1353828,
+              "budget": 19.1355312,
+              "net_cost": 77.9443109
+            }
+          ]
+        }
+      },
+      "worst_replacement_cost_increase": 0.6553378,
+      "fx_stress": {
+        "0.01": {
+          "net": [
+            -5.5989976,
+            -6.0178275,
+            -7.1365359
+          ],
+          "peak": 0.3458081,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.5831229
+        },
+        "0.02": {
+          "net": [
+            -5.7830842,
+            -6.4613431,
+            -7.4891677
+          ],
+          "peak": 0.3477362,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.6790735
+        },
+        "0.03": {
+          "net": [
+            -6.3119591,
+            -6.7544237,
+            -7.9778778
+          ],
+          "peak": 0.3490222,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.9068943
+        },
+        "0.05": {
+          "net": [
+            -7.0566726,
+            -7.7177766,
+            -8.6282957
+          ],
+          "peak": 0.3478992,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -64.3625361
+        }
+      }
+    },
+    "search": {
+      "counts": {
+        "total": 286,
+        "single": 4,
+        "solved": 282
+      },
+      "pad": 0.0,
+      "modes": {
+        "wax": {
+          "eligible": 244,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -5.8882458,
+              -7.0155127,
+              -7.8434365
+            ],
+            "peak": 0.4432673,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -45.6292516
+          },
+          "best4": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -5.8882458,
+              -7.0155127,
+              -7.8434365
+            ],
+            "peak": 0.4432673,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -45.6292516
+          }
+        },
+        "eco": {
+          "eligible": 245,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -4.4850475,
+              -5.8350672,
+              -6.1432239
+            ],
+            "peak": 0.4428423,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -44.8535723
+          },
+          "best4": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -4.4850475,
+              -5.8350672,
+              -6.1432239
+            ],
+            "peak": 0.4428423,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -44.8535723
+          }
+        },
+        "separate": {
+          "eligible": 245,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -4.4850475,
+              -5.8350672,
+              -6.1432239
+            ],
+            "peak": 0.4428423,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -44.8535723
+          },
+          "best4": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -4.4850475,
+              -5.8350672,
+              -6.1432239
+            ],
+            "peak": 0.4428423,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -44.8535723
+          }
+        },
+        "one": {
+          "eligible": 244,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "Dreams & Nightmares": 3,
+              "Glove": 6,
+              "Snakebite": 1
+            },
+            "cost": 68.082002,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2967547,
+            "room": 0.0022185,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+            },
+            "breakout": 0,
+            "net": [
+              -5.141334,
+              -6.1473121,
+              -7.2817219
+            ],
+            "peak": 0.4440961,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -46.5810453
+          },
+          "best4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 5,
+              "Snakebite": 4
+            },
+            "cost": 61.4340662,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.297053,
+            "room": 0.0019201,
+            "sources": {
+              "LIS": 7,
+              "CSMoney": 2,
+              "ECO": 1
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 4
+            },
+            "breakout": 0,
+            "net": [
+              -5.3286185,
+              -6.2419269,
+              -7.2121901
+            ],
+            "peak": 0.4150061,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.5,
+            "worst3": -39.9331095
+          }
+        },
+        "pool": {
+          "eligible": 245,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -4.4244887,
+              -4.8588143,
+              -5.4530372
+            ],
+            "peak": 0.4444137,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -44.7730397
+          },
+          "best4": {
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Glove": 6,
+              "Snakebite": 2
+            },
+            "cost": 66.845435,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.2965474,
+            "room": 0.0024257,
+            "sources": {
+              "LIS": 6,
+              "CSMoney": 2,
+              "ECO": 2
+            },
+            "materials": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+            },
+            "breakout": 0,
+            "net": [
+              -4.4244887,
+              -4.8588143,
+              -5.4530372
+            ],
+            "peak": 0.4444137,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.7,
+            "worst3": -44.7730397
+          }
+        }
+      }
+    },
+    "simulations": [
+      {
+        "slots": 1,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.0,
+        "eligible_mixes": 245,
+        "optimized": 82,
+        "best": {
+          "pool3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": -2.5918027,
+            "net": [
+              -1.5918027,
+              -2.144218,
+              -2.8690862
+            ],
+            "cost": 77.3966953,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          },
+          "pool4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": -2.8690862,
+            "net": [
+              -1.5918027,
+              -2.144218,
+              -2.8690862
+            ],
+            "cost": 77.3966953,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          },
+          "separate3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": -3.3850507,
+            "net": [
+              -1.6975259,
+              -3.3850506,
+              -3.8472856
+            ],
+            "cost": 77.3966953,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          },
+          "separate4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": -3.8472856,
+            "net": [
+              -1.6975259,
+              -3.3850506,
+              -3.8472856
+            ],
+            "cost": 77.3966953,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          }
+        }
+      },
+      {
+        "slots": 2,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.0,
+        "eligible_mixes": 245,
+        "optimized": 99,
+        "best": {
+          "pool3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 6,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": -0.6032469,
+            "net": [
+              0.3967531,
+              -0.2338735,
+              -0.9858521
+            ],
+            "cost": 80.0985964,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "face": 26.8632153,
+            "rest_face": 56.88715,
+            "room": 0.0007363
+          },
+          "pool4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 6,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": -0.9858521,
+            "net": [
+              0.3967531,
+              -0.2338735,
+              -0.9858521
+            ],
+            "cost": 80.0985964,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "face": 26.8632153,
+            "rest_face": 56.88715,
+            "room": 0.0007363
+          },
+          "separate3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 6,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": -1.4205792,
+            "net": [
+              0.2155861,
+              -1.4205791,
+              -2.1542855
+            ],
+            "cost": 80.0985964,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "face": 26.8632153,
+            "rest_face": 56.88715,
+            "room": 0.0007363
+          },
+          "separate4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": -2.1508383,
+            "net": [
+              -0.0010787,
+              -1.6886033,
+              -2.1508383
+            ],
+            "cost": 75.7002481,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+            },
+            "face": 22.3432153,
+            "rest_face": 56.1992977,
+            "room": 0.0004437
+          }
+        }
+      },
+      {
+        "slots": 1,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.06,
+        "eligible_mixes": 245,
+        "optimized": 82,
+        "best": {
+          "pool3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": 1.3631246,
+            "net": [
+              2.3631246,
+              1.8107093,
+              1.0858411
+            ],
+            "cost": 73.441768,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          },
+          "pool4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": 1.0858411,
+            "net": [
+              2.3631246,
+              1.8107093,
+              1.0858411
+            ],
+            "cost": 73.441768,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          },
+          "separate3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": 0.5698766,
+            "net": [
+              2.2574014,
+              0.5698767,
+              0.1076417
+            ],
+            "cost": 73.441768,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          },
+          "separate4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 1
+            },
+            "margin": 0.1076417,
+            "net": [
+              2.2574014,
+              0.5698767,
+              0.1076417
+            ],
+            "cost": 73.441768,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "face": 14.0432153,
+            "rest_face": 64.4992977,
+            "room": 0.0004437
+          }
+        }
+      },
+      {
+        "slots": 2,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.04,
+        "eligible_mixes": 245,
+        "optimized": 91,
+        "best": {
+          "pool3": {
+            "mix": {
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 1.7826317,
+            "net": [
+              2.7826317,
+              2.115271,
+              1.3358601
+            ],
+            "cost": 81.535328,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+            },
+            "face": 27.9223258,
+            "rest_face": 59.8392977,
+            "room": 0.0033503
+          },
+          "pool4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 6,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 1.3395949,
+            "net": [
+              2.7222001,
+              2.0915734,
+              1.3395949
+            ],
+            "cost": 77.7731494,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "face": 26.8632153,
+            "rest_face": 56.88715,
+            "room": 0.0007363
+          },
+          "separate3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 6,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 0.9048677,
+            "net": [
+              2.541033,
+              0.9048678,
+              0.1711615
+            ],
+            "cost": 77.7731494,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "face": 26.8632153,
+            "rest_face": 56.88715,
+            "room": 0.0007363
+          },
+          "separate4": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 6,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 0.1711615,
+            "net": [
+              2.541033,
+              0.9048678,
+              0.1711615
+            ],
+            "cost": 77.7731494,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "face": 26.8632153,
+            "rest_face": 56.88715,
+            "room": 0.0007363
+          }
+        }
+      },
+      {
+        "slots": 2,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.06,
+        "eligible_mixes": 245,
+        "optimized": 86,
+        "best": {
+          "pool3": {
+            "mix": {
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 3.0056945,
+            "net": [
+              4.0056945,
+              3.3383338,
+              2.5589229
+            ],
+            "cost": 80.3122652,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+            },
+            "face": 27.9223258,
+            "rest_face": 59.8392977,
+            "room": 0.0033503
+          },
+          "pool4": {
+            "mix": {
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 2.5589229,
+            "net": [
+              4.0056945,
+              3.3383338,
+              2.5589229
+            ],
+            "cost": 80.3122652,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+            },
+            "face": 27.9223258,
+            "rest_face": 59.8392977,
+            "room": 0.0033503
+          },
+          "separate3": {
+            "mix": {
+              "Dreams & Nightmares": 1,
+              "Glove": 6,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 2.0675912,
+            "net": [
+              3.7037565,
+              2.0675913,
+              1.3338849
+            ],
+            "cost": 76.610426,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "face": 26.8632153,
+            "rest_face": 56.88715,
+            "room": 0.0007363
+          },
+          "separate4": {
+            "mix": {
+              "Glove": 7,
+              "Snakebite": 1,
+              "Breakout": 2
+            },
+            "margin": 1.3372629,
+            "net": [
+              3.8245275,
+              1.9902615,
+              1.3372629
+            ],
+            "cost": 80.3122652,
+            "hypothetical": {
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+            },
+            "face": 27.9223258,
+            "rest_face": 59.8392977,
+            "room": 0.0033503
+          }
+        }
+      }
+    ],
+    "best_mix": {
+      "Dreams & Nightmares": 2,
+      "Glove": 6,
+      "Snakebite": 2
+    },
+    "alternative": {
+      "original": {
+        "cost": 67.0015324,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.2987494,
+        "room": 0.0002237,
+        "sources": {
+          "LIS": 8,
+          "CSMoney": 2
+        },
+        "materials": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+        },
+        "breakout": 0
+      },
+      "selected": {
+        "cost": 66.845435,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.2965474,
+        "room": 0.0024257,
+        "sources": {
+          "LIS": 6,
+          "CSMoney": 2,
+          "ECO": 2
+        },
+        "materials": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+        },
+        "breakout": 0
+      },
+      "independent_additions_only": {
+        "cost": 66.9352162,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.2973789,
+        "room": 0.0015942,
+        "sources": {
+          "LIS": 7,
+          "CSMoney": 2,
+          "ECO": 1
+        },
+        "materials": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+        },
+        "breakout": 0
+      },
+      "eco_alone": null,
+      "baseline": {
+        "wax": {
+          "net": [
+            -4.9189813,
+            -6.0576347,
+            -6.8939214
+          ],
+          "peak": 0.4432673,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -45.0614114
+        },
+        "eco": {
+          "net": [
+            -3.5016093,
+            -4.8652656,
+            -5.1765349
+          ],
+          "peak": 0.4428423,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -44.2778969
+        },
+        "separate": {
+          "net": [
+            -3.5016093,
+            -4.8652656,
+            -5.1765349
+          ],
+          "peak": 0.4428423,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -44.2778969
+        },
+        "one": {
+          "net": [
+            -3.9244395,
+            -4.9189813,
+            -6.0576347
+          ],
+          "peak": 0.451177,
+          "eligible": false,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -44.7737616
+        },
+        "pool": {
+          "net": [
+            -3.4404387,
+            -3.8791514,
+            -4.4793766
+          ],
+          "peak": 0.4444137,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.4,
+          "worst3": -44.1965508
+        }
+      },
+      "stress": {
+        "wax": {
+          "net": [
+            -5.8882458,
+            -7.0155127,
+            -7.8434365
+          ],
+          "peak": 0.4432673,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -45.6292516
+        },
+        "eco": {
+          "net": [
+            -4.4850475,
+            -5.8350672,
+            -6.1432239
+          ],
+          "peak": 0.4428423,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -44.8535723
+        },
+        "separate": {
+          "net": [
+            -4.4850475,
+            -5.8350672,
+            -6.1432239
+          ],
+          "peak": 0.4428423,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -44.8535723
+        },
+        "one": {
+          "net": [
+            -4.9036494,
+            -5.8882458,
+            -7.0155127
+          ],
+          "peak": 0.451177,
+          "eligible": false,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -45.3444783
+        },
+        "pool": {
+          "net": [
+            -4.4244887,
+            -4.8588143,
+            -5.4530372
+          ],
+          "peak": 0.4444137,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.7,
+          "worst3": -44.7730397
+        }
+      },
+      "drop1": {
+        "cases": 15,
+        "ok3": 0,
+        "ok4": 0,
+        "worst": [
+          -4.8441402,
+          -5.4492761,
+          -6.0160884
+        ]
+      },
+      "drop2": {
+        "cases": 105,
+        "ok3": 0,
+        "ok4": 0,
+        "worst": [
+          -5.33959,
+          -5.9404612,
+          -6.1880286
+        ]
+      },
+      "reprice": {
+        "pool": {
+          "max_bill": [
+            61.4209463,
+            61.3923978
+          ],
+          "any1": [
+            {
+              "state": "boundary",
+              "cut": 0.6395116,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+              },
+              "face": 8.3,
+              "budget": 2.9920535,
+              "net_cost": 61.4209463
+            },
+            {
+              "state": "boundary",
+              "cut": 0.6428773,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+              },
+              "face": 8.3,
+              "budget": 2.9641183,
+              "net_cost": 61.3923978
+            }
+          ],
+          "any2": [
+            {
+              "state": "boundary",
+              "cut": 0.3243274,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+              },
+              "face": 16.3660135,
+              "budget": 11.058067,
+              "net_cost": 61.4209463
+            },
+            {
+              "state": "boundary",
+              "cut": 0.3260343,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+              },
+              "face": 16.3660135,
+              "budget": 11.0301318,
+              "net_cost": 61.3923978
+            }
+          ]
+        },
+        "separate": {
+          "max_bill": [
+            61.0103677,
+            60.7022111
+          ],
+          "any1": [
+            {
+              "state": "boundary",
+              "cut": 0.6879162,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+              },
+              "face": 8.3,
+              "budget": 2.5902959,
+              "net_cost": 61.0103677
+            },
+            {
+              "state": "boundary",
+              "cut": 0.7242458,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+              },
+              "face": 8.3,
+              "budget": 2.2887599,
+              "net_cost": 60.7022111
+            }
+          ],
+          "any2": [
+            {
+              "state": "boundary",
+              "cut": 0.3488757,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+              },
+              "face": 16.3660135,
+              "budget": 10.6563094,
+              "net_cost": 61.0103677
+            },
+            {
+              "state": "boundary",
+              "cut": 0.3673002,
+              "special": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+              },
+              "face": 16.3660135,
+              "budget": 10.3547733,
+              "net_cost": 60.7022111
+            }
+          ]
+        }
+      }
+    },
+    "check_single_venue": [
+      {
+        "mix": {
+          "Dreams & Nightmares": 1,
+          "Glove": 7,
+          "Snakebite": 1,
+          "Breakout": 1
+        },
+        "slots": 1,
+        "other_cut": 0.06,
+        "hypothetical_cost": 73.441768,
+        "special": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+        },
+        "special_face": 14.0432153,
+        "others_face": 64.4992977,
+        "room": 0.0004437,
+        "before": 80.5009009,
+        "observed_ask_cost": 80.2670054,
+        "actual_eco_stress": {
+          "net": [
+            -4.567836,
+            -6.2553606,
+            -6.7175957
+          ],
+          "peak": 0.4263192,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.55,
+          "worst3": -58.2751426
+        },
+        "conditional_eco_only": {
+          "net": [
+            2.2574014,
+            0.5698767,
+            0.1076417
+          ],
+          "peak": 0.4263192,
+          "eligible": true,
+          "ok3": true,
+          "ok4": true,
+          "loss3": 0.55,
+          "worst3": -51.4499053
+        },
+        "removals": 17,
+        "still3": 15,
+        "still4": 12,
+        "worst34": [
+          0.13699,
+          -0.6554129
+        ],
+        "all_caps": [
+          73.0189818,
+          72.7863551
+        ],
+        "normal_caps": [
+          74.0116446,
+          73.5494097
+        ],
+        "needed_other_cut": [
+          0.0513544,
+          0.058367
+        ],
+        "robust_other_cut": [
+          0.0664141,
+          0.0699432
+        ],
+        "special_cap": [
+          11.79,
+          11.33
+        ],
+        "robust_special_cap": [
+          10.82,
+          10.59
+        ]
+      },
+      {
+        "mix": {
+          "Dreams & Nightmares": 1,
+          "Glove": 6,
+          "Snakebite": 1,
+          "Breakout": 2
+        },
+        "slots": 2,
+        "other_cut": 0.04,
+        "hypothetical_cost": 77.7731494,
+        "special": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+        },
+        "special_face": 26.8632153,
+        "others_face": 56.88715,
+        "room": 0.0007363,
+        "before": 85.6555183,
+        "observed_ask_cost": 85.5892021,
+        "actual_eco_stress": {
+          "net": [
+            -5.2750196,
+            -6.9111848,
+            -7.6448912
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.5973394
+        },
+        "conditional_eco_only": {
+          "net": [
+            2.541033,
+            0.9048678,
+            0.1711615
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": true,
+          "ok4": true,
+          "loss3": 0.5,
+          "worst3": -55.7812867
+        },
+        "removals": 17,
+        "still3": 16,
+        "still4": 12,
+        "worst34": [
+          0.2005097,
+          -0.5845561
+        ],
+        "all_caps": [
+          77.6853543,
+          77.1885933
+        ],
+        "normal_caps": [
+          78.6780172,
+          77.9443109
+        ],
+        "needed_other_cut": [
+          0.0244354,
+          0.0370559
+        ],
+        "robust_other_cut": [
+          0.0415102,
+          0.0500549
+        ],
+        "special_cap": [
+          22.37,
+          21.65
+        ],
+        "robust_special_cap": [
+          21.4,
+          20.91
+        ]
+      },
+      {
+        "mix": {
+          "Glove": 7,
+          "Snakebite": 1,
+          "Breakout": 2
+        },
+        "slots": 2,
+        "other_cut": 0.06,
+        "hypothetical_cost": 80.3122652,
+        "special": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+        },
+        "special_face": 27.9223258,
+        "others_face": 59.8392977,
+        "room": 0.0033503,
+        "before": 89.8148799,
+        "observed_ask_cost": 89.6497523,
+        "actual_eco_stress": {
+          "net": [
+            -5.5129596,
+            -7.3472255,
+            -8.0002242
+          ],
+          "peak": 0.3835551,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.45,
+          "worst3": -67.6578895
+        },
+        "conditional_eco_only": {
+          "net": [
+            3.8245275,
+            1.9902615,
+            1.3372629
+          ],
+          "peak": 0.3835551,
+          "eligible": true,
+          "ok3": true,
+          "ok4": true,
+          "loss3": 0.45,
+          "worst3": -58.3204025
+        },
+        "removals": 14,
+        "still3": 14,
+        "still4": 14,
+        "worst34": [
+          1.3372629,
+          0.5008376
+        ],
+        "all_caps": [
+          81.3025268,
+          80.8131028
+        ],
+        "normal_caps": [
+          82.3025267,
+          81.6495281
+        ],
+        "needed_other_cut": [
+          0.0274545,
+          0.0381326
+        ],
+        "robust_other_cut": [
+          0.0438069,
+          0.0518101
+        ],
+        "special_cap": [
+          24.28,
+          23.64
+        ],
+        "robust_special_cap": [
+          23.3,
+          22.82
+        ]
+      },
+      {
+        "mix": {
+          "Dreams & Nightmares": 1,
+          "Glove": 6,
+          "Snakebite": 1,
+          "Breakout": 2
+        },
+        "slots": 2,
+        "other_cut": 0.06,
+        "hypothetical_cost": 76.610426,
+        "special": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+        },
+        "special_face": 26.8632153,
+        "others_face": 56.88715,
+        "room": 0.0007363,
+        "before": 85.6555183,
+        "observed_ask_cost": 85.5892021,
+        "actual_eco_stress": {
+          "net": [
+            -5.2750196,
+            -6.9111848,
+            -7.6448912
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.5,
+          "worst3": -63.5973394
+        },
+        "conditional_eco_only": {
+          "net": [
+            3.7037565,
+            2.0675913,
+            1.3338849
+          ],
+          "peak": 0.3438397,
+          "eligible": true,
+          "ok3": true,
+          "ok4": true,
+          "loss3": 0.5,
+          "worst3": -54.6185632
+        },
+        "removals": 17,
+        "still3": 17,
+        "still4": 17,
+        "worst34": [
+          1.3632332,
+          0.5781674
+        ],
+        "all_caps": [
+          77.6853543,
+          77.1885933
+        ],
+        "normal_caps": [
+          78.6780172,
+          77.9443109
+        ],
+        "needed_other_cut": [
+          0.0244354,
+          0.0370559
+        ],
+        "robust_other_cut": [
+          0.0415102,
+          0.0500549
+        ],
+        "special_cap": [
+          23.51,
+          22.79
+        ],
+        "robust_special_cap": [
+          22.54,
+          22.05
+        ]
+      }
+    ]
+  },
+  "73": {
+    "orders": {
+      "by_title": {
+        "StatTrak™ AWP | Wildfire (Well-Worn)": {
+          "visible": 4,
+          "units": 6,
+          "restricted": 0,
+          "groups": 4
+        },
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": {
+          "visible": 9,
+          "units": 21,
+          "restricted": 0,
+          "groups": 9
+        },
+        "StatTrak™ M4A1-S | Hyper Beast (Battle-Scarred)": {
+          "visible": 5,
+          "units": 7,
+          "restricted": 0,
+          "groups": 5
+        },
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": {
+          "visible": 6,
+          "units": 8,
+          "restricted": 0,
+          "groups": 6
+        }
+      },
+      "groups": 10,
+      "spanning_titles": 7,
+      "max_titles": 4
+    },
+    "comparison": {
+      "total": 20,
+      "matched": 20,
+      "internal": 0,
+      "retained": 0,
+      "channels": {}
+    },
+    "same_wear": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 10,
+      "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 10
+    },
+    "raw_additions": {},
+    "main": {
+      "original": {
+        "cost": 55.9214413,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.6245583,
+        "room": 0.0123978,
+        "sources": {
+          "LIS": 10
+        },
+        "materials": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+        },
+        "breakout": 0
+      },
+      "selected": {
+        "cost": 55.9214413,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.6346811,
+        "room": 0.0022749,
+        "sources": {
+          "LIS": 10
+        },
+        "materials": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+        },
+        "breakout": 0
+      },
+      "independent_additions_only": {
+        "cost": 55.9214413,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.6245583,
+        "room": 0.0123978,
+        "sources": {
+          "LIS": 10
+        },
+        "materials": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+        },
+        "breakout": 0
+      },
+      "eco_alone": {
+        "cost": 57.3183306,
+        "special_face": 0,
+        "special": {},
+        "mean": 0.6049084,
+        "room": 0.0320479,
+        "sources": {
+          "ECO": 10
+        },
+        "materials": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+        },
+        "breakout": 0
+      },
+      "baseline": {
+        "wax": {
+          "net": [
+            1.5873908,
+            -4.4380591,
+            -5.9004857
+          ],
+          "peak": 0.3901258,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -28.8049074
+        },
+        "eco": {
+          "net": [
+            2.3531404,
+            -4.0204705,
+            -6.0140768
+          ],
+          "peak": 0.3930811,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -29.796539
+        },
+        "separate": {
+          "net": [
+            2.8151014,
+            -3.6733995,
+            -5.2862174
+          ],
+          "peak": 0.39047,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -28.8049074
+        },
+        "one": {
+          "net": [
+            4.2003304,
+            1.385367,
+            -4.4738608
+          ],
+          "peak": 0.4411591,
+          "eligible": true,
+          "ok3": true,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -28.8049074
+        },
+        "pool": {
+          "net": [
+            4.2003304,
+            2.6130776,
+            1.193161
+          ],
+          "peak": 0.4415942,
+          "eligible": true,
+          "ok3": true,
+          "ok4": true,
+          "loss3": 0.35,
+          "worst3": -28.8049074
+        }
+      },
+      "stress": {
+        "wax": {
+          "net": [
+            0.6623025,
+            -5.3028929,
+            -6.7506953
+          ],
+          "peak": 0.3901258,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        },
+        "eco": {
+          "net": [
+            1.4203946,
+            -4.8894803,
+            -6.8631504
+          ],
+          "peak": 0.3930811,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -30.407788
+        },
+        "separate": {
+          "net": [
+            1.877736,
+            -4.5458799,
+            -6.1425696
+          ],
+          "peak": 0.39047,
+          "eligible": true,
+          "ok3": false,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        },
+        "one": {
+          "net": [
+            3.2491127,
+            0.4622989,
+            -5.3383366
+          ],
+          "peak": 0.4411591,
+          "eligible": true,
+          "ok3": true,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        },
+        "pool": {
+          "net": [
+            3.2491127,
+            1.6777324,
+            0.272015
+          ],
+          "peak": 0.4415942,
+          "eligible": true,
+          "ok3": true,
+          "ok4": true,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        }
+      },
+      "drop1": {
+        "cases": 10,
+        "ok3": 10,
+        "ok4": 8,
+        "worst": [
+          2.5618296,
+          0.4779934,
+          -4.5750068
+        ]
+      },
+      "drop2": {
+        "cases": 45,
+        "ok3": 44,
+        "ok4": 26,
+        "worst": [
+          1.4430669,
+          -4.353334,
+          -4.8881413
+        ]
+      },
+      "eco_only_stress": {
+        "net": [
+          0.0235053,
+          -6.2863696,
+          -8.2600397
+        ],
+        "peak": 0.3930811,
+        "eligible": true,
+        "ok3": false,
+        "ok4": false,
+        "loss3": 0.35,
+        "worst3": -31.8046773
+      },
+      "reprice": {
+        "pool": {
+          "max_bill": [
+            57.5991736,
+            56.1934563
+          ],
+          "any1": [
+            {
+              "state": "no discount needed"
+            },
+            {
+              "state": "no discount needed"
+            }
+          ],
+          "ECO1": [
+            {
+              "state": "no discount needed"
+            },
+            {
+              "state": "no discount needed"
+            }
+          ],
+          "any2": [
+            {
+              "state": "no discount needed"
+            },
+            {
+              "state": "no discount needed"
+            }
+          ],
+          "ECO2": [
+            {
+              "state": "no discount needed"
+            },
+            {
+              "state": "no discount needed"
+            }
+          ]
+        },
+        "separate": {
+          "max_bill": [
+            51.3755613,
+            49.7788717
+          ],
+          "any1": [
+            {
+              "state": "boundary",
+              "cut": 0.5652115,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+              },
+              "face": 7.87,
+              "budget": 3.4217857,
+              "net_cost": 51.3755613
+            },
+            {
+              "state": "boundary",
+              "cut": 0.7637357,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+              },
+              "face": 7.87,
+              "budget": 1.8594001,
+              "net_cost": 49.7788717
+            }
+          ],
+          "ECO1": [
+            {
+              "state": "boundary",
+              "cut": 0.5773954,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+              },
+              "face": 8.0968964,
+              "budget": 3.4217857,
+              "net_cost": 51.3755613
+            },
+            {
+              "state": "boundary",
+              "cut": 0.7703564,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+              },
+              "face": 8.0968964,
+              "budget": 1.8594001,
+              "net_cost": 49.7788717
+            }
+          ],
+          "any2": [
+            {
+              "state": "boundary",
+              "cut": 0.2826057,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+              },
+              "face": 15.74,
+              "budget": 11.2917857,
+              "net_cost": 51.3755613
+            },
+            {
+              "state": "boundary",
+              "cut": 0.3818678,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+              },
+              "face": 15.74,
+              "budget": 9.7294001,
+              "net_cost": 49.7788717
+            }
+          ],
+          "ECO2": [
+            {
+              "state": "boundary",
+              "cut": 0.302709,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+              },
+              "face": 16.1937928,
+              "budget": 11.2917857,
+              "net_cost": 51.3755613
+            },
+            {
+              "state": "boundary",
+              "cut": 0.3991895,
+              "special": {
+                "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+              },
+              "face": 16.1937928,
+              "budget": 9.7294001,
+              "net_cost": 49.7788717
+            }
+          ]
+        }
+      },
+      "worst_replacement_cost_increase": 0.0204391,
+      "fx_stress": {
+        "0.01": {
+          "net": [
+            2.8981948,
+            1.3097395,
+            0.0468815
+          ],
+          "peak": 0.4399722,
+          "eligible": true,
+          "ok3": true,
+          "ok4": true,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        },
+        "0.02": {
+          "net": [
+            2.5510253,
+            0.9062489,
+            -0.1242198
+          ],
+          "peak": 0.4386015,
+          "eligible": true,
+          "ok3": true,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        },
+        "0.03": {
+          "net": [
+            2.2879348,
+            0.6249655,
+            -0.4241103
+          ],
+          "peak": 0.4398978,
+          "eligible": true,
+          "ok3": true,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        },
+        "0.05": {
+          "net": [
+            1.6550149,
+            0.1569819,
+            -1.0493597
+          ],
+          "peak": 0.4429257,
+          "eligible": true,
+          "ok3": true,
+          "ok4": false,
+          "loss3": 0.35,
+          "worst3": -29.4260727
+        }
+      }
+    },
+    "search": {
+      "counts": {
+        "total": 11,
+        "single": 2,
+        "solved": 9
+      },
+      "pad": 0.002,
+      "modes": {
+        "wax": {
+          "eligible": 5,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              0.6623025,
+              -5.3028929,
+              -6.7506953
+            ],
+            "peak": 0.3901258,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          },
+          "best4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              0.6623025,
+              -5.3028929,
+              -6.7506953
+            ],
+            "peak": 0.3901258,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          }
+        },
+        "eco": {
+          "eligible": 5,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              1.4203946,
+              -4.8894803,
+              -6.8631504
+            ],
+            "peak": 0.3930811,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -30.407788
+          },
+          "best4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              1.4203946,
+              -4.8894803,
+              -6.8631504
+            ],
+            "peak": 0.3930811,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -30.407788
+          }
+        },
+        "separate": {
+          "eligible": 5,
+          "positive3": 0,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              1.877736,
+              -4.5458799,
+              -6.1425696
+            ],
+            "peak": 0.39047,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          },
+          "best4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              1.877736,
+              -4.5458799,
+              -6.1425696
+            ],
+            "peak": 0.39047,
+            "eligible": true,
+            "ok3": false,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          }
+        },
+        "one": {
+          "eligible": 5,
+          "positive3": 1,
+          "positive4": 0,
+          "best3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              3.2491127,
+              0.4622989,
+              -5.3383366
+            ],
+            "peak": 0.4411591,
+            "eligible": true,
+            "ok3": true,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          },
+          "best4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              3.2491127,
+              0.4622989,
+              -5.3383366
+            ],
+            "peak": 0.4411591,
+            "eligible": true,
+            "ok3": true,
+            "ok4": false,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          }
+        },
+        "pool": {
+          "eligible": 6,
+          "positive3": 2,
+          "positive4": 1,
+          "best3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              3.2491127,
+              1.6777324,
+              0.272015
+            ],
+            "peak": 0.4415942,
+            "eligible": true,
+            "ok3": true,
+            "ok4": true,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          },
+          "best4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "cost": 55.9214413,
+            "special_face": 0,
+            "special": {},
+            "mean": 0.6346811,
+            "room": 0.0022749,
+            "sources": {
+              "LIS": 10
+            },
+            "materials": {
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+            },
+            "breakout": 0,
+            "net": [
+              3.2491127,
+              1.6777324,
+              0.272015
+            ],
+            "peak": 0.4415942,
+            "eligible": true,
+            "ok3": true,
+            "ok4": true,
+            "loss3": 0.35,
+            "worst3": -29.4260727
+          }
+        }
+      }
+    },
+    "simulations": [
+      {
+        "slots": 1,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.0,
+        "eligible_mixes": 6,
+        "optimized": 1,
+        "best": {
+          "pool3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 3.2862913,
+            "net": [
+              4.8576717,
+              3.2862914,
+              1.880574
+            ],
+            "cost": 54.3128823,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0088476
+          },
+          "pool4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 1.880574,
+            "net": [
+              4.8576717,
+              3.2862914,
+              1.880574
+            ],
+            "cost": 54.3128823,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0088476
+          },
+          "separate3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -2.937321,
+            "net": [
+              3.486295,
+              -2.9373209,
+              -4.5340106
+            ],
+            "cost": 54.3128823,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0088476
+          },
+          "separate4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -4.5340106,
+            "net": [
+              3.486295,
+              -2.9373209,
+              -4.5340106
+            ],
+            "cost": 54.3128823,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0088476
+          }
+        }
+      },
+      {
+        "slots": 2,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.0,
+        "eligible_mixes": 6,
+        "optimized": 1,
+        "best": {
+          "pool3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 4.8948503,
+            "net": [
+              6.4662307,
+              4.8948504,
+              3.489133
+            ],
+            "cost": 52.7043233,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "pool4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 3.489133,
+            "net": [
+              6.4662307,
+              4.8948504,
+              3.489133
+            ],
+            "cost": 52.7043233,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "separate3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -1.328762,
+            "net": [
+              5.094854,
+              -1.3287619,
+              -2.9254516
+            ],
+            "cost": 52.7043233,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "separate4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -2.9254516,
+            "net": [
+              5.094854,
+              -1.3287619,
+              -2.9254516
+            ],
+            "cost": 52.7043233,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          }
+        }
+      },
+      {
+        "slots": 1,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.06,
+        "eligible_mixes": 6,
+        "optimized": 1,
+        "best": {
+          "pool3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 6.1590101,
+            "net": [
+              7.7303905,
+              6.1590102,
+              4.7532928
+            ],
+            "cost": 51.4401635,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0096893
+          },
+          "pool4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 4.7532928,
+            "net": [
+              7.7303905,
+              6.1590102,
+              4.7532928
+            ],
+            "cost": 51.4401635,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0096893
+          },
+          "separate3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -0.0646022,
+            "net": [
+              6.3590137,
+              -0.0646021,
+              -1.6612919
+            ],
+            "cost": 51.4401635,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0096893
+          },
+          "separate4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -1.6612919,
+            "net": [
+              6.3590137,
+              -0.0646021,
+              -1.6612919
+            ],
+            "cost": 51.4401635,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+            },
+            "face": 7.87,
+            "rest_face": 46.85,
+            "room": 0.0096893
+          }
+        }
+      },
+      {
+        "slots": 2,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.04,
+        "eligible_mixes": 6,
+        "optimized": 1,
+        "best": {
+          "pool3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 6.4882844,
+            "net": [
+              8.0596648,
+              6.4882845,
+              5.082567
+            ],
+            "cost": 51.1108893,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "pool4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 5.082567,
+            "net": [
+              8.0596648,
+              6.4882845,
+              5.082567
+            ],
+            "cost": 51.1108893,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "separate3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 0.264672,
+            "net": [
+              6.688288,
+              0.2646721,
+              -1.3320176
+            ],
+            "cost": 51.1108893,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "separate4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -1.3320176,
+            "net": [
+              6.688288,
+              0.2646721,
+              -1.3320176
+            ],
+            "cost": 51.1108893,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          }
+        }
+      },
+      {
+        "slots": 2,
+        "cut": 0.2,
+        "other_eight_or_nine": 0.06,
+        "eligible_mixes": 6,
+        "optimized": 1,
+        "best": {
+          "pool3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 7.2850014,
+            "net": [
+              8.8563818,
+              7.2850015,
+              5.8792841
+            ],
+            "cost": 50.3141722,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "pool4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 5.8792841,
+            "net": [
+              8.8563818,
+              7.2850015,
+              5.8792841
+            ],
+            "cost": 50.3141722,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "separate3": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": 1.0613891,
+            "net": [
+              7.4850051,
+              1.0613892,
+              -0.5353006
+            ],
+            "cost": 50.3141722,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          },
+          "separate4": {
+            "mix": {
+              "CS20": 7,
+              "Chroma 2": 3
+            },
+            "margin": -0.5353006,
+            "net": [
+              7.4850051,
+              1.0613892,
+              -0.5353006
+            ],
+            "cost": 50.3141722,
+            "hypothetical": {
+              "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+            },
+            "face": 15.74,
+            "rest_face": 38.98,
+            "room": 0.0034141
+          }
+        }
+      }
+    ],
+    "second": {
+      "cost": 56.0849543,
+      "repeat": {
+        "3": {
+          "state": "fixed book, independent draws",
+          "same_outcome": 0.29,
+          "drop": 0.3302292,
+          "by_outcome": {
+            "Wildfire": 0.1964951,
+            "Commemoration": 0.0124053,
+            "Hyper Beast": 0.0957487,
+            "Neon Rider": 0.0255802
+          },
+          "second_after": 1.1839902,
+          "total": 2.8617226,
+          "loss_both_combined": 0.5775,
+          "low": -59.1169261,
+          "high": 42.8767019
+        },
+        "4": {
+          "state": "fixed book, independent draws",
+          "same_outcome": 0.29,
+          "drop": 1.7145962,
+          "by_outcome": {
+            "Wildfire": 1.6909646,
+            "Commemoration": 0.0179758,
+            "Hyper Beast": 0.0023542,
+            "Neon Rider": 0.0033017
+          },
+          "second_after": -1.6060942,
+          "total": -1.3340792,
+          "loss_both_combined": 0.5775,
+          "low": -59.3649349,
+          "high": 41.5930623
+        }
+      }
+    },
+    "only_eco_wildfire": {
+      "net": [
+        1.9110001,
+        0.4029834,
+        -1.0072162
+      ],
+      "peak": 0.4515268,
+      "eligible": false,
+      "ok3": false,
+      "ok4": false,
+      "loss3": 0.35,
+      "worst3": -29.4260727
+    },
+    "invalid_count_by_units": {
+      "net": [
+        3.0794356,
+        3.0572021,
+        2.3309069
+      ],
+      "peak": 0.4505835,
+      "eligible": false,
+      "ok3": false,
+      "ok4": false,
+      "loss3": 0.35,
+      "worst3": -29.0554214
+    },
+    "eco_without_fixed_reserve": {
+      "net": [
+        3.3531404,
+        -3.0204705,
+        -5.0140768
+      ],
+      "peak": 0.3922667,
+      "eligible": true,
+      "ok3": false,
+      "ok4": false,
+      "loss3": 0.35,
+      "worst3": -28.796539
+    }
+  }
+}
