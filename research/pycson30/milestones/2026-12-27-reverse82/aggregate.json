@@ -1,0 +1,783 @@
+{
+  "status": "Offline, no execution. k=1 and k=2 require unobserved passive fills.",
+  "settings": {
+    "fx": 6.6791024,
+    "cost_multiplier": 1.0219562,
+    "exit_loss": 0.01,
+    "extra": 0.35,
+    "add_fen": 1,
+    "min_Q2": 1.0,
+    "max_contribution": 0.45
+  },
+  "counts": {
+    "rows": 1354,
+    "windows": 195,
+    "mixes": 195,
+    "independent_windows": 35
+  },
+  "groups": {
+    "StatTrak™ AWP | Wildfire (Field-Tested)": 10,
+    "StatTrak™ FAMAS | Commemoration (Field-Tested)": 9,
+    "StatTrak™ AK-47 | Bloodsport (Field-Tested)": 10,
+    "StatTrak™ USP-S | Neo-Noir (Field-Tested)": 10
+  },
+  "conditional_unit_cny": 68.01,
+  "leaders": {
+    "0": {
+      "net3": {
+        "cost": 41.7264702,
+        "reserved_cny": 0.0,
+        "remainder_cny": 272.7077504,
+        "material_counts": {
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 5,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "sources": {
+          "LIS": 10
+        },
+        "mean_range": [
+          0.378313,
+          0.3783138
+        ],
+        "mix": {
+          "CS20": 5,
+          "Snakebite": 5
+        },
+        "conditional_units": 0,
+        "ordinary": [
+          -4.840368,
+          -5.5373891,
+          -5.9042423
+        ],
+        "worst": [
+          -5.5373891,
+          -5.9042423,
+          -6.4178368
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "net4": {
+        "cost": 41.7264702,
+        "reserved_cny": 0.0,
+        "remainder_cny": 272.7077504,
+        "material_counts": {
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 5,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "sources": {
+          "LIS": 10
+        },
+        "mean_range": [
+          0.378313,
+          0.3783138
+        ],
+        "mix": {
+          "CS20": 5,
+          "Snakebite": 5
+        },
+        "conditional_units": 0,
+        "ordinary": [
+          -4.840368,
+          -5.5373891,
+          -5.9042423
+        ],
+        "worst": [
+          -5.5373891,
+          -5.9042423,
+          -6.4178368
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "gate3": {
+        "cost": 55.9827587,
+        "reserved_cny": 0.0,
+        "remainder_cny": 365.8812286,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+        },
+        "sources": {
+          "LIS": 10
+        },
+        "mean_range": [
+          0.5340732,
+          0.5340741
+        ],
+        "mix": {
+          "CS20": 7,
+          "Chroma 2": 3
+        },
+        "conditional_units": 0,
+        "ordinary": [
+          -3.2119135,
+          -4.6940004,
+          -6.1540761
+        ],
+        "worst": [
+          -4.6940004,
+          -6.1540761,
+          -10.2408206
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "gate4": {
+        "cost": 41.7264702,
+        "reserved_cny": 0.0,
+        "remainder_cny": 272.7077504,
+        "material_counts": {
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 5,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "sources": {
+          "LIS": 10
+        },
+        "mean_range": [
+          0.378313,
+          0.3783138
+        ],
+        "mix": {
+          "CS20": 5,
+          "Snakebite": 5
+        },
+        "conditional_units": 0,
+        "ordinary": [
+          -4.840368,
+          -5.5373891,
+          -5.9042423
+        ],
+        "worst": [
+          -5.5373891,
+          -5.9042423,
+          -6.4178368
+        ],
+        "pass3": false,
+        "pass4": false
+      }
+    },
+    "1": {
+      "net3": {
+        "cost": 54.8611679,
+        "reserved_cny": 68.01,
+        "remainder_cny": 290.5409537,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+        },
+        "sources": {
+          "LIS": 9
+        },
+        "mean_range": [
+          0.5162691,
+          0.52877
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 1,
+          "Chroma 2": 1
+        },
+        "conditional_units": 1,
+        "ordinary": [
+          0.3529195,
+          -1.1071562,
+          -2.2150528
+        ],
+        "worst": [
+          -1.1071562,
+          -2.2150528,
+          -3.9539369
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "net4": {
+        "cost": 54.8611679,
+        "reserved_cny": 68.01,
+        "remainder_cny": 290.5409537,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+        },
+        "sources": {
+          "LIS": 9
+        },
+        "mean_range": [
+          0.5162691,
+          0.52877
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 1,
+          "Chroma 2": 1
+        },
+        "conditional_units": 1,
+        "ordinary": [
+          0.3529195,
+          -1.1071562,
+          -2.2150528
+        ],
+        "worst": [
+          -1.1071562,
+          -2.2150528,
+          -3.9539369
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "gate3": {
+        "cost": 54.8611679,
+        "reserved_cny": 68.01,
+        "remainder_cny": 290.5409537,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+        },
+        "sources": {
+          "LIS": 9
+        },
+        "mean_range": [
+          0.5162691,
+          0.52877
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 1,
+          "Chroma 2": 1
+        },
+        "conditional_units": 1,
+        "ordinary": [
+          0.3529195,
+          -1.1071562,
+          -2.2150528
+        ],
+        "worst": [
+          -1.1071562,
+          -2.2150528,
+          -3.9539369
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "gate4": {
+        "cost": 54.8611679,
+        "reserved_cny": 68.01,
+        "remainder_cny": 290.5409537,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+        },
+        "sources": {
+          "LIS": 9
+        },
+        "mean_range": [
+          0.5162691,
+          0.52877
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 1,
+          "Chroma 2": 1
+        },
+        "conditional_units": 1,
+        "ordinary": [
+          0.3529195,
+          -1.1071562,
+          -2.2150528
+        ],
+        "worst": [
+          -1.1071562,
+          -2.2150528,
+          -3.9539369
+        ],
+        "pass3": false,
+        "pass4": false
+      }
+    },
+    "2": {
+      "net3": {
+        "cost": 57.2551063,
+        "reserved_cny": 136.02,
+        "remainder_cny": 238.176791,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+        },
+        "sources": {
+          "LIS": 8
+        },
+        "mean_range": [
+          0.5099799,
+          0.5349808
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 2
+        },
+        "conditional_units": 2,
+        "ordinary": [
+          3.6672167,
+          2.1264333,
+          0.9818513
+        ],
+        "worst": [
+          2.1264333,
+          0.9818513,
+          0.4242345
+        ],
+        "pass3": true,
+        "pass4": true
+      },
+      "net4": {
+        "cost": 57.2551063,
+        "reserved_cny": 136.02,
+        "remainder_cny": 238.176791,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+        },
+        "sources": {
+          "LIS": 8
+        },
+        "mean_range": [
+          0.5099799,
+          0.5349808
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 2
+        },
+        "conditional_units": 2,
+        "ordinary": [
+          3.6672167,
+          2.1264333,
+          0.9818513
+        ],
+        "worst": [
+          2.1264333,
+          0.9818513,
+          0.4242345
+        ],
+        "pass3": true,
+        "pass4": true
+      },
+      "gate3": {
+        "cost": 57.2551063,
+        "reserved_cny": 136.02,
+        "remainder_cny": 238.176791,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+        },
+        "sources": {
+          "LIS": 8
+        },
+        "mean_range": [
+          0.5099799,
+          0.5349808
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 2
+        },
+        "conditional_units": 2,
+        "ordinary": [
+          3.6672167,
+          2.1264333,
+          0.9818513
+        ],
+        "worst": [
+          2.1264333,
+          0.9818513,
+          0.4242345
+        ],
+        "pass3": true,
+        "pass4": true
+      },
+      "gate4": {
+        "cost": 57.2551063,
+        "reserved_cny": 136.02,
+        "remainder_cny": 238.176791,
+        "material_counts": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+        },
+        "sources": {
+          "LIS": 8
+        },
+        "mean_range": [
+          0.5099799,
+          0.5349808
+        ],
+        "mix": {
+          "CS20": 8,
+          "Spectrum": 2
+        },
+        "conditional_units": 2,
+        "ordinary": [
+          3.6672167,
+          2.1264333,
+          0.9818513
+        ],
+        "worst": [
+          2.1264333,
+          0.9818513,
+          0.4242345
+        ],
+        "pass3": true,
+        "pass4": true
+      }
+    }
+  },
+  "pair_gate": {
+    "ordinary": [
+      60.922323,
+      59.3815396,
+      58.2369577
+    ],
+    "worst": [
+      59.3815396,
+      58.2369577,
+      57.6793408
+    ],
+    "peak": 0.3985988,
+    "cap3": 58.2369576,
+    "cap4": 57.6793408
+  },
+  "two_baskets": {
+    "components": {
+      "total": 110,
+      "matched": 0,
+      "internal": 60,
+      "retained": 50,
+      "channels": {
+        "LIS": 40,
+        "ECO": 10
+      }
+    },
+    "pad": 0.005,
+    "eight_limit_cny": 240.9494202,
+    "plans": [
+      {
+        "remainder_cny": 240.360979,
+        "cost": 57.5893046,
+        "mean_range": [
+          0.50335,
+          0.5283509
+        ],
+        "ordinary": [
+          3.3330184,
+          1.792235,
+          0.6476531
+        ],
+        "worst": [
+          1.792235,
+          0.6476531,
+          0.0900362
+        ],
+        "pass3": true,
+        "pass4": true
+      },
+      {
+        "remainder_cny": 240.3646452,
+        "cost": 57.5898655,
+        "mean_range": [
+          0.5042795,
+          0.5292803
+        ],
+        "ordinary": [
+          3.3324575,
+          1.7916741,
+          0.6470921
+        ],
+        "worst": [
+          1.7916741,
+          0.6470921,
+          0.0894753
+        ],
+        "pass3": true,
+        "pass4": true
+      }
+    ],
+    "shared_q3": {
+      "net": 1.0981119,
+      "loss_probability": 0.72,
+      "depth_cost": 0.1966333
+    },
+    "shared_q4": {
+      "net": 0.1310869,
+      "loss_probability": 0.72,
+      "depth_cost": 0.0484246
+    },
+    "three": {
+      "mean_floor_cny": 242.0933511,
+      "exceeds_budget": true
+    }
+  },
+  "independent_eight": {
+    "cost": 57.2551063,
+    "reserved_cny": 136.02,
+    "remainder_cny": 238.176791,
+    "material_counts": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+    },
+    "sources": {
+      "LIS": 8
+    },
+    "mean_range": [
+      0.5099799,
+      0.5349808
+    ],
+    "mix": {
+      "CS20": 8,
+      "Spectrum": 2
+    },
+    "conditional_units": 2,
+    "ordinary": [
+      3.6672167,
+      2.1264333,
+      0.9818513
+    ],
+    "worst": [
+      2.1264333,
+      0.9818513,
+      0.4242345
+    ],
+    "pass3": true,
+    "pass4": true
+  },
+  "only_posted_WW": {
+    "cost": 71.2080269,
+    "reserved_cny": 0.0,
+    "remainder_cny": 465.3875764,
+    "material_counts": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+      "StatTrak™ CZ75-Auto | Xiangliu (Well-Worn)": 2
+    },
+    "sources": {
+      "LIS": 9,
+      "ECO": 1
+    },
+    "mean_range": [
+      0.5300946,
+      0.5300956
+    ],
+    "mix": {
+      "CS20": 8,
+      "Spectrum": 2
+    },
+    "conditional_units": 0,
+    "ordinary": [
+      -10.2857039,
+      -11.8264873,
+      -12.9710693
+    ],
+    "worst": [
+      -11.8264873,
+      -12.9710693,
+      -13.5286861
+    ],
+    "pass3": false,
+    "pass4": false
+  },
+  "extra_pad_002": {
+    "cost": 57.3031569,
+    "reserved_cny": 136.02,
+    "remainder_cny": 238.4908303,
+    "material_counts": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+    },
+    "sources": {
+      "LIS": 7,
+      "ECO": 1
+    },
+    "mean_range": [
+      0.5076918,
+      0.5326927
+    ],
+    "mix": {
+      "CS20": 8,
+      "Spectrum": 2
+    },
+    "conditional_units": 2,
+    "ordinary": [
+      3.6191661,
+      2.0783827,
+      0.9338008
+    ],
+    "worst": [
+      2.0783827,
+      0.9338008,
+      0.376184
+    ],
+    "pass3": true,
+    "pass4": true
+  },
+  "alternative_site": {
+    "ECO": null,
+    "LIS": {
+      "cost": 57.2551063,
+      "reserved_cny": 136.02,
+      "remainder_cny": 238.176791,
+      "material_counts": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+      },
+      "sources": {
+        "LIS": 8
+      },
+      "mean_range": [
+        0.5099799,
+        0.5349808
+      ],
+      "mix": {
+        "CS20": 8,
+        "Spectrum": 2
+      },
+      "conditional_units": 2,
+      "ordinary": [
+        3.6672167,
+        2.1264333,
+        0.9818513
+      ],
+      "worst": [
+        2.1264333,
+        0.9818513,
+        0.4242345
+      ],
+      "pass3": true,
+      "pass4": true
+    },
+    "Land": {
+      "cost": 57.3368628,
+      "reserved_cny": 136.02,
+      "remainder_cny": 238.7111192,
+      "material_counts": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+      },
+      "sources": {
+        "Land": 8
+      },
+      "mean_range": [
+        0.5099802,
+        0.5349807
+      ],
+      "mix": {
+        "CS20": 8,
+        "Spectrum": 2
+      },
+      "conditional_units": 2,
+      "ordinary": [
+        3.5854602,
+        2.0446768,
+        0.9000948
+      ],
+      "worst": [
+        2.0446768,
+        0.9000948,
+        0.342478
+      ],
+      "pass3": true,
+      "pass4": true
+    }
+  },
+  "disjoint_second": {
+    "cost": 57.8939661,
+    "reserved_cny": 136.02,
+    "remainder_cny": 242.3521262,
+    "material_counts": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8
+    },
+    "sources": {
+      "LIS": 4,
+      "ECO": 4
+    },
+    "mean_range": [
+      0.5104623,
+      0.535463
+    ],
+    "mix": {
+      "CS20": 8,
+      "Spectrum": 2
+    },
+    "conditional_units": 2,
+    "ordinary": [
+      3.0283569,
+      1.4875735,
+      0.3429916
+    ],
+    "worst": [
+      1.4875735,
+      0.3429916,
+      -0.2146253
+    ],
+    "pass3": true,
+    "pass4": false
+  },
+  "alternative_components": {
+    "total": 110,
+    "matched": 16,
+    "internal": 52,
+    "retained": 42,
+    "channels": {
+      "LIS": 32,
+      "ECO": 10
+    }
+  },
+  "outcomes": {
+    "q3": {
+      "ev": 0.9818513,
+      "losses": 0.4,
+      "pnl": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": 0.6883688,
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": -32.1816768,
+        "StatTrak™ AK-47 | Bloodsport (Field-Tested)": 125.8586764,
+        "StatTrak™ USP-S | Neo-Noir (Field-Tested)": 9.9330691
+      },
+      "gross_budget_cny": 380.6137833,
+      "reserved_limit_cny": 142.4369923
+    },
+    "q4": {
+      "ev": 0.4242345,
+      "losses": 0.8,
+      "pnl": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": -0.1920789,
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": -32.4751594,
+        "StatTrak™ AK-47 | Bloodsport (Field-Tested)": 125.8586764,
+        "StatTrak™ USP-S | Neo-Noir (Field-Tested)": 9.0526215
+      },
+      "gross_budget_cny": 376.9694202,
+      "reserved_limit_cny": 138.7926292
+    },
+    "extra_one_percent_cost": -0.1483166,
+    "extra_one_percent_proceeds": -0.1560589,
+    "extra_seven_days": 0.3694374
+  },
+  "WW_asks": 28,
+  "WW_components": 10,
+  "WW_at_simulated_unit": 0,
+  "WW_under_second_limit_if_one_filled": 0,
+  "WW_min_visible_cny": 113.3443675,
+  "glove": {
+    "increment": {
+      "total": 200,
+      "matched": 184,
+      "internal": 7,
+      "retained": 9,
+      "channels": {
+        "LIS": 8,
+        "Land": 1
+      }
+    },
+    "eight_before_after_cny": {
+      "0.3": [
+        425.8548774,
+        425.8548774
+      ],
+      "0.33": [
+        426.4559966,
+        426.4559966
+      ],
+      "0.4": [
+        428.6259798,
+        428.6259798
+      ]
+    }
+  }
+}

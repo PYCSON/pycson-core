@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15.3 market research
 
+[3.15.3　CS20 与光谱 8＋2 的两件求购条件、两炉联合配料与三炉成本下界](milestones/2026-12-27-reverse82/README.md) · [离线重配](lab/reverse82.py) · [脱敏汇总](milestones/2026-12-27-reverse82/aggregate.json)
+
 [3.15.3　只捡漏一两件的价格门槛与 0802 直接卖料对照](milestones/2026-12-27-spot315/README.md) · [离线逆算](lab/spot315.py) · [脱敏汇总](milestones/2026-12-27-spot315/aggregate.json)
 
 [3.15.3　1612 与 3610 的低磨双件限价、求购缺口和撤单压力](milestones/2026-12-27-capture1612/README.md) · [反向配料](lab/capture1612.py) · [脱敏结果](milestones/2026-12-27-capture1612/aggregate.json)
