@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15.3 market research
 
+[3.15.3　独立路线 7＋3、原价替补与双件捡漏下限](milestones/2026-12-27-independent73/README.md) · [同轮重配](lab/independent73.py) · [脱敏汇总](milestones/2026-12-27-independent73/aggregate.json)
+
 [3.15.3　3322 逐件补料和缺货压力](milestones/2026-12-27-cross3322/README.md) · [复算与替补](lab/cross3322.py) · [脱敏汇总](milestones/2026-12-27-cross3322/aggregate.json)
 
 [3.15.3　跨日留料与双件预算](milestones/2026-12-27-timing/README.md) · [回放和逆向配料](lab/timing315.py) · [脱敏汇总](milestones/2026-12-27-timing/aggregate.json)

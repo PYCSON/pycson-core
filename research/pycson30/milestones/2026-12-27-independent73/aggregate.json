@@ -1,0 +1,1587 @@
+{
+ "asks": {
+  "total": 1261,
+  "matched": 0,
+  "internal": 569,
+  "retained": 692,
+  "channels": {
+   "LIS": 630,
+   "Land": 62
+  }
+ },
+ "old": {
+  "total": 2711,
+  "matched": 0,
+  "internal": 1170,
+  "retained": 1541,
+  "channels": {
+   "LIS": 1146,
+   "Land": 223,
+   "buycs2": 26,
+   "SIH": 39,
+   "JJ": 40,
+   "SkinSwap": 4,
+   "haloskins": 4,
+   "SkinLab": 25,
+   "Bandit": 34
+  }
+ },
+ "sales": {
+  "total": 35,
+  "matched": 0,
+  "internal": 0,
+  "retained": 35,
+  "channels": {
+   "CSFloat": 35
+  }
+ },
+ "domains": 35,
+ "minima": 1473,
+ "price_bound": {
+  "counts": {
+   "compositions": 286,
+   "depth_wear_and_risk": 197
+  },
+  "best": {
+   "repeat_0_q3": {
+    "mix": {
+     "CS20": 6,
+     "Prisma": 4
+    },
+    "bill": 42.1250330958904,
+    "margin": -1.6565815536904012,
+    "net": -1.6565815536904012
+   },
+   "repeat_0_q4": {
+    "mix": {
+     "CS20": 6,
+     "Prisma": 4
+    },
+    "bill": 42.1250330958904,
+    "margin": -3.101997641190401,
+    "net": -3.101997641190401
+   },
+   "repeat_1_q3": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 2,
+     "Spectrum": 1
+    },
+    "bill": 49.72634304657534,
+    "margin": -0.3235477013753396,
+    "net": -0.3235477013753396
+   },
+   "repeat_1_q4": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 2,
+     "Spectrum": 1
+    },
+    "bill": 49.72634304657534,
+    "margin": -1.8458933723753432,
+    "net": -1.8458933723753432
+   },
+   "repeat_2_q3": {
+    "mix": {
+     "CS20": 8,
+     "Chroma 2": 1,
+     "Spectrum": 1
+    },
+    "bill": 52.34868256438356,
+    "margin": 1.0228669894664435,
+    "net": 1.0228669894664435
+   },
+   "repeat_2_q4": {
+    "mix": {
+     "CS20": 8,
+     "Chroma 2": 1,
+     "Spectrum": 1
+    },
+    "bill": 52.34868256438356,
+    "margin": -0.5043524812335605,
+    "net": -0.5043524812335605
+   },
+   "one_0_q3": {
+    "mix": {
+     "CS20": 6,
+     "Prisma": 4
+    },
+    "bill": 43.729504273972594,
+    "margin": -3.261052731772594,
+    "net": -3.261052731772594
+   },
+   "one_0_q4": {
+    "mix": {
+     "CS20": 6,
+     "Prisma": 4
+    },
+    "bill": 43.729504273972594,
+    "margin": -4.706468819272594,
+    "net": -4.706468819272594
+   },
+   "one_1_q3": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 2,
+     "Spectrum": 1
+    },
+    "bill": 50.922031758904104,
+    "margin": -1.5192364137041068,
+    "net": -1.5192364137041068
+   },
+   "one_1_q4": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 2,
+     "Spectrum": 1
+    },
+    "bill": 50.922031758904104,
+    "margin": -3.0415820847041104,
+    "net": -3.0415820847041104
+   },
+   "one_2_q3": {
+    "mix": {
+     "CS20": 7,
+     "Chroma 2": 1,
+     "Prisma": 1,
+     "Spectrum": 1
+    },
+    "bill": 52.9618562630137,
+    "margin": -0.035972687613700316,
+    "net": -0.035972687613700316
+   },
+   "one_2_q4": {
+    "mix": {
+     "CS20": 7,
+     "Chroma 2": 1,
+     "Prisma": 1,
+     "Spectrum": 1
+    },
+    "bill": 52.9618562630137,
+    "margin": -1.5643867170637051,
+    "net": -1.5643867170637051
+   }
+  },
+  "unit_before_shared_charge": {
+   "Chroma 2": -0.4879677916910943,
+   "CS20": -0.01920215303013606,
+   "Prisma": -0.1378421588773966,
+   "Spectrum": -1.7460912384369855
+  }
+ },
+ "exit_terms": {
+  "7C3H": {
+   "eligible": true,
+   "peak": 0.3901257665208539,
+   "driver": "StatTrak™ AWP | Wildfire (Well-Worn)",
+   "low": 0.5369565217391304,
+   "high": 0.6369565217391305,
+   "income": [
+    60.22559318489999,
+    57.508832110949996,
+    51.483382211249996,
+    50.02095560715
+   ],
+   "floor": 27.116533917
+  },
+  "7C2H1P": {
+   "eligible": true,
+   "peak": 0.418783795532737,
+   "driver": "StatTrak™ AWP | Wildfire (Well-Worn)",
+   "low": 0.5369565217391304,
+   "high": 0.5421428571428571,
+   "income": [
+    56.86711515045,
+    53.999027374049994,
+    47.96029398105,
+    46.5039357354
+   ],
+   "floor": 27.116533917
+  },
+  "7C1H2P": {
+   "eligible": false,
+   "peak": 0.45198597906588245,
+   "driver": "StatTrak™ AWP | Wildfire (Well-Worn)",
+   "low": 0.5369565217391304,
+   "high": 0.5421428571428571,
+   "income": [
+    53.508637115999996,
+    50.48922263714999,
+    44.43720575085,
+    42.98691586365
+   ],
+   "floor": 27.116533917
+  }
+ },
+ "hindsight": {
+  "mix": {
+   "CS20": 6,
+   "Prisma": 4
+  },
+  "bill": 44.39058509589041,
+  "third": -3.922133553690408,
+  "fourth": -5.367549641190408,
+  "sold": {
+   "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 2
+  }
+ },
+ "rates": {
+  "independent": {
+   "0_0_q3": {
+    "mix": {
+     "Chroma 2": 2,
+     "CS20": 7,
+     "Prisma": 1
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "special": {},
+    "bill": 52.31393605479451,
+    "net": [
+     4.553179095655487,
+     1.6850913192554842,
+     -4.35364207374451,
+     -5.810000319394511
+    ],
+    "ordinary_face": 51.19,
+    "special_face": 0,
+    "max_special_face": null,
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5404060464705882,
+    "wear_margin": 0.0017363385350140383,
+    "third": false,
+    "fourth": false
+   },
+   "0_0_q4": {
+    "mix": {
+     "Chroma 2": 2,
+     "CS20": 7,
+     "Prisma": 1
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "special": {},
+    "bill": 52.31393605479451,
+    "net": [
+     4.553179095655487,
+     1.6850913192554842,
+     -4.35364207374451,
+     -5.810000319394511
+    ],
+    "ordinary_face": 51.19,
+    "special_face": 0,
+    "max_special_face": null,
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5387362464705883,
+    "wear_margin": 0.0017792525942029735,
+    "third": false,
+    "fourth": false
+   },
+   "1_0_q3": {
+    "mix": {
+     "Chroma 2": 2,
+     "CS20": 7,
+     "Prisma": 1
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 50.69924531506849,
+    "net": [
+     6.167869835381509,
+     3.2997820589815063,
+     -2.7389513340184877,
+     -4.195309579668489
+    ],
+    "ordinary_face": 43.29,
+    "special_face": 7.9,
+    "max_special_face": [
+     3.63,
+     2.21
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5404060464705882,
+    "wear_margin": 0.0017363385350140383,
+    "third": false,
+    "fourth": false
+   },
+   "1_0_q4": {
+    "mix": {
+     "Chroma 2": 2,
+     "CS20": 7,
+     "Prisma": 1
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 50.69924531506849,
+    "net": [
+     6.167869835381509,
+     3.2997820589815063,
+     -2.7389513340184877,
+     -4.195309579668489
+    ],
+    "ordinary_face": 43.29,
+    "special_face": 7.9,
+    "max_special_face": [
+     3.63,
+     2.21
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5387362464705883,
+    "wear_margin": 0.0017792525942029735,
+    "third": false,
+    "fourth": false
+   },
+   "1_4_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 52.39773646027396,
+    "net": [
+     7.827856724626031,
+     5.1110956506760346,
+     -0.9143542490239653,
+     -2.376780853123961
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     5.4,
+     3.97
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.628108425,
+    "wear_margin": 0.008847645739130562,
+    "third": false,
+    "fourth": false
+   },
+   "1_4_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 52.39773646027396,
+    "net": [
+     7.827856724626031,
+     5.1110956506760346,
+     -0.9143542490239653,
+     -2.376780853123961
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     5.4,
+     3.97
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.629352885,
+    "wear_margin": 0.007603185739130559,
+    "third": false,
+    "fourth": false
+   },
+   "1_6_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 51.44016353424657,
+    "net": [
+     8.78542965065342,
+     6.068668576703423,
+     0.04321867700342352,
+     -1.419207927096572
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     6.33,
+     4.9
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.625511825,
+    "wear_margin": 0.01144424573913051,
+    "third": true,
+    "fourth": false
+   },
+   "1_6_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 51.44016353424657,
+    "net": [
+     8.78542965065342,
+     6.068668576703423,
+     0.04321867700342352,
+     -1.419207927096572
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     6.33,
+     4.9
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.6219616849999999,
+    "wear_margin": 0.014994385739130601,
+    "third": true,
+    "fourth": false
+   },
+   "2_0_q3": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 1,
+     "Chroma 2": 2
+    },
+    "inputs": {
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 49.090686312328764,
+    "net": [
+     7.776428838121234,
+     4.908341061721231,
+     -1.1303923312787632,
+     -2.5867505769287646
+    ],
+    "ordinary_face": 35.42,
+    "special_face": 15.77,
+    "max_special_face": [
+     11.5,
+     10.08
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5387362464705883,
+    "wear_margin": 0.0017792525942029735,
+    "third": false,
+    "fourth": false
+   },
+   "2_0_q4": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 1,
+     "Chroma 2": 2
+    },
+    "inputs": {
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 49.090686312328764,
+    "net": [
+     7.776428838121234,
+     4.908341061721231,
+     -1.1303923312787632,
+     -2.5867505769287646
+    ],
+    "ordinary_face": 35.42,
+    "special_face": 15.77,
+    "max_special_face": [
+     11.5,
+     10.08
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5387362464705883,
+    "wear_margin": 0.0017792525942029735,
+    "third": false,
+    "fourth": false
+   },
+   "2_4_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 51.11088925808218,
+    "net": [
+     9.11470392681781,
+     6.397942852867814,
+     0.3724929531678143,
+     -1.0899336509321813
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     12.95,
+     11.52
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.62979752,
+    "wear_margin": 0.0071585507391305325,
+    "third": true,
+    "fourth": false
+   },
+   "2_4_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 51.11088925808218,
+    "net": [
+     9.11470392681781,
+     6.397942852867814,
+     0.3724929531678143,
+     -1.0899336509321813
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     12.95,
+     11.52
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.628108425,
+    "wear_margin": 0.008847645739130562,
+    "third": true,
+    "fourth": false
+   },
+   "2_6_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 50.314172232328765,
+    "net": [
+     9.911420952571227,
+     7.194659878621231,
+     1.1692099789212307,
+     -0.2932166251787649
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     13.73,
+     12.3
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.6219616849999999,
+    "wear_margin": 0.014994385739130601,
+    "third": true,
+    "fourth": false
+   },
+   "2_6_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 50.314172232328765,
+    "net": [
+     9.911420952571227,
+     7.194659878621231,
+     1.1692099789212307,
+     -0.2932166251787649
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     13.73,
+     12.3
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.629352885,
+    "wear_margin": 0.007603185739130559,
+    "third": true,
+    "fourth": false
+   }
+  },
+  "combined": {
+   "0_0_q3": {
+    "mix": {
+     "Chroma 2": 2,
+     "CS20": 7,
+     "Prisma": 1
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "special": {},
+    "bill": 52.31393605479451,
+    "net": [
+     4.553179095655487,
+     1.6850913192554842,
+     -4.35364207374451,
+     -5.810000319394511
+    ],
+    "ordinary_face": 51.19,
+    "special_face": 0,
+    "max_special_face": null,
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5404060464705882,
+    "wear_margin": 0.0017363385350140383,
+    "third": false,
+    "fourth": false
+   },
+   "0_0_q4": {
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "inputs": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ MP7 | Abyssal Apparition (Battle-Scarred)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "special": {},
+    "bill": 38.27941204931506,
+    "net": [
+     -3.6673564525150653,
+     -4.193583473065068,
+     -4.496332442665064,
+     -5.469228871015069
+    ],
+    "ordinary_face": 37.457,
+    "special_face": 0,
+    "max_special_face": null,
+    "loss3": 0.35,
+    "peak": 0.4108502543124531,
+    "normalized": 0.3783039187092073,
+    "wear_margin": 0.0011958640796814722,
+    "third": false,
+    "fourth": false
+   },
+   "1_0_q3": {
+    "mix": {
+     "Chroma 2": 2,
+     "CS20": 7,
+     "Prisma": 1
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 50.69924531506849,
+    "net": [
+     6.167869835381509,
+     3.2997820589815063,
+     -2.7389513340184877,
+     -4.195309579668489
+    ],
+    "ordinary_face": 43.29,
+    "special_face": 7.9,
+    "max_special_face": [
+     3.63,
+     2.21
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5404060464705882,
+    "wear_margin": 0.0017363385350140383,
+    "third": false,
+    "fourth": false
+   },
+   "1_0_q4": {
+    "mix": {
+     "Chroma 2": 2,
+     "CS20": 7,
+     "Prisma": 1
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 50.69924531506849,
+    "net": [
+     6.167869835381509,
+     3.2997820589815063,
+     -2.7389513340184877,
+     -4.195309579668489
+    ],
+    "ordinary_face": 43.29,
+    "special_face": 7.9,
+    "max_special_face": [
+     3.63,
+     2.21
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5387362464705883,
+    "wear_margin": 0.0017792525942029735,
+    "third": false,
+    "fourth": false
+   },
+   "1_4_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 52.39773646027396,
+    "net": [
+     7.827856724626031,
+     5.1110956506760346,
+     -0.9143542490239653,
+     -2.376780853123961
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     5.4,
+     3.97
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.628108425,
+    "wear_margin": 0.008847645739130562,
+    "third": false,
+    "fourth": false
+   },
+   "1_4_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 52.39773646027396,
+    "net": [
+     7.827856724626031,
+     5.1110956506760346,
+     -0.9143542490239653,
+     -2.376780853123961
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     5.4,
+     3.97
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.629352885,
+    "wear_margin": 0.007603185739130559,
+    "third": false,
+    "fourth": false
+   },
+   "1_6_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 51.44016353424657,
+    "net": [
+     8.78542965065342,
+     6.068668576703423,
+     0.04321867700342352,
+     -1.419207927096572
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     6.33,
+     4.9
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.625511825,
+    "wear_margin": 0.01144424573913051,
+    "third": true,
+    "fourth": false
+   },
+   "1_6_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+    },
+    "bill": 51.44016353424657,
+    "net": [
+     8.78542965065342,
+     6.068668576703423,
+     0.04321867700342352,
+     -1.419207927096572
+    ],
+    "ordinary_face": 46.85,
+    "special_face": 7.87,
+    "max_special_face": [
+     6.33,
+     4.9
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.6219616849999999,
+    "wear_margin": 0.014994385739130601,
+    "third": true,
+    "fourth": false
+   },
+   "2_0_q3": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 1,
+     "Chroma 2": 2
+    },
+    "inputs": {
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 49.090686312328764,
+    "net": [
+     7.776428838121234,
+     4.908341061721231,
+     -1.1303923312787632,
+     -2.5867505769287646
+    ],
+    "ordinary_face": 35.42,
+    "special_face": 15.77,
+    "max_special_face": [
+     11.5,
+     10.08
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5387362464705883,
+    "wear_margin": 0.0017792525942029735,
+    "third": false,
+    "fourth": false
+   },
+   "2_0_q4": {
+    "mix": {
+     "CS20": 7,
+     "Prisma": 1,
+     "Chroma 2": 2
+    },
+    "inputs": {
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+     "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 49.090686312328764,
+    "net": [
+     7.776428838121234,
+     4.908341061721231,
+     -1.1303923312787632,
+     -2.5867505769287646
+    ],
+    "ordinary_face": 35.42,
+    "special_face": 15.77,
+    "max_special_face": [
+     11.5,
+     10.08
+    ],
+    "loss3": 0.44999999999999996,
+    "peak": 0.418783795532737,
+    "normalized": 0.5387362464705883,
+    "wear_margin": 0.0017792525942029735,
+    "third": false,
+    "fourth": false
+   },
+   "2_4_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 51.11088925808218,
+    "net": [
+     9.11470392681781,
+     6.397942852867814,
+     0.3724929531678143,
+     -1.0899336509321813
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     12.95,
+     11.52
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.62979752,
+    "wear_margin": 0.0071585507391305325,
+    "third": true,
+    "fourth": false
+   },
+   "2_4_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 51.11088925808218,
+    "net": [
+     9.11470392681781,
+     6.397942852867814,
+     0.3724929531678143,
+     -1.0899336509321813
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     12.95,
+     11.52
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.628108425,
+    "wear_margin": 0.008847645739130562,
+    "third": true,
+    "fourth": false
+   },
+   "2_6_q3": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 50.314172232328765,
+    "net": [
+     9.911420952571227,
+     7.194659878621231,
+     1.1692099789212307,
+     -0.2932166251787649
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     13.73,
+     12.3
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.6219616849999999,
+    "wear_margin": 0.014994385739130601,
+    "third": true,
+    "fourth": false
+   },
+   "2_6_q4": {
+    "mix": {
+     "Chroma 2": 3,
+     "CS20": 7
+    },
+    "inputs": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+     "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+    },
+    "special": {
+     "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+    },
+    "bill": 50.314172232328765,
+    "net": [
+     9.911420952571227,
+     7.194659878621231,
+     1.1692099789212307,
+     -0.2932166251787649
+    ],
+    "ordinary_face": 38.980000000000004,
+    "special_face": 15.74,
+    "max_special_face": [
+     13.73,
+     12.3
+    ],
+    "loss3": 0.35,
+    "peak": 0.3901257665208539,
+    "normalized": 0.629352885,
+    "wear_margin": 0.007603185739130559,
+    "third": true,
+    "fourth": false
+   }
+  }
+ },
+ "only_deals": {
+  "1_q3": {
+   "state": "boundary",
+   "rate": 0.4092829210217683,
+   "margin": -7.105427357601002e-15,
+   "mix": {
+    "Chroma 2": 1,
+    "CS20": 8,
+    "Spectrum": 1
+   },
+   "ordinary": 43.5,
+   "special": {
+    "StatTrak™ CZ75-Auto | Xiangliu (Battle-Scarred)": 1
+   },
+   "special_before": 14.77,
+   "cap": [
+    8.72,
+    7.23
+   ],
+   "avg_window": [
+    0.5369565217391304,
+    0.5421428571428571
+   ]
+  },
+  "1_q4": {
+   "state": "boundary",
+   "rate": 0.5104615265012222,
+   "margin": 0.0,
+   "mix": {
+    "Chroma 2": 1,
+    "CS20": 8,
+    "Spectrum": 1
+   },
+   "ordinary": 43.5,
+   "special": {
+    "StatTrak™ CZ75-Auto | Xiangliu (Battle-Scarred)": 1
+   },
+   "special_before": 14.77,
+   "cap": [
+    8.72,
+    7.23
+   ],
+   "avg_window": [
+    0.5369565217391304,
+    0.5421428571428571
+   ]
+  },
+  "2_q3": {
+   "state": "boundary",
+   "rate": 0.26665675974819253,
+   "margin": 0.0,
+   "mix": {
+    "CS20": 8,
+    "Chroma 2": 1,
+    "Spectrum": 1
+   },
+   "ordinary": 35.6,
+   "special": {
+    "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1,
+    "StatTrak™ CZ75-Auto | Xiangliu (Battle-Scarred)": 1
+   },
+   "special_before": 22.67,
+   "cap": [
+    16.62,
+    15.13
+   ],
+   "avg_window": [
+    0.5369565217391304,
+    0.5421428571428571
+   ]
+  },
+  "2_q4": {
+   "state": "boundary",
+   "rate": 0.3316774325899067,
+   "margin": 0.0,
+   "mix": {
+    "CS20": 8,
+    "Spectrum": 2
+   },
+   "ordinary": 35.79,
+   "special": {
+    "StatTrak™ CZ75-Auto | Xiangliu (Battle-Scarred)": 2
+   },
+   "special_before": 29.52,
+   "cap": [
+    21.29,
+    19.72
+   ],
+   "avg_window": [
+    0.5369565217391304,
+    0.5421428571428571
+   ]
+  }
+ },
+ "cash_replacement": {
+  "base": {
+   "mix": {
+    "Chroma 2": 3,
+    "CS20": 7
+   },
+   "inputs": {
+    "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+    "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7
+   },
+   "special": {
+    "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+   },
+   "bill": 50.314172232328765,
+   "net": [
+    9.911420952571227,
+    7.194659878621231,
+    1.1692099789212307,
+    -0.2932166251787649
+   ],
+   "ordinary_face": 38.980000000000004,
+   "special_face": 15.74,
+   "max_special_face": [
+    13.73,
+    12.3
+   ],
+   "loss3": 0.35,
+   "peak": 0.3901257665208539,
+   "normalized": 0.636138585,
+   "wear_margin": 0.0008174857391305536,
+   "third": true,
+   "fourth": false
+  },
+  "missing": [
+   {
+    "title": "StatTrak™ FAMAS | Djinn (Battle-Scarred)",
+    "deal": false,
+    "replacement": {
+     "third": 1.1692099789212216,
+     "fourth": -0.293216625178774,
+     "retained_deals": 2,
+     "full_third": 0.6866422780993042,
+     "full_fourth": -0.7757843260006914
+    }
+   },
+   {
+    "title": "StatTrak™ AUG | Death by Puppy (Field-Tested)",
+    "deal": false,
+    "replacement": {
+     "third": 1.159603590976024,
+     "fourth": -0.30282301312397153,
+     "retained_deals": 2,
+     "full_third": 0.7839325049486285,
+     "full_fourth": -0.678494099151367
+    }
+   },
+   {
+    "title": "StatTrak™ AUG | Death by Puppy (Field-Tested)",
+    "deal": false,
+    "replacement": {
+     "third": 1.159603590976024,
+     "fourth": -0.30282301312397153,
+     "retained_deals": 2,
+     "full_third": 0.8861281213869796,
+     "full_fourth": -0.576298482713016
+    }
+   },
+   {
+    "title": "StatTrak™ AUG | Death by Puppy (Field-Tested)",
+    "deal": false,
+    "replacement": {
+     "third": 1.1499972030308194,
+     "fourth": -0.31242940106917616,
+     "retained_deals": 2,
+     "full_third": 0.876521733441775,
+     "full_fourth": -0.5859048706582206
+    }
+   },
+   {
+    "title": "StatTrak™ AUG | Death by Puppy (Field-Tested)",
+    "deal": false,
+    "replacement": {
+     "third": 1.159603590976024,
+     "fourth": -0.30282301312397153,
+     "retained_deals": 2,
+     "full_third": 0.876521733441775,
+     "full_fourth": -0.5859048706582206
+    }
+   },
+   {
+    "title": "StatTrak™ AUG | Death by Puppy (Field-Tested)",
+    "deal": false,
+    "replacement": {
+     "third": 1.159603590976024,
+     "fourth": -0.30282301312397153,
+     "retained_deals": 2,
+     "full_third": 0.8867412950856115,
+     "full_fourth": -0.5756853090143841
+    }
+   },
+   {
+    "title": "StatTrak™ AUG | Death by Puppy (Field-Tested)",
+    "deal": false,
+    "replacement": {
+     "third": 1.159603590976024,
+     "fourth": -0.30282301312397153,
+     "retained_deals": 2,
+     "full_third": 0.8867412950856115,
+     "full_fourth": -0.5756853090143841
+    }
+   },
+   {
+    "title": "StatTrak™ AUG | Death by Puppy (Field-Tested)",
+    "deal": false,
+    "replacement": {
+     "third": 1.1692099789212287,
+     "fourth": -0.2932166251787669,
+     "retained_deals": 2,
+     "full_third": 0.8963476830308161,
+     "full_fourth": -0.5660789210691795
+    }
+   },
+   {
+    "title": "StatTrak™ FAMAS | Djinn (Battle-Scarred)",
+    "deal": true,
+    "replacement": {
+     "third": 0.04321867700341442,
+     "fourth": -1.4192079270965812,
+     "retained_deals": 1,
+     "full_third": -0.4700077087500054,
+     "full_fourth": -1.932434312850001
+    }
+   },
+   {
+    "title": "StatTrak™ FAMAS | Djinn (Battle-Scarred)",
+    "deal": true,
+    "replacement": {
+     "third": 0.04321867700341442,
+     "fourth": -1.4192079270965812,
+     "retained_deals": 1,
+     "full_third": -0.43934902381850294,
+     "full_fourth": -1.9017756279184985
+    }
+   }
+  ]
+ },
+ "aug_depth": {
+  "aug_face": 4.25,
+  "djinn_face": 7.72,
+  "deal_face": 12.592,
+  "kept_djinn": 7.87,
+  "max_aug": [
+   4.273612878224506,
+   4.069183281749575
+  ],
+  "by_replaced_aug": {
+   "0": {
+    "basis_face": 38.980000000000004,
+    "maximum_pair_face": [
+     11.39,
+     9.96
+    ],
+    "conditional_net": [
+     4.80450880136096,
+     -1.2209410983390399,
+     -2.6833677024390354
+    ]
+   },
+   "1": {
+    "basis_face": 38.78,
+    "maximum_pair_face": [
+     11.59,
+     10.16
+    ],
+    "conditional_net": [
+     5.008900034237676,
+     -1.0165498654623235,
+     -2.478976469562319
+    ]
+   },
+   "2": {
+    "basis_face": 38.58,
+    "maximum_pair_face": [
+     11.79,
+     10.36
+    ],
+    "conditional_net": [
+     5.213291267114386,
+     -0.8121586325856143,
+     -2.27458523668561
+    ]
+   },
+   "3": {
+    "basis_face": 38.38,
+    "maximum_pair_face": [
+     11.99,
+     10.56
+    ],
+    "conditional_net": [
+     5.417682499991095,
+     -0.607767399708905,
+     -2.0701940038089006
+    ]
+   },
+   "4": {
+    "basis_face": 38.19,
+    "maximum_pair_face": [
+     12.18,
+     10.75
+    ],
+    "conditional_net": [
+     5.611854171223982,
+     -0.4135957284760181,
+     -1.8760223325760137
+    ]
+   },
+   "5": {
+    "basis_face": 38.0,
+    "maximum_pair_face": [
+     12.37,
+     10.94
+    ],
+    "conditional_net": [
+     5.8060258424568545,
+     -0.2194240572431454,
+     -1.681850661343141
+    ]
+   },
+   "6": {
+    "basis_face": 37.81,
+    "maximum_pair_face": [
+     12.56,
+     11.13
+    ],
+    "conditional_net": [
+     6.000197513689727,
+     -0.025252386010272687,
+     -1.4876789901102683
+    ]
+   },
+   "7": {
+    "basis_face": 37.62,
+    "maximum_pair_face": [
+     12.75,
+     11.32
+    ],
+    "conditional_net": [
+     6.194369184922607,
+     0.16891928522260713,
+     -1.2935073188773885
+    ]
+   }
+  },
+  "optimistic_eight": {
+   "basis_face": 37.47,
+   "maximum_pair_face": [
+    12.9,
+    11.47
+   ],
+   "conditional_net": [
+    6.347662609580141,
+    0.32221270988014084,
+    -1.1402138942198548
+   ]
+  },
+  "max_base_cut": 0.038737814263725134,
+  "minimum_pair_cost": 15.44,
+  "uncut_net": [
+   1.587390795881504,
+   -4.438059103818496,
+   -5.900485707918492
+  ]
+ },
+ "stress73": {
+  "steps": {
+   "0": {
+    "max_pair_face": [
+     11.39,
+     9.96
+    ],
+    "net": [
+     7.521269875310956,
+     4.80450880136096,
+     -1.2209410983390399,
+     -2.6833677024390354
+    ],
+    "extra35": [
+     7.171269875310957,
+     4.45450880136096,
+     -1.57094109833904,
+     -3.0333677024390355
+    ],
+    "exit_down1": [
+     6.9091139434619535,
+     4.219520480251461,
+     -1.7456749204515418,
+     -3.1934772585105335
+    ],
+    "bill": 52.704323309589036
+   },
+   "0.04": {
+    "max_pair_face": [
+     12.95,
+     11.52
+    ],
+    "net": [
+     9.11470392681781,
+     6.397942852867814,
+     0.3724929531678143,
+     -1.0899336509321813
+    ],
+    "extra35": [
+     8.76470392681781,
+     6.0479428528678145,
+     0.0224929531678143,
+     -1.4399336509321814
+    ],
+    "exit_down1": [
+     8.502547994968808,
+     5.812954531758315,
+     -0.1522408689446877,
+     -1.6000432070036794
+    ],
+    "bill": 51.11088925808218
+   },
+   "0.06": {
+    "max_pair_face": [
+     13.73,
+     12.3
+    ],
+    "net": [
+     9.911420952571227,
+     7.194659878621231,
+     1.1692099789212307,
+     -0.2932166251787649
+    ],
+    "extra35": [
+     9.561420952571227,
+     6.844659878621231,
+     0.8192099789212307,
+     -0.6432166251787649
+    ],
+    "exit_down1": [
+     9.299265020722224,
+     6.6096715575117315,
+     0.6444761568087287,
+     -0.803326181250263
+    ],
+    "bill": 50.314172232328765
+   }
+  },
+  "minimum_base_cut": [
+   0.030649303551268825,
+   0.06736062154317535
+  ],
+  "selected_sites": {
+   "LIS": 10
+  }
+ }
+}
