@@ -1,0 +1,810 @@
+{
+  "units": "USD. Public purchase bill excludes fixed exit fee already charged to receipts.",
+  "wallet_pulse_including_fixed": {
+    "mix": {
+      "Snakebite": 1,
+      "Breakout": 2,
+      "Glove": 6,
+      "Dreams & Nightmares": 1
+    },
+    "cost": 94.2326051,
+    "net": [
+      -11.8500521,
+      -13.2337812,
+      -14.8480601,
+      -15.6410082
+    ],
+    "guard3": -14.8480601,
+    "guard4": -15.6410082
+  },
+  "order_stats": {
+    "initial": 699,
+    "grades": 17,
+    "retained": 699,
+    "raised_ceiling": 4,
+    "flags": 14,
+    "priced_reference": 631,
+    "outputs": 8,
+    "min_orders": 5,
+    "titles_with_three_distinct_known": 0,
+    "extra": 0.0
+  },
+  "stress_receipts": [
+    79.7350311,
+    78.2719834,
+    77.1762385
+  ],
+  "observations": [
+    1762,
+    819
+  ],
+  "excluded_locked": [
+    40,
+    38
+  ],
+  "common_titles_sites_wear": {
+    "total": 728,
+    "matched": 0,
+    "internal": 324,
+    "retained": 404,
+    "channels": {
+      "LIS": 362,
+      "CSMoney": 14,
+      "Land": 28
+    }
+  },
+  "common_sources": {
+    "CSMoney": 14,
+    "LIS": 368,
+    "Land": 346
+  },
+  "new_single_panel": {
+    "loss_probability3": 0.5,
+    "worst3": -63.5367185,
+    "best3": 48.459376,
+    "buy": 85.3207422,
+    "eight": 57.8677137,
+    "two": 27.4530285,
+    "face": [
+      56.6244577,
+      26.8632153
+    ],
+    "net": [
+      -5.585711,
+      -7.0487588,
+      -8.1445037
+    ],
+    "sources": {
+      "LIS": 5,
+      "CSMoney": 5
+    },
+    "materials": {
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "normalized_mean": 0.2988452,
+    "room": 9.13e-05,
+    "pass3": false,
+    "pass4": false
+  },
+  "no_csmoney": {
+    "loss_probability3": 0.5,
+    "worst3": -65.1946655,
+    "best3": 46.801429,
+    "buy": 86.9786892,
+    "eight": 58.4763317,
+    "two": 28.5023574,
+    "face": [
+      57.22,
+      27.89
+    ],
+    "net": [
+      -7.243658,
+      -8.7067058,
+      -9.8024507
+    ],
+    "sources": {
+      "LIS": 10
+    },
+    "materials": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "normalized_mean": 0.2953724,
+    "room": 0.0036274,
+    "pass3": false,
+    "pass4": false
+  },
+  "matched": {
+    "loss_probability3": 0.5,
+    "worst3": -63.8714946,
+    "best3": 48.1245999,
+    "buy": 85.6555183,
+    "eight": 58.2024898,
+    "two": 27.4530285,
+    "face": [
+      56.9520414,
+      26.8632153
+    ],
+    "net": [
+      -5.9204872,
+      -7.3835349,
+      -8.4792798
+    ],
+    "sources": {
+      "LIS": 7,
+      "CSMoney": 3
+    },
+    "materials": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "normalized_mean": 0.2984525,
+    "room": 0.0005106,
+    "pass3": false,
+    "pass4": false
+  },
+  "reverse": {
+    "breakout_rows": 90,
+    "pairs": 4005,
+    "feasible": 4005,
+    "states": 81,
+    "fallbacks": 0,
+    "single_wear_radius": 0.00011,
+    "single_face_usd": [
+      {
+        "raw": 0.06,
+        "as_seen": [
+          7.12,
+          6.04
+        ],
+        "base6_only": [
+          10.52,
+          9.44
+        ]
+      },
+      {
+        "raw": 0.1,
+        "as_seen": [
+          7.11,
+          6.03
+        ],
+        "base6_only": [
+          10.51,
+          9.43
+        ]
+      },
+      {
+        "raw": 0.16,
+        "as_seen": [
+          6.87,
+          5.8
+        ],
+        "base6_only": [
+          10.29,
+          9.21
+        ]
+      },
+      {
+        "raw": 0.19,
+        "as_seen": [
+          6.81,
+          5.74
+        ],
+        "base6_only": [
+          10.23,
+          9.16
+        ]
+      },
+      {
+        "raw": 0.22,
+        "as_seen": [
+          6.69,
+          5.62
+        ],
+        "base6_only": [
+          10.12,
+          9.05
+        ]
+      },
+      {
+        "raw": 0.27,
+        "as_seen": [
+          6.29,
+          5.22
+        ],
+        "base6_only": [
+          9.74,
+          8.67
+        ]
+      },
+      {
+        "raw": 0.31,
+        "as_seen": [
+          6.08,
+          5.01
+        ],
+        "base6_only": [
+          9.54,
+          8.47
+        ]
+      },
+      {
+        "raw": 0.36,
+        "as_seen": [
+          5.82,
+          4.75
+        ],
+        "base6_only": [
+          9.22,
+          8.15
+        ]
+      },
+      {
+        "raw": 0.4,
+        "as_seen": [
+          5.65,
+          4.58
+        ],
+        "base6_only": [
+          9.06,
+          7.99
+        ]
+      },
+      {
+        "raw": 0.43,
+        "as_seen": [
+          5.59,
+          4.52
+        ],
+        "base6_only": [
+          9.01,
+          7.94
+        ]
+      },
+      {
+        "raw": 0.5,
+        "as_seen": [
+          5.3,
+          4.23
+        ],
+        "base6_only": [
+          8.73,
+          7.66
+        ]
+      },
+      {
+        "raw": 0.65,
+        "as_seen": [
+          2.63,
+          1.56
+        ],
+        "base6_only": [
+          6.22,
+          5.15
+        ]
+      }
+    ],
+    "minimum_buy": 85.6555183,
+    "one_cut": [
+      0.5144765,
+      0.5908267
+    ],
+    "two_cut": [
+      0.2689516,
+      0.308865
+    ],
+    "eight_cut_given_pair20": [
+      0.0325232,
+      0.0513496
+    ],
+    "pair_cut_given_eight6": [
+      0.141747,
+      0.1816605
+    ],
+    "pass_count": [
+      0,
+      0
+    ],
+    "examples": [
+      {
+        "wear_sum": 0.2,
+        "pair_face_usd": [
+          20.62,
+          19.55
+        ]
+      },
+      {
+        "wear_sum": 0.3,
+        "pair_face_usd": [
+          20.46,
+          19.38
+        ]
+      },
+      {
+        "wear_sum": 0.4,
+        "pair_face_usd": [
+          20.19,
+          19.12
+        ]
+      },
+      {
+        "wear_sum": 0.5,
+        "pair_face_usd": [
+          19.94,
+          18.86
+        ]
+      },
+      {
+        "wear_sum": 0.6,
+        "pair_face_usd": [
+          19.69,
+          18.62
+        ]
+      },
+      {
+        "wear_sum": 0.63,
+        "pair_face_usd": [
+          19.63,
+          18.56
+        ]
+      },
+      {
+        "wear_sum": 0.65,
+        "pair_face_usd": [
+          19.51,
+          18.44
+        ]
+      },
+      {
+        "wear_sum": 0.7,
+        "pair_face_usd": [
+          19.34,
+          18.27
+        ]
+      },
+      {
+        "wear_sum": 0.75,
+        "pair_face_usd": [
+          18.9,
+          17.83
+        ]
+      },
+      {
+        "wear_sum": 0.8,
+        "pair_face_usd": [
+          16.88,
+          15.81
+        ]
+      },
+      {
+        "wear_sum": 0.9,
+        "pair_face_usd": [
+          13.79,
+          12.72
+        ]
+      },
+      {
+        "wear_sum": 1.0,
+        "pair_face_usd": [
+          9.98,
+          8.91
+        ]
+      }
+    ]
+  },
+  "simulated_20_6": {
+    "loss_probability3": 0.5,
+    "worst3": -54.8887396,
+    "best3": 57.107355,
+    "buy": 76.6727632,
+    "eight": 54.7103404,
+    "two": 21.9624228,
+    "face": [
+      56.9520414,
+      26.8632153
+    ],
+    "net": [
+      3.0622679,
+      1.5992201,
+      0.5034753
+    ],
+    "sources": {
+      "LIS": 7,
+      "CSMoney": 3
+    },
+    "materials": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "normalized_mean": 0.2984525,
+    "room": 0.0005106,
+    "pass3": true,
+    "pass4": true
+  },
+  "simulated_pair_only": {
+    "loss_probability3": 0.5,
+    "worst3": -58.3808889,
+    "best3": 53.6152056,
+    "buy": 80.1649126,
+    "eight": 58.2024898,
+    "two": 21.9624228,
+    "face": [
+      56.9520414,
+      26.8632153
+    ],
+    "net": [
+      -0.4298815,
+      -1.8929292,
+      -2.9886741
+    ],
+    "sources": {
+      "LIS": 7,
+      "CSMoney": 3
+    },
+    "materials": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "normalized_mean": 0.2984525,
+    "room": 0.0005106,
+    "pass3": false,
+    "pass4": false
+  },
+  "simulated_eight_only": {
+    "loss_probability3": 0.5,
+    "worst3": -60.3793453,
+    "best3": 51.6167493,
+    "buy": 82.1633689,
+    "eight": 54.7103404,
+    "two": 27.4530285,
+    "face": [
+      56.9520414,
+      26.8632153
+    ],
+    "net": [
+      -2.4283378,
+      -3.8913856,
+      -4.9871304
+    ],
+    "sources": {
+      "LIS": 7,
+      "CSMoney": 3
+    },
+    "materials": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "normalized_mean": 0.2984525,
+    "room": 0.0005106,
+    "pass3": false,
+    "pass4": false
+  },
+  "no_csmoney_base_same_pair": {
+    "loss_probability3": 0.5,
+    "worst3": -64.6767538,
+    "best3": 47.3193407,
+    "buy": 86.4607774,
+    "eight": 59.0077489,
+    "two": 27.4530285,
+    "face": [
+      57.74,
+      26.8632153
+    ],
+    "net": [
+      -6.7257463,
+      -8.1887941,
+      -9.2845389
+    ],
+    "sources": {
+      "CSMoney": 1,
+      "LIS": 9
+    },
+    "materials": {
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "normalized_mean": 0.2969428,
+    "room": 0.002047,
+    "pass3": false,
+    "pass4": false
+  },
+  "any_material": {
+    "1": {
+      "3": {
+        "state": "boundary",
+        "cut": 0.5144765,
+        "selected": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+        }
+      },
+      "4": {
+        "state": "boundary",
+        "cut": 0.5908267,
+        "selected": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+        }
+      }
+    },
+    "2": {
+      "3": {
+        "state": "boundary",
+        "cut": 0.2689516,
+        "selected": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+        }
+      },
+      "4": {
+        "state": "boundary",
+        "cut": 0.308865,
+        "selected": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+        }
+      }
+    }
+  },
+  "removal": [
+    {
+      "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+      "source": "LIS",
+      "raw_after": 85.9314465,
+      "simulated_after": [
+        2.8028954,
+        1.3398477,
+        0.2441028
+      ]
+    },
+    {
+      "title": "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)",
+      "source": "CSMoney",
+      "raw_after": 86.0303562,
+      "simulated_after": [
+        -0.150995,
+        -1.6140428,
+        -2.7097876
+      ]
+    },
+    {
+      "title": "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)",
+      "source": "LIS",
+      "raw_after": 85.778153,
+      "simulated_after": [
+        0.3266957,
+        -1.1363521,
+        -2.232097
+      ]
+    },
+    {
+      "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+      "source": "LIS",
+      "raw_after": 86.3402289,
+      "simulated_after": [
+        2.3610016,
+        0.8979538,
+        -0.197791
+      ]
+    },
+    {
+      "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+      "source": "CSMoney",
+      "raw_after": 85.8803836,
+      "simulated_after": [
+        2.8508946,
+        1.3878468,
+        0.2921019
+      ]
+    },
+    {
+      "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+      "source": "LIS",
+      "raw_after": 85.7168357,
+      "simulated_after": [
+        3.0046296,
+        1.5415818,
+        0.445837
+      ]
+    },
+    {
+      "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+      "source": "CSMoney",
+      "raw_after": 85.812871,
+      "simulated_after": [
+        2.9143564,
+        1.4513086,
+        0.3555637
+      ]
+    },
+    {
+      "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+      "source": "LIS",
+      "raw_after": 85.7537556,
+      "simulated_after": [
+        2.9699249,
+        1.5068771,
+        0.4111322
+      ]
+    },
+    {
+      "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+      "source": "LIS",
+      "raw_after": 85.7128773,
+      "simulated_after": [
+        3.0083504,
+        1.5453026,
+        0.4495578
+      ]
+    },
+    {
+      "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+      "source": "LIS",
+      "raw_after": 86.1153986,
+      "simulated_after": [
+        2.6299805,
+        1.1669327,
+        0.0711878
+      ]
+    }
+  ],
+  "simulated_20_6_csmoney_surcharge": {
+    "1": [
+      2.7927731,
+      1.3297253,
+      0.2339804
+    ],
+    "2": [
+      2.529761,
+      1.0667133,
+      -0.0290316
+    ],
+    "3": [
+      2.3374634,
+      0.8744156,
+      -0.2213292
+    ]
+  },
+  "indicative_only": {
+    "count": 1556,
+    "sites": 36,
+    "best_case_by_slots": [
+      {
+        "buy_lower": 85.6555183,
+        "net_upper": [
+          -5.9204872,
+          -7.3835349,
+          -8.4792798
+        ],
+        "fantasy_slots": 0
+      },
+      {
+        "buy_lower": 84.3747872,
+        "net_upper": [
+          -4.639756,
+          -6.1028038,
+          -7.1985487
+        ],
+        "fantasy_slots": 1
+      },
+      {
+        "buy_lower": 83.0053659,
+        "net_upper": [
+          -3.2703348,
+          -4.7333826,
+          -5.8291274
+        ],
+        "fantasy_slots": 2
+      },
+      {
+        "buy_lower": 81.9057273,
+        "net_upper": [
+          -2.1706962,
+          -3.6337439,
+          -4.7294888
+        ],
+        "fantasy_slots": 3
+      },
+      {
+        "buy_lower": 80.9491478,
+        "net_upper": [
+          -1.2141167,
+          -2.6771644,
+          -3.7729093
+        ],
+        "fantasy_slots": 4
+      },
+      {
+        "buy_lower": 80.1479627,
+        "net_upper": [
+          -0.4129315,
+          -1.8759793,
+          -2.9717242
+        ],
+        "fantasy_slots": 5
+      },
+      {
+        "buy_lower": 79.1402854,
+        "net_upper": [
+          0.5947458,
+          -0.868302,
+          -1.9640469
+        ],
+        "fantasy_slots": 6
+      },
+      {
+        "buy_lower": 78.4555747,
+        "net_upper": [
+          1.2794564,
+          -0.1835914,
+          -1.2793362
+        ],
+        "fantasy_slots": 7
+      },
+      {
+        "buy_lower": 77.7606445,
+        "net_upper": [
+          1.9743866,
+          0.5113388,
+          -0.584406
+        ],
+        "fantasy_slots": 8
+      },
+      {
+        "buy_lower": 77.1781295,
+        "net_upper": [
+          2.5569016,
+          1.0938538,
+          -0.001891
+        ],
+        "fantasy_slots": 9
+      },
+      {
+        "buy_lower": 76.5956145,
+        "net_upper": [
+          3.1394166,
+          1.6763688,
+          0.580624
+        ],
+        "fantasy_slots": 10
+      }
+    ],
+    "one_per_offer": {
+      "buy_lower": 77.3620816,
+      "net_upper": [
+        2.3729495,
+        0.9099017,
+        -0.1858431
+      ],
+      "fantasy_slots": 10
+    },
+    "breakout_only": {
+      "buy_lower": 83.8700703,
+      "net_upper": [
+        -4.1350392,
+        -5.598087,
+        -6.6938318
+      ],
+      "fantasy_slots": 2
+    }
+  }
+}
