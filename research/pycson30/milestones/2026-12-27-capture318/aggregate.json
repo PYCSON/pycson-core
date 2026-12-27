@@ -1,0 +1,1608 @@
+{
+  "date": "2026-12-27",
+  "unit": "USD per contract",
+  "key": "net = second, third, fourth after dropping top eligible order per output",
+  "limits": "Heterogeneous snapshots, no fills. Calendar windows select retrospectively. No date assigned to proxy sales.",
+  "supply": {
+    "original": 9032,
+    "added": {
+      "total": 501,
+      "matched": 429,
+      "internal": 12,
+      "retained": 60,
+      "channels": {
+        "ECO": 13,
+        "Land": 8,
+        "Bandit": 34,
+        "Baltic": 5
+      }
+    },
+    "merged": {
+      "total": 9533,
+      "matched": 0,
+      "internal": 4793,
+      "retained": 4740,
+      "channels": {
+        "LIS": 3409,
+        "Land": 923,
+        "CSMoney": 14,
+        "ECO": 86,
+        "buycs2": 26,
+        "SIH": 39,
+        "JJ": 40,
+        "Baltic": 86,
+        "SkinSwap": 4,
+        "Trackly": 2,
+        "haloskins": 4,
+        "SkinLab": 25,
+        "Bandit": 82
+      }
+    },
+    "tiles": 83,
+    "undated": 105,
+    "exclude_lis": {
+      "total": 5117,
+      "matched": 3999,
+      "internal": 78,
+      "retained": 1040,
+      "channels": {
+        "Land": 768,
+        "CSMoney": 12,
+        "buycs2": 17,
+        "SIH": 37,
+        "JJ": 18,
+        "Baltic": 75,
+        "SkinSwap": 2,
+        "Trackly": 1,
+        "haloskins": 2,
+        "ECO": 27,
+        "Bandit": 80,
+        "SkinLab": 1
+      }
+    }
+  },
+  "listed": {
+    "ask": {
+      "mix": {
+        "CS20": 6,
+        "Gallery": 4
+      },
+      "net": [
+        -1.638128,
+        -2.259232,
+        -2.7129655
+      ],
+      "cost": 45.7009105,
+      "loss4": 0.5,
+      "ordinary": 44.7190517,
+      "fraction": 1.0,
+      "sub_cost": 0,
+      "sub_count": 0,
+      "cap": 0,
+      "substitutes": {},
+      "sources": {
+        "LIS": 9,
+        "ECO": 1
+      },
+      "limit_sub_total": -2.6546789,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 6,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4
+      },
+      "margin": -2.259232,
+      "criterion": "third",
+      "band": [
+        0.5069231,
+        0.51951
+      ]
+    },
+    "ask_joint": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "net": [
+        -1.6462604,
+        -2.2616745,
+        -2.7009279
+      ],
+      "cost": 46.1515404,
+      "loss4": 0.5,
+      "ordinary": 45.16,
+      "fraction": 1.0,
+      "sub_cost": 0,
+      "sub_count": 0,
+      "cap": 0,
+      "substitutes": {},
+      "sources": {
+        "LIS": 10
+      },
+      "limit_sub_total": -2.6429,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+      },
+      "margin": -2.7009279,
+      "criterion": "joint",
+      "band": [
+        0.5069231,
+        0.51951
+      ]
+    },
+    "independent": {
+      "mix": {
+        "Dreams & Nightmares": 1,
+        "Prisma": 3,
+        "Fracture": 1,
+        "Gallery": 1,
+        "Recoil": 3,
+        "Danger Zone": 1
+      },
+      "net": [
+        -4.3561655,
+        -4.6906173,
+        -5.1370137
+      ],
+      "cost": 43.9016697,
+      "loss4": 0.5,
+      "ordinary": 42.9584665,
+      "fraction": 1.0,
+      "sub_cost": 0,
+      "sub_count": 0,
+      "cap": 0,
+      "substitutes": {},
+      "sources": {
+        "SIH": 1,
+        "Land": 7,
+        "ECO": 2
+      },
+      "limit_sub_total": -5.2410912,
+      "inputs": {
+        "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 3,
+        "StatTrak™ XM1014 | Entombed (Field-Tested)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1,
+        "StatTrak™ P250 | Visions (Field-Tested)": 1,
+        "StatTrak™ P250 | Visions (Battle-Scarred)": 2,
+        "StatTrak™ UMP-45 | Momentum (Field-Tested)": 1
+      },
+      "margin": -4.6906173,
+      "criterion": "third",
+      "band": [
+        0.4125,
+        0.4464706
+      ]
+    }
+  },
+  "undated_sensitivity": {
+    "undated1": {
+      "mix": {
+        "CS20": 6,
+        "Gallery": 4
+      },
+      "net": [
+        -0.5456041,
+        -1.166708,
+        -1.6204415
+      ],
+      "cost": 44.6083866,
+      "loss4": 0.5,
+      "ordinary": 40.27,
+      "fraction": 1.0,
+      "sub_cost": 3.38,
+      "sub_count": 1,
+      "cap": 1,
+      "substitutes": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+      },
+      "sources": {
+        "LIS": 9,
+        "skinport": 1
+      },
+      "limit_sub_total": 1.7943728,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 6,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4
+      },
+      "margin": -1.166708,
+      "criterion": "third",
+      "band": [
+        0.5069231,
+        0.51951
+      ]
+    },
+    "undated2": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 4,
+        "Glove": 1
+      },
+      "net": [
+        0.2207574,
+        -0.4093309,
+        -0.8412473
+      ],
+      "cost": 46.5296642,
+      "loss4": 0.45,
+      "ordinary": 36.1,
+      "fraction": 1.0,
+      "sub_cost": 9.43,
+      "sub_count": 2,
+      "cap": 2,
+      "substitutes": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+      },
+      "sources": {
+        "LIS": 8,
+        "skinport": 1,
+        "float": 1
+      },
+      "limit_sub_total": 8.6068265,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+      },
+      "margin": -0.4093309,
+      "criterion": "third",
+      "band": [
+        0.5069231,
+        0.51951
+      ]
+    },
+    "undated3": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 3,
+        "Glove": 1,
+        "Recoil": 1
+      },
+      "net": [
+        0.8224145,
+        0.2216745,
+        -0.2395901
+      ],
+      "cost": 44.2404824,
+      "loss4": 0.5,
+      "ordinary": 31.19,
+      "fraction": 1.0,
+      "sub_cost": 12.1,
+      "sub_count": 3,
+      "cap": 3,
+      "substitutes": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+        "StatTrak™ Sawed-Off | Kiss♥Love (Well-Worn)": 1
+      },
+      "sources": {
+        "LIS": 7,
+        "skinport": 1,
+        "float": 2
+      },
+      "limit_sub_total": 11.8655573,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+        "StatTrak™ Sawed-Off | Kiss♥Love (Well-Worn)": 1
+      },
+      "margin": 0.2216745,
+      "criterion": "third",
+      "band": [
+        0.5069231,
+        0.51951
+      ]
+    },
+    "undated4": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 2,
+        "Glove": 2,
+        "Recoil": 1
+      },
+      "net": [
+        1.3506697,
+        0.7352555,
+        0.281328
+      ],
+      "cost": 45.9573687,
+      "loss4": 0.45,
+      "ordinary": 26.67,
+      "fraction": 1.0,
+      "sub_cost": 18.3,
+      "sub_count": 4,
+      "cap": 4,
+      "substitutes": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 2,
+        "StatTrak™ Sawed-Off | Kiss♥Love (Well-Worn)": 1
+      },
+      "sources": {
+        "LIS": 6,
+        "skinport": 1,
+        "float": 3
+      },
+      "limit_sub_total": 18.5752838,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 2,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 2,
+        "StatTrak™ Sawed-Off | Kiss♥Love (Well-Worn)": 1
+      },
+      "margin": 0.7352555,
+      "criterion": "third",
+      "band": [
+        0.5069231,
+        0.51951
+      ]
+    }
+  },
+  "calendar": {
+    "dates": 289,
+    "matched": 28,
+    "unmatched": 77
+  },
+  "week": {
+    "week2": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "net": [
+        -1.0399612,
+        -1.6553753,
+        -2.0946288
+      ],
+      "margin": -1.6553753,
+      "loss4": 0.5,
+      "cost": 45.5452412,
+      "k": 2,
+      "objective": "q3",
+      "ordinary_fraction": 1.0,
+      "records": 153,
+      "substitutes": {
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sub_count": 2,
+      "extra_hold_days": 11
+    },
+    "week_joint2": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "net": [
+        -1.0399612,
+        -1.6553753,
+        -2.0946288
+      ],
+      "margin": -2.0946288,
+      "loss4": 0.5,
+      "cost": 45.5452412,
+      "k": 2,
+      "objective": "joint",
+      "ordinary_fraction": 1.0,
+      "records": 153,
+      "substitutes": {
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sub_count": 2,
+      "extra_hold_days": 11
+    },
+    "week10": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        0.9057274,
+        0.1426728,
+        -1.0606057
+      ],
+      "margin": 0.1426728,
+      "loss4": 0.8,
+      "cost": 52.239308,
+      "k": 10,
+      "objective": "q3",
+      "ordinary_fraction": 1.0,
+      "records": 153,
+      "substitutes": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sub_count": 7,
+      "extra_hold_days": 25
+    },
+    "week_joint10": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        0.9057274,
+        0.1426728,
+        -1.0606057
+      ],
+      "margin": -1.0606057,
+      "loss4": 0.8,
+      "cost": 52.239308,
+      "k": 10,
+      "objective": "joint",
+      "ordinary_fraction": 1.0,
+      "records": 153,
+      "substitutes": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sub_count": 7,
+      "extra_hold_days": 25
+    }
+  },
+  "rolling_q3": {
+    "rolling2_7": [
+      1,
+      -0.9018336,
+      -1.5172478,
+      -1.9565012
+    ],
+    "rolling10_7": [
+      1,
+      -0.9018336,
+      -1.5172478,
+      -1.9565012
+    ],
+    "rolling2_8": [
+      1,
+      -0.9018336,
+      -1.5172478,
+      -1.9565012
+    ],
+    "rolling10_8": [
+      1,
+      -0.9018336,
+      -1.5172478,
+      -1.9565012
+    ],
+    "rolling2_9": [
+      1,
+      -0.9018336,
+      -1.5172478,
+      -1.9565012
+    ],
+    "rolling10_9": [
+      1,
+      -0.9018336,
+      -1.5172478,
+      -1.9565012
+    ],
+    "rolling2_10": [
+      2,
+      -0.9053123,
+      -1.505276,
+      -1.9727132
+    ],
+    "rolling10_10": [
+      3,
+      -0.4654142,
+      -1.065378,
+      -1.5328152
+    ],
+    "rolling2_11": [
+      2,
+      -0.4981465,
+      -1.1048177,
+      -1.572449
+    ],
+    "rolling10_11": [
+      6,
+      0.9329988,
+      0.3250684,
+      -0.1348376
+    ],
+    "rolling2_12": [
+      2,
+      0.1132205,
+      -0.5258521,
+      -0.9359513
+    ],
+    "rolling10_12": [
+      10,
+      2.9228102,
+      2.2969112,
+      1.8806394
+    ],
+    "rolling2_13": [
+      2,
+      0.1132205,
+      -0.5258521,
+      -0.9359513
+    ],
+    "rolling10_13": [
+      10,
+      2.9228102,
+      2.2969112,
+      1.8806394
+    ],
+    "rolling2_14": [
+      2,
+      0.1132205,
+      -0.5258521,
+      -0.9359513
+    ],
+    "rolling10_14": [
+      9,
+      2.5372953,
+      1.8957045,
+      1.5010557
+    ],
+    "rolling2_15": [
+      2,
+      0.1132205,
+      -0.5258521,
+      -0.9359513
+    ],
+    "rolling10_15": [
+      10,
+      3.0449353,
+      2.3886704,
+      2.0013586
+    ],
+    "rolling2_16": [
+      2,
+      0.1132205,
+      -0.5258521,
+      -0.9359513
+    ],
+    "rolling10_16": [
+      10,
+      3.2424529,
+      2.5872057,
+      2.185608
+    ],
+    "rolling2_17": [
+      2,
+      0.1132205,
+      -0.5258521,
+      -0.9359513
+    ],
+    "rolling10_17": [
+      10,
+      4.4694102,
+      3.5816255,
+      2.7011779
+    ],
+    "rolling2_18": [
+      2,
+      0.1132205,
+      -0.5258521,
+      -0.9359513
+    ],
+    "rolling10_18": [
+      10,
+      4.4694102,
+      3.5816255,
+      2.7011779
+    ],
+    "rolling2_19": [
+      2,
+      -0.796504,
+      -1.4412665,
+      -1.8658458
+    ],
+    "rolling10_19": [
+      7,
+      -0.0181246,
+      -0.6841502,
+      -1.0287981
+    ],
+    "rolling2_20": [
+      2,
+      -0.796504,
+      -1.4412665,
+      -1.8658458
+    ],
+    "rolling10_20": [
+      8,
+      -0.1188379,
+      -0.7738437,
+      -1.1688807
+    ],
+    "rolling2_21": [
+      2,
+      -0.875841,
+      -1.5059293,
+      -1.9378457
+    ],
+    "rolling10_21": [
+      8,
+      -0.4478111,
+      -1.0363952,
+      -1.445524
+    ],
+    "rolling2_22": [
+      2,
+      -1.0399612,
+      -1.6553753,
+      -2.0946288
+    ],
+    "rolling10_22": [
+      8,
+      -0.7392208,
+      -1.3051642,
+      -1.7291612
+    ],
+    "rolling2_23": [
+      2,
+      -1.0399612,
+      -1.6553753,
+      -2.0946288
+    ],
+    "rolling10_23": [
+      8,
+      0.5835901,
+      -0.5096324,
+      -1.6468773
+    ],
+    "rolling2_24": [
+      2,
+      -1.0399612,
+      -1.6553753,
+      -2.0946288
+    ],
+    "rolling10_24": [
+      7,
+      0.760974,
+      -0.0020806,
+      -1.2053591
+    ],
+    "rolling2_25": [
+      2,
+      -1.0399612,
+      -1.6553753,
+      -2.0946288
+    ],
+    "rolling10_25": [
+      7,
+      0.9057274,
+      0.1426728,
+      -1.0606057
+    ],
+    "rolling2_26": [
+      2,
+      -1.0399612,
+      -1.6553753,
+      -2.0946288
+    ],
+    "rolling10_26": [
+      7,
+      0.9057274,
+      0.1426728,
+      -1.0606057
+    ]
+  },
+  "windows": {
+    "27_10_joint": {
+      "net": [
+        0.9057274,
+        0.1426728,
+        -1.0606057
+      ],
+      "cost": 52.239308,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "ECO": 2,
+        "Land": 1,
+        "CSFloat": 7
+      },
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "margin": -1.0606057,
+      "loss4": 0.8,
+      "band": [
+        0.225625,
+        0.2502842
+      ],
+      "receipts": 7,
+      "base_total": 15.4897686,
+      "past_total": 35.61,
+      "stress": [
+        0.3833343,
+        -0.3797203,
+        -1.5829988
+      ]
+    },
+    "17_10_joint": {
+      "net": [
+        4.4694102,
+        3.5816255,
+        2.7011779
+      ],
+      "cost": 87.209884,
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 3,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+      },
+      "sites": {
+        "CSFloat": 10
+      },
+      "mix": {
+        "Glove": 7,
+        "Breakout": 3
+      },
+      "margin": 2.7011779,
+      "loss4": 0.35,
+      "band": [
+        0.2670256,
+        0.299
+      ],
+      "receipts": 10,
+      "base_total": 0,
+      "past_total": 85.19,
+      "stress": [
+        3.5973114,
+        2.7095267,
+        1.829079
+      ]
+    },
+    "17_3_joint": {
+      "net": [
+        0.6201652,
+        -0.0278917,
+        -0.4161738
+      ],
+      "cost": 51.5055344,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+      },
+      "sites": {
+        "LIS": 7,
+        "CSFloat": 3
+      },
+      "mix": {
+        "CS20": 3,
+        "Gallery": 4,
+        "Glove": 3
+      },
+      "margin": -0.4161738,
+      "loss4": 0.35,
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "receipts": 3,
+      "base_total": 31.36,
+      "past_total": 19.0,
+      "stress": [
+        0.1051099,
+        -0.542947,
+        -0.9312292
+      ]
+    },
+    "17_4_joint": {
+      "net": [
+        1.1891226,
+        0.5263915,
+        0.1454464
+      ],
+      "cost": 53.1817185,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 2
+      },
+      "sites": {
+        "LIS": 6,
+        "CSFloat": 4
+      },
+      "mix": {
+        "CS20": 3,
+        "Gallery": 3,
+        "Glove": 4
+      },
+      "margin": 0.1454464,
+      "loss4": 0.3,
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "receipts": 4,
+      "base_total": 26.79,
+      "past_total": 25.2,
+      "stress": [
+        0.6573054,
+        -0.0054257,
+        -0.3863707
+      ]
+    },
+    "12_3_joint": {
+      "net": [
+        0.8504841,
+        0.2171013,
+        -0.1785179
+      ],
+      "cost": 49.030074,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+      },
+      "sites": {
+        "LIS": 7,
+        "CSFloat": 3
+      },
+      "mix": {
+        "CS20": 3,
+        "Gallery": 5,
+        "Glove": 2
+      },
+      "margin": -0.1785179,
+      "loss4": 0.4,
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "receipts": 3,
+      "base_total": 31.46,
+      "past_total": 16.48,
+      "stress": [
+        0.3601833,
+        -0.2731995,
+        -0.6688187
+      ]
+    },
+    "12_4_joint": {
+      "net": [
+        1.2961114,
+        0.6537443,
+        0.2799422
+      ],
+      "cost": 51.2720857,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 2,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+      },
+      "sites": {
+        "LIS": 6,
+        "CSFloat": 4
+      },
+      "mix": {
+        "CS20": 2,
+        "Gallery": 5,
+        "Glove": 3
+      },
+      "margin": 0.2799422,
+      "loss4": 0.35,
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "receipts": 4,
+      "base_total": 26.89,
+      "past_total": 23.23,
+      "stress": [
+        0.7833905,
+        0.1410234,
+        -0.2327787
+      ]
+    },
+    "27_3_q3": {
+      "net": [
+        -0.7083639,
+        -1.4714186,
+        -2.674697
+      ],
+      "cost": 53.8533993,
+      "inputs": {
+        "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 3,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 1
+      },
+      "sites": {
+        "LIS": 4,
+        "ECO": 2,
+        "Land": 1,
+        "CSFloat": 3
+      },
+      "mix": {
+        "Dreams & Nightmares": 6,
+        "Gallery": 4
+      },
+      "margin": -1.4714186,
+      "loss4": 0.8,
+      "band": [
+        0.225625,
+        0.2502842
+      ],
+      "receipts": 3,
+      "base_total": 38.3497686,
+      "past_total": 14.34,
+      "stress": [
+        -1.2468979,
+        -2.0099526,
+        -3.213231
+      ]
+    },
+    "27_4_q3": {
+      "net": [
+        -0.1485893,
+        -0.911644,
+        -2.1149224
+      ],
+      "cost": 53.2936247,
+      "inputs": {
+        "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 2,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 2
+      },
+      "sites": {
+        "LIS": 4,
+        "ECO": 2,
+        "CSFloat": 4
+      },
+      "mix": {
+        "Dreams & Nightmares": 6,
+        "Gallery": 4
+      },
+      "margin": -0.911644,
+      "loss4": 0.8,
+      "band": [
+        0.225625,
+        0.2502842
+      ],
+      "receipts": 4,
+      "base_total": 32.3097686,
+      "past_total": 19.83,
+      "stress": [
+        -0.6815256,
+        -1.4445802,
+        -2.6478587
+      ]
+    },
+    "27_5_q3": {
+      "net": [
+        0.3132141,
+        -0.4498405,
+        -1.653119
+      ],
+      "cost": 52.8318213,
+      "inputs": {
+        "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4
+      },
+      "sites": {
+        "LIS": 4,
+        "ECO": 1,
+        "CSFloat": 5
+      },
+      "mix": {
+        "Dreams & Nightmares": 6,
+        "Gallery": 4
+      },
+      "margin": -0.4498405,
+      "loss4": 0.8,
+      "band": [
+        0.225625,
+        0.2502842
+      ],
+      "receipts": 5,
+      "base_total": 26.2748843,
+      "past_total": 25.41,
+      "stress": [
+        -0.2151041,
+        -0.9781587,
+        -2.1814372
+      ]
+    },
+    "27_6_q3": {
+      "net": [
+        0.7314826,
+        -0.0315721,
+        -1.2348505
+      ],
+      "cost": 52.4135529,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "sites": {
+        "ECO": 1,
+        "Bandit": 1,
+        "LIS": 2,
+        "CSFloat": 6
+      },
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "margin": -0.0315721,
+      "loss4": 0.8,
+      "band": [
+        0.225625,
+        0.2502842
+      ],
+      "receipts": 6,
+      "base_total": 20.6148843,
+      "past_total": 30.66,
+      "stress": [
+        0.207347,
+        -0.5557076,
+        -1.758986
+      ]
+    },
+    "27_7_q3": {
+      "net": [
+        0.9057274,
+        0.1426728,
+        -1.0606057
+      ],
+      "cost": 52.239308,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "ECO": 2,
+        "Land": 1,
+        "CSFloat": 7
+      },
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "margin": 0.1426728,
+      "loss4": 0.8,
+      "band": [
+        0.225625,
+        0.2502842
+      ],
+      "receipts": 7,
+      "base_total": 15.4897686,
+      "past_total": 35.61,
+      "stress": [
+        0.3833343,
+        -0.3797203,
+        -1.5829988
+      ]
+    }
+  },
+  "sensitivity": {
+    "two_100": {
+      "net": [
+        -1.0399612,
+        -1.6553753,
+        -2.0946288
+      ],
+      "stress": [
+        -1.4954136,
+        -2.1108278,
+        -2.5500812
+      ],
+      "ordinary": 35.65,
+      "prints": 2,
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "loss4": 0.5,
+      "joint_cut_from_this_point": 0.057493
+    },
+    "two_96": {
+      "net": [
+        0.4173483,
+        -0.1980658,
+        -0.6373193
+      ],
+      "stress": [
+        -0.023531,
+        -0.6389452,
+        -1.0781986
+      ],
+      "ordinary": 35.65,
+      "prints": 2,
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "loss4": 0.5,
+      "joint_cut_from_this_point": 0.017493
+    },
+    "two_94": {
+      "net": [
+        1.2236867,
+        0.6082725,
+        0.1690191
+      ],
+      "stress": [
+        0.7908707,
+        0.1754566,
+        -0.2637969
+      ],
+      "ordinary": 40.52,
+      "prints": 1,
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "loss4": 0.5,
+      "joint_cut_from_this_point": -0.0040816
+    },
+    "trio": {
+      "seen": 50,
+      "count": 7,
+      "cost": 15.52,
+      "receipt_face": 35.61,
+      "prices_without_one": [
+        16.27,
+        15.83,
+        15.84
+      ],
+      "disjoint": null
+    }
+  },
+  "checks": {
+    "earlier": {
+      "mix": {
+        "Glove": 7,
+        "Breakout": 3
+      },
+      "net": [
+        4.4694102,
+        3.5816255,
+        2.7011779
+      ],
+      "margin": 2.7011779,
+      "loss4": 0.35,
+      "cost": 87.209884,
+      "peak": 0.3476346,
+      "inputs": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 3,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+      },
+      "sites": {
+        "CSFloat": 10
+      },
+      "prints": 10,
+      "stress": [
+        3.5973114,
+        2.7095267,
+        1.829079
+      ]
+    },
+    "availability": {
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": [
+        5,
+        0
+      ],
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": [
+        3,
+        1
+      ],
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": [
+        2,
+        0
+      ]
+    },
+    "repeat_exact_titles": {
+      "mix": {
+        "Breakout": 2,
+        "Glove": 8
+      },
+      "net": [
+        -6.1458569,
+        -6.7621703,
+        -7.642618
+      ],
+      "margin": -7.642618,
+      "loss4": 0.8,
+      "cost": 93.1587787,
+      "peak": 0.417378,
+      "inputs": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 7,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "sites": {
+        "CSMoney": 2,
+        "LIS": 4,
+        "ECO": 2,
+        "SkinLab": 1,
+        "CSFloat": 1
+      },
+      "prints": 1,
+      "stress": [
+        -7.0774447,
+        -7.6937581,
+        -8.5742057
+      ]
+    },
+    "repeat_two_series": {
+      "mix": {
+        "Breakout": 2,
+        "Glove": 8
+      },
+      "net": [
+        -6.1458569,
+        -6.7621703,
+        -7.642618
+      ],
+      "margin": -7.642618,
+      "loss4": 0.8,
+      "cost": 93.1587787,
+      "peak": 0.417378,
+      "inputs": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 7,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "sites": {
+        "CSMoney": 2,
+        "LIS": 4,
+        "ECO": 2,
+        "SkinLab": 1,
+        "CSFloat": 1
+      },
+      "prints": 1,
+      "stress": [
+        -7.0774447,
+        -7.6937581,
+        -8.5742057
+      ]
+    },
+    "repeat_two_series_two": {
+      "mix": {
+        "Breakout": 2,
+        "Glove": 8
+      },
+      "net": [
+        -6.1458569,
+        -6.7621703,
+        -7.642618
+      ],
+      "margin": -7.642618,
+      "loss4": 0.8,
+      "cost": 93.1587787,
+      "peak": 0.417378,
+      "inputs": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 7,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "sites": {
+        "CSMoney": 2,
+        "LIS": 4,
+        "ECO": 2,
+        "SkinLab": 1,
+        "CSFloat": 1
+      },
+      "prints": 1,
+      "stress": [
+        -7.0774447,
+        -7.6937581,
+        -8.5742057
+      ]
+    },
+    "same_week_no_lis": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        0.9057274,
+        0.1426728,
+        -1.0606057
+      ],
+      "margin": -1.0606057,
+      "loss4": 0.8,
+      "cost": 52.239308,
+      "peak": 0.4403304,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "ECO": 2,
+        "Land": 1,
+        "CSFloat": 7
+      },
+      "prints": 7,
+      "stress": [
+        0.3833343,
+        -0.3797203,
+        -1.5829988
+      ]
+    },
+    "same_week_old": {
+      "mix": {
+        "Gallery": 3,
+        "Recoil": 1,
+        "Dreams & Nightmares": 3,
+        "Prisma": 3
+      },
+      "net": [
+        -0.0907442,
+        -0.6159597,
+        -1.0843673
+      ],
+      "margin": -1.0907442,
+      "loss4": 0.65,
+      "cost": 42.3069396,
+      "peak": 0.2437443,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 2,
+        "StatTrak™ Sawed-Off | Kiss♥Love (Battle-Scarred)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 3,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sites": {
+        "LIS": 2,
+        "CSFloat": 8
+      },
+      "prints": 8,
+      "stress": [
+        -0.5138136,
+        -1.0390291,
+        -1.5074367
+      ]
+    },
+    "refresh2": null,
+    "refresh6": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        1.1132527,
+        0.2474792,
+        -0.3248118
+      ],
+      "margin": -0.3248118,
+      "loss4": 0.8,
+      "cost": 52.5013548,
+      "peak": 0.4439095,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "Land": 4,
+        "CSFloat": 6
+      },
+      "prints": 6,
+      "stress": [
+        0.5882392,
+        -0.2775343,
+        -0.8498253
+      ],
+      "land": 20.4,
+      "budget": {
+        "third": 20.6421622,
+        "joint": 20.0821666,
+        "stress": 19.5766661
+      }
+    },
+    "refresh7": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        1.3444043,
+        0.4786308,
+        -0.0936602
+      ],
+      "margin": -0.0936602,
+      "loss4": 0.8,
+      "cost": 52.2702032,
+      "peak": 0.4439095,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "Land": 3,
+        "CSFloat": 7
+      },
+      "prints": 7,
+      "stress": [
+        0.8217023,
+        -0.0440713,
+        -0.6163622
+      ],
+      "land": 15.52,
+      "budget": {
+        "third": 15.9883476,
+        "joint": 15.428352,
+        "stress": 14.9228515
+      }
+    },
+    "refresh10": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        1.3444043,
+        0.4786308,
+        -0.0936602
+      ],
+      "margin": -0.0936602,
+      "loss4": 0.8,
+      "cost": 52.2702032,
+      "peak": 0.4439095,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "Land": 3,
+        "CSFloat": 7
+      },
+      "prints": 7,
+      "stress": [
+        0.8217023,
+        -0.0440713,
+        -0.6163622
+      ],
+      "land": 15.52,
+      "budget": {
+        "third": 15.9883476,
+        "joint": 15.428352,
+        "stress": 14.9228515
+      }
+    },
+    "strict2": null,
+    "strict6": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        0.9811856,
+        -0.0166551,
+        -0.9851475
+      ],
+      "margin": -0.9851475,
+      "loss4": 0.8,
+      "cost": 52.5013548,
+      "peak": 0.4461092,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "Land": 4,
+        "CSFloat": 6
+      },
+      "prints": 6,
+      "stress": [
+        0.456172,
+        -0.5416686,
+        -1.510161
+      ],
+      "land": 20.4,
+      "budget": {
+        "third": 20.3837026,
+        "joint": 19.4360179,
+        "stress": 18.9369148
+      }
+    },
+    "strict7": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        1.2123371,
+        0.2144965,
+        -0.7539959
+      ],
+      "margin": -0.7539959,
+      "loss4": 0.8,
+      "cost": 52.2702032,
+      "peak": 0.4461092,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "Land": 3,
+        "CSFloat": 7
+      },
+      "prints": 7,
+      "stress": [
+        0.6896351,
+        -0.3082056,
+        -1.276698
+      ],
+      "land": 15.52,
+      "budget": {
+        "third": 15.729888,
+        "joint": 14.7822033,
+        "stress": 14.2831002
+      }
+    },
+    "strict10": {
+      "mix": {
+        "Gallery": 4,
+        "Dreams & Nightmares": 6
+      },
+      "net": [
+        1.2123371,
+        0.2144965,
+        -0.7539959
+      ],
+      "margin": -0.7539959,
+      "loss4": 0.8,
+      "cost": 52.2702032,
+      "peak": 0.4461092,
+      "inputs": {
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 4,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 4,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+      },
+      "sites": {
+        "Land": 3,
+        "CSFloat": 7
+      },
+      "prints": 7,
+      "stress": [
+        0.6896351,
+        -0.3082056,
+        -1.276698
+      ],
+      "land": 15.52,
+      "budget": {
+        "third": 15.729888,
+        "joint": 14.7822033,
+        "stress": 14.2831002
+      }
+    }
+  }
+}

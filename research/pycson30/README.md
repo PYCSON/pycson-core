@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.17 market research
+# PYCSON · 2.0–3.18 market research
+
+[3.18　画廊与梦魇配平、跨周检验和快照之间的换料](milestones/2026-12-27-capture318/README.md) · [运行方法](app/README318.txt) · [逐条事件复核](app/pulse318.py) · [样本汇总](milestones/2026-12-27-capture318/aggregate.json)
 
 [3.17　十三系列逆向配平与一两件低价料的实际门槛](milestones/2026-12-27-reverse317/README.md) · [启动说明](app/README317.txt) · [实时配平模型](app/fit317.py) · [跨平台研究](lab/reverse317.py) · [单件与双件限价](lab/limit317.py)
 

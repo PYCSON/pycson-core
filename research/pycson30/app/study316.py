@@ -132,6 +132,7 @@ def evaluate(frame,prior=None,model=None):
         obs.update({k:result.get(k,0) for k in ('groups','depth','regions','pruned','evaluated')})
     if model:obs['coverage']=model.coverage(frame['book'],frame['known'])
     if model:obs['watch']=result.get('watch',{})
+    if 'budget46' in result:obs['budget46']=result['budget46']
     if model and check=='unseen':
         obs['repair']=model.repair(prior,frame,by_id)
     for k in OPTIONS:
@@ -182,7 +183,26 @@ def summary(db):
         counts['reused']+=int(row['reused'])
         counts['follow_'+row['follow']]+=1
         for k in ('screen_pass','onset','confirmed','buyer_confirmed'):counts[k]+=int(row[k])
+        if 'ticks' in row:
+            t=row['ticks']
+            counts['ticks_'+t['status']]+=1
+            for k,v in t.get('counts',{}).items():
+                counts['events_'+k]+=v
+            if 'first' in t:
+                counts['ticks_pass']+=1
+                counts['ticks_first_'+t['first']['outcome']]+=1
+            if 'peak' in t:
+                hit=t['peak']
+                counts['ticks_better']+=1
+                if 'tick_peak' not in best or hit['margin']>best['tick_peak']['margin']:
+                    best['tick_peak']=dict(end_ms=row['end_ms'],**hit)
         if row['gap']:continue
+        for x in row.get('budget46',[]):
+            prefix='g46_'+str(x.get('needed',0))+'_'
+            counts[prefix+x['status']]+=1
+            if x['status']=='bounded' and x['observed'] is not None:
+                counts[prefix+'filled']+=1
+                counts[prefix+'pass']+=int(x['joint_cap'] is not None and x['observed']<=x['joint_cap'])
         for name,x in row.get('watch',{}).items():
             counts[name+'_'+x['status']]+=1
             if x['status']=='fit':
@@ -211,11 +231,12 @@ class Replay:
     """One resumable private cache next to, never inside, the observation DB."""
     def __init__(self,folder,model=None):
         self.model=model
-        self.cache='study317.sqlite3' if model else CACHE
-        self.save='review317.json' if model else SAVE
+        self.cache=getattr(model,'CACHE','study317.sqlite3') if model else CACHE
+        self.save=getattr(model,'SAVE','review317.json') if model else SAVE
         self.folder=Path(folder)
         self.path=self.folder/j.DB
         self.last_summary=None
+        self.latest_state=None
 
     def step(self,stop=None):
         if not self.path.exists():return None,False
@@ -237,7 +258,11 @@ class Replay:
                 for seq,end in rows:
                     if stop and stop.is_set():break
                     if seq in frames:
+                        previous=prior
                         obs,prior=evaluate(frames[seq],prior,self.model)
+                        if hasattr(self.model,'between'):
+                            obs['ticks']=self.model.between(self.path,previous,frames[seq])
+                            self.model.remember(prior,frames[seq])
                     else:
                         obs,prior=dict(status='unpaired',end_ms=end),None
                     with db:
@@ -248,11 +273,12 @@ class Replay:
             out=self.folder/'Reports'
             out.mkdir(exist_ok=True)
             if self.model:
-                report['format']='review317'
+                report['format']=Path(self.save).stem
                 report['coverage']=(report.get('latest') or {}).get('coverage',{})
             target=out/self.save
             tmp=out/(self.save+'.writing')
             tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
             tmp.replace(target)
             self.last_summary=report
+            self.latest_state=prior
             return report,len(rows)>=BATCH

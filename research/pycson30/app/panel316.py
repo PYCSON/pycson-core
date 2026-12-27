@@ -90,6 +90,18 @@ def display(report,backlog=False,wide=False):
                                    for t in ('third_cap','joint_cap','stress_cap'))
                 lines.append(f"{topic}  {v['price']:.3f}    其余 {v['fixed']:.3f}")
                 lines.append('第三笔、三项、成本再涨 1% 的面价上限    '+limits)
+        if r.get('budget46'):
+            lines.extend(['','画廊 4 ＋ 梦魇 6    按本轮材料反推破损 UMP 的总预算'])
+            def usd(v):
+                return '无' if v is None else f'{v:.3f}'
+            for n,w in enumerate(r['budget46'],1):
+                if w['status']!='bounded':
+                    lines.append(f"还缺 {n} 件时    "+{'depth':'产物深度不足或受限','supply':'基础料不够',
+                                 'wear':'无法配平磨损','limit':'计算超限'}[w['status']])
+                    continue
+                low,high=w['wear_sum']
+                lines.append(f"固定 {10-n} 件 ${w['fixed']:.3f}    另 {n} 件磨损之和约 [{low:.6f}, {high:.6f})")
+                lines.append(f"现有补料合计 {usd(w['observed'])}    第三笔上限 {usd(w['third_cap'])}    三项上限 {usd(w['joint_cap'])}    再涨 1% 上限 {usd(w['stress_cap'])}")
         alt=r.get('repair')
         if alt:
             lines.append('单独试补 '+str(alt['replace'])+' 件，保留其余材料及产物档。换料不计同炉确认。')
@@ -110,6 +122,15 @@ def display(report,backlog=False,wide=False):
                   f"同炉下一轮仍过线 {c['confirmed']}    其中可区分买家也通过 {c['buyer_confirmed']}"])
     if wide:
         lines.append(f"缺一两件 {c['repair_attempt']}    能补齐 {c['repair_fit']}    换料当轮过线 {c['repair_pass']}")
+    if report.get('format')=='review318':
+        lines.extend(['','快照之间的一两件换料回放，单独统计。下架不等于成交。',
+            f"可回放 {c['ticks_ok']} 个区间    无基准 {c['ticks_no_base']}    超限 {c['ticks_limit']}",
+            f"完整更新 {c['events_complete']}    能配成 {c['events_fit_events']}    改善 {c['events_better_events']}",
+            f"有三项过线的区间 {c['ticks_pass']}    取首次过线，后续下架 {c['ticks_first_withdrawn']}    原十件重现且仍过线 {c['ticks_first_reseen']}"])
+        top=report['best'].get('tick_peak')
+        if top:
+            lines.append(f"区间最佳    {label(top['mix'])}    换 {top['changed']} 件    第二、三、四笔 "+' / '.join(f'{v:+.3f}' for v in top['net']))
+            lines.extend(f"{n} × {v}" for n,v in top['targets'].items())
     if report['best'].get('best'):
         b=report['best']['best']
         lines.append(f"综合余量最高    {stamp(b['end_ms'])}    {label(b['mix'])}    {b['margin']:+.3f} 美元")
@@ -128,6 +149,15 @@ def worker(folder,stop,out,model=None):
                 try:
                     report,more=replay.step(stop)
                     message=display(report,more,model is not None)
+                    if not more and hasattr(model,'preview'):
+                        signal=model.preview(replay.path,replay.latest_state,j.ms(study.time.time()))
+                        if signal:
+                            head='短时三项过线' if signal['passed'] else '短时改善'
+                            rows=[head+'    '+stamp(signal['timestamp'])+'    沿用上轮买单，待复核',
+                                  label(signal['mix'])+'    第二、三、四笔 '+ ' / '.join(f'{v:+.3f}' for v in signal['net']),
+                                  '换入面价合计 $%.3f    综合余量改善 $%.3f'%(signal['face'],signal['gain'])]
+                            rows.extend(f"{n} × {v}" for n,v in signal['targets'].items())
+                            message=head,'\n'.join(rows)+'\n\n'+message[1]
                 except j.UserError as exc:
                     message=('研究已暂停',str(exc))
                     more=False
@@ -137,7 +167,7 @@ def worker(folder,stop,out,model=None):
                 if message!=last:
                     out.put(message)
                     last=message
-                stop.wait(.1 if more else 10)
+                stop.wait(.1 if more else 3 if hasattr(model,'preview') else 10)
     except (j.UserError,OSError):
         out.put(('研究窗口已占用','请检查是否已有一个研究窗口，或目录不可写。'))
 

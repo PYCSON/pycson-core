@@ -1,0 +1,123 @@
+# 3.18 公开页面索引
+
+截至 2026 年 12 月 27 日。页面可能缓存、变价或只显示部分记录。公开链接无法还原当时的盘口。早期输入沿用 [3.17 来源](../2026-12-27-reverse317/sources.md)。无日期成交仅用于价格敏感性计算。
+
+## 材料挂牌
+
+- <https://www.ecosteam.cn/goods/730-2795-1-laypagesale-0-1.html>
+- <https://www.ecosteam.cn/goods/730-8236-1-laypageSale-0-1.html>
+- <https://www.ecosteam.cn/goods/730-12875-1-laypageSale-0-1.html>
+- <https://www.ecosteam.cn/goods/730-15378-1-laypagesale-0-1.html>
+- <https://www.ecosteam.cn/goods/730-5768-1-laypagesale-0-1.html>
+- <https://www.ecosteam.cn/goods/730-13990-1-laypagesale-0-1.html>
+- <https://www.c5game.com/en/csgo/553485890/AUG%20%7C%20Death%20by%20Puppy/sell>
+- <https://www.c5game.com/en/csgo/1316053168219979776/UMP-45%20%7C%20Neo-Noir/sell>
+- <https://www.c5game.com/en/csgo/553430851/P90%20%7C%20Shallow%20Grave/sell>
+- <https://www.c5game.com/csgo/553370276/P90%20%7C%20%E6%B5%85%E5%9D%9F/sell>
+- <https://www.ecosteam.cn/goods/730-2795-1-laypagesale-0-2.html>
+- <https://www.ecosteam.cn/goods/730-8236-1-laypagesale-0-2.html>
+- <https://www.ecosteam.cn/goods/730-12875-1-laypagesale-0-2.html>
+- <https://skin.land/market/cs2/stattrak-aug-death-by-puppy-field-tested/>
+- <https://skin.land/market/cs2/stattrak-ump-45-neo-noir-battle-scarred/>
+- <https://skin.land/market/cs2/stattrak-ump-45-neo-noir-well-worn/>
+- <https://skin.land/market/cs2/stattrak-p90-shallow-grave-well-worn/>
+- <https://skin.land/market/cs2/stattrak-p90-shallow-grave-battle-scarred/>
+- <https://balticskins.com/skins/aug-death-by-puppy/stattrak-field-tested>
+- <https://balticskins.com/skins/p90-shallow-grave/stattrak-battle-scarred>
+- <https://banditskins.com/skins/aug-death-by-puppy/stattrak-field-tested>
+- <https://banditskins.com/skins/ump-45-neo-noir/stattrak-battle-scarred>
+- <https://banditskins.com/skins/ump-45-neo-noir/stattrak-well-worn>
+- <https://banditskins.com/skins/p90-shallow-grave/stattrak-well-worn>
+- <https://banditskins.com/skins/p90-shallow-grave/stattrak-battle-scarred>
+- <https://skinory.io/en/items/aug-death-by-puppy>
+- <https://skinory.io/en/items/ump-45-neo-noir>
+- <https://skinswap.com/skins/aug-death-by-puppy/stattrak-field-tested>
+- <https://www.haloskins.com/>
+- <https://cs.money/csgo/aug-death-by-puppy-field-tested-stattrak/>
+
+## 画廊与梦魇退出复读
+
+- <https://skin.land/market/cs2/stattrak-ump-45-neo-noir-well-worn/>
+- <https://www.ecosteam.cn/goods/730-12875-1-laypageSale-0-1.html>
+- <https://www.ecosteam.cn/goods/730-16535-1-laypagebuy-0-1.html>
+- <https://www.ecosteam.cn/goods/730-10375-1-laypagebuy-0-1.html>
+- <https://www.ecosteam.cn/goods/730-13229-1-laypagebuy-0-1.html>
+- <https://www.ecosteam.cn/goods/730-26229-1-laypagebuy-0-1.html>
+
+## 成交日交叉核对
+
+- <https://cspriceapi.com/market-hub/item/stattrak-sawed-off-kiss-love-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-r8-revolver-skull-crusher-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-r8-revolver-skull-crusher-battle-scarred>
+- <https://www.steamanalyst.com/skin/aug-death-by-puppy/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/aug-momentum/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/aug-momentum/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/cz75-auto-xiangliu/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/famas-djinn/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/famas-rapid-eye-movement/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/famas-rapid-eye-movement/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/famas-rapid-eye-movement/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/five-seven-fowl-play/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/five-seven-fowl-play/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/five-seven-fowl-play/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/galil-ar-eco/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/mp5-sd-phosphor/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/mp5-sd-phosphor/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/mp7-abyssal-apparition/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/mp9-food-chain/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/mp9-food-chain/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/p250-epicenter/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/p90-shallow-grave/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/p90-shallow-grave/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/p90-shallow-grave/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/r8-revolver-skull-crusher/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/r8-revolver-skull-crusher/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/sawed-off-kisslove/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/sawed-off-kisslove/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/sawed-off-wasteland-princess/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/ump-45-neo-noir/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/ump-45-neo-noir/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/xm1014-entombed/stattrak-well-worn>
+- <https://www.steamanalyst.com/skin/xm1014-incinegator/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/xm1014-xoxo/stattrak-battle-scarred>
+- <https://www.steamanalyst.com/skin/xm1014-xoxo/stattrak-field-tested>
+- <https://www.steamanalyst.com/skin/xm1014-xoxo/stattrak-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-aug-death-by-puppy-field-tested>
+
+## 近次成交线索
+
+- <https://cspriceapi.com/market-hub/item/stattrak-aug-death-by-puppy-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-aug-momentum-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-aug-momentum-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-cz75-auto-xiangliu-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-famas-djinn-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-famas-rapid-eye-movement-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-famas-rapid-eye-movement-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-famas-rapid-eye-movement-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-five-seven-fowl-play-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-five-seven-fowl-play-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-five-seven-fowl-play-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-galil-ar-eco-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-mp5-sd-phosphor-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-mp5-sd-phosphor-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-mp7-abyssal-apparition-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-mp9-food-chain-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-mp9-food-chain-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-p250-epicenter-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-p250-visions-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-p90-shallow-grave-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-p90-shallow-grave-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-p90-shallow-grave-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-r8-revolver-skull-crusher-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-r8-revolver-skull-crusher-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-sawed-off-kiss-love-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-sawed-off-kiss-love-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-sawed-off-wasteland-princess-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-sawed-off-wasteland-princess-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-ump-45-neo-noir-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-ump-45-neo-noir-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-xm1014-entombed-well-worn>
+- <https://cspriceapi.com/market-hub/item/stattrak-xm1014-incinegator-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-xm1014-xoxo-battle-scarred>
+- <https://cspriceapi.com/market-hub/item/stattrak-xm1014-xoxo-field-tested>
+- <https://cspriceapi.com/market-hub/item/stattrak-xm1014-xoxo-well-worn>
