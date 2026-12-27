@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15.3 market research
 
+[3.15.3　1612 与 3610 的低磨双件限价、求购缺口和撤单压力](milestones/2026-12-27-capture1612/README.md) · [反向配料](lab/capture1612.py) · [脱敏结果](milestones/2026-12-27-capture1612/aggregate.json)
+
 [3.15.3　1612 的采购门槛与 7＋3 的买单深度](milestones/2026-12-27-eco73/README.md) · [撤单与反向配料](lab/eco73.py) · [脱敏汇总](milestones/2026-12-27-eco73/aggregate.json)
 
 [3.15.3　CS20 七件配幻彩二号三件，野火买单与第二炉](milestones/2026-12-27-backup73/README.md) · [退出测算](lab/backup73.py) · [脱敏汇总](milestones/2026-12-27-backup73/aggregate.json)
