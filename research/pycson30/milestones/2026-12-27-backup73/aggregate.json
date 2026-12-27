@@ -1,0 +1,1063 @@
+{
+  "scope": "Scenario only. Non-synchronous. USD per contract. Net arrays: ranks 2/3/4.",
+  "known_buyers": {
+    "Wildfire": 0,
+    "Commemoration": 1,
+    "Hyper Beast": 0,
+    "Neon Rider": 1
+  },
+  "sources": {
+    "counts": [
+      700,
+      657
+    ],
+    "intersection": 592,
+    "raised": 245,
+    "unique": 350,
+    "sources": {
+      "LIS": 334,
+      "Land": 16
+    }
+  },
+  "external_count": {
+    "Wildfire": 5,
+    "Commemoration": 3,
+    "Hyper Beast": 5,
+    "Neon Rider": 5
+  },
+  "first": {
+    "bill": 55.9214413,
+    "mean": 0.6219617,
+    "room": 0.0149944,
+    "materials": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+      "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+    },
+    "sources": {
+      "LIS": 10
+    },
+    "native": [
+      1.5873908,
+      -4.4380591,
+      -5.9004857
+    ],
+    "pair": [
+      3.3162098,
+      2.8244478,
+      1.385367
+    ],
+    "stress": [
+      2.3738333,
+      1.8869889,
+      0.4622989
+    ]
+  },
+  "second": {
+    "bill": 56.0849543,
+    "mean": 0.6250629,
+    "room": 0.0118932,
+    "materials": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+      "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+    },
+    "sources": {
+      "LIS": 10
+    },
+    "native": [
+      1.4238778,
+      -4.6015721,
+      -6.0639987
+    ],
+    "pair": [
+      3.1526968,
+      2.6609348,
+      1.221854
+    ],
+    "stress": [
+      2.2103203,
+      1.7234759,
+      0.298786
+    ]
+  },
+  "replacement_bills": [
+    55.9316609,
+    55.9316609,
+    55.9418804,
+    55.9316609,
+    55.9214413,
+    55.9316609,
+    55.9316609,
+    55.9214413,
+    55.9214413,
+    55.9214413
+  ],
+  "limits": {
+    "native": {
+      "net": [
+        1.5873908,
+        -4.4380591,
+        -5.9004857
+      ],
+      "peak": 0.3901258,
+      "floor": 27.1165339,
+      "loss3": 0.35,
+      "worst3": -28.8049074,
+      "meets3": false,
+      "meets4": false,
+      "missing4": []
+    },
+    "wildfire": {
+      "state": "conditional",
+      "minimum_net": 70.07,
+      "at_minimum": [
+        1.5873908,
+        0.0014469,
+        -5.2954178
+      ],
+      "at_large_bid": [
+        2.8487015,
+        0.758367,
+        -5.2954178
+      ],
+      "large_bid_meets3": true
+    },
+    "wildfire_stress": {
+      "state": "insufficient",
+      "at_large_bid": [
+        1.9110001,
+        -0.1584311,
+        -6.151678
+      ]
+    },
+    "external_only": {
+      "net": [
+        4.0457225,
+        3.1016962,
+        null
+      ],
+      "peak": 0.430365,
+      "floor": 27.1423464,
+      "loss3": 0.35,
+      "worst3": -28.7790949,
+      "meets3": true,
+      "meets4": false,
+      "missing4": [
+        "Commemoration"
+      ]
+    },
+    "two_sites": {
+      "net": [
+        3.3162098,
+        2.8244478,
+        1.385367
+      ],
+      "peak": 0.4323961,
+      "floor": 27.6937447,
+      "loss3": 0.35,
+      "worst3": -28.2276966,
+      "meets3": true,
+      "meets4": true,
+      "missing4": []
+    },
+    "crowded": {
+      "single": {
+        "Buff163": [
+          2.7333071,
+          -4.1695666,
+          -5.0864178
+        ],
+        "CSFloat": [
+          2.7333071,
+          -4.1786009,
+          -5.4897964
+        ],
+        "ECOSteam": [
+          3.1298051,
+          1.1259089,
+          -5.252127
+        ],
+        "Market.CSGO": [
+          3.162913,
+          1.5873908,
+          -4.4380591
+        ],
+        "White Market": [
+          2.9777446,
+          1.385367,
+          -4.8414377
+        ],
+        "YouPin898": [
+          2.9554008,
+          -3.5474931,
+          -4.4380591
+        ]
+      },
+      "pair_count": 15,
+      "pass4": 3,
+      "robust": 3,
+      "shortlist": [
+        {
+          "sites": [
+            "Market.CSGO",
+            "White Market"
+          ],
+          "net": [
+            3.3162098,
+            2.8244478,
+            1.385367
+          ],
+          "meets3": true,
+          "meets4": true,
+          "survives_one_outage3": true
+        },
+        {
+          "sites": [
+            "ECOSteam",
+            "Market.CSGO"
+          ],
+          "net": [
+            4.594143,
+            1.9885662,
+            1.1259089
+          ],
+          "meets3": true,
+          "meets4": true,
+          "survives_one_outage3": true
+        },
+        {
+          "sites": [
+            "ECOSteam",
+            "White Market"
+          ],
+          "net": [
+            4.1452495,
+            1.7602764,
+            0.7225303
+          ],
+          "meets3": true,
+          "meets4": true,
+          "survives_one_outage3": true
+        }
+      ],
+      "best": {
+        "sites": [
+          "Market.CSGO",
+          "White Market"
+        ],
+        "net": [
+          3.3162098,
+          2.8244478,
+          1.385367
+        ],
+        "meets3": true,
+        "meets4": true,
+        "survives_one_outage3": true
+      }
+    },
+    "minimum": {
+      "3": {
+        "net": [
+          1.7074626,
+          0.758367,
+          -5.2954178
+        ],
+        "quotes": [
+          [
+            "Wildfire",
+            "Market.CSGO"
+          ]
+        ]
+      },
+      "4": {
+        "net": [
+          3.0066758,
+          1.137897,
+          0.3116976
+        ],
+        "quotes": [
+          [
+            "Wildfire",
+            "Market.CSGO"
+          ],
+          [
+            "Wildfire",
+            "White Market"
+          ],
+          [
+            "Hyper Beast",
+            "Market.CSGO"
+          ]
+        ]
+      }
+    },
+    "stress": {
+      "single": {
+        "Buff163": [
+          1.7967596,
+          -5.0370853,
+          -5.944768
+        ],
+        "CSFloat": [
+          1.7967596,
+          -5.0460293,
+          -6.3441129
+        ],
+        "ECOSteam": [
+          2.1892926,
+          0.2054354,
+          -6.1088201
+        ],
+        "Market.CSGO": [
+          2.2220695,
+          0.6623025,
+          -5.3028929
+        ],
+        "White Market": [
+          2.0387527,
+          0.4622989,
+          -5.7022377
+        ],
+        "YouPin898": [
+          2.0166324,
+          -4.4212326,
+          -5.3028929
+        ]
+      },
+      "pair_count": 15,
+      "pass4": 2,
+      "robust": 2,
+      "shortlist": [
+        {
+          "sites": [
+            "Market.CSGO",
+            "White Market"
+          ],
+          "net": [
+            2.3738333,
+            1.8869889,
+            0.4622989
+          ],
+          "meets3": true,
+          "meets4": true,
+          "survives_one_outage3": true
+        },
+        {
+          "sites": [
+            "ECOSteam",
+            "Market.CSGO"
+          ],
+          "net": [
+            3.6389872,
+            1.0594661,
+            0.2054354
+          ],
+          "meets3": true,
+          "meets4": true,
+          "survives_one_outage3": true
+        }
+      ],
+      "best": {
+        "sites": [
+          "Market.CSGO",
+          "White Market"
+        ],
+        "net": [
+          2.3738333,
+          1.8869889,
+          0.4622989
+        ],
+        "meets3": true,
+        "meets4": true,
+        "survives_one_outage3": true
+      }
+    },
+    "stress_minimum": {
+      "3": {
+        "net": [
+          1.0594661,
+          0.2054354,
+          -6.1088201
+        ],
+        "quotes": [
+          [
+            "Wildfire",
+            "Market.CSGO"
+          ],
+          [
+            "Neon Rider",
+            "Market.CSGO"
+          ]
+        ]
+      },
+      "4": {
+        "net": [
+          2.0955408,
+          1.4225972,
+          0.0555746
+        ],
+        "quotes": [
+          [
+            "Wildfire",
+            "Market.CSGO"
+          ],
+          [
+            "Wildfire",
+            "White Market"
+          ],
+          [
+            "Commemoration",
+            "Market.CSGO"
+          ],
+          [
+            "Hyper Beast",
+            "Market.CSGO"
+          ],
+          [
+            "Hyper Beast",
+            "White Market"
+          ]
+        ]
+      }
+    }
+  },
+  "consecutive": {
+    "native_base": {
+      "3": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.4210533,
+        "by_outcome": {
+          "Wildfire": 0.2117738,
+          "Commemoration": 0.1411825,
+          "Hyper Beast": 0.0616034,
+          "Neon Rider": 0.0064936
+        },
+        "second_after": -5.0226254,
+        "total": -9.4606845,
+        "loss_both_combined": 0.5775,
+        "low": -58.9258381,
+        "high": 41.1074673
+      },
+      "4": {
+        "state": "insufficient depth",
+        "missing_next": [
+          "Wildfire"
+        ]
+      }
+    },
+    "native_stress": {
+      "3": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.4168428,
+        "by_outcome": {
+          "Wildfire": 0.209656,
+          "Commemoration": 0.1397707,
+          "Hyper Beast": 0.0609874,
+          "Neon Rider": 0.0064287
+        },
+        "second_after": -5.8832487,
+        "total": -11.1861416,
+        "loss_both_combined": 0.7,
+        "low": -60.1566436,
+        "high": 38.8763287
+      },
+      "4": {
+        "state": "insufficient depth",
+        "missing_next": [
+          "Wildfire"
+        ]
+      }
+    },
+    "pair_base": {
+      "3": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.2802812,
+        "by_outcome": {
+          "Wildfire": 0.0420251,
+          "Commemoration": 0.0707083,
+          "Hyper Beast": 0.1523167,
+          "Neon Rider": 0.0152311
+        },
+        "second_after": 2.3806536,
+        "total": 5.2051013,
+        "loss_both_combined": 0.5775,
+        "low": -57.196117,
+        "high": 46.9735685
+      },
+      "4": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 2.0539817,
+        "by_outcome": {
+          "Wildfire": 1.8187491,
+          "Commemoration": 0.1411825,
+          "Hyper Beast": 0.0389187,
+          "Neon Rider": 0.0551313
+        },
+        "second_after": -0.8321276,
+        "total": 0.5532394,
+        "loss_both_combined": 0.5775,
+        "low": -58.9258381,
+        "high": 43.8463516
+      }
+    },
+    "pair_stress": {
+      "3": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.2774784,
+        "by_outcome": {
+          "Wildfire": 0.0416049,
+          "Commemoration": 0.0700012,
+          "Hyper Beast": 0.1507935,
+          "Neon Rider": 0.0150788
+        },
+        "second_after": 1.4459975,
+        "total": 3.3329864,
+        "loss_both_combined": 0.5775,
+        "low": -58.4442198,
+        "high": 44.6837688
+      },
+      "4": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 2.0334418,
+        "by_outcome": {
+          "Wildfire": 1.8005617,
+          "Commemoration": 0.1397707,
+          "Hyper Beast": 0.0385295,
+          "Neon Rider": 0.05458
+        },
+        "second_after": -1.7346559,
+        "total": -1.2723569,
+        "loss_both_combined": 0.5775,
+        "low": -60.1566436,
+        "high": 41.5878241
+      }
+    },
+    "trio_base": {
+      "3": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.3036133,
+        "by_outcome": {
+          "Wildfire": 0.0536539,
+          "Commemoration": 0.0707083,
+          "Hyper Beast": 0.1523167,
+          "Neon Rider": 0.0269344
+        },
+        "second_after": 2.6901812,
+        "total": 5.8474886,
+        "loss_both_combined": 0.5775,
+        "low": -57.196117,
+        "high": 48.8475922
+      },
+      "4": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.2373575,
+        "by_outcome": {
+          "Wildfire": 0.0420251,
+          "Commemoration": 0.1411825,
+          "Hyper Beast": 0.0389187,
+          "Neon Rider": 0.0152311
+        },
+        "second_after": 1.2061091,
+        "total": 2.8130886,
+        "loss_both_combined": 0.5775,
+        "low": -58.9258381,
+        "high": 46.9735685
+      }
+    },
+    "trio_stress": {
+      "3": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.3005772,
+        "by_outcome": {
+          "Wildfire": 0.0531173,
+          "Commemoration": 0.0700012,
+          "Hyper Beast": 0.1507935,
+          "Neon Rider": 0.0266651
+        },
+        "second_after": 1.7524298,
+        "total": 3.9689498,
+        "loss_both_combined": 0.5775,
+        "low": -58.4442198,
+        "high": 46.5390523
+      },
+      "4": {
+        "state": "fixed book, independent draws",
+        "same_outcome": 0.29,
+        "drop": 0.2349839,
+        "by_outcome": {
+          "Wildfire": 0.0416049,
+          "Commemoration": 0.1397707,
+          "Hyper Beast": 0.0385295,
+          "Neon Rider": 0.0150788
+        },
+        "second_after": 0.2831985,
+        "total": 0.9648938,
+        "loss_both_combined": 0.5775,
+        "low": -60.1566436,
+        "high": 44.6837688
+      }
+    }
+  },
+  "conditional": {
+    "native": {
+      "branches": {
+        "Wildfire": {
+          "state": "no eligible second order-depth test"
+        },
+        "Commemoration": {
+          "state": "no eligible second order-depth test"
+        },
+        "Hyper Beast": {
+          "state": "no eligible second order-depth test"
+        },
+        "Neon Rider": {
+          "state": "no eligible second order-depth test"
+        }
+      },
+      "residual_bids": {
+        "state": "missing next bid"
+      }
+    },
+    "pair": {
+      "branches": {
+        "Wildfire": {
+          "state": "hold",
+          "cs20": 7,
+          "net": [
+            2.0585565,
+            1.6046048,
+            -4.8456759
+          ],
+          "peak": 0.4312336
+        },
+        "Commemoration": {
+          "state": "hold",
+          "cs20": 7,
+          "net": [
+            2.1821741,
+            1.5234724,
+            -0.1005589
+          ],
+          "peak": 0.4338882
+        },
+        "Hyper Beast": {
+          "state": "candidate",
+          "cs20": 7,
+          "net": [
+            2.0811532,
+            0.7181859,
+            0.0419224
+          ],
+          "peak": 0.4400017
+        },
+        "Neon Rider": {
+          "state": "hold",
+          "cs20": 7,
+          "net": [
+            2.0325531,
+            1.6229506,
+            -0.0650805
+          ],
+          "peak": 0.4331448
+        }
+      },
+      "residual_bids": {
+        "state": "conditional",
+        "minimum_net": 72.53
+      }
+    },
+    "one_more_awp": {
+      "Wildfire": {
+        "state": "candidate",
+        "cs20": 7,
+        "net": [
+          2.2103203,
+          1.7234759,
+          0.298786
+        ],
+        "peak": 0.4323961
+      },
+      "Commemoration": {
+        "state": "candidate",
+        "cs20": 7,
+        "net": [
+          3.1602368,
+          1.6752362,
+          0.0183123
+        ],
+        "peak": 0.4353667
+      },
+      "Hyper Beast": {
+        "state": "candidate",
+        "cs20": 7,
+        "net": [
+          3.0592158,
+          0.8699497,
+          0.1607935
+        ],
+        "peak": 0.4414847
+      },
+      "Neon Rider": {
+        "state": "candidate",
+        "cs20": 7,
+        "net": [
+          3.0106157,
+          1.7747145,
+          0.0537907
+        ],
+        "peak": 0.4346227
+      }
+    },
+    "trio": {
+      "branches": {
+        "Wildfire": {
+          "state": "candidate",
+          "cs20": 7,
+          "net": [
+            2.4974116,
+            1.9012432,
+            0.3993112
+          ],
+          "peak": 0.4310784
+        },
+        "Commemoration": {
+          "state": "candidate",
+          "cs20": 7,
+          "net": [
+            3.447328,
+            1.8530034,
+            0.1188375
+          ],
+          "peak": 0.4340389
+        },
+        "Hyper Beast": {
+          "state": "candidate",
+          "cs20": 7,
+          "net": [
+            3.346307,
+            1.047717,
+            0.2613188
+          ],
+          "peak": 0.4401194
+        },
+        "Neon Rider": {
+          "state": "candidate",
+          "cs20": 7,
+          "net": [
+            3.188383,
+            1.8752397,
+            0.4176571
+          ],
+          "peak": 0.4338734
+        }
+      },
+      "residual_bids": {
+        "state": "no additional bid required"
+      }
+    }
+  },
+  "dependencies": {
+    "double_report_only": {
+      "net": [
+        3.1344825,
+        1.385367,
+        -4.8414377
+      ],
+      "stress": [
+        2.1939233,
+        0.4622989,
+        -5.7022377
+      ]
+    },
+    "double_report_count": 3,
+    "no_external_wildfire": {
+      "net": [
+        3.0428412,
+        -2.4920502,
+        -4.416127
+      ],
+      "stress": [
+        2.1031984,
+        -3.3763441,
+        -5.2811801
+      ]
+    },
+    "one_quote_lost": {
+      "Wildfire / Market.CSGO": {
+        "net": [
+          3.3162098,
+          2.7043759,
+          -3.8110591
+        ],
+        "stress": [
+          2.3738333,
+          1.7681178,
+          -4.6821629
+        ]
+      },
+      "Wildfire / White Market": {
+        "net": [
+          3.162913,
+          2.7043759,
+          -3.8110591
+        ],
+        "stress": [
+          2.2220695,
+          1.7681178,
+          -4.6821629
+        ]
+      },
+      "Commemoration / Market.CSGO": {
+        "net": [
+          3.2877793,
+          2.622424,
+          0.9819884
+        ],
+        "stress": [
+          2.3456871,
+          1.6869854,
+          0.0629541
+        ]
+      },
+      "Hyper Beast / Market.CSGO": {
+        "net": [
+          3.185738,
+          1.8090033,
+          1.1259089
+        ],
+        "stress": [
+          2.2446662,
+          0.8816989,
+          0.2054354
+        ]
+      },
+      "Hyper Beast / White Market": {
+        "net": [
+          3.3162098,
+          1.8090033,
+          1.1259089
+        ],
+        "stress": [
+          2.3738333,
+          0.8816989,
+          0.2054354
+        ]
+      },
+      "Neon Rider / Market.CSGO": {
+        "net": [
+          3.1366469,
+          2.7229071,
+          1.0178252
+        ],
+        "stress": [
+          2.1960661,
+          1.7864636,
+          0.0984325
+        ]
+      },
+      "Neon Rider / White Market": {
+        "net": [
+          3.3162098,
+          2.7229071,
+          1.0178252
+        ],
+        "stress": [
+          2.3738333,
+          1.7864636,
+          0.0984325
+        ]
+      }
+    },
+    "three_sites": {
+      "net": [
+        4.594143,
+        3.1573075,
+        1.6069796
+      ],
+      "stress": [
+        3.6389872,
+        2.21652,
+        0.6816953
+      ]
+    },
+    "outages": {
+      "Market.CSGO": {
+        "net": [
+          4.1452495,
+          1.7602764,
+          0.7225303
+        ],
+        "stress": [
+          3.1945826,
+          0.8334592,
+          -0.1939095
+        ]
+      },
+      "White Market": {
+        "net": [
+          4.594143,
+          1.9885662,
+          1.1259089
+        ],
+        "stress": [
+          3.6389872,
+          1.0594661,
+          0.2054354
+        ]
+      },
+      "ECOSteam": {
+        "net": [
+          3.3162098,
+          2.8244478,
+          1.385367
+        ],
+        "stress": [
+          2.3738333,
+          1.8869889,
+          0.4622989
+        ]
+      }
+    }
+  },
+  "wildfire_gross_screen": {
+    "Market.CSGO": 78.72,
+    "White Market": 77.91,
+    "ECOSteam": 72.59
+  },
+  "relay_omission": {
+    "folder": {
+      "pair": [
+        4.3041519,
+        1.5873908,
+        -4.4380591
+      ],
+      "external": [
+        -1.5811369,
+        -16.2398263,
+        null
+      ]
+    },
+    "price": {
+      "pair": [
+        3.2877793,
+        2.622424,
+        0.9819884
+      ],
+      "external": [
+        3.570593,
+        null,
+        null
+      ]
+    },
+    "analyst": {
+      "pair": [
+        3.3162098,
+        2.8244478,
+        1.385367
+      ],
+      "external": [
+        3.4735999,
+        null,
+        null
+      ]
+    }
+  },
+  "ratios": [
+    {
+      "cs20": 3,
+      "bill": 69.9835581,
+      "native": [
+        -2.4138655,
+        -6.1904869,
+        -7.6819652
+      ],
+      "pooled": [
+        1.04519,
+        0.2438925,
+        -2.5004472
+      ],
+      "peak": 0.3978495,
+      "meets4": false
+    },
+    {
+      "cs20": 4,
+      "bill": 66.4475898,
+      "native": [
+        -1.3931123,
+        -5.7319408,
+        -7.2161562
+      ],
+      "pooled": [
+        1.6333841,
+        0.9094704,
+        -1.5085545
+      ],
+      "peak": 0.355546,
+      "meets4": false
+    },
+    {
+      "cs20": 5,
+      "bill": 62.9422802,
+      "native": [
+        -0.4030178,
+        -5.3040534,
+        -6.7810059
+      ],
+      "pooled": [
+        2.1909195,
+        1.5443897,
+        -0.5473205
+      ],
+      "peak": 0.3094766,
+      "meets4": false
+    },
+    {
+      "cs20": 6,
+      "bill": 59.4165314,
+      "native": [
+        0.6075158,
+        -4.8557269,
+        -6.3254165
+      ],
+      "pooled": [
+        2.768894,
+        2.1997481,
+        0.4343526
+      ],
+      "peak": 0.3533597,
+      "meets4": true
+    },
+    {
+      "cs20": 7,
+      "bill": 55.9214413,
+      "native": [
+        1.5873908,
+        -4.4380591,
+        -5.9004857
+      ],
+      "pooled": [
+        3.3162098,
+        2.8244478,
+        1.385367
+      ],
+      "peak": 0.4323961,
+      "meets4": true
+    }
+  ],
+  "external_site_omission": {
+    "Buff163": null,
+    "CSFloat": 2.97452,
+    "ECOSteam": -2.4532896,
+    "Market.CSGO": null,
+    "White Market": -2.1532595,
+    "YouPin898": null
+  }
+}
