@@ -64,13 +64,15 @@ def tone(text):
 
 
 class Viewer:
+    version = '3.16'
+
     def __init__(self, root):
         self.root, self.events = root, queue.Queue()
         self.stop, self.jobs = threading.Event(), {}
         self.closing = False
         self.started = self.received = None
         self.numbers = {}
-        root.title('PYCSON 3.16  ·  Waxpeer 市场观察')
+        root.title(f'PYCSON {self.version}  ·  Waxpeer 市场观察')
         root.configure(bg=BG)
         root.minsize(756, 515)
         root.protocol('WM_DELETE_WINDOW', self.close)
@@ -79,7 +81,7 @@ class Viewer:
 
         banner = tk.Frame(root, bg=NAVY, padx=22, pady=13)
         banner.pack(fill='x')
-        self.text(banner, 'PYCSON   /   3.16', 16, '#8ae2c6', True).pack(side='left')
+        self.text(banner, f'PYCSON   /   {self.version}', 16, '#8ae2c6', True).pack(side='left')
         self.text(banner, '市场观察', 20, PAPER, True).pack(side='left', padx=18)
         self.state = self.text(banner, '未开始', 15, PAPER, True)
         self.state.pack(side='right')

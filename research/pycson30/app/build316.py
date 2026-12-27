@@ -14,10 +14,10 @@ collector.py diagnostic.py core314.py routes314.py target314.py
 engine315.py observe314.py speed314.py pulse315.py""".split()
 
 
-def build(out):
+def build(out,prefix=PREFIX,allowlist=FILES):
     dep=metadata.distribution('websockets')
     if dep.version!='16.0':raise RuntimeError('Expected websockets 16.0')
-    files={path:(ROOT/path).read_bytes() for path in FILES}
+    files={path:(ROOT/path).read_bytes() for path in allowlist}
     for f in dep.files or ():
         name=f.as_posix()
         if name=='websockets-16.0.dist-info/licenses/LICENSE':
@@ -36,9 +36,9 @@ def build(out):
     sums=''.join(sha256(body).hexdigest()+'  '+p+'\n' for p,body in sorted(files.items()))
     files['SHA256SUMS.txt']=sums.encode('ascii')
     out.mkdir(parents=True,exist_ok=True)
-    archive=out/(PREFIX+'.zip')
+    archive=out/(prefix+'.zip')
     with ZipFile(archive,'x',compression=ZIP_DEFLATED,compresslevel=9) as z:
-        for p,data in sorted(files.items()):z.writestr(PREFIX+'/'+p,data)
+        for p,data in sorted(files.items()):z.writestr(prefix+'/'+p,data)
     return archive
 
 

@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.16 market research
+# PYCSON · 2.0–3.16.1 market research
+
+[3.16.1　六系列自动配平、下一轮同炉检验和两件降价门槛](milestones/2026-12-27-replay3161/README.md) · [启动说明](app/README3161.txt) · [计算程序](app/study316.py) · [折扣试验](lab/repricing316.py)
 
 [3.16　Waxpeer 持续只读观察与本地归档](app/README316.txt) · [订阅](app/stream316.py) · [快照](app/feed316.py) · [数据库](app/journal316.py) · [运行与重连](app/monitor316.py) · [窗口](app/window316.py) · [构建](app/build316.py)
 
