@@ -1,0 +1,2221 @@
+{
+ "first_income": 68.5137284865,
+ "reference_date": "2026-12-26",
+ "ask_date": "2026-12-27",
+ "counts": {
+  "raw": 492,
+  "rejected": 1,
+  "prior": 1256,
+  "more": {
+   "SkinLab": 30,
+   "JJ": 40,
+   "LIS": 209,
+   "SIH": 73,
+   "buycs2": 32,
+   "SkinSwap": 4,
+   "haloskins": 8,
+   "SIH-BR": 17,
+   "buycs2-BR": 7,
+   "W": 71
+  },
+  "distinct": {
+   "total": 491,
+   "matched": 187,
+   "internal": 14,
+   "retained": 290,
+   "channels": {
+    "buycs2": 16,
+    "SIH": 37,
+    "W": 6,
+    "JJ": 18,
+    "SkinSwap": 2,
+    "haloskins": 2,
+    "LIS": 209
+   }
+  },
+  "minimums": 1556,
+  "markets": 36,
+  "grades": 58
+ },
+ "normalized": [
+  0.215,
+  0.299
+ ],
+ "expected": [
+  67.44708308745,
+  66.3155492571,
+  65.13346170045
+ ],
+ "observations": {
+  "reference": {
+   "total": 74.58236087671233,
+   "eight": 47.28591172602739,
+   "two": 27.29644915068493,
+   "fixed": 0.0,
+   "net": [
+    -7.135277789262332,
+    -8.266811619612326,
+    -9.44889917626233
+   ],
+   "sources": {
+    "LIS": 8,
+    "Land": 2
+   },
+   "missing": 0,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "indicative": {},
+   "room_upper": 0.010673589520066251
+  },
+  "dollar_panel": {
+   "total": 74.58236087671233,
+   "eight": 47.28591172602739,
+   "two": 27.29644915068493,
+   "fixed": 0.0,
+   "net": [
+    -7.135277789262332,
+    -8.266811619612326,
+    -9.44889917626233
+   ],
+   "sources": {
+    "LIS": 6,
+    "Land": 2,
+    "SkinLab": 2
+   },
+   "missing": 0,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "indicative": {},
+   "room_upper": 0.01067370952006641
+  },
+  "independent": {
+   "total": 74.58236087671233,
+   "eight": 47.28591172602739,
+   "two": 27.29644915068493,
+   "fixed": 0.0,
+   "net": [
+    -7.135277789262332,
+    -8.266811619612326,
+    -9.44889917626233
+   ],
+   "sources": {
+    "LIS": 8,
+    "Land": 2
+   },
+   "missing": 0,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "indicative": {},
+   "room_upper": 0.010673589520066251
+  },
+  "expanded": {
+   "total": 74.24849894865753,
+   "eight": 47.79688980821917,
+   "two": 26.451609140438354,
+   "fixed": 0.0,
+   "net": [
+    -6.801415861207531,
+    -7.932949691557525,
+    -9.115037248207528
+   ],
+   "sources": {
+    "LIS": 5,
+    "Land": 2,
+    "SkinLab": 1,
+    "SIH-BR": 2
+   },
+   "missing": 0,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+   },
+   "indicative": {},
+   "room_upper": 0.006230837075621665
+  },
+  "fee_stress": {
+   "total": 75.28236087671233,
+   "eight": 47.28591172602739,
+   "two": 27.29644915068493,
+   "fixed": 0.7,
+   "net": [
+    -7.835277789262335,
+    -8.96681161961233,
+    -10.148899176262333
+   ],
+   "sources": {
+    "lis-skins.com": 8,
+    "skin.land": 2
+   },
+   "missing": 0,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "indicative": {},
+   "room_upper": 0.010673589520066251
+  },
+  "keep_original_pair": {
+   "total": 74.58236087671233,
+   "eight": 47.28591172602739,
+   "two": 27.29644915068493,
+   "fixed": 0.0,
+   "net": [
+    -7.135277789262332,
+    -8.266811619612326,
+    -9.44889917626233
+   ],
+   "sources": {
+    "LIS": 6,
+    "Land": 2,
+    "SkinLab": 2
+   },
+   "missing": 0,
+   "observed": {
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "indicative": {},
+   "room_upper": 0.01067370952006641
+  }
+ },
+ "budgets": {
+  "reference": {
+   "eight": 47.28591172602739,
+   "pair_face": 26.71,
+   "limits": [
+    {
+     "base_cut": 0,
+     "face_cap": [
+      18.62,
+      17.46
+     ]
+    },
+    {
+     "base_cut": 0.04,
+     "face_cap": [
+      20.47,
+      19.31
+     ]
+    },
+    {
+     "base_cut": 0.06,
+     "face_cap": [
+      21.39,
+      20.24
+     ]
+    }
+   ],
+   "pair20_need": [
+    0.05937332467526468,
+    0.08437205079688359
+   ]
+  },
+  "expanded": {
+   "eight": 47.79688980821917,
+   "pair_face": 25.88331091127947,
+   "limits": [
+    {
+     "base_cut": 0,
+     "face_cap": [
+      18.12,
+      16.96
+     ]
+    },
+    {
+     "base_cut": 0.04,
+     "face_cap": [
+      19.99,
+      18.83
+     ]
+    },
+    {
+     "base_cut": 0.06,
+     "face_cap": [
+      20.92,
+      19.77
+     ]
+    }
+   ],
+   "pair20_need": [
+    0.055288699203507985,
+    0.08002017360263791
+   ]
+  }
+ },
+ "two_discount": {
+  "expanded": {
+   "0": {
+    "total": 68.95817712056986,
+    "eight": 47.79688980821917,
+    "two": 21.161287312350684,
+    "fixed": 0.0,
+    "net": [
+     -1.5110940331198606,
+     -2.642627863469855,
+     -3.8247154201198583
+    ],
+    "sources": {
+     "LIS": 5,
+     "Land": 2,
+     "SkinLab": 1,
+     "SIH-BR": 2
+    },
+    "missing": 0,
+    "observed": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+    },
+    "indicative": {},
+    "room_upper": 0.006230837075621665
+   },
+   "4": {
+    "total": 67.04630152824109,
+    "eight": 45.88501421589041,
+    "two": 21.161287312350684,
+    "fixed": 0.0,
+    "net": [
+     0.4007815592089088,
+     -0.7307522711410854,
+     -1.912839827791089
+    ],
+    "sources": {
+     "LIS": 5,
+     "Land": 2,
+     "SkinLab": 1,
+     "SIH-BR": 2
+    },
+    "missing": 0,
+    "observed": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+    },
+    "indicative": {},
+    "room_upper": 0.006230837075621665
+   },
+   "6": {
+    "total": 66.0903637320767,
+    "eight": 44.929076419726016,
+    "two": 21.161287312350684,
+    "fixed": 0.0,
+    "net": [
+     1.3567193553733006,
+     0.22518552502330635,
+     -0.9569020316266972
+    ],
+    "sources": {
+     "LIS": 5,
+     "Land": 2,
+     "SkinLab": 1,
+     "SIH-BR": 2
+    },
+    "missing": 0,
+    "observed": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+    },
+    "indicative": {},
+    "room_upper": 0.006230837075621665
+   }
+  },
+  "usd": {
+   "0": {
+    "total": 69.12307104657533,
+    "eight": 47.28591172602739,
+    "two": 21.837159320547944,
+    "fixed": 0.0,
+    "net": [
+     -1.6759879591253366,
+     -2.807521789475331,
+     -3.9896093461253344
+    ],
+    "sources": {
+     "LIS": 6,
+     "Land": 2,
+     "SkinLab": 2
+    },
+    "missing": 0,
+    "observed": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "indicative": {},
+    "room_upper": 0.01067370952006641
+   },
+   "4": {
+    "total": 67.23163457753424,
+    "eight": 45.3944752569863,
+    "two": 21.837159320547944,
+    "fixed": 0.0,
+    "net": [
+     0.2154485099157597,
+     -0.9160853204342345,
+     -2.098172877084238
+    ],
+    "sources": {
+     "LIS": 6,
+     "Land": 2,
+     "SkinLab": 2
+    },
+    "missing": 0,
+    "observed": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "indicative": {},
+    "room_upper": 0.01067370952006641
+   },
+   "6": {
+    "total": 66.28591634301368,
+    "eight": 44.44875702246574,
+    "two": 21.837159320547944,
+    "fixed": 0.0,
+    "net": [
+     1.161166744436315,
+     0.02963291408632074,
+     -1.1524546425636828
+    ],
+    "sources": {
+     "LIS": 6,
+     "Land": 2,
+     "SkinLab": 2
+    },
+    "missing": 0,
+    "observed": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "indicative": {},
+    "room_upper": 0.01067370952006641
+   }
+  }
+ },
+ "fallback20_6": {
+  "one_lost": [
+   {
+    "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+    "venue": "LIS",
+    "face": 4.99,
+    "after": {
+     "premium": 0.4226810695890464,
+     "third": -0.19749554456574003,
+     "fourth": -1.3795831012157436,
+     "pass3": false,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+    "venue": "Land",
+    "face": 4.96,
+    "after": {
+     "premium": 0.24976608657534882,
+     "third": -0.024580561552042468,
+     "fourth": -1.206668118202046,
+     "pass3": false,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+    "venue": "Land",
+    "face": 4.96,
+    "after": {
+     "premium": 0.24976608657534882,
+     "third": -0.024580561552042468,
+     "fourth": -1.206668118202046,
+     "pass3": false,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+    "venue": "LIS",
+    "face": 8.07,
+    "after": {
+     "premium": 0.22094692273972782,
+     "third": 0.00423860228357853,
+     "fourth": -1.177848954366425,
+     "pass3": true,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)",
+    "venue": "LIS",
+    "face": 7.97,
+    "after": {
+     "premium": 0.31701080219178834,
+     "third": -0.09182527716848199,
+     "fourth": -1.2739128338184855,
+     "pass3": false,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+    "venue": "LIS",
+    "face": 3.76,
+    "after": {
+     "premium": 0.730085483835623,
+     "third": -0.5048999588123166,
+     "fourth": -1.6869875154623202,
+     "pass3": false,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+    "venue": "LIS",
+    "face": 4.2,
+    "after": {
+     "premium": 0.28819163835616735,
+     "third": -0.06300611333286099,
+     "fourth": -1.2450936699828645,
+     "pass3": false,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+    "venue": "SkinLab",
+    "face": 7.86,
+    "after": {
+     "premium": 0.14409581917809078,
+     "third": 0.08108970584521558,
+     "fourth": -1.100997850804788,
+     "pass3": true,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)",
+    "venue": "SIH-BR",
+    "face": 12.941655455639735,
+    "after": {
+     "premium": 2.645160914043842,
+     "third": -2.4199753890205358,
+     "fourth": -3.6020629456705393,
+     "pass3": false,
+     "pass4": false
+    },
+    "portable": {
+     "premium": 0.0,
+     "third": 0.22518552502330635,
+     "fourth": -0.9569020316266972,
+     "pass3": true,
+     "pass4": false
+    }
+   },
+   {
+    "title": "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)",
+    "venue": "SIH-BR",
+    "face": 12.941655455639735,
+    "after": {
+     "premium": 2.645160914043842,
+     "third": -2.4199753890205358,
+     "fourth": -3.6020629456705393,
+     "pass3": false,
+     "pass4": false
+    },
+    "portable": {
+     "premium": 0.0,
+     "third": 0.22518552502330635,
+     "fourth": -0.9569020316266972,
+     "pass3": true,
+     "pass4": false
+    }
+   }
+  ],
+  "fail3": 8,
+  "no_original_eight": {
+   "premium": 1.9885223046575362,
+   "third": -1.7633367796342299,
+   "fourth": -2.9454243362842334,
+   "pass3": false,
+   "pass4": false
+  },
+  "disjoint": {
+   "premium": 1.9088870199890522,
+   "third": -1.6837014949657458,
+   "fourth": -2.8657890516157494,
+   "pass3": false,
+   "pass4": false
+  }
+ },
+ "watch": {
+  "reference_face": 3.76,
+  "quote": 3.24,
+  "cheapest_seen": 3.7,
+  "lowest_wear_seen": 0.2116437,
+  "grid": [
+   {
+    "raw": 0.15,
+    "face_caps": [
+     4.0,
+     2.85
+    ]
+   },
+   {
+    "raw": 0.18,
+    "face_caps": [
+     3.82,
+     2.67
+    ]
+   },
+   {
+    "raw": 0.2,
+    "face_caps": [
+     3.75,
+     2.59
+    ]
+   },
+   {
+    "raw": 0.21,
+    "face_caps": [
+     3.75,
+     2.59
+    ]
+   },
+   {
+    "raw": 0.22,
+    "face_caps": [
+     3.53,
+     2.38
+    ]
+   },
+   {
+    "raw": 0.23,
+    "face_caps": [
+     3.53,
+     2.38
+    ]
+   },
+   {
+    "raw": 0.24,
+    "face_caps": [
+     3.39,
+     2.24
+    ]
+   },
+   {
+    "raw": 0.25,
+    "face_caps": [
+     3.34,
+     2.18
+    ]
+   },
+   {
+    "raw": 0.27,
+    "face_caps": [
+     2.98,
+     1.82
+    ]
+   },
+   {
+    "raw": 0.3,
+    "face_caps": [
+     2.82,
+     1.66
+    ]
+   },
+   {
+    "raw": 0.33,
+    "face_caps": [
+     2.6,
+     1.45
+    ]
+   },
+   {
+    "raw": 0.36,
+    "face_caps": [
+     2.41,
+     1.25
+    ]
+   },
+   {
+    "raw": 0.379,
+    "face_caps": [
+     2.03,
+     0.87
+    ]
+   }
+  ],
+  "lost_base": [
+   {
+    "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+    "face": 4.99,
+    "need": [
+     0.0640934645572564,
+     0.08859444014817575
+    ]
+   },
+   {
+    "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+    "face": 4.96,
+    "need": [
+     0.060511428061834405,
+     0.08510617732076076
+    ]
+   },
+   {
+    "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+    "face": 4.96,
+    "need": [
+     0.060511428061834405,
+     0.08510617732076076
+    ]
+   },
+   {
+    "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+    "face": 8.07,
+    "need": [
+     0.05991175450527808,
+     0.08452220254032705
+    ]
+   },
+   {
+    "title": "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)",
+    "face": 7.97,
+    "need": [
+     0.061907695578515276,
+     0.08646589213153666
+    ]
+   },
+   {
+    "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+    "face": 3.76,
+    "need": [
+     0.07039453948554752,
+     0.094730560054605
+    ]
+   },
+   {
+    "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+    "face": 4.2,
+    "need": [
+     0.061309803733759716,
+     0.08588365241970197
+    ]
+   },
+   {
+    "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+    "face": 7.86,
+    "need": [
+     0.05830887599633583,
+     0.08296128557961169
+    ]
+   }
+  ]
+ },
+ "screens": {
+  "free": {
+   "all": {
+    "total": 66.20232032876712,
+    "eight": 41.07241824657534,
+    "two": 25.129902082191776,
+    "fixed": 0.0,
+    "net": [
+     1.2447627586828816,
+     0.11322892833288734,
+     -1.0688586283171162
+    ],
+    "sources": {
+     "skinbaron.de": 3,
+     "tradeit.gg": 1,
+     "skinport.com": 1,
+     "cs.money": 1,
+     "skinswap.com": 3,
+     "aim.market": 1
+    },
+    "missing": 10,
+    "observed": {},
+    "indicative": {
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Battle-Scarred)": 1,
+     "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "skinswap.com / StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+     "skinswap.com / StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 1,
+     "aim.market / StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 1
+    },
+    "room_upper": 0.0066666666666663765
+   },
+   "base_only": {
+    "total": 67.14251999999999,
+    "eight": 40.93956394520547,
+    "two": 26.20295605479452,
+    "fixed": 0.0,
+    "net": [
+     0.30456308745000626,
+     -0.826970742899988,
+     -2.0090582995499915
+    ],
+    "sources": {
+     "LIS": 2,
+     "skinbaron.de": 2,
+     "tradeit.gg": 1,
+     "skinport.com": 2,
+     "cs.money": 2,
+     "skinswap.com": 1
+    },
+    "missing": 8,
+    "observed": {
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+    },
+    "indicative": {
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "skinport.com / StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "skinswap.com / StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+    },
+    "room_upper": 0.014783260000000187
+   },
+   "base_with_pair20": {
+    "2": {
+     "total": 66.34470372192875,
+     "eight": 45.282877643835604,
+     "two": 21.061826078093148,
+     "fixed": 0.0,
+     "net": [
+      1.1023793655212444,
+      -0.029154464828749838,
+      -1.2112420214787534
+     ],
+     "sources": {
+      "LIS": 5,
+      "Land": 1,
+      "SkinLab": 1,
+      "SIH-BR": 1,
+      "skinbaron.de": 1,
+      "cs.money": 1
+     },
+     "missing": 2,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.002820122923798074
+    },
+    "3": {
+     "total": 65.29924256576437,
+     "eight": 44.237416487671226,
+     "two": 21.061826078093148,
+     "fixed": 0.0,
+     "net": [
+      2.147840521685623,
+      1.016306691335629,
+      -0.16578086531437464
+     ],
+     "sources": {
+      "LIS": 5,
+      "SIH": 1,
+      "SIH-BR": 1,
+      "skinbaron.de": 1,
+      "cs.money": 1,
+      "skinswap.com": 1
+     },
+     "missing": 3,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 1,
+      "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.0034542870158729144
+    },
+    "4": {
+     "total": 64.38528226849314,
+     "eight": 43.42291742465753,
+     "two": 20.962364843835616,
+     "fixed": 0.0,
+     "net": [
+      3.061800818956854,
+      1.93026698860686,
+      0.7481794319568564
+     ],
+     "sources": {
+      "LIS": 6,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "cs.money": 1,
+      "skinswap.com": 1
+     },
+     "missing": 4,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.002951879999999907
+    },
+    "5": {
+     "total": 63.52410470823013,
+     "eight": 42.46227863013698,
+     "two": 21.061826078093148,
+     "fixed": 0.0,
+     "net": [
+      3.9229783792198702,
+      2.791444548869876,
+      1.6093569922198725
+     ],
+     "sources": {
+      "LIS": 4,
+      "SIH-BR": 1,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "skinport.com": 1,
+      "cs.money": 1,
+      "skinswap.com": 1
+     },
+     "missing": 5,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.00013199844444411468
+    },
+    "6": {
+     "total": 62.88300670684931,
+     "eight": 41.92064186301369,
+     "two": 20.962364843835616,
+     "fixed": 0.0,
+     "net": [
+      4.564076380600689,
+      3.4325425502506945,
+      2.250454993600691
+     ],
+     "sources": {
+      "LIS": 4,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "skinport.com": 2,
+      "cs.money": 1,
+      "skinswap.com": 1
+     },
+     "missing": 6,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.00889683333333302
+    },
+    "7": {
+     "total": 62.41903860821917,
+     "eight": 41.481200712328764,
+     "two": 20.937837895890407,
+     "fixed": 0.0,
+     "net": [
+      5.028044479230829,
+      3.8965106488808345,
+      2.714423092230831
+     ],
+     "sources": {
+      "LIS": 3,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "skinport.com": 2,
+      "cs.money": 1,
+      "skinswap.com": 2
+     },
+     "missing": 7,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+     },
+     "room_upper": 0.0016119933333329506
+    },
+    "8": {
+     "total": 61.90192878904109,
+     "eight": 40.93956394520547,
+     "two": 20.962364843835616,
+     "fixed": 0.0,
+     "net": [
+      5.54515429840891,
+      4.413620468058916,
+      3.2315329114089124
+     ],
+     "sources": {
+      "LIS": 2,
+      "skinbaron.de": 2,
+      "tradeit.gg": 1,
+      "skinport.com": 2,
+      "cs.money": 2,
+      "skinswap.com": 1
+     },
+     "missing": 8,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+     },
+     "room_upper": 0.014783260000000187
+    }
+   },
+   "repeat_low": {
+    "total": 65.9672704109589,
+    "eight": 40.92934438356164,
+    "two": 25.03792602739726,
+    "fixed": 0.0,
+    "net": [
+     1.4798126764910933,
+     0.34827884614109905,
+     -0.8338087105089045
+    ],
+    "sources": {
+     "skinbaron.de": 3,
+     "skinport.com": 2,
+     "cs.money": 3,
+     "skinswap.com": 2
+    },
+    "missing": 10,
+    "observed": {},
+    "indicative": {
+     "skinbaron.de / StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 3,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "skinswap.com / StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 2
+    },
+    "room_upper": 0.016666666666666607
+   }
+  },
+  "sample": {
+   "all": {
+    "total": 67.32647210958903,
+    "eight": 41.317687726027394,
+    "two": 26.00878438356164,
+    "fixed": 0.0,
+    "net": [
+     0.12061097786096298,
+     -1.0109228524890312,
+     -2.1930104091390348
+    ],
+    "sources": {
+     "skinport.com": 2,
+     "skinbaron.de": 3,
+     "cs.money": 3,
+     "skinswap.com": 1,
+     "www.ecosteam.cn": 1
+    },
+    "missing": 10,
+    "observed": {},
+    "indicative": {
+     "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "cs.money / StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "www.ecosteam.cn / StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+    },
+    "room_upper": 0.03662639844444415
+   },
+   "base_only": {
+    "total": 68.6652346849315,
+    "eight": 42.46227863013698,
+    "two": 26.20295605479452,
+    "fixed": 0.0,
+    "net": [
+     -1.2181515974815085,
+     -2.3496854278315027,
+     -3.5317729844815062
+    ],
+    "sources": {
+     "LIS": 2,
+     "skinport.com": 2,
+     "skinbaron.de": 2,
+     "tradeit.gg": 1,
+     "cs.money": 1,
+     "skinswap.com": 1,
+     "white.market": 1
+    },
+    "missing": 8,
+    "observed": {
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+    },
+    "indicative": {
+     "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "white.market / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+    },
+    "room_upper": 0.022953304444444544
+   },
+   "base_with_pair20": {
+    "2": {
+     "total": 67.05733865481643,
+     "eight": 45.896051342465746,
+     "two": 21.161287312350684,
+     "fixed": 0.0,
+     "net": [
+      0.38974443263356306,
+      -0.7417893977164312,
+      -1.9238769543664347
+     ],
+     "sources": {
+      "LIS": 4,
+      "Land": 1,
+      "SkinLab": 1,
+      "SIH-BR": 2,
+      "skinbaron.de": 1,
+      "skinport.com": 1
+     },
+     "missing": 2,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "room_upper": 0.0059522611676960935
+    },
+    "3": {
+     "total": 66.31131065481642,
+     "eight": 45.150023342465744,
+     "two": 21.161287312350684,
+     "fixed": 0.0,
+     "net": [
+      1.1357724326335727,
+      0.00423860228357853,
+      -1.177848954366425
+     ],
+     "sources": {
+      "LIS": 3,
+      "SkinLab": 2,
+      "SIH-BR": 2,
+      "skinport.com": 1,
+      "skinbaron.de": 1,
+      "cs.money": 1
+     },
+     "missing": 3,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+     },
+     "indicative": {
+      "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.002312449238095038
+    },
+    "4": {
+     "total": 65.64228835068492,
+     "eight": 44.679923506849306,
+     "two": 20.962364843835616,
+     "fixed": 0.0,
+     "net": [
+      1.804794736765075,
+      0.6732609064150807,
+      -0.5088266502349228
+     ],
+     "sources": {
+      "LIS": 5,
+      "SkinLab": 1,
+      "skinport.com": 2,
+      "skinbaron.de": 1,
+      "cs.money": 1
+     },
+     "missing": 4,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.020733970793650247
+    },
+    "5": {
+     "total": 65.0059411465863,
+     "eight": 43.94411506849315,
+     "two": 21.061826078093148,
+     "fixed": 0.0,
+     "net": [
+      2.4411419408637016,
+      1.3096081105137074,
+      0.12752055386370387
+     ],
+     "sources": {
+      "LIS": 3,
+      "SkinLab": 1,
+      "SIH-BR": 1,
+      "skinport.com": 2,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "cs.money": 1
+     },
+     "missing": 5,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.013769764793650108
+    },
+    "6": {
+     "total": 64.38254788631232,
+     "eight": 43.320721808219176,
+     "two": 21.061826078093148,
+     "fixed": 0.0,
+     "net": [
+      3.064535201137673,
+      1.9330013707876788,
+      0.7509138141376752
+     ],
+     "sources": {
+      "LIS": 2,
+      "SkinLab": 1,
+      "SIH-BR": 1,
+      "skinport.com": 2,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "cs.money": 1,
+      "skinswap.com": 1
+     },
+     "missing": 6,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.0056929162222219
+    },
+    "7": {
+     "total": 63.88178936576438,
+     "eight": 42.81996328767123,
+     "two": 21.061826078093148,
+     "fixed": 0.0,
+     "net": [
+      3.56529372168562,
+      2.433759891335626,
+      1.2516723346856224
+     ],
+     "sources": {
+      "LIS": 1,
+      "SkinLab": 1,
+      "SIH-BR": 1,
+      "skinport.com": 2,
+      "skinbaron.de": 2,
+      "tradeit.gg": 1,
+      "cs.money": 1,
+      "skinswap.com": 1
+     },
+     "missing": 7,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.001665264111111231
+    },
+    "8": {
+     "total": 63.424643473972594,
+     "eight": 42.46227863013698,
+     "two": 20.962364843835616,
+     "fixed": 0.0,
+     "net": [
+      4.0224396134774025,
+      2.8909057831274083,
+      1.7088182264774048
+     ],
+     "sources": {
+      "LIS": 2,
+      "skinport.com": 2,
+      "skinbaron.de": 2,
+      "tradeit.gg": 1,
+      "cs.money": 1,
+      "skinswap.com": 1,
+      "white.market": 1
+     },
+     "missing": 8,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+     },
+     "indicative": {
+      "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "white.market / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.022953304444444544
+    }
+   },
+   "repeat_low": {
+    "total": 67.01988526027397,
+    "eight": 40.51034235616438,
+    "two": 26.509542904109587,
+    "fixed": 0.0,
+    "net": [
+     0.4271978271760304,
+     -0.7043360031739638,
+     -1.8864235598239674
+    ],
+    "sources": {
+     "skinport.com": 3,
+     "skinbaron.de": 2,
+     "cs.money": 5
+    },
+    "missing": 10,
+    "observed": {},
+    "indicative": {
+     "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Well-Worn)": 3,
+     "cs.money / StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "room_upper": 0.049014624444444266
+   }
+  },
+  "p10": {
+   "all": {
+    "total": 69.00248021917807,
+    "eight": 42.4111808219178,
+    "two": 26.591299397260272,
+    "fixed": 0.0,
+    "net": [
+     -1.5553971317280713,
+     -2.6869309620780655,
+     -3.869018518728069
+    ],
+    "sources": {
+     "skinbaron.de": 3,
+     "tradeit.gg": 2,
+     "skinport.com": 1,
+     "cs.money": 2,
+     "skinswap.com": 1,
+     "white.market": 1
+    },
+    "missing": 10,
+    "observed": {},
+    "indicative": {
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "white.market / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "tradeit.gg / StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "cs.money / StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "room_upper": 0.03904616953020623
+   },
+   "base_only": {
+    "total": 71.34614344180821,
+    "eight": 44.89453430136986,
+    "two": 26.451609140438354,
+    "fixed": 0.0,
+    "net": [
+     -3.8990603543582125,
+     -5.030594184708207,
+     -6.21268174135821
+    ],
+    "sources": {
+     "LIS": 1,
+     "SIH-BR": 2,
+     "skinbaron.de": 2,
+     "tradeit.gg": 1,
+     "skinport.com": 1,
+     "csfloat.com": 1,
+     "www.c5game.com": 1,
+     "pirateswap.com": 1
+    },
+    "missing": 7,
+    "observed": {
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+    },
+    "indicative": {
+     "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "skinbaron.de / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "pirateswap.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+    },
+    "room_upper": 0.016356524069888412
+   },
+   "base_with_pair20": {
+    "2": {
+     "total": 67.9144283904219,
+     "eight": 45.97780783561643,
+     "two": 21.93662055480548,
+     "fixed": 0.0,
+     "net": [
+      -0.467345302971907,
+      -1.5988791333219012,
+      -2.7809666899719048
+     ],
+     "sources": {
+      "LIS": 5,
+      "Land": 1,
+      "SkinLab": 1,
+      "SIH-BR": 1,
+      "skinbaron.de": 1,
+      "cs.money": 1
+     },
+     "missing": 2,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+     },
+     "room_upper": 0.006750900945473592
+    },
+    "3": {
+     "total": 67.43546243563834,
+     "eight": 46.27417512328766,
+     "two": 21.161287312350684,
+     "fixed": 0.0,
+     "net": [
+      0.01162065181165417,
+      -1.11991317853834,
+      -2.3020007351883436
+     ],
+     "sources": {
+      "LIS": 4,
+      "SkinLab": 1,
+      "SIH-BR": 2,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "csfloat.com": 1
+     },
+     "missing": 3,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "room_upper": 0.0071610341460552895
+    },
+    "4": {
+     "total": 66.87338654522739,
+     "eight": 45.7120992328767,
+     "two": 21.161287312350684,
+     "fixed": 0.0,
+     "net": [
+      0.5736965422226064,
+      -0.5578372881273879,
+      -1.7399248447773914
+     ],
+     "sources": {
+      "LIS": 4,
+      "SIH-BR": 2,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "cs.money": 1,
+      "csfloat.com": 1
+     },
+     "missing": 4,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "room_upper": 0.007161380812722218
+    },
+    "5": {
+     "total": 66.56818063561643,
+     "eight": 44.73102131506849,
+     "two": 21.837159320547944,
+     "fixed": 0.0,
+     "net": [
+      0.878902451833568,
+      -0.25263137851642625,
+      -1.4347189351664298
+     ],
+     "sources": {
+      "LIS": 5,
+      "skinbaron.de": 1,
+      "tradeit.gg": 1,
+      "skinport.com": 1,
+      "cs.money": 1,
+      "csfloat.com": 1
+     },
+     "missing": 5,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "room_upper": 0.012417847146055205
+    },
+    "6": {
+     "total": 66.12600510275067,
+     "eight": 44.189384547945195,
+     "two": 21.93662055480548,
+     "fixed": 0.0,
+     "net": [
+      1.321077984699329,
+      0.1895441543493348,
+      -0.9925434023006687
+     ],
+     "sources": {
+      "LIS": 3,
+      "SIH-BR": 1,
+      "tradeit.gg": 1,
+      "skinbaron.de": 1,
+      "skinport.com": 1,
+      "cs.money": 1,
+      "skinswap.com": 1,
+      "csfloat.com": 1
+     },
+     "missing": 6,
+     "observed": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+     },
+     "indicative": {
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "skinswap.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "room_upper": 0.0017408624508408188
+    },
+    "7": {
+     "total": 65.92434825205478,
+     "eight": 44.087188931506844,
+     "two": 21.837159320547944,
+     "fixed": 0.0,
+     "net": [
+      1.5227348353952124,
+      0.39120100504521815,
+      -0.7908865516047854
+     ],
+     "sources": {
+      "LIS": 3,
+      "skinbaron.de": 2,
+      "tradeit.gg": 1,
+      "skinport.com": 1,
+      "cs.money": 1,
+      "csfloat.com": 1,
+      "pirateswap.com": 1
+     },
+     "missing": 7,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "pirateswap.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "room_upper": 0.00011066826036465471
+    },
+    "8": {
+     "total": 65.92434825205478,
+     "eight": 44.087188931506844,
+     "two": 21.837159320547944,
+     "fixed": 0.0,
+     "net": [
+      1.5227348353952124,
+      0.39120100504521815,
+      -0.7908865516047854
+     ],
+     "sources": {
+      "LIS": 3,
+      "skinbaron.de": 2,
+      "tradeit.gg": 1,
+      "skinport.com": 1,
+      "cs.money": 1,
+      "csfloat.com": 1,
+      "pirateswap.com": 1
+     },
+     "missing": 7,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "indicative": {
+      "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinbaron.de / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "pirateswap.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "room_upper": 0.00011066826036465471
+    }
+   }
+  },
+  "domestic": {
+   "all": {
+    "total": 69.71784953424657,
+    "eight": 43.320721808219176,
+    "two": 26.397127726027392,
+    "fixed": 0.0,
+    "net": [
+     -2.2707664467965714,
+     -3.4023002771465656,
+     -4.584387833796569
+    ],
+    "sources": {
+     "LIS": 1,
+     "www.youpin898.com": 2,
+     "www.c5game.com": 5,
+     "buff.163.com": 1,
+     "www.ecosteam.cn": 1
+    },
+    "missing": 9,
+    "observed": {
+     "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+    },
+    "indicative": {
+     "www.youpin898.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "www.youpin898.com / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+     "buff.163.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+     "www.c5game.com / StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "www.ecosteam.cn / StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+    },
+    "room_upper": 0.010795706666666405
+   },
+   "base_only": {
+    "total": 70.16751024657533,
+    "eight": 43.96455419178081,
+    "two": 26.20295605479452,
+    "fixed": 0.0,
+    "net": [
+     -2.720427159125336,
+     -3.85196098947533,
+     -5.034048546125334
+    ],
+    "sources": {
+     "LIS": 3,
+     "www.youpin898.com": 3,
+     "buff.163.com": 1,
+     "www.c5game.com": 3
+    },
+    "missing": 7,
+    "observed": {
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1
+    },
+    "indicative": {
+     "www.youpin898.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "www.youpin898.com / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "www.youpin898.com / StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+     "buff.163.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "www.c5game.com / StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+    },
+    "room_upper": 0.0031480333333333554
+   },
+   "base_with_pair20": {
+    "8": {
+     "total": 64.92691903561644,
+     "eight": 43.96455419178081,
+     "two": 20.962364843835616,
+     "fixed": 0.0,
+     "net": [
+      2.520164051833561,
+      1.3886302214835666,
+      0.2065426648335631
+     ],
+     "sources": {
+      "LIS": 3,
+      "www.youpin898.com": 3,
+      "buff.163.com": 1,
+      "www.c5game.com": 3
+     },
+     "missing": 7,
+     "observed": {
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1
+     },
+     "indicative": {
+      "www.youpin898.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+      "www.youpin898.com / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "www.youpin898.com / StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+      "buff.163.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "www.c5game.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "www.c5game.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+      "www.c5game.com / StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+     },
+     "room_upper": 0.0031480333333333554
+    }
+   }
+  }
+ },
+ "targets": {
+  "3": {
+   "total": 66.31131065481642,
+   "eight": 45.150023342465744,
+   "two": 21.161287312350684,
+   "fixed": 0.0,
+   "net": [
+    1.1357724326335727,
+    0.00423860228357853,
+    -1.177848954366425
+   ],
+   "sources": {
+    "LIS": 3,
+    "SkinLab": 2,
+    "SIH-BR": 2,
+    "skinport.com": 1,
+    "skinbaron.de": 1,
+    "cs.money": 1
+   },
+   "missing": 3,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+   },
+   "indicative": {
+    "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+   },
+   "room_upper": 0.013062053904761672,
+   "individual_caps": [
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinport.com",
+     "face": 4.36,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.2238308339047617
+    },
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinbaron.de",
+     "face": 4.23,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.2238308339047617
+    },
+    {
+     "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+     "venue": "cs.money",
+     "face": 7.31,
+     "raw_from": 0.23433728999999998,
+     "raw_to": 0.24413383042857123
+    }
+   ]
+  },
+  "4": {
+   "total": 65.64228835068492,
+   "eight": 44.679923506849306,
+   "two": 20.962364843835616,
+   "fixed": 0.0,
+   "net": [
+    1.804794736765075,
+    0.6732609064150807,
+    -0.5088266502349228
+   ],
+   "sources": {
+    "LIS": 5,
+    "SkinLab": 1,
+    "skinport.com": 2,
+    "skinbaron.de": 1,
+    "cs.money": 1
+   },
+   "missing": 4,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+   },
+   "indicative": {
+    "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+   },
+   "room_upper": 0.020733970793650247,
+   "individual_caps": [
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinport.com",
+     "face": 4.36,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.23150275079365026
+    },
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinbaron.de",
+     "face": 4.23,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.23150275079365026
+    },
+    {
+     "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+     "venue": "skinport.com",
+     "face": 3.24,
+     "raw_from": 0.20646988,
+     "raw_to": 0.2251304537142852
+    },
+    {
+     "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+     "venue": "cs.money",
+     "face": 7.31,
+     "raw_from": 0.23433728999999998,
+     "raw_to": 0.24988776809523766
+    }
+   ]
+  },
+  "5": {
+   "total": 65.0059411465863,
+   "eight": 43.94411506849315,
+   "two": 21.061826078093148,
+   "fixed": 0.0,
+   "net": [
+    2.4411419408637016,
+    1.3096081105137074,
+    0.12752055386370387
+   ],
+   "sources": {
+    "LIS": 3,
+    "SkinLab": 1,
+    "SIH-BR": 1,
+    "skinport.com": 2,
+    "skinbaron.de": 1,
+    "tradeit.gg": 1,
+    "cs.money": 1
+   },
+   "missing": 5,
+   "observed": {
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+   },
+   "indicative": {
+    "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+    "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+   },
+   "room_upper": 0.0029144647936503176,
+   "individual_caps": [
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinport.com",
+     "face": 4.36,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.21368324479365033
+    },
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinbaron.de",
+     "face": 4.23,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.21368324479365033
+    },
+    {
+     "title": "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)",
+     "venue": "tradeit.gg",
+     "face": 4.27,
+     "raw_from": 0.26412128,
+     "raw_to": 0.26703574479365033
+    },
+    {
+     "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+     "venue": "skinport.com",
+     "face": 3.24,
+     "raw_from": 0.20646988,
+     "raw_to": 0.2090928983142853
+    },
+    {
+     "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+     "venue": "cs.money",
+     "face": 7.31,
+     "raw_from": 0.23433728999999998,
+     "raw_to": 0.23652313859523771
+    }
+   ]
+  },
+  "6": {
+   "total": 64.50518262603835,
+   "eight": 43.4433565479452,
+   "two": 21.061826078093148,
+   "fixed": 0.0,
+   "net": [
+    2.941900461411649,
+    1.8103666310616546,
+    0.6282790744116511
+   ],
+   "sources": {
+    "LIS": 2,
+    "SkinLab": 1,
+    "SIH-BR": 1,
+    "skinport.com": 2,
+    "skinbaron.de": 2,
+    "tradeit.gg": 1,
+    "cs.money": 1
+   },
+   "missing": 6,
+   "observed": {
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+   },
+   "indicative": {
+    "skinport.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "tradeit.gg / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+    "skinport.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+   },
+   "room_upper": 0.0029149536825392452,
+   "individual_caps": [
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinport.com",
+     "face": 4.36,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.21368373368253926
+    },
+    {
+     "title": "StatTrak™ Dual Berettas | Melondrama (Field-Tested)",
+     "venue": "skinbaron.de",
+     "face": 4.23,
+     "raw_from": 0.21076878000000002,
+     "raw_to": 0.21368373368253926
+    },
+    {
+     "title": "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)",
+     "venue": "tradeit.gg",
+     "face": 4.27,
+     "raw_from": 0.26412128,
+     "raw_to": 0.26703623368253926
+    },
+    {
+     "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+     "venue": "skinport.com",
+     "face": 3.24,
+     "raw_from": 0.20646988,
+     "raw_to": 0.2090933383142853
+    },
+    {
+     "title": "StatTrak™ XM1014 | XOXO (Field-Tested)",
+     "venue": "skinbaron.de",
+     "face": 3.27,
+     "raw_from": 0.20646988,
+     "raw_to": 0.2090933383142853
+    },
+    {
+     "title": "StatTrak™ P90 | Shallow Grave (Field-Tested)",
+     "venue": "cs.money",
+     "face": 7.31,
+     "raw_from": 0.23433728999999998,
+     "raw_to": 0.2365235052619044
+    }
+   ]
+  }
+ },
+ "stress": {
+  "direct": {
+   "total": 69.82307104657534,
+   "eight": 47.28591172602739,
+   "two": 21.837159320547944,
+   "fixed": 0.7,
+   "net": [
+    -2.3759879591253394,
+    -3.5075217894753337,
+    -4.689609346125337
+   ],
+   "sources": {
+    "lis-skins.com": 8,
+    "skin.land": 2
+   },
+   "missing": 0,
+   "observed": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "indicative": {},
+   "room_upper": 0.010673589520066251
+  },
+  "separate": {
+   "total": 65.44256796988492,
+   "eight": 42.881280657534234,
+   "two": 21.161287312350684,
+   "fixed": 1.4,
+   "net": [
+    2.0045151175650773,
+    0.8729812872150831,
+    -0.3091062694349205
+   ],
+   "sources": {
+    "sih.market": 2,
+    "skinbaron.de": 4,
+    "csfloat.com": 3,
+    "cs.money": 1
+   },
+   "missing": 8,
+   "observed": {
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+   },
+   "indicative": {
+    "skinbaron.de / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+    "csfloat.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "skinbaron.de / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "cs.money / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+    "csfloat.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+    "csfloat.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+   },
+   "room_upper": 0.011771918015872629
+  },
+  "domestic_sample": {
+   "total": 66.58997320138081,
+   "eight": 45.52814712328767,
+   "two": 21.061826078093148,
+   "fixed": 0.0,
+   "net": [
+    0.8571098860691819,
+    -0.2744239442808123,
+    -1.4565115009308158
+   ],
+   "sources": {
+    "LIS": 2,
+    "SIH-BR": 1,
+    "www.uuskins.com": 1,
+    "buff.163.com": 2,
+    "www.youpin898.com": 1,
+    "www.c5game.com": 3
+   },
+   "missing": 7,
+   "observed": {
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+    "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1
+   },
+   "indicative": {
+    "www.uuskins.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "buff.163.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "www.youpin898.com / StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "buff.163.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "www.c5game.com / StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "www.c5game.com / StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+    "www.c5game.com / StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+   },
+   "room_upper": 0.0036623976825391757
+  }
+ }
+}
