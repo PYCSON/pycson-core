@@ -1,0 +1,1736 @@
+{
+  "state": "Offline pooled quote test. Repriced slots never count as observed fills.",
+  "usd_in_cny": 6.6791024,
+  "inputs": 1130,
+  "ft_cash_bids_cny": [
+    85,
+    82,
+    79,
+    79,
+    76,
+    76
+  ],
+  "screens": {
+    "all": {
+      "windows": 436,
+      "mixes": 253,
+      "direct": {
+        "mix": "2620",
+        "k": 0,
+        "rank": 4,
+        "fraction": 1.0,
+        "regular_cny": 436.8753964,
+        "reference_cny": 0.0,
+        "target_cny": 0.0,
+        "slack": -6.8622562,
+        "cap_cny": [
+          -44.5753992,
+          -44.8489996
+        ],
+        "targets": {},
+        "max_raw_sum": 0,
+        "ordinary_inputs": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.2965205,
+          0.2965743
+        ],
+        "cost": 66.845435,
+        "ordinary": [
+          -4.4850475,
+          -5.8350672,
+          -6.1432239
+        ],
+        "worst": [
+          -5.8203931,
+          -6.0845274,
+          -6.8622562
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "pair_cut20": {
+        "mix": "1711",
+        "k": 2,
+        "rank": 4,
+        "fraction": 0.8,
+        "regular_cny": 375.0793543,
+        "reference_cny": 143.465195,
+        "target_cny": 114.772156,
+        "slack": -2.1648497,
+        "cap_cny": [
+          102.1439087,
+          100.6235523
+        ],
+        "targets": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+        },
+        "max_raw_sum": 0.332384,
+        "ordinary_inputs": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.2984666,
+          0.2985206
+        ],
+        "cost": 74.9512048,
+        "ordinary": [
+          0.7479646,
+          -0.93956,
+          -1.4017951
+        ],
+        "worst": [
+          -0.932223,
+          -1.3724468,
+          -2.1648497
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "one4": {
+        "boundary": {
+          "mix": "1711",
+          "k": 1,
+          "rank": 4,
+          "fraction": 0.4895391,
+          "regular_cny": 430.5159041,
+          "reference_cny": 92.305195,
+          "target_cny": 45.1870025,
+          "slack": 0.0,
+          "cap_cny": [
+            46.7073589,
+            45.1870025
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+          },
+          "max_raw_sum": 0.1611976,
+          "ordinary_inputs": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 7,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2984666,
+            0.2985206
+          ],
+          "cost": 72.7863551,
+          "ordinary": [
+            2.9128143,
+            1.2252896,
+            0.7630546
+          ],
+          "worst": [
+            1.2326267,
+            0.7924029,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.5104609
+      },
+      "two3": {
+        "boundary": {
+          "mix": "0802",
+          "k": 2,
+          "rank": 3,
+          "fraction": 0.7350103,
+          "regular_cny": 426.4559966,
+          "reference_cny": 184.6103899,
+          "target_cny": 135.6905322,
+          "slack": 0.0,
+          "cap_cny": [
+            135.6905322,
+            132.4438982
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3283202,
+          "ordinary_inputs": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2983841,
+            0.2984379
+          ],
+          "cost": 86.0129217,
+          "ordinary": [
+            3.0250296,
+            1.0,
+            0.3836866
+          ],
+          "worst": [
+            1.0,
+            0.3836866,
+            -0.496761
+          ],
+          "pass3": true,
+          "pass4": false
+        },
+        "steps": 2,
+        "discount": 0.2649897
+      },
+      "two4": {
+        "boundary": {
+          "mix": "0802",
+          "k": 2,
+          "rank": 4,
+          "fraction": 0.7174239,
+          "regular_cny": 426.4559966,
+          "reference_cny": 184.6103899,
+          "target_cny": 132.4438982,
+          "slack": 0.0,
+          "cap_cny": [
+            135.6905322,
+            132.4438982
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3283202,
+          "ordinary_inputs": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2983841,
+            0.2984379
+          ],
+          "cost": 85.5161607,
+          "ordinary": [
+            3.5217906,
+            1.496761,
+            0.8804477
+          ],
+          "worst": [
+            1.496761,
+            0.8804477,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 3,
+        "discount": 0.2825761
+      }
+    },
+    "1612": {
+      "windows": 1,
+      "mixes": 1,
+      "direct": {
+        "mix": "1612",
+        "k": 0,
+        "rank": 4,
+        "fraction": 1.0,
+        "regular_cny": 559.3772646,
+        "reference_cny": 0.0,
+        "target_cny": 0.0,
+        "slack": -8.4006088,
+        "cap_cny": [
+          -51.6564312,
+          -54.9030652
+        ],
+        "targets": {},
+        "max_raw_sum": 0,
+        "ordinary_inputs": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.29819,
+          0.2982637
+        ],
+        "cost": 85.5892021,
+        "ordinary": [
+          -5.2750196,
+          -6.9111848,
+          -7.6448912
+        ],
+        "worst": [
+          -6.9038477,
+          -7.6155429,
+          -8.4006088
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "pair_cut20": {
+        "mix": "1612",
+        "k": 2,
+        "rank": 4,
+        "fraction": 0.8,
+        "regular_cny": 378.2996685,
+        "reference_cny": 177.9312875,
+        "target_cny": 142.34503,
+        "slack": -2.4742159,
+        "cap_cny": [
+          129.4211649,
+          126.1745309
+        ],
+        "targets": {
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+        },
+        "max_raw_sum": 0.5543246,
+        "ordinary_inputs": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.2980508,
+          0.2981045
+        ],
+        "cost": 79.6628092,
+        "ordinary": [
+          0.6513733,
+          -0.9847919,
+          -1.7184983
+        ],
+        "worst": [
+          -0.9774549,
+          -1.6891501,
+          -2.4742159
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "one4": {
+        "boundary": {
+          "mix": "1612",
+          "k": 1,
+          "rank": 4,
+          "fraction": 0.4334979,
+          "regular_cny": 464.4600892,
+          "reference_cny": 92.305195,
+          "target_cny": 40.0141101,
+          "slack": 0.0,
+          "cap_cny": [
+            43.2607441,
+            40.0141101
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+          },
+          "max_raw_sum": 0.1611976,
+          "ordinary_inputs": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+            "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2982972,
+            0.298351
+          ],
+          "cost": 77.1885933,
+          "ordinary": [
+            3.1255892,
+            1.4894239,
+            0.7557176
+          ],
+          "worst": [
+            1.496761,
+            0.7850658,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.5665021
+      },
+      "two3": {
+        "boundary": {
+          "mix": "1612",
+          "k": 2,
+          "rank": 3,
+          "fraction": 0.727366,
+          "regular_cny": 378.2996685,
+          "reference_cny": 177.9312875,
+          "target_cny": 129.4211649,
+          "slack": 0.0,
+          "cap_cny": [
+            129.4211649,
+            126.1745309
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+          },
+          "max_raw_sum": 0.5615046,
+          "ordinary_inputs": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2987688,
+            0.2988225
+          ],
+          "cost": 77.6853543,
+          "ordinary": [
+            2.6288282,
+            0.9926629,
+            0.2589566
+          ],
+          "worst": [
+            1.0,
+            0.2883048,
+            -0.496761
+          ],
+          "pass3": true,
+          "pass4": false
+        },
+        "steps": 2,
+        "discount": 0.272634
+      },
+      "two4": {
+        "boundary": {
+          "mix": "1612",
+          "k": 2,
+          "rank": 4,
+          "fraction": 0.7091194,
+          "regular_cny": 378.2996685,
+          "reference_cny": 177.9312875,
+          "target_cny": 126.1745309,
+          "slack": 0.0,
+          "cap_cny": [
+            129.4211649,
+            126.1745309
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+          },
+          "max_raw_sum": 0.5524237,
+          "ordinary_inputs": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2978605,
+            0.2979145
+          ],
+          "cost": 77.1885933,
+          "ordinary": [
+            3.1255892,
+            1.4894239,
+            0.7557176
+          ],
+          "worst": [
+            1.496761,
+            0.7850658,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.2908806
+      }
+    },
+    "3610": {
+      "windows": 1,
+      "mixes": 1,
+      "direct": {
+        "mix": "3610",
+        "k": 0,
+        "rank": 4,
+        "fraction": 1.0,
+        "regular_cny": 444.9571102,
+        "reference_cny": 0.0,
+        "target_cny": 0.0,
+        "slack": -7.0789713,
+        "cap_cny": [
+          -45.512242,
+          -46.265364
+        ],
+        "targets": {},
+        "max_raw_sum": 0,
+        "ordinary_inputs": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+          "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.2967278,
+          0.2967815
+        ],
+        "cost": 68.082002,
+        "ordinary": [
+          -4.6430661,
+          -5.9857488,
+          -6.3379278
+        ],
+        "worst": [
+          -5.9637376,
+          -6.2498831,
+          -7.0789713
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "pair_cut20": {
+        "mix": "3610",
+        "k": 2,
+        "rank": 4,
+        "fraction": 0.8,
+        "regular_cny": 335.6323892,
+        "reference_cny": 102.32,
+        "target_cny": 81.856,
+        "slack": -2.8760369,
+        "cap_cny": [
+          63.8124791,
+          63.0593571
+        ],
+        "targets": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+        },
+        "max_raw_sum": 0.3993936,
+        "ordinary_inputs": {
+          "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+          "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.2987303,
+          0.2987577
+        ],
+        "cost": 63.8790676,
+        "ordinary": [
+          -0.4401318,
+          -1.7828144,
+          -2.1349935
+        ],
+        "worst": [
+          -1.7608032,
+          -2.0469487,
+          -2.8760369
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "one4": {
+        "boundary": {
+          "mix": "3610",
+          "k": 1,
+          "rank": 4,
+          "fraction": 0.1792648,
+          "regular_cny": 389.5205605,
+          "reference_cny": 51.16,
+          "target_cny": 9.1711858,
+          "slack": 0.0,
+          "cap_cny": [
+            9.9243078,
+            9.1711858
+          ],
+          "targets": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+          },
+          "max_raw_sum": 0.1711864,
+          "ordinary_inputs": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+            "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2967278,
+            0.2967815
+          ],
+          "cost": 61.0030307,
+          "ordinary": [
+            2.4359052,
+            1.0932225,
+            0.7410434
+          ],
+          "worst": [
+            1.1152337,
+            0.8290882,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.8207352
+      },
+      "two3": {
+        "boundary": {
+          "mix": "3610",
+          "k": 2,
+          "rank": 3,
+          "fraction": 0.623656,
+          "regular_cny": 335.6323892,
+          "reference_cny": 102.32,
+          "target_cny": 63.8124791,
+          "slack": 0.0,
+          "cap_cny": [
+            63.8124791,
+            63.0593571
+          ],
+          "targets": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3993936,
+          "ordinary_inputs": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+            "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2987303,
+            0.2987577
+          ],
+          "cost": 61.1182644,
+          "ordinary": [
+            2.3206715,
+            0.9779888,
+            0.6258097
+          ],
+          "worst": [
+            1.0,
+            0.7138545,
+            -0.1152337
+          ],
+          "pass3": true,
+          "pass4": false
+        },
+        "steps": 2,
+        "discount": 0.376344
+      },
+      "two4": {
+        "boundary": {
+          "mix": "3610",
+          "k": 2,
+          "rank": 4,
+          "fraction": 0.6162955,
+          "regular_cny": 335.6323892,
+          "reference_cny": 102.32,
+          "target_cny": 63.0593571,
+          "slack": 0.0,
+          "cap_cny": [
+            63.8124791,
+            63.0593571
+          ],
+          "targets": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3993936,
+          "ordinary_inputs": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+            "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2987303,
+            0.2987577
+          ],
+          "cost": 61.0030307,
+          "ordinary": [
+            2.4359052,
+            1.0932225,
+            0.7410434
+          ],
+          "worst": [
+            1.1152337,
+            0.8290882,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.3837045
+      }
+    },
+    "0802": {
+      "windows": 1,
+      "mixes": 1,
+      "direct": {
+        "mix": "0802",
+        "k": 0,
+        "rank": 4,
+        "fraction": 1.0,
+        "regular_cny": 620.3317527,
+        "reference_cny": 0.0,
+        "target_cny": 0.0,
+        "slack": -9.3995663,
+        "cap_cny": [
+          -58.1852238,
+          -61.4318578
+        ],
+        "targets": {},
+        "max_raw_sum": 0,
+        "ordinary_inputs": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2,
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.2985024,
+          0.2985761
+        ],
+        "cost": 94.915727,
+        "ordinary": [
+          -5.8777757,
+          -7.9028053,
+          -8.5191187
+        ],
+        "worst": [
+          -7.9028053,
+          -8.5191187,
+          -9.3995663
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "pair_cut20": {
+        "mix": "0802",
+        "k": 2,
+        "rank": 4,
+        "fraction": 0.8,
+        "regular_cny": 426.4559966,
+        "reference_cny": 184.6103899,
+        "target_cny": 147.6883119,
+        "slack": -2.3325174,
+        "cap_cny": [
+          135.6905322,
+          132.4438982
+        ],
+        "targets": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+        },
+        "max_raw_sum": 0.3283202,
+        "ordinary_inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "band": [
+          0.215,
+          0.299
+        ],
+        "mean_range": [
+          0.2983841,
+          0.2984379
+        ],
+        "cost": 87.8486781,
+        "ordinary": [
+          1.1892732,
+          -0.8357564,
+          -1.4520698
+        ],
+        "worst": [
+          -0.8357564,
+          -1.4520698,
+          -2.3325174
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "one4": {
+        "boundary": {
+          "mix": "0802",
+          "k": 1,
+          "rank": 4,
+          "fraction": 0.410013,
+          "regular_cny": 521.0535619,
+          "reference_cny": 92.305195,
+          "target_cny": 37.8463329,
+          "slack": 0.0,
+          "cap_cny": [
+            41.0929669,
+            37.8463329
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+          },
+          "max_raw_sum": 0.1611976,
+          "ordinary_inputs": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.297804,
+            0.2978778
+          ],
+          "cost": 85.5161607,
+          "ordinary": [
+            3.5217906,
+            1.496761,
+            0.8804477
+          ],
+          "worst": [
+            1.496761,
+            0.8804477,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.589987
+      },
+      "two3": {
+        "boundary": {
+          "mix": "0802",
+          "k": 2,
+          "rank": 3,
+          "fraction": 0.7350103,
+          "regular_cny": 426.4559966,
+          "reference_cny": 184.6103899,
+          "target_cny": 135.6905322,
+          "slack": 0.0,
+          "cap_cny": [
+            135.6905322,
+            132.4438982
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3283202,
+          "ordinary_inputs": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2983841,
+            0.2984379
+          ],
+          "cost": 86.0129217,
+          "ordinary": [
+            3.0250296,
+            1.0,
+            0.3836866
+          ],
+          "worst": [
+            1.0,
+            0.3836866,
+            -0.496761
+          ],
+          "pass3": true,
+          "pass4": false
+        },
+        "steps": 2,
+        "discount": 0.2649897
+      },
+      "two4": {
+        "boundary": {
+          "mix": "0802",
+          "k": 2,
+          "rank": 4,
+          "fraction": 0.7174239,
+          "regular_cny": 426.4559966,
+          "reference_cny": 184.6103899,
+          "target_cny": 132.4438982,
+          "slack": 0.0,
+          "cap_cny": [
+            135.6905322,
+            132.4438982
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3283202,
+          "ordinary_inputs": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+          },
+          "band": [
+            0.215,
+            0.299
+          ],
+          "mean_range": [
+            0.2983841,
+            0.2984379
+          ],
+          "cost": 85.5161607,
+          "ordinary": [
+            3.5217906,
+            1.496761,
+            0.8804477
+          ],
+          "worst": [
+            1.496761,
+            0.8804477,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.2825761
+      }
+    },
+    "without_glove": {
+      "windows": 239,
+      "mixes": 56,
+      "direct": {
+        "mix": "8020",
+        "k": 0,
+        "rank": 4,
+        "fraction": 1.0,
+        "regular_cny": 373.8961515,
+        "reference_cny": 0.0,
+        "target_cny": 0.0,
+        "slack": -8.7157691,
+        "cap_cny": [
+          -54.8529346,
+          -56.9628288
+        ],
+        "targets": {},
+        "max_raw_sum": 0,
+        "ordinary_inputs": {
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+          "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 7,
+          "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 1
+        },
+        "band": [
+          0.0892405,
+          0.1495
+        ],
+        "mean_range": [
+          0.1491434,
+          0.1491438
+        ],
+        "cost": 57.2091061,
+        "ordinary": [
+          -6.4853017,
+          -6.9255255,
+          -8.3929383
+        ],
+        "worst": [
+          -6.9255255,
+          -8.3929383,
+          -8.7157691
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "pair_cut20": {
+        "mix": "6022",
+        "k": 2,
+        "rank": 4,
+        "fraction": 0.8,
+        "regular_cny": 302.496547,
+        "reference_cny": 184.6103899,
+        "target_cny": 147.6883119,
+        "slack": -4.804629,
+        "cap_cny": [
+          118.7806635,
+          116.2871521
+        ],
+        "targets": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+        },
+        "max_raw_sum": 0.3283202,
+        "ordinary_inputs": {
+          "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+          "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 3,
+          "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 3
+        },
+        "band": [
+          0.141,
+          0.1495
+        ],
+        "mean_range": [
+          0.1491738,
+          0.1491742
+        ],
+        "cost": 68.8818894,
+        "ordinary": [
+          -1.8257811,
+          -2.7942735,
+          -4.4231017
+        ],
+        "worst": [
+          -2.7942735,
+          -4.4231017,
+          -4.804629
+        ],
+        "pass3": false,
+        "pass4": false
+      },
+      "one4": {
+        "boundary": {
+          "mix": "5041",
+          "k": 1,
+          "rank": 4,
+          "fraction": 0.3347198,
+          "regular_cny": 334.2890743,
+          "reference_cny": 110.6059355,
+          "target_cny": 37.0219917,
+          "slack": 0.0,
+          "cap_cny": [
+            39.0359815,
+            37.0219917
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Minimal Wear)": 1
+          },
+          "max_raw_sum": 0.0845512,
+          "ordinary_inputs": {
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+            "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 3,
+            "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 2,
+            "StatTrak™ XM1014 | XOXO (Minimal Wear)": 1
+          },
+          "band": [
+            0.141,
+            0.1495
+          ],
+          "mean_range": [
+            0.1494626,
+            0.149463
+          ],
+          "cost": 56.8135673,
+          "ordinary": [
+            2.5606352,
+            1.7095359,
+            0.3081567
+          ],
+          "worst": [
+            1.7095359,
+            0.3081567,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 3,
+        "discount": 0.6652802
+      },
+      "two3": {
+        "boundary": {
+          "mix": "6022",
+          "k": 2,
+          "rank": 3,
+          "fraction": 0.6434127,
+          "regular_cny": 302.496547,
+          "reference_cny": 184.6103899,
+          "target_cny": 118.7806635,
+          "slack": 0.0,
+          "cap_cny": [
+            118.7806635,
+            116.2871521
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3283202,
+          "ordinary_inputs": {
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+            "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 3,
+            "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 3
+          },
+          "band": [
+            0.141,
+            0.1495
+          ],
+          "mean_range": [
+            0.149338,
+            0.1493384
+          ],
+          "cost": 64.4587876,
+          "ordinary": [
+            2.5973207,
+            1.6288283,
+            1e-07
+          ],
+          "worst": [
+            1.6288283,
+            1e-07,
+            -0.3815272
+          ],
+          "pass3": false,
+          "pass4": false
+        },
+        "steps": 3,
+        "discount": 0.3565873
+      },
+      "two4": {
+        "boundary": {
+          "mix": "6022",
+          "k": 2,
+          "rank": 4,
+          "fraction": 0.6299058,
+          "regular_cny": 302.496547,
+          "reference_cny": 184.6103899,
+          "target_cny": 116.2871521,
+          "slack": 0.0,
+          "cap_cny": [
+            118.7806635,
+            116.2871521
+          ],
+          "targets": {
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+          },
+          "max_raw_sum": 0.3283202,
+          "ordinary_inputs": {
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+            "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 3,
+            "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 3
+          },
+          "band": [
+            0.141,
+            0.1495
+          ],
+          "mean_range": [
+            0.149338,
+            0.1493384
+          ],
+          "cost": 64.0772604,
+          "ordinary": [
+            2.9788479,
+            2.0103555,
+            0.3815273
+          ],
+          "worst": [
+            2.0103555,
+            0.3815273,
+            0.0
+          ],
+          "pass3": true,
+          "pass4": true
+        },
+        "steps": 2,
+        "discount": 0.3700942
+      }
+    }
+  },
+  "locked_0802": {
+    "gate": {
+      "drops": 13,
+      "ordinary": [
+        89.0379513,
+        87.0129217,
+        86.3966083
+      ],
+      "worst": [
+        87.0129217,
+        86.3966083,
+        85.5161607
+      ],
+      "cap3": 86.0129217,
+      "cap4": 85.5161607
+    },
+    "band": [
+      0.215,
+      0.299
+    ],
+    "relaxation": {
+      "min_eight_cny": 425.8548774,
+      "max_pair_cny": 133.0450174,
+      "best_possible_advantage": {
+        "ordinary": [
+          {
+            "rank": 3,
+            "craft_before_pair": 21.8537144,
+            "sell_split": 20.9116389,
+            "sell_joint": 21.9016389,
+            "delta_split": 0.9420755,
+            "delta_joint": -0.0479245,
+            "regular_limit_joint_cny": 425.5416615
+          },
+          {
+            "rank": 4,
+            "craft_before_pair": 21.237401,
+            "sell_split": 20.4714151,
+            "sell_joint": 21.4614151,
+            "delta_split": 0.7659859,
+            "delta_joint": -0.2240141,
+            "regular_limit_joint_cny": 424.3908098
+          }
+        ],
+        "worst": [
+          {
+            "rank": 3,
+            "craft_before_pair": 21.237401,
+            "sell_split": 20.4714151,
+            "sell_joint": 21.4614151,
+            "delta_split": 0.7659859,
+            "delta_joint": -0.2240141,
+            "regular_limit_joint_cny": 424.3908098
+          },
+          {
+            "rank": 4,
+            "craft_before_pair": 20.3569534,
+            "sell_split": 20.0311913,
+            "sell_joint": 21.0211913,
+            "delta_split": 0.3257621,
+            "delta_joint": -0.6642379,
+            "regular_limit_joint_cny": 421.5136805
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "wear_probe": 0.3,
+        "wear_upper_exclusive": 0.3007001,
+        "regular_cny": 425.8548774,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "lowest_compatible_pair_cny": null,
+        "cap3_cny": 136.2916514,
+        "cap4_cny": 133.0450174,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.8537144,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": 0.9420755,
+              "delta_joint": -0.0479245,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 21.237401,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.7659859,
+              "delta_joint": -0.2240141,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.237401,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.7659859,
+              "delta_joint": -0.2240141,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 20.3569534,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": 0.3257621,
+              "delta_joint": -0.6642379,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.33,
+        "wear_upper_exclusive": 0.3339413,
+        "regular_cny": 426.4559966,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "lowest_compatible_pair_cny": 502.0013352,
+        "cap3_cny": 135.6905322,
+        "cap4_cny": 132.4438982,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.7617383,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": 0.8500994,
+              "delta_joint": -0.1399006,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 21.1454249,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.6740099,
+              "delta_joint": -0.3159901,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.1454249,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.6740099,
+              "delta_joint": -0.3159901,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 20.2649773,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": 0.233786,
+              "delta_joint": -0.756214,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.36,
+        "wear_upper_exclusive": 0.36602,
+        "regular_cny": 427.2574889,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "lowest_compatible_pair_cny": 233.85685,
+        "cap3_cny": 134.8890399,
+        "cap4_cny": 131.6424059,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.6391036,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": 0.7274647,
+              "delta_joint": -0.2625353,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 21.0227902,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.5513751,
+              "delta_joint": -0.4386249,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.0227902,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.5513751,
+              "delta_joint": -0.4386249,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 20.1423426,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": 0.1111513,
+              "delta_joint": -0.8788487,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.4,
+        "wear_upper_exclusive": 0.4009989,
+        "regular_cny": 428.6259798,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "lowest_compatible_pair_cny": 198.1904433,
+        "cap3_cny": 133.520549,
+        "cap4_cny": 130.273915,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.4297135,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": 0.5180746,
+              "delta_joint": -0.4719254,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 20.8134001,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.3419851,
+              "delta_joint": -0.6480149,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 20.8134001,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": 0.3419851,
+              "delta_joint": -0.6480149,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 19.9329525,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": -0.0982388,
+              "delta_joint": -1.0882388,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.45,
+        "wear_upper_exclusive": 0.4581449,
+        "regular_cny": 431.1640387,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "lowest_compatible_pair_cny": 190.9102217,
+        "cap3_cny": 130.9824901,
+        "cap4_cny": 127.7358561,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 21.0413702,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": 0.1297312,
+              "delta_joint": -0.8602688,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 20.4250568,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -0.0463583,
+              "delta_joint": -1.0363583,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 20.4250568,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -0.0463583,
+              "delta_joint": -1.0363583,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 19.5446092,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": -0.4865821,
+              "delta_joint": -1.4765821,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.5,
+        "wear_upper_exclusive": 0.5001192,
+        "regular_cny": 434.770754,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 8
+        },
+        "lowest_compatible_pair_cny": 186.496073,
+        "cap3_cny": 127.3757748,
+        "cap4_cny": 124.1291408,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 20.4895138,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": -0.4221251,
+              "delta_joint": -1.4121251,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 19.8732005,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -0.5982146,
+              "delta_joint": -1.5882146,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 19.8732005,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -0.5982146,
+              "delta_joint": -1.5882146,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 18.9927528,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": -1.0384384,
+              "delta_joint": -2.0284384,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.55,
+        "wear_upper_exclusive": 0.5501333,
+        "regular_cny": 440.5147821,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 7,
+          "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+        },
+        "lowest_compatible_pair_cny": 186.1012679,
+        "cap3_cny": 121.6317468,
+        "cap4_cny": 118.3851128,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 19.6106315,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": -1.3010074,
+              "delta_joint": -2.2910074,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 18.9943182,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -1.4770969,
+              "delta_joint": -2.4670969,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 18.9943182,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -1.4770969,
+              "delta_joint": -2.4670969,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 18.1138705,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": -1.9173207,
+              "delta_joint": -2.9073207,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.6,
+        "wear_upper_exclusive": 0.6088087,
+        "regular_cny": 448.730078,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 7,
+          "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+        },
+        "lowest_compatible_pair_cny": 186.1012679,
+        "cap3_cny": 113.4164508,
+        "cap4_cny": 110.1698169,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 18.3536254,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": -2.5580135,
+              "delta_joint": -3.5480135,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 17.7373121,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -2.734103,
+              "delta_joint": -3.724103,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 17.7373121,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -2.734103,
+              "delta_joint": -3.724103,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 16.8568644,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": -3.1743268,
+              "delta_joint": -4.1643268,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      },
+      {
+        "wear_probe": 0.65,
+        "wear_upper_exclusive": 0.6588228,
+        "regular_cny": 454.474106,
+        "inputs": {
+          "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+          "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+        },
+        "lowest_compatible_pair_cny": 185.005195,
+        "cap3_cny": 107.6724228,
+        "cap4_cny": 104.4257888,
+        "use_value": {
+          "ordinary": [
+            {
+              "rank": 3,
+              "craft_before_pair": 17.4747431,
+              "sell_split": 20.9116389,
+              "sell_joint": 21.9016389,
+              "delta_split": -3.4368958,
+              "delta_joint": -4.4268958,
+              "regular_limit_joint_cny": 425.5416615
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 16.8584298,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -3.6129853,
+              "delta_joint": -4.6029853,
+              "regular_limit_joint_cny": 424.3908098
+            }
+          ],
+          "worst": [
+            {
+              "rank": 3,
+              "craft_before_pair": 16.8584298,
+              "sell_split": 20.4714151,
+              "sell_joint": 21.4614151,
+              "delta_split": -3.6129853,
+              "delta_joint": -4.6029853,
+              "regular_limit_joint_cny": 424.3908098
+            },
+            {
+              "rank": 4,
+              "craft_before_pair": 15.9779821,
+              "sell_split": 20.0311913,
+              "sell_joint": 21.0211913,
+              "delta_split": -4.0532091,
+              "delta_joint": -5.0432091,
+              "regular_limit_joint_cny": 421.5136805
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
