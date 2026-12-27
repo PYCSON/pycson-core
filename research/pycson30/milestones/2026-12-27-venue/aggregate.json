@@ -1,0 +1,1973 @@
+{
+  "date": "2026-12-27",
+  "status": "research_only_not_synchronous",
+  "cash": {
+    "total": 2945,
+    "matched": 0,
+    "internal": 1169,
+    "retained": 1776,
+    "channels": {
+      "Land": 515,
+      "LIS": 1261
+    }
+  },
+  "wallet": {
+    "total": 71,
+    "matched": 57,
+    "internal": 0,
+    "retained": 14,
+    "channels": {
+      "W": 14
+    }
+  },
+  "nonoverlap": 609,
+  "sales": {
+    "total": 78,
+    "matched": 0,
+    "internal": 0,
+    "retained": 78,
+    "channels": {
+      "CSFloat": 78
+    }
+  },
+  "grades": 35,
+  "cross_outputs": 23,
+  "legacy_outputs": 16,
+  "cases": {
+    "w532_0": {
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.25,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.25,
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 0.15,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 0.1
+      },
+      "spend": 78.91545501,
+      "net": [
+        -3.64874257,
+        -4.94603337,
+        -6.13509715,
+        -7.36773843
+      ],
+      "peak": 0.27572024,
+      "loss3": 0.6,
+      "mean": 0.29849444,
+      "room": 0.00050538,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 78.91545501,
+      "sources": {
+        "Land": 5,
+        "LIS": 5
+      },
+      "fourth_floor": null
+    },
+    "w3_0": {
+      "mix": {
+        "CS20": 7,
+        "Prisma": 1,
+        "Chroma 2": 2
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ AWP | Wildfire (Well-Worn)": 0.35,
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": 0.35,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.05,
+        "StatTrak™ M4A4 | The Emperor (Well-Worn)": 0.05,
+        "StatTrak™ M4A1-S | Hyper Beast (Battle-Scarred)": 0.1,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.1
+      },
+      "spend": 52.06866658,
+      "net": [
+        4.79844858,
+        1.9303608,
+        -4.10837259,
+        -5.56473084
+      ],
+      "peak": 0.4187838,
+      "loss3": 0.45,
+      "mean": 0.54129305,
+      "room": 0.00084935,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 52.06866658,
+      "sources": {
+        "LIS": 8,
+        "Land": 2
+      },
+      "fourth_floor": null
+    },
+    "w4_0": {
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Snakebite": 7
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+        "StatTrak™ MP7 | Abyssal Apparition (Battle-Scarred)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 4
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.15,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | In Living Color (Field-Tested)": 0.35,
+        "StatTrak™ USP-S | The Traitor (Field-Tested)": 0.35
+      },
+      "spend": 37.92479326,
+      "net": [
+        -3.31273766,
+        -3.83896468,
+        -4.14171365,
+        -5.11461008
+      ],
+      "peak": 0.41085025,
+      "loss3": 0.35,
+      "mean": 0.37901486,
+      "room": 0.00048492,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 37.92479326,
+      "sources": {
+        "Land": 2,
+        "LIS": 8
+      },
+      "fourth_floor": null
+    },
+    "w532_2": {
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.25,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.25,
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 0.15,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 0.1
+      },
+      "spend": 77.40343173,
+      "net": [
+        -2.13671928,
+        -3.43401008,
+        -4.62307386,
+        -5.85571514
+      ],
+      "peak": 0.27572024,
+      "loss3": 0.6,
+      "mean": 0.2975477,
+      "room": 0.00145192,
+      "past": 2,
+      "past_cost": 8.24765808,
+      "ordinary": 69.15577364,
+      "sources": {
+        "Land": 3,
+        "LIS": 5,
+        "CSFloat": 2
+      },
+      "fourth_floor": null
+    },
+    "w3_2": {
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Snakebite": 7
+      },
+      "materials": {
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 5,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.15,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | In Living Color (Field-Tested)": 0.35,
+        "StatTrak™ USP-S | The Traitor (Field-Tested)": 0.35
+      },
+      "spend": 36.46386778,
+      "net": [
+        -1.85181218,
+        -2.3780392,
+        -2.68078817,
+        -3.6536846
+      ],
+      "peak": 0.41085025,
+      "loss3": 0.35,
+      "mean": 0.37812244,
+      "room": 0.00137714,
+      "past": 2,
+      "past_cost": 8.24765808,
+      "ordinary": 28.2162097,
+      "sources": {
+        "LIS": 8,
+        "CSFloat": 2
+      },
+      "fourth_floor": null
+    },
+    "w4_2": {
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Snakebite": 7
+      },
+      "materials": {
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ XM1014 | XOXO (Well-Worn)": 5,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.15,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | In Living Color (Field-Tested)": 0.35,
+        "StatTrak™ USP-S | The Traitor (Field-Tested)": 0.35
+      },
+      "spend": 36.46386778,
+      "net": [
+        -1.85181218,
+        -2.3780392,
+        -2.68078817,
+        -3.6536846
+      ],
+      "peak": 0.41085025,
+      "loss3": 0.35,
+      "mean": 0.37812244,
+      "room": 0.00137714,
+      "past": 2,
+      "past_cost": 8.24765808,
+      "ordinary": 28.2162097,
+      "sources": {
+        "LIS": 8,
+        "CSFloat": 2
+      },
+      "fourth_floor": null
+    },
+    "w64": {
+      "mix": {
+        "CS20": 6,
+        "Prisma": 4
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 6,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 2,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ AWP | Wildfire (Well-Worn)": 0.3,
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": 0.3,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.2,
+        "StatTrak™ M4A4 | The Emperor (Well-Worn)": 0.2
+      },
+      "spend": 44.93541255,
+      "net": [
+        4.66290817,
+        1.04941574,
+        -4.46696101,
+        -5.91237709
+      ],
+      "peak": 0.42541062,
+      "loss3": 0.7,
+      "mean": 0.54176583,
+      "room": 0.00037653,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 44.93541255,
+      "sources": {
+        "LIS": 10
+      },
+      "fourth_floor": null
+    },
+    "x532_0": {
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.25,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.25,
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 0.15,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 0.1
+      },
+      "spend": 78.91545501,
+      "net": [
+        0.93081985,
+        -0.73074342,
+        -3.31262995,
+        -4.26559662
+      ],
+      "peak": 0.26534573,
+      "loss3": 0.6,
+      "mean": 0.29849444,
+      "room": 0.00050538,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 78.91545501,
+      "sources": {
+        "Land": 5,
+        "LIS": 5
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            -0.73074342,
+            -3.99825432,
+            null
+          ],
+          "CSFloat": [
+            -0.99450615,
+            -3.43874914,
+            null
+          ],
+          "DMarket": [
+            -0.73074342,
+            -3.31262995,
+            null
+          ],
+          "ECOSteam": [
+            -0.85065776,
+            -3.45385305,
+            -4.56639971
+          ],
+          "Market.CSGO": [
+            -2.38168716,
+            -4.10233463,
+            null
+          ],
+          "Waxpeer": [
+            -1.27800913,
+            -3.47589194,
+            -4.57023695
+          ],
+          "White Market": [
+            -0.73074342,
+            -3.31262995,
+            -4.26559662
+          ],
+          "YouPin898": [
+            -3.31262995,
+            -4.26559662,
+            null
+          ]
+        },
+        "uniform": [
+          -5.80720501,
+          -6.60955501,
+          -7.48390501
+        ],
+        "limit3": -3.31262995,
+        "limit4": -4.26559662,
+        "shock1": [
+          -1.51259053,
+          -4.0686582,
+          -5.01209521
+        ]
+      }
+    },
+    "x3_0": {
+      "mix": {
+        "CS20": 7,
+        "Glove": 2,
+        "Chroma 2": 1
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 2,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+      },
+      "weights": {
+        "StatTrak™ AWP | Wildfire (Well-Worn)": 0.35,
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": 0.35,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+        "StatTrak™ SSG 08 | Dragonfire (Field-Tested)": 0.1,
+        "StatTrak™ M4A1-S | Hyper Beast (Battle-Scarred)": 0.05,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.05
+      },
+      "spend": 53.72423556,
+      "net": [
+        6.6259459,
+        5.27312,
+        3.8046945,
+        null
+      ],
+      "peak": 0.44420761,
+      "loss3": 0.35,
+      "mean": 0.53944557,
+      "room": 0.00248859,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 53.72423556,
+      "sources": {
+        "LIS": 9,
+        "Land": 1
+      },
+      "fourth_floor": [
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        18.23933787
+      ],
+      "stress": {
+        "drop": {
+          "Buff163": [
+            5.27312,
+            null,
+            null
+          ],
+          "CSFloat": [
+            5.27312,
+            3.78833351,
+            null
+          ],
+          "DMarket": [
+            5.27312,
+            3.8046945,
+            null
+          ],
+          "ECOSteam": [
+            4.53359836,
+            3.64816709,
+            null
+          ],
+          "Market.CSGO": [
+            4.49311561,
+            null,
+            null
+          ],
+          "Waxpeer": [
+            4.55639296,
+            3.55710169,
+            null
+          ],
+          "White Market": [
+            5.27312,
+            3.6513977,
+            null
+          ],
+          "YouPin898": [
+            4.57252207,
+            null,
+            null
+          ]
+        },
+        "uniform": [
+          2.18681444,
+          1.07981444,
+          null
+        ],
+        "limit3": 3.8046945,
+        "limit4": null,
+        "shock1": [
+          4.68314644,
+          3.2294052,
+          null
+        ]
+      }
+    },
+    "x4_0": {
+      "mix": {
+        "Prisma": 2,
+        "Chroma 2": 8
+      },
+      "materials": {
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 2,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 6,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1,
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4
+      },
+      "spend": 74.42906745,
+      "net": [
+        2.45733323,
+        2.09762465,
+        0.7162576,
+        -0.45271161
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.4455236,
+      "room": 0.0039762,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 74.42906745,
+      "sources": {
+        "LIS": 8,
+        "Land": 2
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            2.09762465,
+            -0.18654591,
+            null
+          ],
+          "CSFloat": [
+            1.95263692,
+            0.41217019,
+            null
+          ],
+          "DMarket": [
+            2.09762465,
+            0.47593684,
+            null
+          ],
+          "ECOSteam": [
+            0.86124533,
+            -0.1486242,
+            -3.23394041
+          ],
+          "Market.CSGO": [
+            0.7162576,
+            -0.45271161,
+            null
+          ],
+          "Waxpeer": [
+            2.09762465,
+            0.69041268,
+            -3.23394041
+          ],
+          "White Market": [
+            2.09762465,
+            0.7162576,
+            null
+          ],
+          "YouPin898": [
+            2.09762465,
+            0.7162576,
+            -1.25279201
+          ]
+        },
+        "uniform": [
+          -2.72346745,
+          -3.53346745,
+          -4.99326745
+        ],
+        "limit3": 0.7162576,
+        "limit4": -0.45271161,
+        "shock1": [
+          1.33235773,
+          -0.03519565,
+          -1.19247517
+        ]
+      }
+    },
+    "x532_2": {
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.25,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.25,
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 0.15,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 0.1
+      },
+      "spend": 77.40343173,
+      "net": [
+        2.44284313,
+        0.78127987,
+        -1.80060666,
+        -2.75357333
+      ],
+      "peak": 0.26534573,
+      "loss3": 0.6,
+      "mean": 0.2975477,
+      "room": 0.00145192,
+      "past": 2,
+      "past_cost": 8.24765808,
+      "ordinary": 69.15577364,
+      "sources": {
+        "Land": 3,
+        "LIS": 5,
+        "CSFloat": 2
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            0.78127987,
+            -2.48623104,
+            null
+          ],
+          "CSFloat": [
+            0.51751714,
+            -1.92672585,
+            null
+          ],
+          "DMarket": [
+            0.78127987,
+            -1.80060666,
+            null
+          ],
+          "ECOSteam": [
+            0.66136553,
+            -1.94182976,
+            -3.05437642
+          ],
+          "Market.CSGO": [
+            -0.86966388,
+            -2.59031134,
+            null
+          ],
+          "Waxpeer": [
+            0.23401416,
+            -1.96386865,
+            -3.05821366
+          ],
+          "White Market": [
+            0.78127987,
+            -1.80060666,
+            -2.75357333
+          ],
+          "YouPin898": [
+            -1.80060666,
+            -2.75357333,
+            null
+          ]
+        },
+        "uniform": [
+          -4.29518173,
+          -5.09753173,
+          -5.97188173
+        ],
+        "limit3": -1.80060666,
+        "limit4": -2.75357333,
+        "shock1": [
+          -0.00056725,
+          -2.55663491,
+          -3.50007192
+        ]
+      }
+    },
+    "x3_2": {
+      "mix": {
+        "CS20": 6,
+        "Prisma": 3,
+        "Glove": 1
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 6,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ AWP | Wildfire (Well-Worn)": 0.3,
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": 0.3,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | The Emperor (Well-Worn)": 0.15,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.05,
+        "StatTrak™ SSG 08 | Dragonfire (Field-Tested)": 0.05
+      },
+      "spend": 46.81718384,
+      "net": [
+        6.78055001,
+        5.75828165,
+        4.25944251,
+        null
+      ],
+      "peak": 0.42884791,
+      "loss3": 0.45,
+      "mean": 0.54112101,
+      "room": 0.00102104,
+      "past": 2,
+      "past_cost": 8.35075381,
+      "ordinary": 38.46643003,
+      "sources": {
+        "LIS": 8,
+        "CSFloat": 2
+      },
+      "fourth_floor": [
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        16.01208597
+      ],
+      "stress": {
+        "drop": {
+          "Buff163": [
+            5.75828165,
+            null,
+            null
+          ],
+          "CSFloat": [
+            5.57455003,
+            3.89896136,
+            null
+          ],
+          "DMarket": [
+            5.75828165,
+            3.89896136,
+            null
+          ],
+          "ECOSteam": [
+            4.94524474,
+            4.0099937,
+            null
+          ],
+          "Market.CSGO": [
+            5.07356783,
+            null,
+            null
+          ],
+          "Waxpeer": [
+            4.94415633,
+            3.97264149,
+            null
+          ],
+          "White Market": [
+            5.75828165,
+            4.0099937,
+            null
+          ],
+          "YouPin898": [
+            5.25621105,
+            null,
+            null
+          ]
+        },
+        "uniform": [
+          3.07196616,
+          2.19446616,
+          null
+        ],
+        "limit3": 4.25944251,
+        "limit4": null,
+        "shock1": [
+          5.232527,
+          3.74867625,
+          null
+        ]
+      }
+    },
+    "x4_2": {
+      "mix": {
+        "Chroma 2": 8,
+        "Prisma": 2
+      },
+      "materials": {
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 6,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1
+      },
+      "spend": 73.6026549,
+      "net": [
+        3.28374578,
+        2.9240372,
+        1.54267015,
+        0.37370094
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44936947,
+      "room": 0.00012996,
+      "past": 2,
+      "past_cost": 8.35075381,
+      "ordinary": 65.2519011,
+      "sources": {
+        "LIS": 6,
+        "Land": 2,
+        "CSFloat": 2
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            2.9240372,
+            0.63986663,
+            null
+          ],
+          "CSFloat": [
+            2.77904947,
+            1.23858274,
+            null
+          ],
+          "DMarket": [
+            2.9240372,
+            1.30234938,
+            null
+          ],
+          "ECOSteam": [
+            1.68765788,
+            0.67778835,
+            -2.40752786
+          ],
+          "Market.CSGO": [
+            1.54267015,
+            0.37370094,
+            null
+          ],
+          "Waxpeer": [
+            2.9240372,
+            1.51682522,
+            -2.40752786
+          ],
+          "White Market": [
+            2.9240372,
+            1.54267015,
+            null
+          ],
+          "YouPin898": [
+            2.9240372,
+            1.54267015,
+            -0.42637946
+          ]
+        },
+        "uniform": [
+          -1.8970549,
+          -2.7070549,
+          -4.1668549
+        ],
+        "limit3": 1.54267015,
+        "limit4": 0.37370094,
+        "shock1": [
+          2.15877027,
+          0.7912169,
+          -0.36606262
+        ]
+      }
+    },
+    "x64": null,
+    "alt1": {
+      "mix": {
+        "Prisma": 2,
+        "Chroma 2": 8
+      },
+      "materials": {
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 6,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1
+      },
+      "weights": {
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1,
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4
+      },
+      "spend": 73.99587211,
+      "net": [
+        2.89052857,
+        2.53081999,
+        1.14945295,
+        -0.01951627
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44860901,
+      "room": 0.00089061,
+      "past": 1,
+      "past_cost": 4.22692477,
+      "ordinary": 69.76894734,
+      "sources": {
+        "LIS": 7,
+        "Land": 2,
+        "CSFloat": 1
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            2.53081999,
+            0.24664943,
+            null
+          ],
+          "CSFloat": [
+            2.38583226,
+            0.84536554,
+            null
+          ],
+          "DMarket": [
+            2.53081999,
+            0.90913218,
+            null
+          ],
+          "ECOSteam": [
+            1.29444067,
+            0.28457114,
+            -2.80074507
+          ],
+          "Market.CSGO": [
+            1.14945295,
+            -0.01951627,
+            null
+          ],
+          "Waxpeer": [
+            2.53081999,
+            1.12360802,
+            -2.80074507
+          ],
+          "White Market": [
+            2.53081999,
+            1.14945295,
+            null
+          ],
+          "YouPin898": [
+            2.53081999,
+            1.14945295,
+            -0.81959666
+          ]
+        },
+        "uniform": [
+          -2.29027211,
+          -3.10027211,
+          -4.56007211
+        ],
+        "limit3": 1.14945295,
+        "limit4": -0.01951627,
+        "shock1": [
+          1.76555307,
+          0.3979997,
+          -0.75927982
+        ]
+      },
+      "threshold": {
+        "buffer": 0.0,
+        "margin": -0.01951627,
+        "cap3": 5.21493754,
+        "cap4": 4.08106976,
+        "cap4_down1": 3.36351959
+      }
+    },
+    "alt2": {
+      "mix": {
+        "Chroma 2": 8,
+        "Prisma": 2
+      },
+      "materials": {
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 6,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1
+      },
+      "spend": 73.6026549,
+      "net": [
+        3.28374578,
+        2.9240372,
+        1.54267015,
+        0.37370094
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44936947,
+      "room": 0.00012996,
+      "past": 2,
+      "past_cost": 8.35075381,
+      "ordinary": 65.2519011,
+      "sources": {
+        "LIS": 6,
+        "Land": 2,
+        "CSFloat": 2
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            2.9240372,
+            0.63986663,
+            null
+          ],
+          "CSFloat": [
+            2.77904947,
+            1.23858274,
+            null
+          ],
+          "DMarket": [
+            2.9240372,
+            1.30234938,
+            null
+          ],
+          "ECOSteam": [
+            1.68765788,
+            0.67778835,
+            -2.40752786
+          ],
+          "Market.CSGO": [
+            1.54267015,
+            0.37370094,
+            null
+          ],
+          "Waxpeer": [
+            2.9240372,
+            1.51682522,
+            -2.40752786
+          ],
+          "White Market": [
+            2.9240372,
+            1.54267015,
+            null
+          ],
+          "YouPin898": [
+            2.9240372,
+            1.54267015,
+            -0.42637946
+          ]
+        },
+        "uniform": [
+          -1.8970549,
+          -2.7070549,
+          -4.1668549
+        ],
+        "limit3": 1.54267015,
+        "limit4": 0.37370094,
+        "shock1": [
+          2.15877027,
+          0.7912169,
+          -0.36606262
+        ]
+      },
+      "threshold": {
+        "buffer": 0.0,
+        "margin": 0.37370094,
+        "cap3": 9.59634734,
+        "cap4": 8.46247956,
+        "cap4_down1": 7.74492939
+      }
+    },
+    "LIS_532": {
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Breakout": 3,
+        "Glove": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+        "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 2
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.25,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.25,
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 0.15,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 0.1
+      },
+      "spend": 79.85565468,
+      "net": [
+        -0.00937983,
+        -1.67094309,
+        -4.25282962,
+        -5.20579629
+      ],
+      "peak": 0.26534573,
+      "loss3": 0.6,
+      "mean": 0.29801363,
+      "room": 0.00098613,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 79.85565468,
+      "sources": {
+        "LIS": 10
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            -1.67094309,
+            -4.93845399,
+            null
+          ],
+          "CSFloat": [
+            -1.93470582,
+            -4.37894881,
+            null
+          ],
+          "DMarket": [
+            -1.67094309,
+            -4.25282962,
+            null
+          ],
+          "ECOSteam": [
+            -1.79085743,
+            -4.39405272,
+            -5.50659938
+          ],
+          "Market.CSGO": [
+            -3.32188683,
+            -5.0425343,
+            null
+          ],
+          "Waxpeer": [
+            -2.2182088,
+            -4.41609161,
+            -5.51043662
+          ],
+          "White Market": [
+            -1.67094309,
+            -4.25282962,
+            -5.20579629
+          ],
+          "YouPin898": [
+            -4.25282962,
+            -5.20579629,
+            null
+          ]
+        },
+        "uniform": [
+          -6.74740468,
+          -7.54975468,
+          -8.42410468
+        ],
+        "limit3": -4.25282962,
+        "limit4": -5.20579629,
+        "shock1": [
+          -2.4527902,
+          -5.00885787,
+          -5.95229488
+        ]
+      }
+    },
+    "LIS_alt": {
+      "mix": {
+        "Prisma": 2,
+        "Chroma 2": 8
+      },
+      "materials": {
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 8
+      },
+      "weights": {
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1,
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4
+      },
+      "spend": 74.74587386,
+      "net": [
+        2.14052682,
+        1.78081824,
+        0.39945119,
+        -0.76951802
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44658916,
+      "room": 0.0029106,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 74.74587386,
+      "sources": {
+        "LIS": 10
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            1.78081824,
+            -0.50335233,
+            null
+          ],
+          "CSFloat": [
+            1.63583051,
+            0.09536378,
+            null
+          ],
+          "DMarket": [
+            1.78081824,
+            0.15913043,
+            null
+          ],
+          "ECOSteam": [
+            0.54443892,
+            -0.46543061,
+            -3.55074682
+          ],
+          "Market.CSGO": [
+            0.39945119,
+            -0.76951802,
+            null
+          ],
+          "Waxpeer": [
+            1.78081824,
+            0.37360627,
+            -3.55074682
+          ],
+          "White Market": [
+            1.78081824,
+            0.39945119,
+            null
+          ],
+          "YouPin898": [
+            1.78081824,
+            0.39945119,
+            -1.56959842
+          ]
+        },
+        "uniform": [
+          -3.04027386,
+          -3.85027386,
+          -5.31007386
+        ],
+        "limit3": 0.39945119,
+        "limit4": -0.76951802,
+        "shock1": [
+          1.01555132,
+          -0.35200206,
+          -1.50928158
+        ]
+      }
+    },
+    "Land_532": {
+      "mix": {
+        "Dreams & Nightmares": 5,
+        "Glove": 2,
+        "Breakout": 3
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3
+      },
+      "weights": {
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": 0.25,
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.25,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 0.1,
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 0.15,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 0.15
+      },
+      "spend": 79.06874844,
+      "net": [
+        0.77752642,
+        -0.88403684,
+        -3.46592337,
+        -4.41889005
+      ],
+      "peak": 0.26534573,
+      "loss3": 0.6,
+      "mean": 0.29877038,
+      "room": 0.00022949,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 79.06874844,
+      "sources": {
+        "Land": 10
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            -0.88403684,
+            -4.15154775,
+            null
+          ],
+          "CSFloat": [
+            -1.14779957,
+            -3.59204257,
+            null
+          ],
+          "DMarket": [
+            -0.88403684,
+            -3.46592337,
+            null
+          ],
+          "ECOSteam": [
+            -1.00395118,
+            -3.60714648,
+            -4.71969313
+          ],
+          "Market.CSGO": [
+            -2.53498059,
+            -4.25562806,
+            null
+          ],
+          "Waxpeer": [
+            -1.43130256,
+            -3.62918536,
+            -4.72353037
+          ],
+          "White Market": [
+            -0.88403684,
+            -3.46592337,
+            -4.41889005
+          ],
+          "YouPin898": [
+            -3.46592337,
+            -4.41889005,
+            null
+          ]
+        },
+        "uniform": [
+          -5.96049844,
+          -6.76284844,
+          -7.63719844
+        ],
+        "limit3": -3.46592337,
+        "limit4": -4.41889005,
+        "shock1": [
+          -1.66588396,
+          -4.22195162,
+          -5.16538863
+        ]
+      }
+    },
+    "Land_alt": {
+      "mix": {
+        "Chroma 2": 8,
+        "Prisma": 2
+      },
+      "materials": {
+        "StatTrak™ FAMAS | Djinn (Field-Tested)": 1,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 3,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 4,
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1
+      },
+      "spend": 75.28751063,
+      "net": [
+        1.59889005,
+        1.23918147,
+        -0.14218557,
+        -1.31115479
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44668523,
+      "room": 0.00281464,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 75.28751063,
+      "sources": {
+        "Land": 10
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            1.23918147,
+            -1.04498909,
+            null
+          ],
+          "CSFloat": [
+            1.09419374,
+            -0.44627298,
+            null
+          ],
+          "DMarket": [
+            1.23918147,
+            -0.38250634,
+            null
+          ],
+          "ECOSteam": [
+            0.00280215,
+            -1.00706738,
+            -4.09238359
+          ],
+          "Market.CSGO": [
+            -0.14218557,
+            -1.31115479,
+            null
+          ],
+          "Waxpeer": [
+            1.23918147,
+            -0.1680305,
+            -4.09238359
+          ],
+          "White Market": [
+            1.23918147,
+            -0.14218557,
+            null
+          ],
+          "YouPin898": [
+            1.23918147,
+            -0.14218557,
+            -2.11123518
+          ]
+        },
+        "uniform": [
+          -3.58191063,
+          -4.39191063,
+          -5.85171063
+        ],
+        "limit3": -0.14218557,
+        "limit4": -1.31115479,
+        "shock1": [
+          0.47391455,
+          -0.89363882,
+          -2.05091835
+        ]
+      }
+    },
+    "separate": {
+      "mix": {
+        "Chroma 2": 8,
+        "Prisma": 2
+      },
+      "materials": {
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 5,
+        "StatTrak™ R8 Revolver | Skull Crusher (Well-Worn)": 2,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3
+      },
+      "weights": {
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1
+      },
+      "spend": 74.76631299,
+      "net": [
+        2.12008769,
+        1.76037911,
+        0.37901207,
+        -0.78995714
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44685422,
+      "room": 0.00264559,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 74.76631299,
+      "sources": {
+        "LIS": 5,
+        "Land": 5
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            1.76037911,
+            -0.52379145,
+            null
+          ],
+          "CSFloat": [
+            1.61539139,
+            0.07492466,
+            null
+          ],
+          "DMarket": [
+            1.76037911,
+            0.1386913,
+            null
+          ],
+          "ECOSteam": [
+            0.5239998,
+            -0.48586973,
+            -3.57118594
+          ],
+          "Market.CSGO": [
+            0.37901207,
+            -0.78995714,
+            null
+          ],
+          "Waxpeer": [
+            1.76037911,
+            0.35316714,
+            -3.57118594
+          ],
+          "White Market": [
+            1.76037911,
+            0.37901207,
+            null
+          ],
+          "YouPin898": [
+            1.76037911,
+            0.37901207,
+            -1.59003754
+          ]
+        },
+        "uniform": [
+          -3.06071299,
+          -3.87071299,
+          -5.33051299
+        ],
+        "limit3": 0.37901207,
+        "limit4": -0.78995714,
+        "shock1": [
+          0.99511219,
+          -0.37244118,
+          -1.5297207
+        ]
+      }
+    },
+    "no_wallet": {
+      "mix": {
+        "Prisma": 2,
+        "Chroma 2": 8
+      },
+      "materials": {
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 2,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 6,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1,
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4
+      },
+      "spend": 74.42906745,
+      "net": [
+        2.45733323,
+        2.09762465,
+        0.7162576,
+        -0.45271161
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.4455236,
+      "room": 0.0039762,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 74.42906745,
+      "sources": {
+        "LIS": 8,
+        "Land": 2
+      },
+      "fourth_floor": null,
+      "stress": {
+        "drop": {
+          "Buff163": [
+            2.09762465,
+            -0.18654591,
+            null
+          ],
+          "CSFloat": [
+            1.95263692,
+            0.41217019,
+            null
+          ],
+          "DMarket": [
+            2.09762465,
+            0.47593684,
+            null
+          ],
+          "ECOSteam": [
+            0.86124533,
+            -0.1486242,
+            -3.23394041
+          ],
+          "Market.CSGO": [
+            0.7162576,
+            -0.45271161,
+            null
+          ],
+          "Waxpeer": [
+            2.09762465,
+            0.69041268,
+            -3.23394041
+          ],
+          "White Market": [
+            2.09762465,
+            0.7162576,
+            null
+          ],
+          "YouPin898": [
+            2.09762465,
+            0.7162576,
+            -1.25279201
+          ]
+        },
+        "uniform": [
+          -2.72346745,
+          -3.53346745,
+          -4.99326745
+        ],
+        "limit3": 0.7162576,
+        "limit4": -0.45271161,
+        "shock1": [
+          1.33235773,
+          -0.03519565,
+          -1.19247517
+        ]
+      }
+    },
+    "stress4": {
+      "mix": {
+        "Prisma": 8,
+        "Chroma 2": 2
+      },
+      "materials": {
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 2,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 3,
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 3,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 1,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+      },
+      "weights": {
+        "StatTrak™ Five-SeveN | Angry Mob (Well-Worn)": 0.4,
+        "StatTrak™ M4A4 | The Emperor (Well-Worn)": 0.4,
+        "StatTrak™ M4A1-S | Hyper Beast (Battle-Scarred)": 0.1,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.1
+      },
+      "spend": 52.43657079,
+      "net": [
+        0.39872921,
+        -1.74507079,
+        -2.41467079,
+        -2.79447079
+      ],
+      "peak": 0.413235,
+      "loss3": 0.8,
+      "mean": 0.55217097,
+      "room": 0.00859924,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 52.43657079,
+      "sources": {
+        "LIS": 9,
+        "Land": 1
+      },
+      "fourth_floor": null
+    },
+    "stress3": {
+      "mix": {
+        "CS20": 6,
+        "Prisma": 3,
+        "Chroma 2": 1
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 6,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 3,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+      },
+      "weights": {
+        "StatTrak™ AWP | Wildfire (Well-Worn)": 0.3,
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": 0.3,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | The Emperor (Well-Worn)": 0.15,
+        "StatTrak™ M4A1-S | Hyper Beast (Battle-Scarred)": 0.05,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.05
+      },
+      "spend": 48.41006351,
+      "net": [
+        4.06118649,
+        2.41823649,
+        1.51193649,
+        null
+      ],
+      "peak": 0.4239073,
+      "loss3": 0.45,
+      "mean": 0.54122103,
+      "room": 0.00092136,
+      "past": 0,
+      "past_cost": 0.0,
+      "ordinary": 48.41006351,
+      "sources": {
+        "LIS": 9,
+        "Land": 1
+      },
+      "fourth_floor": [
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        23.60921169
+      ]
+    },
+    "reserve1": {
+      "mix": {
+        "Prisma": 2,
+        "Chroma 2": 8
+      },
+      "materials": {
+        "StatTrak™ AUG | Momentum (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 6,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1
+      },
+      "weights": {
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1,
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4
+      },
+      "spend": 74.03675036,
+      "net": [
+        2.84965032,
+        2.48994174,
+        1.1085747,
+        -0.06039451
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44434863,
+      "room": 0.00515098,
+      "past": 1,
+      "past_cost": 4.22692477,
+      "ordinary": 69.80982559,
+      "sources": {
+        "LIS": 7,
+        "Land": 2,
+        "CSFloat": 1
+      },
+      "fourth_floor": null,
+      "threshold": {
+        "buffer": 0.002,
+        "margin": -0.06039451,
+        "cap3": 5.17528677,
+        "cap4": 4.04141899,
+        "cap4_down1": 3.32386882
+      },
+      "stress": {
+        "drop": {
+          "Buff163": [
+            2.48994174,
+            0.20577118,
+            null
+          ],
+          "CSFloat": [
+            2.34495402,
+            0.80448729,
+            null
+          ],
+          "DMarket": [
+            2.48994174,
+            0.86825393,
+            null
+          ],
+          "ECOSteam": [
+            1.25356243,
+            0.2436929,
+            -2.84162331
+          ],
+          "Market.CSGO": [
+            1.1085747,
+            -0.06039451,
+            null
+          ],
+          "Waxpeer": [
+            2.48994174,
+            1.08272977,
+            -2.84162331
+          ],
+          "White Market": [
+            2.48994174,
+            1.1085747,
+            null
+          ],
+          "YouPin898": [
+            2.48994174,
+            1.1085747,
+            -0.86047491
+          ]
+        },
+        "uniform": [
+          -2.33115036,
+          -3.14115036,
+          -4.60095036
+        ],
+        "limit3": 1.1085747,
+        "limit4": -0.06039451,
+        "shock1": [
+          1.72467482,
+          0.35712145,
+          -0.80015807
+        ]
+      }
+    },
+    "reserve2": {
+      "mix": {
+        "Chroma 2": 8,
+        "Prisma": 2
+      },
+      "materials": {
+        "StatTrak™ FAMAS | Djinn (Well-Worn)": 6,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 2
+      },
+      "weights": {
+        "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+        "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+        "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1
+      },
+      "spend": 73.63331359,
+      "net": [
+        3.25308709,
+        2.89337851,
+        1.51201147,
+        0.34304225
+      ],
+      "peak": 0.44555885,
+      "loss3": 0.2,
+      "mean": 0.44639378,
+      "room": 0.00310565,
+      "past": 2,
+      "past_cost": 8.35075381,
+      "ordinary": 65.28255978,
+      "sources": {
+        "LIS": 6,
+        "Land": 2,
+        "CSFloat": 2
+      },
+      "fourth_floor": null,
+      "threshold": {
+        "buffer": 0.002,
+        "margin": 0.34304225,
+        "cap3": 9.56660926,
+        "cap4": 8.43274149,
+        "cap4_down1": 7.71519132
+      },
+      "stress": {
+        "drop": {
+          "Buff163": [
+            2.89337851,
+            0.60920795,
+            null
+          ],
+          "CSFloat": [
+            2.74839078,
+            1.20792406,
+            null
+          ],
+          "DMarket": [
+            2.89337851,
+            1.2716907,
+            null
+          ],
+          "ECOSteam": [
+            1.65699919,
+            0.64712966,
+            -2.43818655
+          ],
+          "Market.CSGO": [
+            1.51201147,
+            0.34304225,
+            null
+          ],
+          "Waxpeer": [
+            2.89337851,
+            1.48616654,
+            -2.43818655
+          ],
+          "White Market": [
+            2.89337851,
+            1.51201147,
+            null
+          ],
+          "YouPin898": [
+            2.89337851,
+            1.51201147,
+            -0.45703814
+          ]
+        },
+        "uniform": [
+          -1.92771359,
+          -2.73771359,
+          -4.19751359
+        ],
+        "limit3": 1.51201147,
+        "limit4": 0.34304225,
+        "shock1": [
+          2.12811159,
+          0.76055822,
+          -0.3967213
+        ]
+      }
+    },
+    "flat0": {
+      "sources": {
+        "LIS": 10
+      },
+      "spend": 75.09587386,
+      "net": [
+        1.79052682,
+        1.43081824,
+        0.04945119,
+        -1.11951802
+      ],
+      "extra": 0.35
+    },
+    "flat2": {
+      "sources": {
+        "LIS": 6,
+        "Land": 2,
+        "CSFloat": 2
+      },
+      "spend": 74.6526549,
+      "net": [
+        2.23374578,
+        1.8740372,
+        0.49267015,
+        -0.67629906
+      ],
+      "extra": 1.05
+    },
+    "old_rule": {
+      "mix": {
+        "CS20": 7,
+        "Prisma": 2,
+        "Chroma 2": 1
+      },
+      "net": [
+        5.05769536,
+        2.03828088,
+        -4.013736,
+        -5.46402589
+      ],
+      "spend": 48.45094175
+    },
+    "64_check": {
+      "peak": 0.45132195,
+      "net": [
+        5.98300156,
+        5.09500806,
+        3.59780121,
+        null
+      ],
+      "accepted": false
+    }
+  }
+}

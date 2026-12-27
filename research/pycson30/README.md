@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15.2 market research
 
+[3.15.2　跨站卖出和八件补料](milestones/2026-12-27-venue/README.md) · [分开核算买单深度和卖场排名](lab/venue315.py) · [汇总](milestones/2026-12-27-venue/aggregate.json)
+
 [3.15.2　梦魇 5、突围 3、手套 2 的八件预算与产物深度](milestones/2026-12-26-focus532/README.md) · [专线核算](lab/focus315.py) · [汇总](milestones/2026-12-26-focus532/aggregate.json)
 
 [3.15.2　低价捕获与动态补料](milestones/2026-12-26-capture/README.md) · [实时筛选](app/pulse315.py) · [按日回放](lab/capture315.py) · [汇总](milestones/2026-12-26-capture/aggregate.json)
