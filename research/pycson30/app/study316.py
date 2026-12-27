@@ -190,10 +190,12 @@ def summary(db):
                 counts['events_'+k]+=v
             if 'first' in t:
                 counts['ticks_pass']+=1
+                if t['first'].get('stress_reseen'):
+                    counts['ticks_first_stress_reseen']+=1
                 counts['ticks_first_'+t['first']['outcome']]+=1
             if 'peak' in t:
                 hit=t['peak']
-                counts['ticks_better']+=1
+                counts['ticks_completion' if hit.get('gain',0) is None else 'ticks_better']+=1
                 if 'tick_peak' not in best or hit['margin']>best['tick_peak']['margin']:
                     best['tick_peak']=dict(end_ms=row['end_ms'],**hit)
         if row['gap']:continue

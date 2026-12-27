@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.18 market research
+# PYCSON · 2.0–3.19 market research
+
+[3.19　八九件起配、全池动态补料和两件折扣边界](milestones/2026-12-27-support319/README.md) · [启动说明](app/README319.txt) · [逐条事件](app/pulse319.py) · [折扣实验](lab/discount319.py) · [去货源对照](lab/venue319.py)
 
 [3.18　画廊与梦魇配平、跨周检验和快照之间的换料](milestones/2026-12-27-capture318/README.md) · [运行方法](app/README318.txt) · [逐条事件复核](app/pulse318.py) · [样本汇总](milestones/2026-12-27-capture318/aggregate.json)
 

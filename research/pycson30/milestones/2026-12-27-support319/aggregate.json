@@ -1,0 +1,467 @@
+{
+  "discounts": {
+    "rows": 699,
+    "eligible_books": 8,
+    "regions": 4,
+    "brackets_verified": 12,
+    "hypothetical": {
+      "0_100_third": {
+        "mix": {
+          "Snakebite": 7,
+          "Dreams & Nightmares": 3
+        },
+        "net": [
+          -7.344597408395828,
+          -7.872563228662337,
+          -8.079709750205836
+        ],
+        "score": -7.872563428662336,
+        "original": 0.0,
+        "cap": null
+      },
+      "0_100_joint": {
+        "mix": {
+          "Snakebite": 7,
+          "Dreams & Nightmares": 3
+        },
+        "net": [
+          -7.344597408395828,
+          -7.872563228662337,
+          -8.079709750205836
+        ],
+        "score": -8.344597408395828,
+        "original": 0.0,
+        "cap": null
+      },
+      "1_0_third": {
+        "mix": {
+          "Snakebite": 3,
+          "Dreams & Nightmares": 3,
+          "Glove": 3,
+          "Breakout": 1
+        },
+        "net": [
+          3.583718617074389,
+          2.8701298348218955,
+          2.2635911960388952
+        ],
+        "score": 2.8701296348218954,
+        "original": 18.391,
+        "cap": 2.757
+      },
+      "1_0_joint": {
+        "mix": {
+          "Snakebite": 5,
+          "Dreams & Nightmares": 3,
+          "Glove": 1,
+          "Breakout": 1
+        },
+        "net": [
+          3.5609718525934326,
+          2.81890574538793,
+          2.3692289164789315
+        ],
+        "score": 2.3692289164789315,
+        "original": 18.391,
+        "cap": 2.275
+      },
+      "1_0_stress": {
+        "mix": {
+          "Snakebite": 5,
+          "Dreams & Nightmares": 3,
+          "Glove": 1,
+          "Breakout": 1
+        },
+        "net": [
+          3.5609718525934326,
+          2.81890574538793,
+          2.3692289164789315
+        ],
+        "score": 1.9331793677857805,
+        "original": 18.391,
+        "cap": 1.838
+      },
+      "2_0_third": {
+        "mix": {
+          "Snakebite": 4,
+          "Dreams & Nightmares": 2,
+          "Glove": 2,
+          "Breakout": 2
+        },
+        "net": [
+          17.969472540178486,
+          17.070402709519485,
+          16.39962452374948
+        ],
+        "score": 17.070402509519486,
+        "original": 35.926,
+        "cap": 16.398
+      },
+      "2_0_joint": {
+        "mix": {
+          "Snakebite": 5,
+          "Dreams & Nightmares": 2,
+          "Glove": 1,
+          "Breakout": 2
+        },
+        "net": [
+          17.91541846122567,
+          17.002109968090167,
+          16.409762687257164
+        ],
+        "score": 16.409762687257164,
+        "original": 35.926,
+        "cap": 15.763
+      },
+      "2_0_stress": {
+        "mix": {
+          "Snakebite": 5,
+          "Dreams & Nightmares": 2,
+          "Glove": 1,
+          "Breakout": 2
+        },
+        "net": [
+          17.91541846122567,
+          17.002109968090167,
+          16.409762687257164
+        ],
+        "score": 16.03527744109004,
+        "original": 35.926,
+        "cap": 15.251
+      }
+    },
+    "two_at_20pct_net": [
+      -5.255117056176651,
+      -5.78308287644316,
+      -5.99022939798666
+    ],
+    "min_uniform_discount": {
+      "1_third": {
+        "fraction": 0.8427654075753173,
+        "mix": {
+          "Snakebite": 3,
+          "Dreams & Nightmares": 3,
+          "Glove": 3,
+          "Breakout": 1
+        },
+        "net": [
+          0.7135889822524959,
+          2.0000000233721948e-07,
+          -0.606538438782998
+        ],
+        "score": 2.3372194936664486e-15,
+        "original": 17.535,
+        "cap": 2.757
+      },
+      "1_joint": {
+        "fraction": 0.8759360746370684,
+        "mix": {
+          "Snakebite": 4,
+          "Dreams & Nightmares": 3,
+          "Glove": 2,
+          "Breakout": 1
+        },
+        "net": [
+          1.255935178575001,
+          0.5281077338460065,
+          0.0
+        ],
+        "score": 0.0,
+        "original": 17.42,
+        "cap": 2.161
+      },
+      "1_stress": {
+        "fraction": 0.9000235320012943,
+        "mix": {
+          "Snakebite": 5,
+          "Dreams & Nightmares": 3,
+          "Glove": 1,
+          "Breakout": 1
+        },
+        "net": [
+          1.646932874587712,
+          0.9048667673822095,
+          0.455189938473211
+        ],
+        "score": 2.7200464103316335e-15,
+        "original": 18.391,
+        "cap": 1.838
+      },
+      "2_third": {
+        "fraction": 0.47712577742842543,
+        "mix": {
+          "Snakebite": 2,
+          "Dreams & Nightmares": 3,
+          "Glove": 3,
+          "Breakout": 2
+        },
+        "net": [
+          0.9419279316680047,
+          2.0000000233721948e-07,
+          -0.7706378412114958
+        ],
+        "score": 2.3372194936664486e-15,
+        "original": 28.349,
+        "cap": 14.822
+      },
+      "2_joint": {
+        "fraction": 0.5010001113741386,
+        "mix": {
+          "Snakebite": 4,
+          "Dreams & Nightmares": 3,
+          "Glove": 1,
+          "Breakout": 2
+        },
+        "net": [
+          1.5841812879585078,
+          0.6137762313375035,
+          0.0
+        ],
+        "score": 0.0,
+        "original": 28.349,
+        "cap": 14.146
+      },
+      "2_stress": {
+        "fraction": 0.51937120316892,
+        "mix": {
+          "Snakebite": 4,
+          "Dreams & Nightmares": 3,
+          "Glove": 1,
+          "Breakout": 2
+        },
+        "net": [
+          2.1263324020731247,
+          1.1559273454521204,
+          0.5421511141146169
+        ],
+        "score": 7.66053886991358e-15,
+        "original": 28.349,
+        "cap": 13.625
+      }
+    }
+  },
+  "holdout": [
+    {
+      "full_pool": false,
+      "held": 1,
+      "recovered": 10,
+      "missing_prior": 10,
+      "improved": 0,
+      "max_gain": null
+    },
+    {
+      "full_pool": false,
+      "held": 2,
+      "recovered": 45,
+      "missing_prior": 45,
+      "improved": 0,
+      "max_gain": null
+    },
+    {
+      "full_pool": true,
+      "held": 1,
+      "recovered": 10,
+      "missing_prior": 0,
+      "improved": 4,
+      "max_gain": 0.024983822465749483
+    },
+    {
+      "full_pool": true,
+      "held": 2,
+      "recovered": 45,
+      "missing_prior": 0,
+      "improved": 32,
+      "max_gain": 0.21860844657534528
+    }
+  ],
+  "notes": [
+    "USD. Offline experiments only. No executions or live tick sequence.",
+    "Q2 Q3 Q4 use original bids 3, 4 and 5 after dropping one.",
+    "Hypothetical keys: slot count, percentage paid, objective. Zero quotes are bounds only.",
+    "Two venues experiments are separate. The joint ranking maximizes min(Q2-1,Q3-epsilon,Q4)."
+  ],
+  "venue_loss": {
+    "g55": {
+      "original": {
+        "cost": 45.54524120547944,
+        "net": [
+          -1.0399611751708733,
+          -1.6553753388080068,
+          -2.094628762678113
+        ],
+        "ask_face": 35.65,
+        "history_count": 2,
+        "history_face": 8.91,
+        "ask_caps": {
+          "third": 34.03018938923225,
+          "joint": 33.60037318069158,
+          "stress": 33.17941179449397
+        }
+      },
+      "without_site": {
+        "cost": 45.6780955068493,
+        "net": [
+          -1.172815476540734,
+          -1.7882296401778675,
+          -2.2274830640479735
+        ],
+        "ask_face": 35.78,
+        "history_count": 2,
+        "history_face": 8.91,
+        "ask_caps": {
+          "third": 34.03018938923225,
+          "joint": 33.600373180691584,
+          "stress": 33.17941179449398
+        }
+      },
+      "without_components": {
+        "cost": 48.33398408025529,
+        "net": [
+          -3.8287040499467224,
+          -4.444118213583856,
+          -4.883371637453962
+        ],
+        "ask_face": 38.3788282726471,
+        "history_count": 2,
+        "history_face": 8.91,
+        "ask_caps": {
+          "third": 34.03018938923225,
+          "joint": 33.60037318069158,
+          "stress": 33.17941179449397
+        }
+      }
+    },
+    "g46": {
+      "original": {
+        "cost": 54.6331427156874,
+        "net": [
+          -1.0185352128525764,
+          -1.8843087355941677,
+          -2.4565997082538686
+        ],
+        "ask_face": 44.23488429717357,
+        "history_count": 2,
+        "history_face": 9.219999999999999,
+        "ask_caps": {
+          "third": 42.39105879734817,
+          "joint": 41.83106327835749,
+          "stress": 41.32556269651133
+        }
+      },
+      "without_site": {
+        "cost": 54.69446008555041,
+        "net": [
+          -1.0798525827155885,
+          -1.9456261054571797,
+          -2.5179170781168807
+        ],
+        "ask_face": 44.294884297173574,
+        "history_count": 2,
+        "history_face": 9.219999999999999,
+        "ask_caps": {
+          "third": 42.39105879734818,
+          "joint": 41.83106327835749,
+          "stress": 41.325562696511334
+        }
+      },
+      "without_components": {
+        "cost": 56.692366746443305,
+        "net": [
+          -3.077759243608483,
+          -3.9435327663500743,
+          -4.515823739009775
+        ],
+        "ask_face": 46.06976859434715,
+        "history_count": 2,
+        "history_face": 9.4,
+        "ask_caps": {
+          "third": 42.21096035600281,
+          "joint": 41.650964837012125,
+          "stress": 41.14546425516596
+        }
+      }
+    }
+  },
+  "constructed_replay": {
+    "joint14146": {
+      "price": 14.146,
+      "mix": {
+        "Breakout": 2,
+        "Glove": 1,
+        "Snakebite": 4,
+        "Dreams & Nightmares": 3
+      },
+      "net": [
+        1.5843351910682486,
+        0.6139301344472443,
+        0.00015390310974083832
+      ],
+      "stress_margin": -0.5474171831149167,
+      "caps": {
+        "third_cap": 14.735,
+        "joint_cap": 14.146,
+        "stress_cap": 13.625
+      }
+    },
+    "joint14147": {
+      "price": 14.147,
+      "mix": {
+        "Breakout": 2,
+        "Glove": 1,
+        "Snakebite": 4,
+        "Dreams & Nightmares": 3
+      },
+      "net": [
+        1.5832941984655164,
+        0.6128891418445122,
+        -0.000887089492991322
+      ],
+      "stress_margin": -0.5484685856436762,
+      "caps": {
+        "third_cap": 14.735,
+        "joint_cap": 14.146,
+        "stress_cap": 13.625
+      }
+    },
+    "stress13625": {
+      "price": 13.625,
+      "mix": {
+        "Breakout": 2,
+        "Glove": 1,
+        "Snakebite": 4,
+        "Dreams & Nightmares": 3
+      },
+      "net": [
+        2.1266923370956476,
+        1.1562872804746434,
+        0.5425110491371399
+      ],
+      "stress_margin": 0.00036353437275638,
+      "caps": {
+        "third_cap": 14.735,
+        "joint_cap": 14.146,
+        "stress_cap": 13.625
+      }
+    },
+    "stress13626": {
+      "price": 13.626,
+      "mix": {
+        "Breakout": 2,
+        "Glove": 1,
+        "Snakebite": 4,
+        "Dreams & Nightmares": 3
+      },
+      "net": [
+        2.1256513444929155,
+        1.1552462878719112,
+        0.5414700565344077
+      ],
+      "stress_margin": -0.0006878681560030797,
+      "caps": {
+        "third_cap": 14.735,
+        "joint_cap": 14.146,
+        "stress_cap": 13.625
+      }
+    }
+  }
+}

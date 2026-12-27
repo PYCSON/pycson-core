@@ -90,15 +90,41 @@ def solve(rows, book, st=True, extra=0., limit=LIMIT):
     if any(row[1]!='W' for row in rows):
         raise ValueError('single venue required')
     extra = e.amount(extra)
-    work = e.Work(limit)
     seq = e.merge(e.item(profile,row) for row in rows)
+    return _search(profile,seq,proceeds(profile,book),extra,limit,st)
+
+
+def _search(profile,seq,cash,extra,limit,st,fixed=(),minimum=None):
+    """Optimistic bounds may ignore required tickets. A leaf must pay for
+    every fixed ticket and fill the remaining slots from a disjoint pool.
+    """
+    work = e.Work(limit)
+    fixed_keys = {x.key for x in fixed}
+    if len(fixed_keys)!=len(fixed) or not fixed_keys.issubset({x.key for x in seq}):
+        raise ValueError('fixed tickets')
+    forced = {}
+    for x in fixed:
+        g = profile['inputs'][x.skin][0]
+        forced[g] = forced.get(g,0)+1
+    wear = sum(x.norm for x in fixed)
+    paid = sum(x.price for x in fixed)
     decks = {}
     for x in seq:
         decks.setdefault(profile['inputs'][x.skin][0],[]).append(x)
-    cash = proceeds(profile,book)
-    regions = list(zones(profile,cash,decks))
+    regions = [z for z in zones(profile,cash,decks) if forced.keys()<=z.keys()]
     valid = set().union(*regions)
-    proj = {(g,n):v for g in valid for n,v in enumerate(zip(*p.projections(decks[g])))}
+    free = {g:[x for x in decks[g] if x.key not in fixed_keys] for g in valid} if fixed else decks
+    freeproj = {(g,n):v for g in valid for n,v in enumerate(zip(*p.projections(free[g])))}
+    proj = dict(freeproj)
+    for g in forced.keys() & valid:
+        # For n below the required count the suffix is relaxed. For every
+        # admissible n add exactly the fixed tilted prices to free slots.
+        must = [x for x in fixed if profile['inputs'][x.skin][0]==g]
+        offset = tuple(sum(x.price*e.UNIT+s*x.norm for x in must) for s in p.SLOPES)
+        for n in range(min(9,len(decks[g]))+1):
+            take = min(n,len(must))
+            add = offset if take==len(must) else (0,)*len(offset)
+            proj[g,n] = tuple(x+y for x,y in zip(freeproj[g,n-take],add))
     results = dict(best=None,best3=None,g55=None,regions=len(regions),eligible=0,
                    evaluated=0,pruned=0,groups=len(valid),depth=len(cash))
     layers, seen = {}, set()
@@ -107,6 +133,8 @@ def solve(rows, book, st=True, extra=0., limit=LIMIT):
 
     def evaluate(jobs,lines):
         mix = dict(jobs)
+        if any(mix.get(g,0)<n for g,n in forced.items()):
+            return
         names = {g:lines[g][2] for g in mix}
         key = tuple(sorted((g,n,names[g]) for g,n in jobs))
         if key in seen:
@@ -124,13 +152,30 @@ def solve(rows, book, st=True, extra=0., limit=LIMIT):
         tags = OPTIONS if mix==old.G55 else ('best','best3')
         def value(tag,z):
             return z['net'][1] if tag=='best3' else z['margin']
+        if minimum is not None and income['margin']-mincost < minimum-1e-8:
+            return
         if all(results[t] and value(t,income)-mincost<value(t,results[t])-1e-7 for t in tags):
             return
         results['evaluated']+=1
-        chosen = old._cheapest(jobs,lo,hi,decks,proj,layers,work)
+        rest = tuple((g,n-forced.get(g,0)) for g,n in jobs if n>forced.get(g,0))
+        if minimum is None:
+            chosen = old._cheapest(rest,lo-wear,hi-wear,free,freeproj,layers,work)
+        else:
+            # Even if every other slot were filled at its floor, no single
+            # ticket above this cap could improve on the incumbent. Omitting
+            # the small top-up penalty only relaxes the cap. No layer reuse
+            # across different price cuts.
+            maximum = ceil((income['margin']-minimum-e.SITE-extra)*1000/e.BUY)
+            slack = maximum-paid-sum(x.price for g,n in rest for x in free[g][:n])
+            if slack<0:
+                return
+            limited = {g:[x for x in free[g] if x.price<=free[g][n-1].price+slack] for g,n in rest}
+            chosen = old._cheapest(rest,lo-wear,hi-wear,limited,freeproj,{},work)
         if not chosen:
             return
         face,picks = chosen
+        face += paid
+        picks = tuple(picks)+fixed
         total = sum(x.norm for x in picks)
         if not lo<=total<hi or len({x.key for x in picks})!=10:
             raise ArithmeticError('basket')
@@ -183,6 +228,9 @@ def solve(rows, book, st=True, extra=0., limit=LIMIT):
             d2,d4 = bestdiff[i]
             joint = ceiling+min(sum(delta[g][0]*n for g,n in jobs)+d2*k-1.,
                                 sum(delta[g][1]*n for g,n in jobs)+d4*k,-2*e.EPS)
+            if minimum is not None and joint < minimum-1e-8:
+                results['pruned']+=1
+                return
             if (results['best'] and results['best3'] and
                     joint < results['best']['margin']+1e-10 and
                     ceiling < results['best3']['net'][1]+1e-10):
@@ -194,7 +242,7 @@ def solve(rows, book, st=True, extra=0., limit=LIMIT):
             g = order[i]
             l,h,_ = lines[g]
             branches=[]
-            for n in range(max(0,k-len(suffix[i+1])+1),min(9,k,len(decks[g]))+1):
+            for n in range(max(forced.get(g,0),k-len(suffix[i+1])+1),min(9,k,len(decks[g]))+1):
                 new_lo,new_hi=(max(lo,l),min(hi,h)) if n else (lo,hi)
                 if new_hi<=new_lo:
                     continue
@@ -215,7 +263,7 @@ def solve(rows, book, st=True, extra=0., limit=LIMIT):
             pending.append(job)
     for _,run in sorted(pending,key=lambda z:-z[0]):
         run()
-    if st and not extra:
+    if st and not extra and not fixed:
         results['watch']=watch(seq,cash)
     results['work']=limit-work.left
     return results

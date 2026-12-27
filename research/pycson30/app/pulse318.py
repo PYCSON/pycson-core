@@ -53,7 +53,7 @@ def read(path,prior,frame):
         return events,scan[0],current
 
 
-def replay(prior,frame,events,ask_start,current,limit=LIMIT):
+def replay(prior,frame,events,ask_start,current,limit=LIMIT,*,matcher=None):
     if len(events)>4000:
         return dict(status='limit')
     cash=f.proceeds(ST,prior['prior_book'])
@@ -61,10 +61,10 @@ def replay(prior,frame,events,ask_start,current,limit=LIMIT):
     for region in f.zones(ST,cash,{v[0] for v in ST['outputs'].values()}):
         for g,band in region.items():
             areas[g].add(band)
-    base={key:f.e.item(ST,[name,'W',raw,p/1000]) for key,name,raw,p in prior['locked']}
-    if len(base)!=10 or len({x.key for x in base.values()})!=10:
+    base={key:f.e.item(ST,[name,'W',raw,p/1000]) for key,name,raw,p in prior.get('locked',())}
+    if (base or matcher is None) and (len(base)!=10 or len({x.key for x in base.values()})!=10):
         return dict(status='identity')
-    reference=prior['result']['best']['margin']
+    reference=prior['result']['best']['margin'] if base else None
     c=Counter()
     live={}
     selected={}
@@ -72,6 +72,8 @@ def replay(prior,frame,events,ask_start,current,limit=LIMIT):
         live={k:v for k,v in live.items() if t-v[0]<=TTL and k!=key}
         # Retire any touched base quote, even if the update lacks a float.
         old=base.pop(key,None)
+        if matcher is not None and not matcher.retire(key,x):
+            x=None
         if kind=='removed':
             c['removed']+=1
             continue
@@ -87,6 +89,20 @@ def replay(prior,frame,events,ask_start,current,limit=LIMIT):
         candidates=[((key,x),)]+[((key,x),(k,v)) for k,(_,v) in live.items() if v.key!=x.key]
         live[key]=(t,x)
         for changes in candidates:
+            if matcher is not None:
+                c['tried']+=1
+                if c['tried']>limit:
+                    return dict(status='limit')
+                found=matcher.find(changes,cash)
+                if found:
+                    c['feasible']+=1
+                    basket,entry=found
+                    if local is None or entry['margin']>local['margin']:
+                        local=entry
+                        local.update(age_ms=t-prior['end_ms'],
+                                     gain=None if reference is None else entry['margin']-reference)
+                        picked=(i,t,basket,local)
+                continue
             for keep in combinations(base.items(),10-len(changes)):
                 c['tried']+=1
                 if c['tried']>limit:
@@ -121,9 +137,14 @@ def replay(prior,frame,events,ask_start,current,limit=LIMIT):
         if local is None:
             continue
         c['fit_events']+=1
-        if local['gain']<=1e-7:
+        if local['gain'] is None:
+            c['new_fit_events']+=1
+        elif local['gain']<=1e-7:
             continue
-        c['better_events']+=1
+        else:
+            c['better_events']+=1
+        if local.get('outside_lock'):
+            c['expanded_events']+=1
         if 'peak' not in selected or selected['peak'][-1]['margin']<local['margin']:
             selected['peak']=picked
         if local['margin']>=0:
@@ -150,24 +171,27 @@ def replay(prior,frame,events,ask_start,current,limit=LIMIT):
                     return f.recompute(entry['mix'],entry['outputs'],f.proceeds(ST,frame[label]),entry['cost'])
                 later=assess('book')
                 buyers=assess('known')
+                if 'stress_margin' in entry:
+                    check['stress_reseen']=bool(later and entry['stress_margin']>=0 and
+                                                later['margin']>=.01*entry['cost'])
                 check.update(outcome='depth' if not later else 'reseen' if later['margin']>=0 else 'shortfall',
                              next_net=later['net'] if later else None,
                              next_buyers_pass=bool(buyers and buyers['margin']>=0))
     return result
 
 
-def between(path,prior,frame):
+def between(path,prior,frame,*,driver=replay):
     if (not prior or prior['sid']!=frame['sid'] or prior['seq']!=frame['prev_seq'] or
             not 0<frame['end_ms']-prior['end_ms']<=120_000):
         return dict(status='unpaired')
     if prior['gap'] or frame['gap']:
         return dict(status='gap')
-    if not prior.get('prior_book') or not prior.get('locked'):
+    if not prior.get('prior_book') or not (prior.get('locked') or prior.get('reserve')):
         return dict(status='no_base')
-    return replay(prior,frame,*read(path,prior,frame))
+    return driver(prior,frame,*read(path,prior,frame))
 
 
-def preview(path,state,now):
+def preview(path,state,now,*,driver=replay):
     """Provisional screen between bid and next ask. Read committed rows only.
     Never persist a preview in the reviewed sample or replace an old decision.
     """
@@ -190,13 +214,14 @@ def preview(path,state,now):
         return None
     events=[(t,k,key,quote(n,w,m,d) if k in ('new','update') else None)
             for t,k,key,n,w,m,d in rows]
-    best=replay(state,{},events,0,{}).get('peak')
+    best=driver(state,{},events,0,{}).get('peak')
     if not best or best['outcome']!='late':
         return None
     when=state['end_ms']+best['age_ms']
     if not 0<=now-when<=15_000:
         return None
-    return dict(timestamp=when,targets=best['targets'],mix=best['mix'],net=best['net'],
+    return dict(**({'caps':best['caps']} if 'caps' in best else {}),
+                timestamp=when,targets=best['targets'],mix=best['mix'],net=best['net'],
                 gain=best['gain'],face=best['anchor_face'],passed=best['margin']>=0)
 
 

@@ -28,6 +28,13 @@ def stamp(t):
     return datetime.fromtimestamp(t/1000).strftime('%m-%d %H:%M:%S')
 
 
+def incoming_caps(row):
+    def money(x):
+        return '无' if x is None else f'${x:.3f}'
+    return '固定其余底料，新料合计上限（第三笔 / 三项 / 再涨 1%）  '+' / '.join(
+        money(row['caps'][k]) for k in ('third_cap','joint_cap','stress_cap'))
+
+
 def display(report,backlog=False,wide=False):
     if not report or not report['latest']:
         return ('等待买单快照','研究需要两轮相邻的挂牌和买单快照。\n\n'
@@ -122,14 +129,20 @@ def display(report,backlog=False,wide=False):
                   f"同炉下一轮仍过线 {c['confirmed']}    其中可区分买家也通过 {c['buyer_confirmed']}"])
     if wide:
         lines.append(f"缺一两件 {c['repair_attempt']}    能补齐 {c['repair_fit']}    换料当轮过线 {c['repair_pass']}")
-    if report.get('format')=='review318':
+    if report.get('format') in ('review318','review319'):
+        matches='有候选' if report['format']=='review319' else '能配成'
         lines.extend(['','快照之间的一两件换料回放，单独统计。下架不等于成交。',
             f"可回放 {c['ticks_ok']} 个区间    无基准 {c['ticks_no_base']}    超限 {c['ticks_limit']}",
-            f"完整更新 {c['events_complete']}    能配成 {c['events_fit_events']}    改善 {c['events_better_events']}",
+            f"完整更新 {c['events_complete']}    {matches} {c['events_fit_events']}    改善 {c['events_better_events']}",
             f"有三项过线的区间 {c['ticks_pass']}    取首次过线，后续下架 {c['ticks_first_withdrawn']}    原十件重现且仍过线 {c['ticks_first_reseen']}"])
+        if report['format']=='review319':
+            lines.append(f"首次过线后，同十件重现且两轮都能承受采购成本上涨 1%  {c['ticks_first_stress_reseen']}")
+            lines.append(f"此前未配齐的补全事件 {c['events_new_fit_events']}    改配用到原十件外的底料 {c['events_expanded_events']}")
         top=report['best'].get('tick_peak')
         if top:
             lines.append(f"区间最佳    {label(top['mix'])}    换 {top['changed']} 件    第二、三、四笔 "+' / '.join(f'{v:+.3f}' for v in top['net']))
+            if 'caps' in top:
+                lines.append(incoming_caps(top))
             lines.extend(f"{n} × {v}" for n,v in top['targets'].items())
     if report['best'].get('best'):
         b=report['best']['best']
@@ -152,10 +165,12 @@ def worker(folder,stop,out,model=None):
                     if not more and hasattr(model,'preview'):
                         signal=model.preview(replay.path,replay.latest_state,j.ms(study.time.time()))
                         if signal:
-                            head='短时三项过线' if signal['passed'] else '短时改善'
+                            head='短时三项过线' if signal['passed'] else '补成十件' if signal['gain'] is None else '短时改善'
                             rows=[head+'    '+stamp(signal['timestamp'])+'    沿用上轮买单，待复核',
                                   label(signal['mix'])+'    第二、三、四笔 '+ ' / '.join(f'{v:+.3f}' for v in signal['net']),
-                                  '换入面价合计 $%.3f    综合余量改善 $%.3f'%(signal['face'],signal['gain'])]
+                                  '新料面价合计 $%.3f'%signal['face']+('    原先未配齐' if signal['gain'] is None else '    综合余量改善 $%.3f'%signal['gain'])]
+                            if 'caps' in signal:
+                                rows.append(incoming_caps(signal))
                             rows.extend(f"{n} × {v}" for n,v in signal['targets'].items())
                             message=head,'\n'.join(rows)+'\n\n'+message[1]
                 except j.UserError as exc:
