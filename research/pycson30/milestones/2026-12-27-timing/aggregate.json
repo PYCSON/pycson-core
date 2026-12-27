@@ -1,0 +1,4439 @@
+{
+ "stats": {
+  "first": 1732,
+  "first_unique": 980,
+  "late": 2245,
+  "late_unique": 1222,
+  "extra": 70,
+  "extra_nonoverlap": 34,
+  "expanded": 1256,
+  "prior_prints": 58,
+  "common_keys": 31,
+  "common_early": 902,
+  "common_late": 878,
+  "eligible": 245,
+  "titles": 30
+ },
+ "asof": "2026-12-27",
+ "fixed_book": "2026-12-26",
+ "floors": {
+  "StatTrak™ Desert Eagle | Conspiracy (Field-Tested)": 17.926,
+  "StatTrak™ Dual Berettas | Melondrama (Battle-Scarred)": 4.21,
+  "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+  "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)": 5.22,
+  "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 4.437,
+  "StatTrak™ FAMAS | Mecha Industries (Battle-Scarred)": 15.014,
+  "StatTrak™ FAMAS | Rapid Eye Movement (Battle-Scarred)": 4,
+  "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 4.27,
+  "StatTrak™ FAMAS | Rapid Eye Movement (Minimal Wear)": 5.55,
+  "StatTrak™ FAMAS | Rapid Eye Movement (Well-Worn)": 4.18,
+  "StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 12.736,
+  "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 12.51,
+  "StatTrak™ Five-SeveN | Fowl Play (Minimal Wear)": 14.8,
+  "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 12.217,
+  "StatTrak™ Glock-18 | Water Elemental (Battle-Scarred)": 17.921,
+  "StatTrak™ MP7 | Abyssal Apparition (Battle-Scarred)": 3.89,
+  "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 4.54,
+  "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 5.4,
+  "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 4.12,
+  "StatTrak™ MP9 | Food Chain (Field-Tested)": 5.1,
+  "StatTrak™ MP9 | Food Chain (Well-Worn)": 2.98,
+  "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 6.75,
+  "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6.69,
+  "StatTrak™ P90 | Shallow Grave (Minimal Wear)": 11,
+  "StatTrak™ P90 | Shallow Grave (Well-Worn)": 6.78,
+  "StatTrak™ Sawed-Off | Wasteland Princess (Battle-Scarred)": 8.14,
+  "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 7.49,
+  "StatTrak™ XM1014 | XOXO (Battle-Scarred)": 2.76,
+  "StatTrak™ XM1014 | XOXO (Field-Tested)": 3.21,
+  "StatTrak™ XM1014 | XOXO (Well-Worn)": 2.89
+ },
+ "timing": {
+  "3322": {
+   "early": {
+    "cost": 71.72455701369864,
+    "early": 10,
+    "mean": 0.29881741576009957,
+    "room": 0.0001823882621223296,
+    "face_breakout": 24.434,
+    "rest": 46.750666027397266,
+    "sales": 0,
+    "sources": {
+     "Land": 3,
+     "LIS": 5,
+     "SIH": 2
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3
+    },
+    "net": [
+     -4.277473926248646,
+     -5.4090077565986405,
+     -6.591095313248644
+    ]
+   },
+   "immediate": 71.71475187945205,
+   "late": {
+    "cost": 74.58236087671233,
+    "early": 0,
+    "mean": 0.29793241206386617,
+    "room": 0.001067358952006634,
+    "face_breakout": 26.71,
+    "rest": 47.28591172602739,
+    "sales": 0,
+    "sources": {
+     "LIS": 8,
+     "Land": 2
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "net": [
+     -7.135277789262332,
+     -8.266811619612326,
+     -9.44889917626233
+    ]
+   },
+   "income": [
+    67.44708308745,
+    66.3155492571,
+    65.13346170045
+   ],
+   "steps": {
+    "1": {
+     "locked": {
+      "cost": 74.46027665753424,
+      "early": 1,
+      "mean": 0.2988786909770339,
+      "room": 0.00012109114994990324,
+      "face_breakout": 26.12,
+      "rest": 47.766781643835614,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 7
+      },
+      "materials": {
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -7.0131935700842405,
+       -8.144727400434235,
+       -9.326814957084238
+      ],
+      "saved_vs_late": 0.0016369047284504612,
+      "saved_vs_early": -0.038142022171194556
+     },
+     "oracle": {
+      "cost": 73.73591597260274,
+      "early": 1,
+      "mean": 0.29854856650831063,
+      "room": 0.00045120450756217287,
+      "face_breakout": 25.55,
+      "rest": 47.62315726027397,
+      "sales": 0,
+      "sources": {
+       "LIS": 8,
+       "Land": 2
+      },
+      "materials": {
+       "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+      },
+      "net": [
+       -6.288832885152743,
+       -7.4203667155027375,
+       -8.602454272152741
+      ],
+      "saved_vs_late": 0.011349129930450896,
+      "saved_vs_early": -0.028042821631089954
+     }
+    },
+    "2": {
+     "locked": {
+      "cost": 73.66383410958903,
+      "early": 2,
+      "mean": 0.2989882101726983,
+      "room": 1.1571954285527281e-05,
+      "face_breakout": 25.64,
+      "rest": 47.46087805479452,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 7
+      },
+      "materials": {
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -6.216751022139036,
+       -7.34828485248903,
+       -8.530372409139034
+      ],
+      "saved_vs_late": 0.012315603264981934,
+      "saved_vs_early": -0.027037839990005308
+     },
+     "oracle": {
+      "cost": 72.77078079452055,
+      "early": 2,
+      "mean": 0.2983767191083106,
+      "room": 0.0006230717075622087,
+      "face_breakout": 24.434,
+      "rest": 47.79688980821918,
+      "sales": 0,
+      "sources": {
+       "SIH": 2,
+       "LIS": 6,
+       "Land": 2
+      },
+      "materials": {
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+      },
+      "net": [
+       -5.323697707070551,
+       -6.455231537420545,
+       -7.637319094070548
+      ],
+      "saved_vs_late": 0.02428965858544485,
+      "saved_vs_early": -0.014586688637506562
+     }
+    },
+    "4": {
+     "locked": {
+      "cost": 73.66567010958904,
+      "early": 4,
+      "mean": 0.29748385554105194,
+      "room": 0.0015159265859318591,
+      "face_breakout": 25.61,
+      "rest": 47.49337273972603,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 7
+      },
+      "materials": {
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+       "StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -6.218587022139047,
+       -7.350120852489042,
+       -8.532208409139045
+      ],
+      "saved_vs_late": 0.012290986184234742,
+      "saved_vs_early": -0.02706343791736021
+     },
+     "oracle": {
+      "cost": 72.0465570410959,
+      "early": 4,
+      "mean": 0.29829866830746604,
+      "room": 0.000701110413168767,
+      "face_breakout": 24.434,
+      "rest": 47.07266605479452,
+      "sales": 0,
+      "sources": {
+       "Land": 1,
+       "LIS": 7,
+       "SIH": 2
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+      },
+      "net": [
+       -4.599473953645898,
+       -5.731007783995892,
+       -6.913095340645896
+      ],
+      "saved_vs_late": 0.03400004781034249,
+      "saved_vs_early": -0.004489397227448233
+     }
+    },
+    "8": {
+     "locked": {
+      "cost": 72.61453426027397,
+      "early": 8,
+      "mean": 0.29577329099343286,
+      "room": 0.003226503128789041,
+      "face_breakout": 25.006999999999998,
+      "rest": 47.05676942465754,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 6,
+       "SIH": 1
+      },
+      "materials": {
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+       "StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 1
+      },
+      "net": [
+       -5.167451172823974,
+       -6.298985003173968,
+       -7.481072559823971
+      ],
+      "saved_vs_late": 0.026384611499376542,
+      "saved_vs_early": -0.012408264109673883
+     },
+     "oracle": {
+      "cost": 71.44695213698631,
+      "early": 8,
+      "mean": 0.29726214227438524,
+      "room": 0.0017376728525985601,
+      "face_breakout": 24.434,
+      "rest": 46.473061150684934,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 4,
+       "SIH": 3
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -3.999869049536315,
+       -5.131402879886309,
+       -6.313490436536313
+      ],
+      "saved_vs_late": 0.04203954799592591,
+      "saved_vs_early": 0.0038704299931655584
+     }
+    },
+    "10": {
+     "locked": {
+      "cost": 71.72455701369864,
+      "early": 10,
+      "mean": 0.29881741576009957,
+      "room": 0.0001823882621223296,
+      "face_breakout": 24.434,
+      "rest": 46.750666027397266,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 5,
+       "SIH": 2
+      },
+      "materials": {
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+      },
+      "net": [
+       -4.277473926248646,
+       -5.4090077565986405,
+       -6.591095313248644
+      ],
+      "saved_vs_late": 0.03831742290563522,
+      "saved_vs_early": 0.0
+     },
+     "oracle": {
+      "cost": 71.44695213698631,
+      "early": 8,
+      "mean": 0.29726214227438524,
+      "room": 0.0017376728525985601,
+      "face_breakout": 24.434,
+      "rest": 46.473061150684934,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 4,
+       "SIH": 3
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -3.999869049536315,
+       -5.131402879886309,
+       -6.313490436536313
+      ],
+      "saved_vs_late": 0.04203954799592591,
+      "saved_vs_early": 0.0038704299931655584
+     }
+    }
+   },
+   "before_extra": 74.58236087671233,
+   "independent_only": 74.58236087671233,
+   "common": {
+    "early": 72.12930698630137,
+    "late": 74.58236087671233,
+    "both": 71.8108182739726
+   },
+   "with_prints": {
+    "cost": 70.08994520821918,
+    "early": 8,
+    "mean": 0.2986027595698413,
+    "room": 0.00039655379047616766,
+    "face_breakout": 25.417,
+    "rest": 43.99622272876712,
+    "sales": 5,
+    "sources": {
+     "SIH": 1,
+     "LIS": 4,
+     "CSFloat": 5
+    },
+    "materials": {
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ MP9 | Food Chain (Well-Worn)": 1
+    },
+    "net": [
+     -2.6428621207691805,
+     -3.7743959511191747,
+     -4.956483507769178
+    ]
+   }
+  },
+  "532": {
+   "early": {
+    "cost": 78.28334634246576,
+    "early": 10,
+    "mean": 0.29827782773569533,
+    "room": 0.000721907297637688,
+    "face_breakout": 36.651,
+    "rest": 40.82250986301371,
+    "sales": 0,
+    "sources": {
+     "Land": 3,
+     "LIS": 3,
+     "SIH": 3,
+     "Aim": 1
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+     "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+    },
+    "net": [
+     -4.313924697665769,
+     -5.502988477415769,
+     -6.735629760365768
+    ]
+   },
+   "immediate": 78.27264458630137,
+   "late": {
+    "cost": 82.88064493150685,
+    "early": 0,
+    "mean": 0.29891856246466636,
+    "room": 8.124077342846639e-05,
+    "face_breakout": 39.53,
+    "rest": 42.48271775342465,
+    "sales": 0,
+    "sources": {
+     "LIS": 6,
+     "Land": 4
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+    },
+    "net": [
+     -8.911223286706857,
+     -10.100287066456858,
+     -11.332928349406856
+    ]
+   },
+   "income": [
+    73.9694216448,
+    72.78035786505,
+    71.5477165821
+   ],
+   "steps": {
+    "1": {
+     "locked": {
+      "cost": 81.95134808219177,
+      "early": 1,
+      "mean": 0.2987412803110147,
+      "room": 0.00025851292708021416,
+      "face_breakout": 39.53,
+      "rest": 41.553420904109586,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 7
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+       "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -7.9819264373917775,
+       -9.170990217141778,
+       -10.403631500091777
+      ],
+      "saved_vs_late": 0.011212471260124257,
+      "saved_vs_early": -0.046855454079334
+     },
+     "oracle": {
+      "cost": 81.80623212328767,
+      "early": 1,
+      "mean": 0.2989823821194217,
+      "room": 1.7411018673340363e-05,
+      "face_breakout": 39.037,
+      "rest": 41.91042230136986,
+      "sales": 0,
+      "sources": {
+       "SIH": 1,
+       "LIS": 7,
+       "Land": 2
+      },
+      "materials": {
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 2,
+       "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -7.836810478487678,
+       -9.025874258237678,
+       -10.258515541187677
+      ],
+      "saved_vs_late": 0.012963374128025729,
+      "saved_vs_early": -0.04500172700091731
+     }
+    },
+    "2": {
+     "locked": {
+      "cost": 81.71698002739726,
+      "early": 2,
+      "mean": 0.2967226169776814,
+      "room": 0.002277176260413551,
+      "face_breakout": 39.53,
+      "rest": 41.319052849315064,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 7
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+       "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -7.747558382597262,
+       -8.936622162347263,
+       -10.169263445297261
+      ],
+      "saved_vs_late": 0.014040249144673722,
+      "saved_vs_early": -0.04386161099846686
+     },
+     "oracle": {
+      "cost": 80.88511273972603,
+      "early": 2,
+      "mean": 0.2987410964587597,
+      "room": 0.00025871657933524545,
+      "face_breakout": 37.254000000000005,
+      "rest": 42.80974372602739,
+      "sales": 0,
+      "sources": {
+       "SIH": 2,
+       "LIS": 5,
+       "Land": 3
+      },
+      "materials": {
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+       "StatTrak™ MP7 | Abyssal Apparition (Minimal Wear)": 1,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -6.915691094926032,
+       -8.104754874676033,
+       -9.337396157626031
+      ],
+      "saved_vs_late": 0.02407717982201929,
+      "saved_vs_early": -0.0332352475822677
+     }
+    },
+    "4": {
+     "locked": {
+      "cost": 81.12562175342465,
+      "early": 4,
+      "mean": 0.2974901721834397,
+      "room": 0.001509521054655321,
+      "face_breakout": 38.94,
+      "rest": 41.33064871232877,
+      "sales": 0,
+      "sources": {
+       "Land": 2,
+       "LIS": 7,
+       "Aim": 1
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -7.15620010862466,
+       -8.34526388837466,
+       -9.577905171324659
+      ],
+      "saved_vs_late": 0.02117530793266098,
+      "saved_vs_early": -0.036307535941614066
+     },
+     "oracle": {
+      "cost": 79.39238116438356,
+      "early": 4,
+      "mean": 0.2987813594954304,
+      "room": 0.00021847344266443859,
+      "face_breakout": 36.651,
+      "rest": 41.9315446849315,
+      "sales": 0,
+      "sources": {
+       "Land": 4,
+       "SIH": 3,
+       "LIS": 3
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -5.422959519583571,
+       -6.612023299333572,
+       -7.8446645822835706
+      ],
+      "saved_vs_late": 0.04208779709672883,
+      "saved_vs_early": -0.014166931713242237
+     }
+    },
+    "8": {
+     "locked": {
+      "cost": 80.49348932876713,
+      "early": 8,
+      "mean": 0.29827781103569534,
+      "room": 0.0007219041976376819,
+      "face_breakout": 38.817,
+      "rest": 40.82250986301371,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 5,
+       "Aim": 1,
+       "SIH": 1
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3
+      },
+      "net": [
+       -6.524067683967132,
+       -7.713131463717133,
+       -8.945772746667132
+      ],
+      "saved_vs_late": 0.028802328996263116,
+      "saved_vs_early": -0.028232607439041546
+     },
+     "oracle": {
+      "cost": 78.33264447945206,
+      "early": 8,
+      "mean": 0.2973487517926471,
+      "room": 0.0016509811454478447,
+      "face_breakout": 36.651,
+      "rest": 40.871808,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 3,
+       "SIH": 3,
+       "Aim": 1
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+       "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+       -4.363222834652063,
+       -5.552286614402064,
+       -6.784927897352063
+      ],
+      "saved_vs_late": 0.05487409582554881,
+      "saved_vs_early": -0.0006297397759496004
+     }
+    },
+    "10": {
+     "locked": {
+      "cost": 78.28334634246576,
+      "early": 10,
+      "mean": 0.29827782773569533,
+      "room": 0.000721907297637688,
+      "face_breakout": 36.651,
+      "rest": 40.82250986301371,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 3,
+       "Aim": 1,
+       "SIH": 3
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3
+      },
+      "net": [
+       -4.313924697665769,
+       -5.502988477415769,
+       -6.735629760365768
+      ],
+      "saved_vs_late": 0.05546890462592713,
+      "saved_vs_early": 0.0
+     },
+     "oracle": {
+      "cost": 78.28224809589042,
+      "early": 9,
+      "mean": 0.29827782773569533,
+      "room": 0.000721907297637688,
+      "face_breakout": 36.651,
+      "rest": 40.82141161643836,
+      "sales": 0,
+      "sources": {
+       "Land": 3,
+       "LIS": 3,
+       "SIH": 3,
+       "Aim": 1
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+       "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+       "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+       "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+      },
+      "net": [
+       -4.31282645109043,
+       -5.501890230840431,
+       -6.734531513790429
+      ],
+      "saved_vs_late": 0.05548215556740144,
+      "saved_vs_early": 1.4029121475411799e-05
+     }
+    }
+   },
+   "before_extra": 82.88064493150685,
+   "independent_only": 82.88064493150685,
+   "common": {
+    "early": 79.01823328767124,
+    "late": 82.91130361643835,
+    "both": 78.88354997260275
+   },
+   "with_prints": {
+    "cost": 76.58688044931507,
+    "early": 9,
+    "mean": 0.29833501882492636,
+    "room": 0.0006643263084068645,
+    "face_breakout": 37.634,
+    "rest": 38.006212476712335,
+    "sales": 5,
+    "sources": {
+     "Land": 1,
+     "SIH": 2,
+     "LIS": 2,
+     "CSFloat": 5
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "net": [
+     -2.6174588045150813,
+     -3.806522584265082,
+     -5.0391638672150805
+    ]
+   }
+  },
+  "37": {
+   "early": {
+    "cost": 37.562023972602745,
+    "early": 10,
+    "mean": 0.3781670952808819,
+    "room": 0.001332688719117911,
+    "face_breakout": 0,
+    "rest": 37.562023972602745,
+    "sales": 0,
+    "sources": {
+     "Land": 2,
+     "LIS": 8
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+     "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 2
+    },
+    "net": [
+     -3.4761953963527503,
+     -3.7789443659527464,
+     -4.751840794302751
+    ]
+   },
+   "immediate": 37.556889041095886,
+   "late": {
+    "cost": 38.323356164383554,
+    "early": 0,
+    "mean": 0.37934621860989876,
+    "room": 0.00015357539010093748,
+    "face_breakout": 0,
+    "rest": 38.323356164383554,
+    "sales": 0,
+    "sources": {
+     "Land": 3,
+     "LIS": 7
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "net": [
+     -4.23752758813356,
+     -4.540276557733556,
+     -5.5131729860835605
+    ]
+   },
+   "income": [
+    34.085828576249995,
+    33.78307960665,
+    32.810183178299994
+   ],
+   "steps": {
+    "1": {
+     "locked": {
+      "cost": 37.94580805479452,
+      "early": 1,
+      "mean": 0.3793171161869851,
+      "room": 0.0001826567019036891,
+      "face_breakout": 0,
+      "rest": 37.94580805479452,
+      "sales": 0,
+      "sources": {
+       "LIS": 9,
+       "Land": 1
+      },
+      "materials": {
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 5
+      },
+      "net": [
+       -3.859979478544524,
+       -4.16272844814452,
+       -5.135624876494525
+      ],
+      "saved_vs_late": 0.009851645246559015,
+      "saved_vs_early": -0.010217342986408307
+     },
+     "oracle": {
+      "cost": 37.94580805479452,
+      "early": 1,
+      "mean": 0.3793171161869851,
+      "room": 0.0001826567019036891,
+      "face_breakout": 0,
+      "rest": 37.94580805479452,
+      "sales": 0,
+      "sources": {
+       "LIS": 9,
+       "Land": 1
+      },
+      "materials": {
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 5
+      },
+      "net": [
+       -3.859979478544524,
+       -4.16272844814452,
+       -5.135624876494525
+      ],
+      "saved_vs_late": 0.009851645246559015,
+      "saved_vs_early": -0.010217342986408307
+     }
+    },
+    "2": {
+     "locked": {
+      "cost": 37.73168071232877,
+      "early": 2,
+      "mean": 0.37815346777777775,
+      "room": 0.0013462951111111409,
+      "face_breakout": 0,
+      "rest": 37.73168071232877,
+      "sales": 0,
+      "sources": {
+       "LIS": 10
+      },
+      "materials": {
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 5
+      },
+      "net": [
+       -3.645852136078773,
+       -3.948601105678769,
+       -4.921497534028774
+      ],
+      "saved_vs_late": 0.01543903017044912,
+      "saved_vs_early": -0.004516709212734948
+     },
+     "oracle": {
+      "cost": 37.609196876712325,
+      "early": 2,
+      "mean": 0.3793149974009787,
+      "room": 0.0001847865990211111,
+      "face_breakout": 0,
+      "rest": 37.609196876712325,
+      "sales": 0,
+      "sources": {
+       "Land": 2,
+       "LIS": 8
+      },
+      "materials": {
+       "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+      },
+      "net": [
+       -3.52336830046233,
+       -3.8261172700623263,
+       -4.799013698412331
+      ],
+      "saved_vs_late": 0.018635092516634644,
+      "saved_vs_early": -0.0012558669400772882
+     }
+    },
+    "4": {
+     "locked": {
+      "cost": 37.82459293150685,
+      "early": 4,
+      "mean": 0.3790722801625953,
+      "room": 0.0004274927262934831,
+      "face_breakout": 0,
+      "rest": 37.82459293150685,
+      "sales": 0,
+      "sources": {
+       "LIS": 9,
+       "Land": 1
+      },
+      "materials": {
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 3,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+       "StatTrak™ XM1014 | XOXO (Battle-Scarred)": 1
+      },
+      "net": [
+       -3.738764355256855,
+       -4.041513324856851,
+       -5.014409753206856
+      ],
+      "saved_vs_late": 0.013014602132895625,
+      "saved_vs_early": -0.006990277177172821
+     },
+     "oracle": {
+      "cost": 37.46725479452054,
+      "early": 4,
+      "mean": 0.37908605069621587,
+      "room": 0.0004137221926729224,
+      "face_breakout": 0,
+      "rest": 37.46725479452054,
+      "sales": 0,
+      "sources": {
+       "LIS": 9,
+       "Land": 1
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+       "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "net": [
+       -3.3814262182705477,
+       -3.6841751878705438,
+       -4.6570716162205485
+      ],
+      "saved_vs_late": 0.022338893446358532,
+      "saved_vs_early": 0.0025230051008786614
+     }
+    },
+    "8": {
+     "locked": {
+      "cost": 37.745044109589045,
+      "early": 8,
+      "mean": 0.3779945252808819,
+      "room": 0.0015052611635623383,
+      "face_breakout": 0,
+      "rest": 37.745044109589045,
+      "sales": 0,
+      "sources": {
+       "LIS": 8,
+       "Land": 2
+      },
+      "materials": {
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 2,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ MP9 | Food Chain (Well-Worn)": 1
+      },
+      "net": [
+       -3.659215533339051,
+       -3.961964502939047,
+       -4.934860931289052
+      ],
+      "saved_vs_late": 0.015090329049311513,
+      "saved_vs_early": -0.0048724780411137925
+     },
+     "oracle": {
+      "cost": 37.4069057260274,
+      "early": 6,
+      "mean": 0.3794706956100311,
+      "room": 2.908727885758717e-05,
+      "face_breakout": 0,
+      "rest": 37.4069057260274,
+      "sales": 0,
+      "sources": {
+       "Land": 2,
+       "LIS": 8
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 5,
+       "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1
+      },
+      "net": [
+       -3.321077149777402,
+       -3.623826119377398,
+       -4.596722547727403
+      ],
+      "saved_vs_late": 0.023913626834381363,
+      "saved_vs_early": 0.004129656237067736
+     }
+    },
+    "10": {
+     "locked": {
+      "cost": 37.562023972602745,
+      "early": 10,
+      "mean": 0.3781670952808819,
+      "room": 0.001332688719117911,
+      "face_breakout": 0,
+      "rest": 37.562023972602745,
+      "sales": 0,
+      "sources": {
+       "LIS": 8,
+       "Land": 2
+      },
+      "materials": {
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 2,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 3,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+      },
+      "net": [
+       -3.4761953963527503,
+       -3.7789443659527464,
+       -4.751840794302751
+      ],
+      "saved_vs_late": 0.01986601039103053,
+      "saved_vs_early": 0.0
+     },
+     "oracle": {
+      "cost": 37.4069057260274,
+      "early": 6,
+      "mean": 0.3794706956100311,
+      "room": 2.908727885758717e-05,
+      "face_breakout": 0,
+      "rest": 37.4069057260274,
+      "sales": 0,
+      "sources": {
+       "Land": 2,
+       "LIS": 8
+      },
+      "materials": {
+       "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+       "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+       "StatTrak™ XM1014 | XOXO (Well-Worn)": 5,
+       "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+       "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1
+      },
+      "net": [
+       -3.321077149777402,
+       -3.623826119377398,
+       -4.596722547727403
+      ],
+      "saved_vs_late": 0.023913626834381363,
+      "saved_vs_early": 0.004129656237067736
+     }
+    }
+   },
+   "before_extra": 38.323356164383554,
+   "independent_only": 38.323356164383554,
+   "common": {
+    "early": 37.562023972602745,
+    "late": 38.323356164383554,
+    "both": 37.4069057260274
+   },
+   "with_prints": {
+    "cost": 35.66130070136986,
+    "early": 6,
+    "mean": 0.3784498111111111,
+    "room": 0.001049506666666692,
+    "face_breakout": 0,
+    "rest": 35.66130070136986,
+    "sales": 5,
+    "sources": {
+     "LIS": 5,
+     "CSFloat": 5
+    },
+    "materials": {
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 5,
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ MP9 | Food Chain (Well-Worn)": 2
+    },
+    "net": [
+     -1.575472125119866,
+     -1.878221094719862,
+     -2.851117523069867
+    ]
+   }
+  }
+ },
+ "split": {
+  "late": {
+   "cost": 74.58236087671233,
+   "early": 0,
+   "mean": 0.29793241206386617,
+   "room": 0.001067358952006634,
+   "face_breakout": 26.71,
+   "rest": 47.28591172602739,
+   "sales": 0,
+   "sources": {
+    "LIS": 8,
+    "Land": 2
+   },
+   "materials": {
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "net": [
+    -7.135277789262332,
+    -8.266811619612326,
+    -9.44889917626233
+   ],
+   "ceiling": [
+    18.62,
+    17.46
+   ],
+   "net20": [
+    -1.6759879591253464,
+    -2.8075217894753406,
+    -3.989609346125344
+   ]
+  },
+  "earlier": {
+   "cost": 73.61783490410959,
+   "early": 8,
+   "mean": 0.2982512606267662,
+   "room": 0.0007485367954556866,
+   "face_breakout": 26.71,
+   "rest": 46.32138575342466,
+   "sales": 0,
+   "sources": {
+    "LIS": 6,
+    "Land": 3,
+    "SIH": 1
+   },
+   "materials": {
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3
+   },
+   "net": [
+    -6.170751816659589,
+    -7.302285647009583,
+    -8.484373203659587
+   ],
+   "ceiling": [
+    19.56,
+    18.4
+   ],
+   "net20": [
+    -0.7114619865226031,
+    -1.8429958168725973,
+    -3.025083373522601
+   ]
+  },
+  "two": {
+   "cost": 73.86871438356164,
+   "early": 2,
+   "mean": 0.2989861312595305,
+   "room": 1.3639756342307365e-05,
+   "face_breakout": 26.71,
+   "rest": 46.57226523287672,
+   "sales": 0,
+   "sources": {
+    "LIS": 8,
+    "Land": 2
+   },
+   "materials": {
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+   },
+   "net": [
+    -6.4216312961116415,
+    -7.553165126461636,
+    -8.73525268311164
+   ],
+   "ceiling": [
+    19.31,
+    18.16
+   ],
+   "net20": [
+    -0.9623414659746556,
+    -2.09387529632465,
+    -3.2759628529746534
+   ]
+  },
+  "any": {
+   "cost": 73.38001561643836,
+   "early": 5,
+   "mean": 0.29844912285032316,
+   "room": 0.0005505481655497475,
+   "face_breakout": 26.71,
+   "rest": 46.08356646575343,
+   "sales": 0,
+   "sources": {
+    "LIS": 8,
+    "Land": 1,
+    "Aim": 1
+   },
+   "materials": {
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+    "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+   },
+   "net": [
+    -5.93293252898836,
+    -7.064466359338354,
+    -8.246553915988358
+   ],
+   "ceiling": [
+    19.79,
+    18.64
+   ],
+   "net20": [
+    -0.473642698851374,
+    -1.6051765292013682,
+    -2.7872640858513718
+   ]
+  },
+  "precommit8": {
+   "cost": 73.9347,
+   "early": 8,
+   "mean": 0.2988174031600995,
+   "room": 0.00018238106212237293,
+   "face_breakout": 26.6,
+   "rest": 46.750666027397266,
+   "sales": 0,
+   "sources": {
+    "Land": 3,
+    "LIS": 7
+   },
+   "materials": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+    "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2
+   },
+   "net": [
+    -6.48761691255001,
+    -7.619150742900004,
+    -8.801238299550008
+   ],
+   "ceiling": [
+    19.14,
+    17.98
+   ],
+   "net20": [
+    -1.050810118029462,
+    -2.1823439483794562,
+    -3.3644315050294598
+   ]
+  }
+ },
+ "frontier": {
+  "all": {
+   "r3_n0_d0": {
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "cost": 38.323356164383554,
+    "net": [
+     -4.23752758813356,
+     -4.540276557733556,
+     -5.5131729860835605
+    ],
+    "score": -4.540276557733556,
+    "bound": -4.540276557733378,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "hypothetical": {},
+    "rate": 0
+   },
+   "r3_n1_d0": {
+    "base": 33.05006235616438,
+    "ceiling": [
+     0.03,
+     -0.24
+    ],
+    "min_sum": 0.15,
+    "max_sum": 0.16029659295237098,
+    "floor": 4,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "cost": 37.13788701369863,
+    "net": [
+     -3.052058437448636,
+     -3.3548074070486322,
+     -4.327703835398637
+    ],
+    "score": -3.3548074070486322,
+    "bound": -3.3548074070486287,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ Dual Berettas | Melondrama (Battle-Scarred)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "hypothetical": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+    },
+    "rate": 0
+   },
+   "r3_n2_d0": {
+    "base": 48.52247868493151,
+    "ceiling": [
+     11.26,
+     10.28
+    ],
+    "min_sum": 0.39999999999999997,
+    "max_sum": 0.40261172857142835,
+    "floor": 13.38,
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 3
+    },
+    "cost": 62.19625216438356,
+    "net": [
+     -0.9256112026335614,
+     -2.165372055733563,
+     -3.167224588183558
+    ],
+    "score": -2.165372055733563,
+    "bound": -2.1653720557323863,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+    },
+    "rate": 0
+   },
+   "r3_n2_d20": {
+    "base": 57.54635161643835,
+    "ceiling": [
+     16.04,
+     14.96
+    ],
+    "min_sum": 0.35,
+    "max_sum": 0.36002810828887766,
+    "floor": 19.2,
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 7,
+     "Snakebite": 1,
+     "Breakout": 1
+    },
+    "cost": 73.24359830136986,
+    "net": [
+     2.275309389230145,
+     0.704034591830137,
+     -0.40599718101985616
+    ],
+    "score": 0.704034591830137,
+    "bound": 0.7040345918301973,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+    },
+    "rate": 0.2
+   },
+   "r4_n0_d0": {
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "cost": 38.323356164383554,
+    "net": [
+     -4.23752758813356,
+     -4.540276557733556,
+     -5.5131729860835605
+    ],
+    "score": -5.5131729860835605,
+    "bound": -5.5131729860835605,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "hypothetical": {},
+    "rate": 0
+   },
+   "r4_n1_d0": {
+    "base": 33.05006235616438,
+    "ceiling": [
+     0.03,
+     -0.24
+    ],
+    "min_sum": 0.15,
+    "max_sum": 0.15299401555555558,
+    "floor": 4,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "cost": 37.13788701369863,
+    "net": [
+     -3.052058437448636,
+     -3.3548074070486322,
+     -4.327703835398637
+    ],
+    "score": -4.327703835398637,
+    "bound": -4.327703835398463,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ Dual Berettas | Melondrama (Battle-Scarred)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "hypothetical": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+    },
+    "rate": 0
+   },
+   "r4_n2_d0": {
+    "base": 49.50355660273972,
+    "ceiling": [
+     11.25,
+     10.3
+    ],
+    "min_sum": 0.39999999999999997,
+    "max_sum": 0.4024625069454739,
+    "floor": 13.38,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 6,
+     "Snakebite": 2
+    },
+    "cost": 63.17733008219177,
+    "net": [
+     -0.904932152691778,
+     -2.1734579804917757,
+     -3.1393304033917744
+    ],
+    "score": -3.1393304033917744,
+    "bound": -3.139330403391625,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+    },
+    "rate": 0
+   },
+   "r4_n2_d20": {
+    "base": 49.50355660273972,
+    "ceiling": [
+     11.25,
+     10.3
+    ],
+    "min_sum": 0.39999999999999997,
+    "max_sum": 0.40247192447935376,
+    "floor": 13.38,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 6,
+     "Snakebite": 2
+    },
+    "cost": 60.442575386301364,
+    "net": [
+     1.829822543198631,
+     0.5612967153986332,
+     -0.4045757075013654
+    ],
+    "score": -0.4045757075013654,
+    "bound": -0.4045757075013299,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+    },
+    "rate": 0.2
+   },
+   "r3_envelope20": {
+    "base": 52.73293808219178,
+    "ceiling": [
+     20.58,
+     19.36
+    ],
+    "min_sum": 0.32239436,
+    "max_sum": 0.3229543019047618,
+    "floor": 25.02,
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 5,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 73.18841266849314,
+    "net": [
+     1.984598590456855,
+     0.5790807652068537,
+     -0.660632305543146
+    ],
+    "score": 0.5790807652068537,
+    "bound": 0.5790807652068537,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "rate": 0.2
+   },
+   "r3_hindsight": {
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "cost": 37.4069057260274,
+    "net": [
+     -3.321077149777402,
+     -3.623826119377398,
+     -4.596722547727403
+    ],
+    "score": -3.623826119377398,
+    "bound": -3.623826119377366,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 5,
+     "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+     "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "r4_envelope20": {
+    "base": 53.72423556164383,
+    "ceiling": [
+     20.56,
+     19.38
+    ],
+    "min_sum": 0.32239436,
+    "max_sum": 0.32751883114602043,
+    "floor": 25.02,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 74.1797101479452,
+    "net": [
+     1.995058078754795,
+     0.5607752788047975,
+     -0.6429576823952061
+    ],
+    "score": -0.6429576823952061,
+    "bound": -0.6429576823719003,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "rate": 0.2
+   },
+   "r4_hindsight": {
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "cost": 37.4069057260274,
+    "net": [
+     -3.321077149777402,
+     -3.623826119377398,
+     -4.596722547727403
+    ],
+    "score": -4.596722547727403,
+    "bound": -4.596722547727399,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 5,
+     "StatTrak™ MP7 | Abyssal Apparition (Field-Tested)": 1,
+     "StatTrak™ MP7 | Abyssal Apparition (Well-Worn)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  "3322": {
+   "r3_n1_d0": {
+    "base": 65.45629232876712,
+    "ceiling": [
+     0.84,
+     -0.32
+    ],
+    "min_sum": 0.19999999999999998,
+    "max_sum": 0.21213888285339966,
+    "floor": 6.69,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 3,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 72.29317906849315,
+    "net": [
+     -4.846095981043149,
+     -5.977629811393143,
+     -7.159717368043147
+    ],
+    "score": -5.977629811393143,
+    "bound": -5.977629811393143,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1
+    },
+    "rate": 0
+   },
+   "r3_n2_d0": {
+    "base": 56.71856712328767,
+    "ceiling": [
+     9.39,
+     8.23
+    ],
+    "min_sum": 0.39999999999999997,
+    "max_sum": 0.4221296428533998,
+    "floor": 13.38,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 3,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 70.39234060273972,
+    "net": [
+     -2.9452575152897253,
+     -4.07679134563972,
+     -5.258878902289723
+    ],
+    "score": -4.07679134563972,
+    "bound": -4.076791345639705,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+    },
+    "rate": 0
+   },
+   "r3_n2_d20": {
+    "base": 45.78363616438356,
+    "ceiling": [
+     20.09,
+     18.93
+    ],
+    "min_sum": 0.3,
+    "max_sum": 0.3062331295200664,
+    "floor": 25.02,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 3,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 66.23911075068493,
+    "net": [
+     1.2079723367650672,
+     0.076438506415073,
+     -1.1056490502349305
+    ],
+    "score": 0.076438506415073,
+    "bound": 0.0764385064150801,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "rate": 0.2
+   }
+  },
+  "532": {
+   "r3_n1_d0": {
+    "base": 67.7454741369863,
+    "ceiling": [
+     4.92,
+     3.72
+    ],
+    "min_sum": 0.15,
+    "max_sum": 0.15005657618673274,
+    "floor": 12.51,
+    "mix": {
+     "Dreams & Nightmares": 5,
+     "Glove": 2,
+     "Breakout": 3
+    },
+    "cost": 80.53014575342466,
+    "net": [
+     -6.560724108624669,
+     -7.749787888374669,
+     -8.982429171324668
+    ],
+    "score": -7.749787888374669,
+    "bound": -7.749787888374658,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+     "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "rate": 0
+   },
+   "r3_n2_d0": {
+    "base": 64.7920208219178,
+    "ceiling": [
+     7.81,
+     6.61
+    ],
+    "min_sum": 0.39999999999999997,
+    "max_sum": 0.40091542094863764,
+    "floor": 13.38,
+    "mix": {
+     "Dreams & Nightmares": 5,
+     "Glove": 2,
+     "Breakout": 3
+    },
+    "cost": 78.46579430136985,
+    "net": [
+     -4.496372656569861,
+     -5.685436436319861,
+     -6.91807771926986
+    ],
+    "score": -5.685436436319861,
+    "bound": -5.685436436319861,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Battle-Scarred)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+    },
+    "rate": 0
+   },
+   "r3_n2_d20": {
+    "base": 53.601600821917806,
+    "ceiling": [
+     18.76,
+     17.56
+    ],
+    "min_sum": 0.3,
+    "max_sum": 0.3130589767943319,
+    "floor": 25.02,
+    "mix": {
+     "Dreams & Nightmares": 5,
+     "Glove": 2,
+     "Breakout": 3
+    },
+    "cost": 74.05707540821918,
+    "net": [
+     -0.0876537634191834,
+     -1.276717543169184,
+     -2.5093588261191826
+    ],
+    "score": -1.276717543169184,
+    "bound": -1.2767175431691626,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+     "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+     "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+    },
+    "hypothetical": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "rate": 0.2
+   }
+  }
+ },
+ "measured_discounts": {
+  "r3_n1": {
+   "twenty": {
+    "points": 200,
+    "net": [
+     -2.6975200525150687,
+     -3.2237470730650717,
+     -3.5264960426650678,
+     -4.499392471015073
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "peak": 0.41085025431245303,
+    "replaced": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+    },
+    "face_before": 4.96,
+    "face_after": 3.9680000000000004,
+    "spend": 37.309575649315065
+   },
+   "previous": {
+    "points": 519,
+    "net": [
+     2.305953668083566,
+     1.4195432932335643,
+     -0.014739506716433093,
+     -1.0959585225164352
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 1
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "peak": 0.38371702493712295,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "face_before": 14.61,
+    "face_after": 7.02741,
+    "spend": 70.23640031161644
+   },
+   "first": {
+    "points": 520,
+    "net": [
+     2.320884447645204,
+     1.4344740727952023,
+     0.00019127284520492616,
+     -1.0810277429547972
+    ],
+    "passed": true,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 1
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "peak": 0.38371702493712295,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "face_before": 14.610000000000001,
+    "face_after": 7.0128,
+    "spend": 70.2214695320548
+   }
+  },
+  "r3_n2": {
+   "twenty": {
+    "eight": 47.28591172602739,
+    "source_counts": {
+     "LIS": 8,
+     "Land": 2
+    },
+    "normalized": 0.29793241206386617,
+    "room": 0.001067358952006634,
+    "sensitivity": [
+     {
+      "cut": 0.0,
+      "net3": -2.8075217894753397,
+      "net4": -3.9896093461253432,
+      "max_two_3": 18.620796267275495,
+      "max_two_4": 17.46410520962819
+     },
+     {
+      "cut": 0.04,
+      "net3": -0.9160853204342438,
+      "net4": -2.0981728770842474,
+      "max_two_3": 20.471596267275494,
+      "max_two_4": 19.314905209628193
+     },
+     {
+      "cut": 0.06,
+      "net3": 0.029632914086303863,
+      "net4": -1.1524546425636997,
+      "max_two_3": 21.396996267275494,
+      "max_two_4": 20.240305209628193
+     }
+    ],
+    "points": 200,
+    "net": [
+     -0.6093425600753426,
+     -1.6759879591253457,
+     -2.8075217894753397,
+     -3.9896093461253432
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 3,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+    },
+    "peak": 0.20315934250755782,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+    },
+    "face_before": 26.71,
+    "face_after": 21.368000000000002,
+    "spend": 69.12307104657535
+   },
+   "previous": {
+    "points": 302,
+    "net": [
+     2.3286014676000004,
+     1.2475735812000062,
+     -0.020952246599998725,
+     -1.2318525602999932
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 4,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "peak": 0.2564692699665319,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "face_before": 27.889999999999997,
+    "face_after": 19.467219999999998,
+    "spend": 70.062473592
+   },
+   "first": {
+    "points": 303,
+    "net": [
+     2.357103825024657,
+     1.2760759386246627,
+     0.007550110824657841,
+     -1.2033502028753367
+    ],
+    "passed": true,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 4,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "peak": 0.2564692699665319,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "face_before": 27.890000000000004,
+    "face_after": 19.439330000000005,
+    "spend": 70.03397123457535
+   }
+  },
+  "r4_n1": {
+   "twenty": {
+    "points": 200,
+    "net": [
+     -2.6975200525150687,
+     -3.2237470730650717,
+     -3.5264960426650678,
+     -4.499392471015073
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6
+    },
+    "peak": 0.41085025431245303,
+    "replaced": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+    },
+    "face_before": 4.96,
+    "face_after": 3.9680000000000004,
+    "spend": 37.309575649315065
+   },
+   "previous": {
+    "points": 592,
+    "net": [
+     3.3959005760835534,
+     2.509490201233552,
+     1.0752074012835544,
+     -0.006011614516447716
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 1
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "peak": 0.38371702493712295,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "face_before": 14.610000000000003,
+    "face_after": 5.960880000000001,
+    "spend": 69.14645340361645
+   },
+   "first": {
+    "points": 593,
+    "net": [
+     3.4108313556452057,
+     2.5244209807952043,
+     1.0901381808452066,
+     0.008919165045204513
+    ],
+    "passed": true,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 1
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "peak": 0.38371702493712295,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+    },
+    "face_before": 14.61,
+    "face_after": 5.94627,
+    "spend": 69.1315226240548
+   }
+  },
+  "r4_n2": {
+   "twenty": {
+    "eight": 28.18555101369863,
+    "source_counts": {
+     "LIS": 7,
+     "Land": 3
+    },
+    "normalized": 0.37934621860989876,
+    "room": 0.00015357539010093748,
+    "sensitivity": [
+     {
+      "cut": 0.0,
+      "net3": -2.512715527596571,
+      "net4": -3.4856119559465757,
+      "max_two_3": 4.794997802579127,
+      "max_two_4": 4.525274493931864
+     },
+     {
+      "cut": 0.04,
+      "net3": -1.3852934870486258,
+      "net4": -2.3581899153986305,
+      "max_two_3": 5.898197802579126,
+      "max_two_4": 5.628474493931863
+     },
+     {
+      "cut": 0.06,
+      "net3": -0.8215824667746532,
+      "net4": -1.794478895124658,
+      "max_two_3": 6.449797802579127,
+      "max_two_4": 6.180074493931864
+     }
+    ],
+    "points": 200,
+    "net": [
+     -1.683739537446572,
+     -2.209966557996575,
+     -2.512715527596571,
+     -3.4856119559465757
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Snakebite": 7
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+    },
+    "peak": 0.41085025431245303,
+    "replaced": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+    },
+    "face_before": 9.92,
+    "face_after": 7.936000000000001,
+    "spend": 36.29579513424657
+   },
+   "previous": {
+    "points": 345,
+    "net": [
+     3.7399830366698605,
+     2.6373575280698613,
+     1.2030747281198637,
+     -0.0006582330801399028
+    ],
+    "passed": false,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "peak": 0.3004311810431923,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "face_before": 28.500000000000004,
+    "face_after": 18.667500000000004,
+    "spend": 73.53741069863014
+   },
+   "first": {
+    "points": 346,
+    "net": [
+     3.769108787354787,
+     2.6664832787547876,
+     1.23220047880479,
+     0.028467517604786385
+    ],
+    "passed": true,
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "materials": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "peak": 0.3004311810431923,
+    "replaced": {
+     "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+    },
+    "face_before": 28.500000000000004,
+    "face_after": 18.639000000000003,
+    "spend": 73.50828494794521
+   }
+  }
+ },
+ "curve": [
+  {
+   "lo": 0.3,
+   "hi": 0.32,
+   "pairs": 0,
+   "face": null,
+   "3": {
+    "anchor": [
+     0.3,
+     0.32
+    ],
+    "ceiling": [
+     20.58,
+     19.36
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 5,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 52.73293808219178,
+    "net": [
+     22.44007317675822,
+     21.034555351508217,
+     19.794842280758218
+    ],
+    "score": 21.034555351508217,
+    "bound": 21.034555351508214,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.3,
+     0.32
+    ],
+    "ceiling": [
+     20.56,
+     19.38
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 53.72423556164383,
+    "net": [
+     22.450532665056166,
+     21.016249865106168,
+     19.812516903906165
+    ],
+    "score": 19.812516903906165,
+    "bound": 19.812516903906396,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.32,
+   "hi": 0.34,
+   "pairs": 1,
+   "face": 73.25999999999999,
+   "3": {
+    "anchor": [
+     0.32,
+     0.34
+    ],
+    "ceiling": [
+     20.47,
+     19.26
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.54635161643835,
+    "net": [
+     22.49138069601164,
+     20.920105898611645,
+     19.68756018036165
+    ],
+    "score": 20.920105898611645,
+    "bound": 20.920105898930625,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.32,
+     0.34
+    ],
+    "ceiling": [
+     20.45,
+     19.27
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 53.836650739726025,
+    "net": [
+     22.33811748697397,
+     20.903834687023974,
+     19.70010172582397
+    ],
+    "score": 19.70010172582397,
+    "bound": 19.70010172582399,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.34,
+   "hi": 0.36,
+   "pairs": 4,
+   "face": 60.85,
+   "3": {
+    "anchor": [
+     0.34,
+     0.36
+    ],
+    "ceiling": [
+     20.47,
+     19.26
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.54635161643835,
+    "net": [
+     22.49138069601164,
+     20.920105898611645,
+     19.68756018036165
+    ],
+    "score": 20.920105898611645,
+    "bound": 20.920105898611915,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.34,
+     0.36
+    ],
+    "ceiling": [
+     20.47,
+     19.26
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.54635161643835,
+    "net": [
+     22.49138069601164,
+     20.920105898611645,
+     19.68756018036165
+    ],
+    "score": 19.68756018036165,
+    "bound": 19.68756018036211,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.36,
+   "hi": 0.38,
+   "pairs": 8,
+   "face": 35.58,
+   "3": {
+    "anchor": [
+     0.36,
+     0.38
+    ],
+    "ceiling": [
+     20.44,
+     19.23
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.57701030136986,
+    "net": [
+     22.46072201108013,
+     20.889447213680135,
+     19.65690149543014
+    ],
+    "score": 20.889447213680135,
+    "bound": 20.889447213680135,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.36,
+     0.38
+    ],
+    "ceiling": [
+     20.44,
+     19.23
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.57701030136986,
+    "net": [
+     22.46072201108013,
+     20.889447213680135,
+     19.65690149543014
+    ],
+    "score": 19.65690149543014,
+    "bound": 19.65690149543014,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.38,
+   "hi": 0.4,
+   "pairs": 9,
+   "face": 35.54,
+   "3": {
+    "anchor": [
+     0.38,
+     0.4
+    ],
+    "ceiling": [
+     20.21,
+     18.99
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 5,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 53.111061863013695,
+    "net": [
+     22.061949395936303,
+     20.6564315706863,
+     19.4167184999363
+    ],
+    "score": 20.6564315706863,
+    "bound": 20.656431570686305,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.38,
+     0.4
+    ],
+    "ceiling": [
+     20.21,
+     19.0
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.81206021917808,
+    "net": [
+     22.22567209327191,
+     20.654397295871917,
+     19.421851577621922
+    ],
+    "score": 19.421851577621922,
+    "bound": 19.421851577621933,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.4,
+   "hi": 0.42,
+   "pairs": 28,
+   "face": 30.240000000000002,
+   "3": {
+    "anchor": [
+     0.4,
+     0.42
+    ],
+    "ceiling": [
+     20.15,
+     18.93
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 5,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 53.17237923287671,
+    "net": [
+     22.00063202607329,
+     20.59511420082329,
+     19.35540113007329
+    ],
+    "score": 20.59511420082329,
+    "bound": 20.595114200823293,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.4,
+     0.42
+    ],
+    "ceiling": [
+     20.15,
+     18.94
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.87337758904109,
+    "net": [
+     22.1643547234089,
+     20.593079926008905,
+     19.36053420775891
+    ],
+    "score": 19.36053420775891,
+    "bound": 19.360534207758928,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.42,
+   "hi": 0.44,
+   "pairs": 27,
+   "face": 29.22,
+   "3": {
+    "anchor": [
+     0.42,
+     0.44
+    ],
+    "ceiling": [
+     20.04,
+     18.82
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 5,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 53.2847944109589,
+    "net": [
+     21.888216847991096,
+     20.482699022741095,
+     19.242985951991095
+    ],
+    "score": 20.482699022741095,
+    "bound": 20.482699022743283,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.42,
+     0.44
+    ],
+    "ceiling": [
+     20.04,
+     18.83
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 6,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 57.985792767123286,
+    "net": [
+     22.051939545326704,
+     20.48066474792671,
+     19.248119029676715
+    ],
+    "score": 19.248119029676715,
+    "bound": 19.248119029676737,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.44,
+   "hi": 0.46,
+   "pairs": 46,
+   "face": 29.18,
+   "3": {
+    "anchor": [
+     0.44,
+     0.46
+    ],
+    "ceiling": [
+     19.92,
+     18.7
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 5,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 53.407429150684926,
+    "net": [
+     21.765582108265072,
+     20.36006428301507,
+     19.12035121226507
+    ],
+    "score": 20.36006428301507,
+    "bound": 20.360064283016104,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.44,
+     0.46
+    ],
+    "ceiling": [
+     19.9,
+     18.72
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.398726630136984,
+    "net": [
+     21.77604159656301,
+     20.341758796613014,
+     19.13802583541301
+    ],
+    "score": 19.13802583541301,
+    "bound": 19.13802583541311,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.46,
+   "hi": 0.48,
+   "pairs": 62,
+   "face": 29.14,
+   "3": {
+    "anchor": [
+     0.46,
+     0.48
+    ],
+    "ceiling": [
+     19.92,
+     18.7
+    ],
+    "mix": {
+     "Dreams & Nightmares": 1,
+     "Glove": 5,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 53.407429150684926,
+    "net": [
+     21.765582108265072,
+     20.36006428301507,
+     19.12035121226507
+    ],
+    "score": 20.36006428301507,
+    "bound": 20.36006428301537,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.46,
+     0.48
+    ],
+    "ceiling": [
+     19.9,
+     18.72
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.398726630136984,
+    "net": [
+     21.77604159656301,
+     20.341758796613014,
+     19.13802583541301
+    ],
+    "score": 19.13802583541301,
+    "bound": 19.138025835413004,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.48,
+   "hi": 0.5,
+   "pairs": 59,
+   "face": 28.5,
+   "3": {
+    "anchor": [
+     0.48,
+     0.5
+    ],
+    "ceiling": [
+     19.84,
+     18.66
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.460043999999996,
+    "net": [
+     21.7147242267,
+     20.280441426750002,
+     19.07670846555
+    ],
+    "score": 20.280441426750002,
+    "bound": 20.280441426750002,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.48,
+     0.5
+    ],
+    "ceiling": [
+     19.84,
+     18.66
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.460043999999996,
+    "net": [
+     21.7147242267,
+     20.280441426750002,
+     19.07670846555
+    ],
+    "score": 19.07670846555,
+    "bound": 19.076708465550013,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.5,
+   "hi": 0.52,
+   "pairs": 75,
+   "face": 28.46,
+   "3": {
+    "anchor": [
+     0.5,
+     0.52
+    ],
+    "ceiling": [
+     19.73,
+     18.55
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.57245917808219,
+    "net": [
+     21.602309048617805,
+     20.168026248667807,
+     18.964293287467804
+    ],
+    "score": 20.168026248667807,
+    "bound": 20.16802624866926,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.5,
+     0.52
+    ],
+    "ceiling": [
+     19.73,
+     18.55
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.57245917808219,
+    "net": [
+     21.602309048617805,
+     20.168026248667807,
+     18.964293287467804
+    ],
+    "score": 18.964293287467804,
+    "bound": 18.964293287467807,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.52,
+   "hi": 0.54,
+   "pairs": 101,
+   "face": 28.46,
+   "3": {
+    "anchor": [
+     0.52,
+     0.54
+    ],
+    "ceiling": [
+     19.61,
+     18.43
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.695093917808215,
+    "net": [
+     21.47967430889178,
+     20.045391508941783,
+     18.84165854774178
+    ],
+    "score": 20.045391508941783,
+    "bound": 20.045391508941787,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.52,
+     0.54
+    ],
+    "ceiling": [
+     19.61,
+     18.43
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.695093917808215,
+    "net": [
+     21.47967430889178,
+     20.045391508941783,
+     18.84165854774178
+    ],
+    "score": 18.84165854774178,
+    "bound": 18.84165854774178,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.54,
+   "hi": 0.56,
+   "pairs": 99,
+   "face": 27.89,
+   "3": {
+    "anchor": [
+     0.54,
+     0.56
+    ],
+    "ceiling": [
+     19.44,
+     18.26
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 4,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 50.16782810958904,
+    "net": [
+     21.142219063610966,
+     19.87369323581096,
+     18.662792922110953
+    ],
+    "score": 19.87369323581096,
+    "bound": 19.873693235713073,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.54,
+     0.56
+    ],
+    "ceiling": [
+     19.44,
+     18.26
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.86882646575342,
+    "net": [
+     21.305941760946574,
+     19.871658960996577,
+     18.667925999796573
+    ],
+    "score": 18.667925999796573,
+    "bound": 18.667925999796573,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.56,
+   "hi": 0.58,
+   "pairs": 124,
+   "face": 27.990000000000002,
+   "3": {
+    "anchor": [
+     0.56,
+     0.58
+    ],
+    "ceiling": [
+     19.38,
+     18.2
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.930143835616434,
+    "net": [
+     21.244624391083562,
+     19.810341591133565,
+     18.60660862993356
+    ],
+    "score": 19.810341591133565,
+    "bound": 19.810341591133728,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.56,
+     0.58
+    ],
+    "ceiling": [
+     19.38,
+     18.2
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.930143835616434,
+    "net": [
+     21.244624391083562,
+     19.810341591133565,
+     18.60660862993356
+    ],
+    "score": 18.60660862993356,
+    "bound": 18.606608629933653,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.58,
+   "hi": 0.6,
+   "pairs": 95,
+   "face": 27.96,
+   "3": {
+    "anchor": [
+     0.58,
+     0.6
+    ],
+    "ceiling": [
+     19.32,
+     18.14
+    ],
+    "mix": {
+     "Dreams & Nightmares": 2,
+     "Glove": 5,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 54.991461205479446,
+    "net": [
+     21.18330702122055,
+     19.749024221270552,
+     18.54529126007055
+    ],
+    "score": 19.749024221270552,
+    "bound": 19.74902422127055,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.58,
+     0.6
+    ],
+    "ceiling": [
+     19.3,
+     18.15
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.28176032876712,
+    "net": [
+     21.030043812182882,
+     19.73275300968288,
+     18.557832805532883
+    ],
+    "score": 18.557832805532883,
+    "bound": 18.557832805532883,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.6,
+   "hi": 0.62,
+   "pairs": 112,
+   "face": 27.770000000000003,
+   "3": {
+    "anchor": [
+     0.6,
+     0.62
+    ],
+    "ceiling": [
+     19.13,
+     17.98
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.45549287671233,
+    "net": [
+     20.856311264237675,
+     19.559020461737674,
+     18.384100257587676
+    ],
+    "score": 19.559020461737674,
+    "bound": 19.559020461737674,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.6,
+     0.62
+    ],
+    "ceiling": [
+     19.13,
+     17.98
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.45549287671233,
+    "net": [
+     20.856311264237675,
+     19.559020461737674,
+     18.384100257587676
+    ],
+    "score": 18.384100257587676,
+    "bound": 18.38410025758769,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.62,
+   "hi": 0.64,
+   "pairs": 87,
+   "face": 27.71,
+   "3": {
+    "anchor": [
+     0.62,
+     0.64
+    ],
+    "ceiling": [
+     19.13,
+     17.98
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.45549287671233,
+    "net": [
+     20.856311264237675,
+     19.559020461737674,
+     18.384100257587676
+    ],
+    "score": 19.559020461737674,
+    "bound": 19.559020461737674,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.62,
+     0.64
+    ],
+    "ceiling": [
+     19.13,
+     17.98
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.45549287671233,
+    "net": [
+     20.856311264237675,
+     19.559020461737674,
+     18.384100257587676
+    ],
+    "score": 18.384100257587676,
+    "bound": 18.384100257587676,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.64,
+   "hi": 0.66,
+   "pairs": 72,
+   "face": 27.92,
+   "3": {
+    "anchor": [
+     0.64,
+     0.66
+    ],
+    "ceiling": [
+     19.01,
+     17.86
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.57812761643835,
+    "net": [
+     20.73367652451165,
+     19.43638572201165,
+     18.26146551786165
+    ],
+    "score": 19.43638572201165,
+    "bound": 19.43638572201165,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.64,
+     0.66
+    ],
+    "ceiling": [
+     19.01,
+     17.86
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.57812761643835,
+    "net": [
+     20.73367652451165,
+     19.43638572201165,
+     18.26146551786165
+    ],
+    "score": 18.26146551786165,
+    "bound": 18.26146551786165,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.66,
+   "hi": 0.68,
+   "pairs": 70,
+   "face": 27.89,
+   "3": {
+    "anchor": [
+     0.66,
+     0.68
+    ],
+    "ceiling": [
+     18.9,
+     17.75
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.690542794520546,
+    "net": [
+     20.621261346429456,
+     19.323970543929455,
+     18.149050339779457
+    ],
+    "score": 19.323970543929455,
+    "bound": 19.32397054392946,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.66,
+     0.68
+    ],
+    "ceiling": [
+     18.9,
+     17.75
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.690542794520546,
+    "net": [
+     20.621261346429456,
+     19.323970543929455,
+     18.149050339779457
+    ],
+    "score": 18.149050339779457,
+    "bound": 18.14905033977946,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.68,
+   "hi": 0.7,
+   "pairs": 69,
+   "face": 27.700000000000003,
+   "3": {
+    "anchor": [
+     0.68,
+     0.7
+    ],
+    "ceiling": [
+     18.68,
+     17.52
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 3,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 47.22459435616438,
+    "net": [
+     20.222488731285615,
+     19.09095490093562,
+     17.908867344285618
+    ],
+    "score": 19.09095490093562,
+    "bound": 19.090954900935674,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.68,
+     0.7
+    ],
+    "ceiling": [
+     18.67,
+     17.52
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.925592712328765,
+    "net": [
+     20.386211428621237,
+     19.088920626121237,
+     17.914000421971238
+    ],
+    "score": 17.914000421971238,
+    "bound": 17.91400042197124,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.7,
+   "hi": 0.72,
+   "pairs": 41,
+   "face": 28.39,
+   "3": {
+    "anchor": [
+     0.7,
+     0.72
+    ],
+    "ceiling": [
+     18.62,
+     17.46
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 3,
+     "Snakebite": 2,
+     "Breakout": 2
+    },
+    "cost": 47.28591172602739,
+    "net": [
+     20.161171361422603,
+     19.02963753107261,
+     17.847549974422606
+    ],
+    "score": 19.02963753107261,
+    "bound": 19.02963753107261,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.7,
+     0.72
+    ],
+    "ceiling": [
+     18.61,
+     17.46
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 51.98691008219178,
+    "net": [
+     20.324894058758225,
+     19.027603256258224,
+     17.852683052108226
+    ],
+    "score": 17.852683052108226,
+    "bound": 17.852683052108226,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.72,
+   "hi": 0.74,
+   "pairs": 35,
+   "face": 28.39,
+   "3": {
+    "anchor": [
+     0.72,
+     0.74
+    ],
+    "ceiling": [
+     18.46,
+     17.31
+    ],
+    "mix": {
+     "Dreams & Nightmares": 3,
+     "Glove": 4,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 52.14020350684931,
+    "net": [
+     20.17160063410069,
+     18.87430983160069,
+     17.699389627450692
+    ],
+    "score": 18.87430983160069,
+    "bound": 18.874309831600744,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.72,
+     0.74
+    ],
+    "ceiling": [
+     18.45,
+     17.33
+    ],
+    "mix": {
+     "Dreams & Nightmares": 4,
+     "Glove": 3,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 48.430502630136985,
+    "net": [
+     20.01833742506301,
+     18.85803862001302,
+     17.711931172913012
+    ],
+    "score": 17.711931172913012,
+    "bound": 17.711931172913168,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+     "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  },
+  {
+   "lo": 0.74,
+   "hi": 0.76,
+   "pairs": 1,
+   "face": 29.240000000000002,
+   "3": {
+    "anchor": [
+     0.74,
+     0.76
+    ],
+    "ceiling": [
+     18.31,
+     17.19
+    ],
+    "mix": {
+     "Dreams & Nightmares": 4,
+     "Glove": 3,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 48.57357649315068,
+    "net": [
+     19.875263562049312,
+     18.714964756999322,
+     17.568857309899315
+    ],
+    "score": 18.714964756999322,
+    "bound": 18.71496475700817,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   },
+   "4": {
+    "anchor": [
+     0.74,
+     0.76
+    ],
+    "ceiling": [
+     18.31,
+     17.19
+    ],
+    "mix": {
+     "Dreams & Nightmares": 4,
+     "Glove": 3,
+     "Snakebite": 1,
+     "Breakout": 2
+    },
+    "cost": 48.57357649315068,
+    "net": [
+     19.875263562049312,
+     18.714964756999322,
+     17.568857309899315
+    ],
+    "score": 17.568857309899315,
+    "bound": 17.56885730990422,
+    "measured": {
+     "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 4,
+     "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+     "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+     "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+    },
+    "hypothetical": {},
+    "rate": 0.0
+   }
+  }
+ ],
+ "friction": {
+  "late": {
+   "3": {
+    "gross": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 6,
+      "Snakebite": 1
+     },
+     "cost": 66.78,
+     "net": [
+      0.46675000000000466,
+      -0.890749999999997,
+      -1.8637999999999977
+     ],
+     "score": -0.890749999999997,
+     "bound": -0.890749999999997,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "six": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 6,
+      "Snakebite": 1
+     },
+     "cost": 64.15145869808218,
+     "net": [
+      -0.8773038008321876,
+      -2.1745946033321815,
+      -3.104486916682184
+     ],
+     "score": -2.1745946033321815,
+     "bound": -2.1745946033321246,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "break_even": 0.0918639508534413,
+    "at_limit": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 6,
+      "Snakebite": 1
+     },
+     "cost": 61.97686409474999,
+     "net": [
+      1.297290802500001,
+      7.105427357601002e-15,
+      -0.9298923133499954
+     ],
+     "score": 7.105427357601002e-15,
+     "bound": 6.661338147750939e-15,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    }
+   },
+   "4": {
+    "gross": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 6,
+      "Snakebite": 1
+     },
+     "cost": 66.78,
+     "net": [
+      0.46675000000000466,
+      -0.890749999999997,
+      -1.8637999999999977
+     ],
+     "score": -1.8637999999999977,
+     "bound": -1.8637999999985502,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "six": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 6,
+      "Snakebite": 1
+     },
+     "cost": 64.15145869808218,
+     "net": [
+      -0.8773038008321876,
+      -2.1745946033321815,
+      -3.104486916682184
+     ],
+     "score": -3.104486916682184,
+     "bound": -3.1044869166821867,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "break_even": 0.10548949877220011,
+    "at_limit": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 6,
+      "Snakebite": 1
+     },
+     "cost": 61.046971781399996,
+     "net": [
+      2.2271831158499964,
+      0.9298923133500026,
+      0.0
+     ],
+     "score": 0.0,
+     "bound": 9.094947017729282e-13,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    }
+   }
+  },
+  "hindsight": {
+   "3": {
+    "gross": {
+     "mix": {
+      "Dreams & Nightmares": 4,
+      "Glove": 3,
+      "Breakout": 3
+     },
+     "cost": 80.221,
+     "net": [
+      2.2596499999999793,
+      0.8720499999999873,
+      -0.44795000000000584
+     ],
+     "score": 0.8720499999999873,
+     "bound": 0.8720499999999944,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+      "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "six": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 4,
+      "Snakebite": 1,
+      "Breakout": 2
+     },
+     "cost": 71.57967763890412,
+     "net": [
+      0.7321265020458867,
+      -0.5651643004541143,
+      -1.7400845046041127
+     ],
+     "score": -0.5651643004541143,
+     "bound": -0.565164300453695,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 2,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "break_even": 0.06689746059677013,
+    "at_limit": {
+     "mix": {
+      "Dreams & Nightmares": 4,
+      "Glove": 3,
+      "Breakout": 3
+     },
+     "cost": 76.50632995334999,
+     "net": [
+      1.326055777199997,
+      0.0,
+      -1.2614540399999896
+     ],
+     "score": 0.0,
+     "bound": 5.692014803112026e-13,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+      "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    }
+   },
+   "4": {
+    "gross": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 5,
+      "Snakebite": 1,
+      "Breakout": 1
+     },
+     "cost": 69.857,
+     "net": [
+      2.118300000000005,
+      0.7608000000000033,
+      -0.34045000000000414
+     ],
+     "score": -0.34045000000000414,
+     "bound": -0.3404499999996944,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "six": {
+     "mix": {
+      "Dreams & Nightmares": 3,
+      "Glove": 5,
+      "Snakebite": 1,
+      "Breakout": 1
+     },
+     "cost": 67.11497881232877,
+     "net": [
+      0.678000706771229,
+      -0.6192900957287719,
+      -1.671696354478783
+     ],
+     "score": -1.671696354478783,
+     "bound": -1.67169635447878,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    },
+    "break_even": 0.08228267079809833,
+    "at_limit": {
+     "mix": {
+      "Dreams & Nightmares": 4,
+      "Glove": 3,
+      "Breakout": 3
+     },
+     "cost": 75.24487591334999,
+     "net": [
+      2.587509817200001,
+      1.2614540400000038,
+      1.4210854715202004e-14
+     ],
+     "score": 1.4210854715202004e-14,
+     "bound": 2.7711166694643907e-13,
+     "measured": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+      "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 3,
+      "StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)": 1,
+      "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2,
+      "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+     },
+     "hypothetical": {},
+     "rate": 0.0
+    }
+   }
+  }
+ },
+ "joint": {
+  "r3_base4": {
+   "base": 0.04,
+   "pair": 0.2,
+   "before_eight": 58.10842750684931,
+   "before_two": 29.2381658630137,
+   "cost": 79.1746230969863,
+   "pinned": {},
+   "mix": {
+    "Dreams & Nightmares": 1,
+    "Glove": 6,
+    "Snakebite": 1,
+    "Breakout": 2
+   },
+   "net": [
+    0.8631092154636946,
+    -0.7081655819362993,
+    -1.940711300186294
+   ],
+   "materials": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+   },
+   "discounted": {
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+   }
+  },
+  "r3_base6": {
+   "base": 0.06,
+   "pair": 0.2,
+   "before_eight": 58.10842750684931,
+   "before_two": 29.2381658630137,
+   "cost": 78.01245454684931,
+   "pinned": {
+    "0": {
+     "eight": 58.10842750684931,
+     "retained": 0,
+     "saving": 0.0,
+     "pair_only": [
+      -1.4612278848102855,
+      -3.0325026822102794,
+      -4.265048400460274
+     ]
+    },
+    "1": {
+     "eight": 57.8842804109589,
+     "retained": 1,
+     "saving": 0.0038573939359137777,
+     "pair_only": [
+      -1.2370807889198696,
+      -2.8083555863198635,
+      -4.040901304569858
+     ]
+    },
+    "2": {
+     "eight": 57.70146287671233,
+     "retained": 2,
+     "saving": 0.0070035388599875015,
+     "pair_only": [
+      -1.0542632546732884,
+      -2.6255380520732823,
+      -3.858083770323277
+     ]
+    },
+    "8": {
+     "eight": 57.27439726027397,
+     "retained": 4,
+     "saving": 0.014352999768872277,
+     "pair_only": [
+      -0.6271976382349473,
+      -2.198472435634941,
+      -3.431018153884936
+     ]
+    }
+   },
+   "mix": {
+    "Dreams & Nightmares": 1,
+    "Glove": 6,
+    "Snakebite": 1,
+    "Breakout": 2
+   },
+   "net": [
+    2.025277765600677,
+    0.4540029682006832,
+    -0.7785427500493114
+   ],
+   "materials": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+   },
+   "discounted": {
+    "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+   }
+  },
+  "r4_base4": {
+   "base": 0.04,
+   "pair": 0.2,
+   "before_eight": 51.51681024657534,
+   "before_two": 16.729422410958904,
+   "cost": 62.83967576547945,
+   "pinned": {},
+   "mix": {
+    "Dreams & Nightmares": 3,
+    "Glove": 6,
+    "Snakebite": 1
+   },
+   "net": [
+    0.4344791317705443,
+    -0.8628116707294495,
+    -1.792703984079452
+   ],
+   "materials": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+   },
+   "discounted": {
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+   }
+  },
+  "r4_base6": {
+   "base": 0.06,
+   "pair": 0.2,
+   "before_eight": 51.51681024657534,
+   "before_two": 16.729422410958904,
+   "cost": 61.80933956054794,
+   "pinned": {},
+   "mix": {
+    "Dreams & Nightmares": 3,
+    "Glove": 6,
+    "Snakebite": 1
+   },
+   "net": [
+    1.4648153367020527,
+    0.16752453420205882,
+    -0.7623677791479437
+   ],
+   "materials": {
+    "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+    "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2,
+    "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+   },
+   "discounted": {
+    "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+   }
+  }
+ }
+}
