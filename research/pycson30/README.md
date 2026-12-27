@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15.4 market research
 
+[画廊 5 ＋ CS20 5　十三系列配平、产物限磨求购与八件采购上限](milestones/2026-12-27-conditional315/README.md) · [研究程序](lab/conditional315.py) · [汇总](milestones/2026-12-27-conditional315/aggregate.json)
+
 [3.15.4　四系列同轮补料、七天库存和时间截断检验](milestones/2026-12-27-desk3154/README.md) · [程序说明](app/README3154.txt) · [脱敏结果](milestones/2026-12-27-desk3154/aggregate.json)
 
 [3.15.3　双件价格和磨损筛选、七天累积与两炉互斥检验](milestones/2026-12-27-frontier315/README.md) · [离线研究](lab/frontier315.py) · [脱敏结果](milestones/2026-12-27-frontier315/aggregate.json)

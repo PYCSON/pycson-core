@@ -1,0 +1,3041 @@
+{
+  "note": "Offline scenarios only. No live order, observed fill or guaranteed profit.",
+  "screening": {
+    "new": {
+      "total": 1661,
+      "matched": 0,
+      "internal": 493,
+      "retained": 1168,
+      "channels": {
+        "Land": 670,
+        "LIS": 475,
+        "ECO": 23
+      }
+    },
+    "combined": {
+      "total": 7355,
+      "matched": 0,
+      "internal": 3522,
+      "retained": 3833,
+      "channels": {
+        "LIS": 2595,
+        "Land": 884,
+        "CSMoney": 14,
+        "ECO": 73,
+        "buycs2": 26,
+        "SIH": 39,
+        "JJ": 40,
+        "Baltic": 81,
+        "SkinSwap": 4,
+        "Trackly": 2,
+        "haloskins": 4,
+        "SkinLab": 25,
+        "Bandit": 46
+      }
+    },
+    "extra": 20,
+    "new_ask_names": 23,
+    "new_bids": 205,
+    "new_outputs": 25,
+    "restricted": 33,
+    "sales_old": 212,
+    "sales_new": 70,
+    "recent": 151,
+    "recent_new": 32,
+    "current_venues": {
+      "StatTrak™ FAMAS | Commemoration (Field-Tested)": "Waxpeer",
+      "StatTrak™ M4A1-S | Hyper Beast (Battle-Scarred)": "ECO",
+      "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": "ECO",
+      "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": "ECO",
+      "StatTrak™ P90 | Asiimov (Field-Tested)": "ECO",
+      "StatTrak™ AK-47 | Nightwish (Field-Tested)": "ECO",
+      "StatTrak™ MP9 | Starlight Protector (Field-Tested)": "ECO",
+      "StatTrak™ M4A4 | In Living Color (Field-Tested)": "ECO",
+      "StatTrak™ USP-S | The Traitor (Field-Tested)": "ECO",
+      "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": "ECO",
+      "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": "ECO",
+      "StatTrak™ M4A4 | In Living Color (Minimal Wear)": "ECO",
+      "StatTrak™ P90 | Asiimov (Minimal Wear)": "ECO",
+      "StatTrak™ AK-47 | Nightwish (Minimal Wear)": "ECO",
+      "StatTrak™ MP9 | Starlight Protector (Minimal Wear)": "ECO",
+      "StatTrak™ USP-S | The Traitor (Minimal Wear)": "ECO",
+      "StatTrak™ SSG 08 | Dragonfire (Factory New)": "ECO",
+      "StatTrak™ AWP | Wildfire (Field-Tested)": "ECO",
+      "StatTrak™ AK-47 | Bloodsport (Field-Tested)": "ECO",
+      "StatTrak™ USP-S | Neo-Noir (Field-Tested)": "ECO",
+      "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": "Waxpeer",
+      "StatTrak™ M4A4 | The Emperor (Well-Worn)": "Waxpeer"
+    }
+  },
+  "five_plain": {
+    "mix": {
+      "Gallery": 4,
+      "Recoil": 6
+    },
+    "band": [
+      0.301,
+      0.4464706
+    ],
+    "mean": [
+      0.4459445,
+      0.4459451
+    ],
+    "cost": 41.8082267,
+    "net": [
+      -3.5867789,
+      -3.821565,
+      -4.2764629
+    ],
+    "theoretical_slots": 0,
+    "margin": -4.5867789,
+    "loss4": 0.5,
+    "peak": 0.3838266,
+    "paid_face": 40.91,
+    "fraction": 1.0,
+    "inputs": {
+      "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+      "StatTrak™ P250 | Visions (Field-Tested)": 3,
+      "StatTrak™ P250 | Visions (Well-Worn)": 1,
+      "StatTrak™ Sawed-Off | Kiss♥Love (Well-Worn)": 1,
+      "StatTrak™ Sawed-Off | Kiss♥Love (Battle-Scarred)": 1
+    },
+    "sites": {
+      "LIS": 10
+    },
+    "prints": 0,
+    "outcomes": {
+      "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+        0.2,
+        -16.7347972
+      ],
+      "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+        0.2,
+        24.6462424
+      ],
+      "StatTrak™ AWP | Chromatic Aberration (Field-Tested)": [
+        0.3,
+        -26.2729801
+      ],
+      "StatTrak™ USP-S | Printstream (Field-Tested)": [
+        0.3,
+        6.7438068
+      ]
+    },
+    "search": {
+      "tiles": 16,
+      "lp_feasible": 15,
+      "integer_solves": 1
+    },
+    "center_gap": 0.0
+  },
+  "five_limited": {
+    "mix": {
+      "Gallery": 4,
+      "Recoil": 6
+    },
+    "band": [
+      0.301,
+      0.4464706
+    ],
+    "mean": [
+      0.4459445,
+      0.4459451
+    ],
+    "cost": 41.8082267,
+    "net": [
+      -3.5867789,
+      -3.821565,
+      -4.2764629
+    ],
+    "theoretical_slots": 0,
+    "margin": -4.5867789,
+    "loss4": 0.5,
+    "peak": 0.3838266,
+    "paid_face": 40.91,
+    "fraction": 1.0,
+    "inputs": {
+      "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+      "StatTrak™ P250 | Visions (Field-Tested)": 3,
+      "StatTrak™ P250 | Visions (Well-Worn)": 1,
+      "StatTrak™ Sawed-Off | Kiss♥Love (Well-Worn)": 1,
+      "StatTrak™ Sawed-Off | Kiss♥Love (Battle-Scarred)": 1
+    },
+    "sites": {
+      "LIS": 10
+    },
+    "prints": 0,
+    "outcomes": {
+      "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+        0.2,
+        -16.7347972
+      ],
+      "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+        0.2,
+        24.6462424
+      ],
+      "StatTrak™ AWP | Chromatic Aberration (Field-Tested)": [
+        0.3,
+        -26.2729801
+      ],
+      "StatTrak™ USP-S | Printstream (Field-Tested)": [
+        0.3,
+        6.7438068
+      ]
+    },
+    "search": {
+      "tiles": 31,
+      "lp_feasible": 25,
+      "integer_solves": 1
+    },
+    "center_gap": 0.0
+  },
+  "prior_eight": {
+    "mix": {
+      "Snakebite": 7,
+      "CS20": 1,
+      "Dreams & Nightmares": 2
+    },
+    "band": [
+      0.3344444,
+      0.3795
+    ],
+    "mean": [
+      0.3774805,
+      0.3774814
+    ],
+    "cost": 36.3747733,
+    "net": [
+      -2.4551186,
+      -3.0037511,
+      -3.4804662
+    ],
+    "theoretical_slots": 0,
+    "margin": -3.4804662,
+    "loss4": 0.4,
+    "peak": 0.4088462,
+    "paid_face": 35.59,
+    "fraction": 1.0,
+    "inputs": {
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1,
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+    },
+    "sites": {
+      "LIS": 7,
+      "Land": 1,
+      "CSFloat": 2
+    },
+    "prints": 2,
+    "outcomes": {
+      "StatTrak™ M4A4 | In Living Color (Field-Tested)": [
+        0.35,
+        -15.116617
+      ],
+      "StatTrak™ USP-S | The Traitor (Field-Tested)": [
+        0.35,
+        1.7586297
+      ],
+      "StatTrak™ AWP | Wildfire (Field-Tested)": [
+        0.05,
+        20.6882542
+      ],
+      "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+        0.05,
+        -11.1632496
+      ],
+      "StatTrak™ AK-47 | Nightwish (Field-Tested)": [
+        0.1,
+        3.8130075
+      ],
+      "StatTrak™ MP9 | Starlight Protector (Field-Tested)": [
+        0.1,
+        3.3727837
+      ]
+    },
+    "search": {
+      "tiles": 17,
+      "lp_feasible": 17,
+      "integer_solves": 1
+    },
+    "center_gap": 0.0
+  },
+  "exit_limits": {
+    "premium_cny": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 27.51,
+      "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 27.91,
+      "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 28.31
+    },
+    "eligible": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": {
+        "total": 5,
+        "matching": 0
+      },
+      "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": {
+        "total": 8,
+        "matching": 0
+      },
+      "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": {
+        "total": 10,
+        "matching": 0
+      }
+    },
+    "robust": {
+      "0": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 0,
+        "aug": 0,
+        "margin": -3.6010318,
+        "fill_face_cny": 0.0,
+        "max_fill_cny": -23.5156328,
+        "remainder_cny": 306.5040084,
+        "mean": [
+          0.5190108,
+          0.5190116
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+        },
+        "cost": 46.8975684,
+        "net": [
+          -2.6010318,
+          -2.967885,
+          -3.4814795
+        ]
+      },
+      "1": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 1,
+        "aug": 0,
+        "margin": -2.9082817,
+        "fill_face_cny": 27.91,
+        "max_fill_cny": 8.9181979,
+        "remainder_cny": 274.0435708,
+        "mean": [
+          0.5123214,
+          0.5193221
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4
+        },
+        "cost": 46.2048182,
+        "net": [
+          -1.9082817,
+          -2.2751349,
+          -2.7887293
+        ]
+      },
+      "2": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 2,
+        "aug": 0,
+        "margin": -2.2257511,
+        "fill_face_cny": 55.82,
+        "max_fill_cny": 41.2852923,
+        "remainder_cny": 241.6499243,
+        "mean": [
+          0.5041906,
+          0.5181912
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+        },
+        "cost": 45.5222876,
+        "net": [
+          -1.2257511,
+          -1.5926043,
+          -2.1061987
+        ]
+      },
+      "3": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 3,
+        "aug": 0,
+        "margin": -1.6351966,
+        "fill_face_cny": 83.73,
+        "max_fill_cny": 73.0517602,
+        "remainder_cny": 209.8573969,
+        "mean": [
+          0.4820076,
+          0.5030082
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 2
+        },
+        "cost": 44.9317331,
+        "net": [
+          -0.6351966,
+          -1.0020497,
+          -1.5156442
+        ]
+      },
+      "4": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 4,
+        "aug": 0,
+        "margin": -1.1877159,
+        "fill_face_cny": 111.64,
+        "max_fill_cny": 103.8839202,
+        "remainder_cny": 178.9999439,
+        "mean": [
+          0.4897585,
+          0.5177591
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 1
+        },
+        "cost": 44.4842524,
+        "net": [
+          -0.1877159,
+          -0.5545691,
+          -1.0681635
+        ]
+      },
+      "5": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 0,
+        "margin": -0.7708939,
+        "fill_face_cny": 139.55,
+        "max_fill_cny": 134.5158714,
+        "remainder_cny": 148.342864,
+        "mean": [
+          0.4806734,
+          0.5156739
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 44.0674304,
+        "net": [
+          0.2291061,
+          -0.1377471,
+          -0.6513415
+        ]
+      },
+      "6": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 1,
+        "margin": -0.4461119,
+        "fill_face_cny": 167.06,
+        "max_fill_cny": 164.1467784,
+        "remainder_cny": 118.6876494,
+        "mean": [
+          0.4470319,
+          0.5020323
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4
+        },
+        "cost": 43.7426484,
+        "net": [
+          0.5538881,
+          0.1870349,
+          -0.3265596
+        ]
+      },
+      "7": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 2,
+        "margin": -0.1213299,
+        "fill_face_cny": 194.57,
+        "max_fill_cny": 193.7776854,
+        "remainder_cny": 89.0324348,
+        "mean": [
+          0.4150602,
+          0.4900605
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3
+        },
+        "cost": 43.4178665,
+        "net": [
+          0.8786701,
+          0.5118169,
+          -0.0017776
+        ]
+      },
+      "8": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 3,
+        "margin": 0.2136716,
+        "fill_face_cny": 222.08,
+        "max_fill_cny": 223.4753287,
+        "remainder_cny": 59.3104292,
+        "mean": [
+          0.4135208,
+          0.508521
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 2
+        },
+        "cost": 43.0828649,
+        "net": [
+          1.2136716,
+          0.8468184,
+          0.333224
+        ]
+      },
+      "9": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 4,
+        "margin": 0.5384536,
+        "fill_face_cny": 249.59,
+        "max_fill_cny": 253.1062358,
+        "remainder_cny": 29.6552146,
+        "mean": [
+          0.3880106,
+          0.5030107
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+        },
+        "cost": 42.7580829,
+        "net": [
+          1.5384536,
+          1.1716004,
+          0.6580059
+        ]
+      },
+      "10": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 5,
+        "margin": 0.8632356,
+        "fill_face_cny": 277.1,
+        "max_fill_cny": 282.7371428,
+        "remainder_cny": 0.0,
+        "mean": [
+          0.3775,
+          0.5125
+        ],
+        "base": {},
+        "cost": 42.433301,
+        "net": [
+          1.8632356,
+          1.4963824,
+          0.9827879
+        ]
+      }
+    },
+    "generous": {
+      "0": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 0,
+        "aug": 0,
+        "margin": -3.6010318,
+        "fill_face_cny": 0.0,
+        "max_fill_cny": -23.5156328,
+        "remainder_cny": 306.5040084,
+        "mean": [
+          0.5190108,
+          0.5190116
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+        },
+        "cost": 46.8975684,
+        "net": [
+          -2.6010318,
+          -2.967885,
+          -3.4814795
+        ]
+      },
+      "1": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 1,
+        "aug": 0,
+        "margin": -2.8497519,
+        "fill_face_cny": 27.91,
+        "max_fill_cny": 9.3004117,
+        "remainder_cny": 273.6610435,
+        "mean": [
+          0.5180772,
+          0.5180779
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4
+        },
+        "cost": 46.1462885,
+        "net": [
+          -1.8497519,
+          -2.2166051,
+          -2.7301996
+        ]
+      },
+      "2": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 2,
+        "aug": 0,
+        "margin": -2.1672213,
+        "fill_face_cny": 55.82,
+        "max_fill_cny": 41.6675061,
+        "remainder_cny": 241.2673969,
+        "mean": [
+          0.5099464,
+          0.509947
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+        },
+        "cost": 45.4637579,
+        "net": [
+          -1.1672213,
+          -1.5340745,
+          -2.047669
+        ]
+      },
+      "3": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 3,
+        "aug": 0,
+        "margin": -1.6147574,
+        "fill_face_cny": 83.73,
+        "max_fill_cny": 73.1852327,
+        "remainder_cny": 209.7238149,
+        "mean": [
+          0.5111585,
+          0.5111592
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 2
+        },
+        "cost": 44.911294,
+        "net": [
+          -0.6147574,
+          -0.9816106,
+          -1.4952051
+        ]
+      },
+      "4": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 4,
+        "aug": 0,
+        "margin": -1.1774963,
+        "fill_face_cny": 111.64,
+        "max_fill_cny": 103.9506565,
+        "remainder_cny": 178.9331529,
+        "mean": [
+          0.5175897,
+          0.5175903
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 1
+        },
+        "cost": 44.4740329,
+        "net": [
+          -0.1774963,
+          -0.5443495,
+          -1.057944
+        ]
+      },
+      "5": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 0,
+        "margin": -0.7708939,
+        "fill_face_cny": 139.55,
+        "max_fill_cny": 134.5158714,
+        "remainder_cny": 148.342864,
+        "mean": [
+          0.5082443,
+          0.5082448
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 44.0674304,
+        "net": [
+          0.2291061,
+          -0.1377471,
+          -0.6513415
+        ]
+      },
+      "6": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 1,
+        "margin": -0.4358923,
+        "fill_face_cny": 167.06,
+        "max_fill_cny": 164.2135147,
+        "remainder_cny": 118.6208583,
+        "mean": [
+          0.479134,
+          0.4791344
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4
+        },
+        "cost": 43.7324289,
+        "net": [
+          0.5641077,
+          0.1972545,
+          -0.31634
+        ]
+      },
+      "7": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 2,
+        "margin": -0.1111104,
+        "fill_face_cny": 194.57,
+        "max_fill_cny": 193.8444217,
+        "remainder_cny": 88.9656438,
+        "mean": [
+          0.4454925,
+          0.4454928
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3
+        },
+        "cost": 43.4076469,
+        "net": [
+          0.8888896,
+          0.5220364,
+          0.008442
+        ]
+      },
+      "8": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 3,
+        "margin": 0.2136716,
+        "fill_face_cny": 222.08,
+        "max_fill_cny": 223.4753287,
+        "remainder_cny": 59.3104292,
+        "mean": [
+          0.4135208,
+          0.413521
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 2
+        },
+        "cost": 43.0828649,
+        "net": [
+          1.2136716,
+          0.8468184,
+          0.333224
+        ]
+      },
+      "9": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 4,
+        "margin": 0.5384536,
+        "fill_face_cny": 249.59,
+        "max_fill_cny": 253.1062358,
+        "remainder_cny": 29.6552146,
+        "mean": [
+          0.3880106,
+          0.3880107
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+        },
+        "cost": 42.7580829,
+        "net": [
+          1.5384536,
+          1.1716004,
+          0.6580059
+        ]
+      },
+      "10": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 5,
+        "margin": 0.8632356,
+        "fill_face_cny": 277.1,
+        "max_fill_cny": 282.7371428,
+        "remainder_cny": 0.0,
+        "mean": [
+          0.3775,
+          0.3775
+        ],
+        "base": {},
+        "cost": 42.433301,
+        "net": [
+          1.8632356,
+          1.4963824,
+          0.9827879
+        ]
+      }
+    },
+    "eco_only": {
+      "0": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 0,
+        "aug": 0,
+        "margin": -4.8734452,
+        "fill_face_cny": 0.0,
+        "max_fill_cny": -31.824808,
+        "remainder_cny": 314.82,
+        "mean": [
+          0.5122469,
+          0.5122474
+        ],
+        "base": {
+          "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 2,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 48.1699817,
+        "net": [
+          -3.8734452,
+          -4.2402984,
+          -4.7538928
+        ]
+      },
+      "1": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 1,
+        "aug": 0,
+        "margin": -3.838024,
+        "fill_face_cny": 27.91,
+        "max_fill_cny": 2.8467494,
+        "remainder_cny": 280.12,
+        "mean": [
+          0.5089094,
+          0.5159098
+        ],
+        "base": {
+          "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 47.1345606,
+        "net": [
+          -2.838024,
+          -3.2048772,
+          -3.7184717
+        ]
+      },
+      "2": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 2,
+        "aug": 0,
+        "margin": -2.8117834,
+        "fill_face_cny": 55.82,
+        "max_fill_cny": 37.4583559,
+        "remainder_cny": 245.48,
+        "mean": [
+          0.5028462,
+          0.5168465
+        ],
+        "base": {
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 46.1083199,
+        "net": [
+          -1.8117834,
+          -2.1786365,
+          -2.692231
+        ]
+      },
+      "3": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 3,
+        "aug": 0,
+        "margin": -2.2782285,
+        "fill_face_cny": 83.73,
+        "max_fill_cny": 68.8526018,
+        "remainder_cny": 214.06,
+        "mean": [
+          0.4952179,
+          0.5162182
+        ],
+        "base": {
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 2,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 45.574765,
+        "net": [
+          -1.2782285,
+          -1.6450817,
+          -2.1586761
+        ]
+      },
+      "4": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 4,
+        "aug": 0,
+        "margin": -1.7462037,
+        "fill_face_cny": 111.64,
+        "max_fill_cny": 100.2368559,
+        "remainder_cny": 182.65,
+        "mean": [
+          0.4644459,
+          0.4924462
+        ],
+        "base": {
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 1,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 45.0427402,
+        "net": [
+          -0.7462037,
+          -1.1130569,
+          -1.6266513
+        ]
+      },
+      "5": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 0,
+        "margin": -1.215709,
+        "fill_face_cny": 139.55,
+        "max_fill_cny": 131.6111182,
+        "remainder_cny": 151.25,
+        "mean": [
+          0.4293591,
+          0.4643594
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5
+        },
+        "cost": 44.5122455,
+        "net": [
+          -0.215709,
+          -0.5825622,
+          -1.0961566
+        ]
+      },
+      "6": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 1,
+        "margin": -0.7999201,
+        "fill_face_cny": 167.06,
+        "max_fill_cny": 161.8363231,
+        "remainder_cny": 121.0,
+        "mean": [
+          0.4176272,
+          0.4726275
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4
+        },
+        "cost": 44.0964566,
+        "net": [
+          0.2000799,
+          -0.1667733,
+          -0.6803677
+        ]
+      },
+      "7": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 2,
+        "margin": -0.3841312,
+        "fill_face_cny": 194.57,
+        "max_fill_cny": 192.0615281,
+        "remainder_cny": 90.75,
+        "mean": [
+          0.3984061,
+          0.4734063
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3
+        },
+        "cost": 43.6806677,
+        "net": [
+          0.6158688,
+          0.2490157,
+          -0.2645788
+        ]
+      },
+      "8": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 3,
+        "margin": 0.0316577,
+        "fill_face_cny": 222.08,
+        "max_fill_cny": 222.286733,
+        "remainder_cny": 60.5,
+        "mean": [
+          0.3825657,
+          0.4775659
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 2
+        },
+        "cost": 43.2648788,
+        "net": [
+          1.0316577,
+          0.6648046,
+          0.1512101
+        ]
+      },
+      "9": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 4,
+        "margin": 0.4474467,
+        "fill_face_cny": 249.59,
+        "max_fill_cny": 252.5119379,
+        "remainder_cny": 30.25,
+        "mean": [
+          0.3794562,
+          0.4944563
+        ],
+        "base": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+        },
+        "cost": 42.8490899,
+        "net": [
+          1.4474467,
+          1.0805935,
+          0.566999
+        ]
+      },
+      "10": {
+        "mix": {
+          "Gallery": 5,
+          "CS20": 5
+        },
+        "ump": 5,
+        "aug": 5,
+        "margin": 0.8632356,
+        "fill_face_cny": 277.1,
+        "max_fill_cny": 282.7371428,
+        "remainder_cny": 0.0,
+        "mean": [
+          0.3775,
+          0.5125
+        ],
+        "base": {},
+        "cost": 42.433301,
+        "net": [
+          1.8632356,
+          1.4963824,
+          0.9827879
+        ]
+      }
+    },
+    "pair_budget": {
+      "0.40": {
+        "ordinary": 241.2673969,
+        "pair_cny": 55.82,
+        "history": {
+          "eligible_by_wear": 1,
+          "pairs": 0,
+          "best_pair_cny": null,
+          "within_6pct_cap": 0
+        },
+        "mean": [
+          0.5099464,
+          0.513947
+        ],
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1
+        },
+        "days": 6,
+        "max_eight_cny": {
+          "third": 231.2412902,
+          "joint": 227.103293,
+          "cost_up_one": 224.3016189
+        },
+        "cut": {
+          "third": 0.041556,
+          "joint": 0.0587071,
+          "cost_up_one": 0.0703194
+        },
+        "stress": {
+          "0": {
+            "cost": 45.4637579,
+            "net": [
+              -1.1672213,
+              -1.5340745,
+              -2.047669
+            ],
+            "max_pair_cny": 41.6675061,
+            "margin_after_cost_up_one": -2.6218589
+          },
+          "4": {
+            "cost": 43.9871241,
+            "net": [
+              0.3094124,
+              -0.0574408,
+              -0.5710352
+            ],
+            "max_pair_cny": 51.3102915,
+            "margin_after_cost_up_one": -1.1304588
+          },
+          "6": {
+            "cost": 43.2488072,
+            "net": [
+              1.0477293,
+              0.6808761,
+              0.1672817
+            ],
+            "max_pair_cny": 56.1316843,
+            "margin_after_cost_up_one": -0.3847588
+          }
+        }
+      },
+      "0.42": {
+        "ordinary": 241.2673969,
+        "pair_cny": 55.82,
+        "history": {
+          "eligible_by_wear": 3,
+          "pairs": 3,
+          "best_pair_cny": 59.1100561,
+          "within_6pct_cap": 0
+        },
+        "mean": [
+          0.5099464,
+          0.517947
+        ],
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1
+        },
+        "days": 6,
+        "max_eight_cny": {
+          "third": 231.2412902,
+          "joint": 227.103293,
+          "cost_up_one": 224.3016189
+        },
+        "cut": {
+          "third": 0.041556,
+          "joint": 0.0587071,
+          "cost_up_one": 0.0703194
+        },
+        "stress": {
+          "0": {
+            "cost": 45.4637579,
+            "net": [
+              -1.1672213,
+              -1.5340745,
+              -2.047669
+            ],
+            "max_pair_cny": 41.6675061,
+            "margin_after_cost_up_one": -2.6218589
+          },
+          "4": {
+            "cost": 43.9871241,
+            "net": [
+              0.3094124,
+              -0.0574408,
+              -0.5710352
+            ],
+            "max_pair_cny": 51.3102915,
+            "margin_after_cost_up_one": -1.1304588
+          },
+          "6": {
+            "cost": 43.2488072,
+            "net": [
+              1.0477293,
+              0.6808761,
+              0.1672817
+            ],
+            "max_pair_cny": 56.1316843,
+            "margin_after_cost_up_one": -0.3847588
+          }
+        }
+      },
+      "0.44": {
+        "ordinary": 241.3827602,
+        "pair_cny": 55.82,
+        "history": {
+          "eligible_by_wear": 7,
+          "pairs": 11,
+          "best_pair_cny": 59.1100561,
+          "within_6pct_cap": 0
+        },
+        "mean": [
+          0.5056804,
+          0.5176811
+        ],
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+        },
+        "sites": {
+          "LIS": 8
+        },
+        "days": 6,
+        "max_eight_cny": {
+          "third": 231.2412902,
+          "joint": 227.103293,
+          "cost_up_one": 224.3016189
+        },
+        "cut": {
+          "third": 0.0420141,
+          "joint": 0.0591569,
+          "cost_up_one": 0.0707637
+        },
+        "stress": {
+          "0": {
+            "cost": 45.4814094,
+            "net": [
+              -1.1848728,
+              -1.551726,
+              -2.0653205
+            ],
+            "max_pair_cny": 41.5522374,
+            "margin_after_cost_up_one": -2.6396869
+          },
+          "4": {
+            "cost": 44.0040696,
+            "net": [
+              0.292467,
+              -0.0743862,
+              -0.5879807
+            ],
+            "max_pair_cny": 51.1996336,
+            "margin_after_cost_up_one": -1.1475737
+          },
+          "6": {
+            "cost": 43.2653996,
+            "net": [
+              1.0311369,
+              0.6642837,
+              0.1506892
+            ],
+            "max_pair_cny": 56.0233317,
+            "margin_after_cost_up_one": -0.4015171
+          }
+        }
+      },
+      "0.45": {
+        "ordinary": 241.6499243,
+        "pair_cny": 55.82,
+        "history": {
+          "eligible_by_wear": 8,
+          "pairs": 12,
+          "best_pair_cny": 59.1100561,
+          "within_6pct_cap": 0
+        },
+        "mean": [
+          0.5041906,
+          0.5181912
+        ],
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+        },
+        "sites": {
+          "LIS": 8
+        },
+        "days": 6,
+        "max_eight_cny": {
+          "third": 231.2412902,
+          "joint": 227.103293,
+          "cost_up_one": 224.3016189
+        },
+        "cut": {
+          "third": 0.0430732,
+          "joint": 0.0601971,
+          "cost_up_one": 0.0717911
+        },
+        "stress": {
+          "0": {
+            "cost": 45.5222876,
+            "net": [
+              -1.2257511,
+              -1.5926043,
+              -2.1061987
+            ],
+            "max_pair_cny": 41.2852923,
+            "margin_after_cost_up_one": -2.680974
+          },
+          "4": {
+            "cost": 44.0433127,
+            "net": [
+              0.2532239,
+              -0.1136293,
+              -0.6272238
+            ],
+            "max_pair_cny": 50.9433663,
+            "margin_after_cost_up_one": -1.1872093
+          },
+          "6": {
+            "cost": 43.3038252,
+            "net": [
+              0.9927113,
+              0.6258582,
+              0.1122637
+            ],
+            "max_pair_cny": 55.7724033,
+            "margin_after_cost_up_one": -0.4403269
+          }
+        }
+      }
+    }
+  },
+  "all_thirteen": {
+    "0": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "mean": [
+        0.5190108,
+        0.5190116
+      ],
+      "cost": 46.8975684,
+      "net": [
+        -2.3922884,
+        -3.0077025,
+        -3.4469559
+      ],
+      "theoretical_slots": 0,
+      "margin": -3.4469559,
+      "loss4": 0.5,
+      "peak": 0.3852276,
+      "paid_face": 45.89,
+      "fraction": 1.0,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+      },
+      "sites": {
+        "LIS": 10
+      },
+      "prints": 0,
+      "outcomes": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": [
+          0.25,
+          10.1654591
+        ],
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+          0.25,
+          -21.6860447
+        ],
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+          0.25,
+          -21.8241389
+        ],
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+          0.25,
+          19.5569007
+        ]
+      },
+      "search": {
+        "tiles": 54,
+        "lp_feasible": 51,
+        "integer_solves": 1
+      },
+      "center_gap": 0.0
+    },
+    "1": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "mean": [
+        0.5184806,
+        0.5184815
+      ],
+      "cost": 46.4601343,
+      "net": [
+        -1.9548542,
+        -2.5702684,
+        -3.0095218
+      ],
+      "theoretical_slots": 0,
+      "margin": -3.0095218,
+      "loss4": 0.5,
+      "peak": 0.3852276,
+      "paid_face": 45.4590517,
+      "fraction": 1.0,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+      },
+      "sites": {
+        "LIS": 8,
+        "ECO": 1,
+        "CSFloat": 1
+      },
+      "prints": 1,
+      "outcomes": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": [
+          0.25,
+          10.6028932
+        ],
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+          0.25,
+          -21.2486105
+        ],
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+          0.25,
+          -21.3867048
+        ],
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+          0.25,
+          19.9943348
+        ]
+      },
+      "search": {
+        "tiles": 54,
+        "lp_feasible": 51,
+        "integer_solves": 1
+      },
+      "center_gap": 0.0
+    },
+    "2": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "mean": [
+        0.5194309,
+        0.519432
+      ],
+      "cost": 46.2197323,
+      "net": [
+        -1.7144522,
+        -2.3298664,
+        -2.7691198
+      ],
+      "theoretical_slots": 0,
+      "margin": -2.7691198,
+      "loss4": 0.5,
+      "peak": 0.3852276,
+      "paid_face": 45.22,
+      "fraction": 1.0,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sites": {
+        "LIS": 8,
+        "CSFloat": 2
+      },
+      "prints": 2,
+      "outcomes": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": [
+          0.25,
+          10.8432952
+        ],
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+          0.25,
+          -21.0082085
+        ],
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+          0.25,
+          -21.1463028
+        ],
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+          0.25,
+          20.2347368
+        ]
+      },
+      "search": {
+        "tiles": 54,
+        "lp_feasible": 52,
+        "integer_solves": 1
+      },
+      "center_gap": 0.0
+    },
+    "10": {
+      "mix": {
+        "Recoil": 1,
+        "Dreams & Nightmares": 5,
+        "Snakebite": 2,
+        "Gallery": 2
+      },
+      "band": [
+        0.3344444,
+        0.3795
+      ],
+      "mean": [
+        0.3791156,
+        0.3791177
+      ],
+      "cost": 40.3547518,
+      "net": [
+        -0.9226886,
+        -1.5683502,
+        -2.0746076
+      ],
+      "theoretical_slots": 0,
+      "margin": -2.0746076,
+      "loss4": 0.85,
+      "peak": 0.2682571,
+      "paid_face": 39.47,
+      "fraction": 1.0,
+      "inputs": {
+        "StatTrak™ Sawed-Off | Kiss♥Love (Battle-Scarred)": 1,
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 5,
+        "StatTrak™ MP9 | Food Chain (Well-Worn)": 2,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sites": {
+        "LIS": 1,
+        "CSFloat": 9
+      },
+      "prints": 9,
+      "outcomes": {
+        "StatTrak™ AWP | Chromatic Aberration (Field-Tested)": [
+          0.05,
+          -24.8195052
+        ],
+        "StatTrak™ USP-S | Printstream (Field-Tested)": [
+          0.05,
+          8.1972817
+        ],
+        "StatTrak™ AK-47 | Nightwish (Field-Tested)": [
+          0.25,
+          -0.166971
+        ],
+        "StatTrak™ MP9 | Starlight Protector (Field-Tested)": [
+          0.25,
+          -0.6071948
+        ],
+        "StatTrak™ M4A4 | In Living Color (Field-Tested)": [
+          0.1,
+          -19.0965955
+        ],
+        "StatTrak™ USP-S | The Traitor (Field-Tested)": [
+          0.1,
+          -2.2213488
+        ],
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+          0.1,
+          -15.2813223
+        ],
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+          0.1,
+          26.0997172
+        ]
+      },
+      "search": {
+        "tiles": 54,
+        "lp_feasible": 54,
+        "integer_solves": 1
+      },
+      "center_gap": 0.0
+    }
+  },
+  "best_q3": {
+    "mix": {
+      "CS20": 5,
+      "Gallery": 5
+    },
+    "band": [
+      0.5069231,
+      0.51951
+    ],
+    "mean": [
+      0.5194309,
+      0.519432
+    ],
+    "cost": 46.2197323,
+    "net": [
+      -1.7144522,
+      -2.3298664,
+      -2.7691198
+    ],
+    "theoretical_slots": 0,
+    "margin": -2.3298664,
+    "loss4": 0.5,
+    "peak": 0.3852276,
+    "paid_face": 45.22,
+    "fraction": 1.0,
+    "inputs": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+      "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+      "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+    },
+    "sites": {
+      "LIS": 8,
+      "CSFloat": 2
+    },
+    "prints": 2,
+    "outcomes": {
+      "StatTrak™ AWP | Wildfire (Field-Tested)": [
+        0.25,
+        10.8432952
+      ],
+      "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+        0.25,
+        -21.0082085
+      ],
+      "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+        0.25,
+        -21.1463028
+      ],
+      "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+        0.25,
+        20.2347368
+      ]
+    },
+    "search": {
+      "tiles": 54,
+      "lp_feasible": 52,
+      "integer_solves": 1
+    },
+    "center_gap": 0.0
+  },
+  "no_1612_families": {
+    "mix": {
+      "CS20": 5,
+      "Gallery": 5
+    },
+    "band": [
+      0.5069231,
+      0.51951
+    ],
+    "mean": [
+      0.5194309,
+      0.519432
+    ],
+    "cost": 46.2197323,
+    "net": [
+      -1.7144522,
+      -2.3298664,
+      -2.7691198
+    ],
+    "theoretical_slots": 0,
+    "margin": -2.7691198,
+    "loss4": 0.5,
+    "peak": 0.3852276,
+    "paid_face": 45.22,
+    "fraction": 1.0,
+    "inputs": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+      "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+      "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+    },
+    "sites": {
+      "LIS": 8,
+      "CSFloat": 2
+    },
+    "prints": 2,
+    "outcomes": {
+      "StatTrak™ AWP | Wildfire (Field-Tested)": [
+        0.25,
+        10.8432952
+      ],
+      "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+        0.25,
+        -21.0082085
+      ],
+      "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+        0.25,
+        -21.1463028
+      ],
+      "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+        0.25,
+        20.2347368
+      ]
+    },
+    "search": {
+      "tiles": 54,
+      "lp_feasible": 40,
+      "integer_solves": 1
+    },
+    "center_gap": 0.0
+  },
+  "cuts": {
+    "q3_only": {
+      "cut": 0.0610462,
+      "basket": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5189872,
+          0.5189881
+        ],
+        "cost": 43.8898659,
+        "net": [
+          0.6154142,
+          -0.0,
+          -0.4392534
+        ],
+        "theoretical_slots": 0,
+        "margin": -0.0,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.9440041,
+        "fraction": 0.9389538,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+        },
+        "sites": {
+          "LIS": 8,
+          "ECO": 1,
+          "CSFloat": 1
+        },
+        "prints": 1,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.1731616
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.6783421
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.8164364
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.5646032
+          ]
+        }
+      }
+    },
+    "q23": {
+      "cut": 0.0701805,
+      "basket": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5189872,
+          0.5189881
+        ],
+        "cost": 43.50528,
+        "net": [
+          1.0,
+          0.3845858,
+          -0.0546676
+        ],
+        "theoretical_slots": 0,
+        "margin": 0.0,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.5676809,
+        "fraction": 0.9298195,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+        },
+        "sites": {
+          "LIS": 8,
+          "ECO": 1,
+          "CSFloat": 1
+        },
+        "prints": 1,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.5577474
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.2937563
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.4318505
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.949189
+          ]
+        }
+      }
+    },
+    "q234": {
+      "cut": 0.0714789,
+      "basket": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5184806,
+          0.5184815
+        ],
+        "cost": 43.4506124,
+        "net": [
+          1.0546676,
+          0.4392534,
+          0.0
+        ],
+        "theoretical_slots": 0,
+        "margin": 0.0,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.5141878,
+        "fraction": 0.9285211,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+        },
+        "sites": {
+          "LIS": 8,
+          "ECO": 1,
+          "CSFloat": 1
+        },
+        "prints": 1,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.612415
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.2390887
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.3771829
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            23.0038566
+          ]
+        }
+      }
+    },
+    "exactly_two": {
+      "cut": 0.0746248,
+      "basket": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5194309,
+          0.519432
+        ],
+        "cost": 43.4506124,
+        "net": [
+          1.0546676,
+          0.4392534,
+          0.0
+        ],
+        "theoretical_slots": 0,
+        "margin": 0.0,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.5103732,
+        "fraction": 0.9253752,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+        },
+        "sites": {
+          "LIS": 8,
+          "CSFloat": 2
+        },
+        "prints": 2,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.612415
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.2390887
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.3771829
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            23.0038566
+          ]
+        }
+      }
+    }
+  },
+  "stress": {
+    "4": {
+      "joint": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5194309,
+          0.519432
+        ],
+        "cost": 44.7354431,
+        "net": [
+          -0.2301631,
+          -0.8455773,
+          -1.2848307
+        ],
+        "theoretical_slots": 0,
+        "margin": -1.2848307,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 43.7676,
+        "fraction": 0.96,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+        },
+        "sites": {
+          "LIS": 8,
+          "CSFloat": 2
+        },
+        "prints": 2,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            12.3275843
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -19.5239194
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -19.6620136
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            21.7190259
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 52,
+          "integer_solves": 1
+        },
+        "center_gap": 0.0
+      },
+      "exactly_two": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5194309,
+          0.519432
+        ],
+        "cost": 44.7354431,
+        "net": [
+          -0.2301631,
+          -0.8455773,
+          -1.2848307
+        ],
+        "theoretical_slots": 0,
+        "margin": -1.2848307,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 43.7676,
+        "fraction": 0.96,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+        },
+        "sites": {
+          "LIS": 8,
+          "CSFloat": 2
+        },
+        "prints": 2,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            12.3275843
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -19.5239194
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -19.6620136
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            21.7190259
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 1
+        },
+        "center_gap": 0.0
+      },
+      "third": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5194309,
+          0.519432
+        ],
+        "cost": 44.7354431,
+        "net": [
+          -0.2301631,
+          -0.8455773,
+          -1.2848307
+        ],
+        "theoretical_slots": 0,
+        "margin": -0.8455773,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 43.7676,
+        "fraction": 0.96,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+        },
+        "sites": {
+          "LIS": 8,
+          "CSFloat": 2
+        },
+        "prints": 2,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            12.3275843
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -19.5239194
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -19.6620136
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            21.7190259
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 52,
+          "integer_solves": 1
+        },
+        "center_gap": 0.0
+      }
+    },
+    "6": {
+      "joint": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5189872,
+          0.5189881
+        ],
+        "cost": 43.9339168,
+        "net": [
+          0.5713632,
+          -0.0440509,
+          -0.4833043
+        ],
+        "theoretical_slots": 0,
+        "margin": -0.4833043,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.9871086,
+        "fraction": 0.94,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+        },
+        "sites": {
+          "LIS": 8,
+          "ECO": 1,
+          "CSFloat": 1
+        },
+        "prints": 1,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.1291107
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.7223931
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.8604873
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.5205523
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 52,
+          "integer_solves": 1
+        },
+        "center_gap": 0.0
+      },
+      "exactly_two": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5194309,
+          0.519432
+        ],
+        "cost": 43.9932986,
+        "net": [
+          0.5119815,
+          -0.1034327,
+          -0.5426861
+        ],
+        "theoretical_slots": 0,
+        "margin": -0.5426861,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 43.0414,
+        "fraction": 0.94,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+          "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+        },
+        "sites": {
+          "LIS": 8,
+          "CSFloat": 2
+        },
+        "prints": 2,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.0697289
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.7817748
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.9198691
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.4611705
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 1
+        },
+        "center_gap": 0.0
+      },
+      "third": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": [
+          0.5189872,
+          0.5189881
+        ],
+        "cost": 43.9339168,
+        "net": [
+          0.5713632,
+          -0.0440509,
+          -0.4833043
+        ],
+        "theoretical_slots": 0,
+        "margin": -0.0440509,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.9871086,
+        "fraction": 0.94,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+        },
+        "sites": {
+          "LIS": 8,
+          "ECO": 1,
+          "CSFloat": 1
+        },
+        "prints": 1,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.1291107
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.7223931
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.8604873
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.5205523
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 52,
+          "integer_solves": 1
+        },
+        "center_gap": 0.0
+      }
+    }
+  },
+  "december_upper": {
+    "two_q3": {
+      "mix": {
+        "CS20": 4,
+        "Gallery": 5,
+        "Prisma": 1
+      },
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "mean": [
+        0.5188218,
+        0.518823
+      ],
+      "cost": 45.3469826,
+      "net": [
+        -1.3643307,
+        -2.0591643,
+        -2.5328736
+      ],
+      "theoretical_slots": 0,
+      "margin": -2.0591643,
+      "loss4": 0.55,
+      "peak": 0.3905112,
+      "paid_face": 44.3727277,
+      "fraction": 1.0,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 4,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 1
+      },
+      "sites": {
+        "LIS": 7,
+        "ECO": 1,
+        "CSFloat": 2
+      },
+      "prints": 2,
+      "outcomes": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": [
+          0.2,
+          11.7160448
+        ],
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+          0.2,
+          -20.1354589
+        ],
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+          0.25,
+          -20.2735531
+        ],
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+          0.25,
+          21.1074864
+        ],
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": [
+          0.05,
+          -10.1466351
+        ],
+        "StatTrak™ M4A4 | The Emperor (Well-Worn)": [
+          0.05,
+          -11.002847
+        ]
+      },
+      "search": {
+        "tiles": 54,
+        "lp_feasible": 52,
+        "integer_solves": 1
+      },
+      "center_gap": 0.0
+    },
+    "two_joint": {
+      "mix": {
+        "CS20": 5,
+        "Gallery": 5
+      },
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "mean": [
+        0.5148989,
+        0.5149
+      ],
+      "cost": 45.9601563,
+      "net": [
+        -1.4548763,
+        -2.0702905,
+        -2.5095439
+      ],
+      "theoretical_slots": 0,
+      "margin": -2.5095439,
+      "loss4": 0.5,
+      "peak": 0.3852276,
+      "paid_face": 44.9727277,
+      "fraction": 1.0,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 2
+      },
+      "sites": {
+        "LIS": 7,
+        "ECO": 1,
+        "CSFloat": 2
+      },
+      "prints": 2,
+      "outcomes": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": [
+          0.25,
+          11.1028711
+        ],
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+          0.25,
+          -20.7486326
+        ],
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+          0.25,
+          -20.8867268
+        ],
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+          0.25,
+          20.4943127
+        ]
+      },
+      "search": {
+        "tiles": 54,
+        "lp_feasible": 52,
+        "integer_solves": 2
+      },
+      "center_gap": 0.0
+    },
+    "any_without_1612": {
+      "mix": {
+        "CS20": 4,
+        "Gallery": 5,
+        "Prisma": 1
+      },
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "mean": [
+        0.5164521,
+        0.5164544
+      ],
+      "cost": 44.9967299,
+      "net": [
+        -1.014078,
+        -1.7089116,
+        -2.1826209
+      ],
+      "theoretical_slots": 0,
+      "margin": -2.1826209,
+      "loss4": 0.55,
+      "peak": 0.3905112,
+      "paid_face": 44.03,
+      "fraction": 1.0,
+      "inputs": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+        "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1,
+        "StatTrak™ UMP-45 | Neo-Noir (Well-Worn)": 2
+      },
+      "sites": {
+        "LIS": 4,
+        "CSFloat": 6
+      },
+      "prints": 6,
+      "outcomes": {
+        "StatTrak™ AWP | Wildfire (Field-Tested)": [
+          0.2,
+          12.0662975
+        ],
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+          0.2,
+          -19.7852062
+        ],
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+          0.25,
+          -19.9233004
+        ],
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+          0.25,
+          21.4577392
+        ],
+        "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": [
+          0.05,
+          -9.7963824
+        ],
+        "StatTrak™ M4A4 | The Emperor (Well-Worn)": [
+          0.05,
+          -10.6525943
+        ]
+      },
+      "search": {
+        "tiles": 54,
+        "lp_feasible": 42,
+        "integer_solves": 2
+      },
+      "center_gap": 0.0
+    }
+  },
+  "arrival_upper": {
+    "note": "At most two theoretical arrivals. Perfect wear, no extra hold, all 13 families. No inventory.",
+    "0": {
+      "joint": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 45.4567514,
+        "net": [
+          -0.9514714,
+          -1.5668855,
+          -2.006139
+        ],
+        "theoretical_slots": 2,
+        "margin": -2.006139,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 44.4801382,
+        "fraction": 1.0,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            11.6062761
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -20.2452277
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -20.3833219
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            20.9977177
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 2
+        },
+        "center_gap": 0.0
+      },
+      "third": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 45.4567514,
+        "net": [
+          -0.9514714,
+          -1.5668855,
+          -2.006139
+        ],
+        "theoretical_slots": 2,
+        "margin": -1.5668855,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 44.4801382,
+        "fraction": 1.0,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            11.6062761
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -20.2452277
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -20.3833219
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            20.9977177
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 2
+        },
+        "center_gap": 0.0
+      }
+    },
+    "4": {
+      "joint": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 43.9801176,
+        "net": [
+          0.5251624,
+          -0.0902518,
+          -0.5295052
+        ],
+        "theoretical_slots": 2,
+        "margin": -0.5295052,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 43.0352291,
+        "fraction": 0.96,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.0829098
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.7685939
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.9066881
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.4743514
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 2
+        },
+        "center_gap": 0.0
+      },
+      "third": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 43.9801176,
+        "net": [
+          0.5251624,
+          -0.0902518,
+          -0.5295052
+        ],
+        "theoretical_slots": 2,
+        "margin": -0.0902518,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 43.0352291,
+        "fraction": 0.96,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.0829098
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.7685939
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.9066881
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.4743514
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 2
+        },
+        "center_gap": 0.0
+      }
+    },
+    "6": {
+      "joint": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 43.2418007,
+        "net": [
+          1.2634793,
+          0.6480651,
+          0.2088117
+        ],
+        "theoretical_slots": 2,
+        "margin": 0.2088117,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.3127745,
+        "fraction": 0.94,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.8212267
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.030277
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.1683712
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            23.2126683
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 2
+        },
+        "center_gap": 0.0
+      },
+      "third": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 43.2418007,
+        "net": [
+          1.2634793,
+          0.6480651,
+          0.2088117
+        ],
+        "theoretical_slots": 2,
+        "margin": 0.6480651,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.3127745,
+        "fraction": 0.94,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.8212267
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.030277
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.1683712
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            23.2126683
+          ]
+        },
+        "search": {
+          "tiles": 54,
+          "lp_feasible": 51,
+          "integer_solves": 2
+        },
+        "center_gap": 0.0
+      }
+    },
+    "joint_cut": {
+      "cut": 0.0543436,
+      "basket": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 43.4506124,
+        "net": [
+          1.0546676,
+          0.4392534,
+          -0.0
+        ],
+        "theoretical_slots": 2,
+        "margin": -0.0,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.5171,
+        "fraction": 0.9456564,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.612415
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.2390887
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.3771829
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            23.0038566
+          ]
+        }
+      }
+    },
+    "third_cut": {
+      "cut": 0.0424448,
+      "basket": {
+        "mix": {
+          "CS20": 5,
+          "Gallery": 5
+        },
+        "band": [
+          0.5069231,
+          0.51951
+        ],
+        "mean": null,
+        "cost": 43.8898659,
+        "net": [
+          0.6154142,
+          -0.0,
+          -0.4392534
+        ],
+        "theoretical_slots": 2,
+        "margin": -0.0,
+        "loss4": 0.5,
+        "peak": 0.3852276,
+        "paid_face": 42.9469163,
+        "fraction": 0.9575552,
+        "inputs": {
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+          "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3,
+          "SIMULATED UMP WW/BS 1": 1,
+          "SIMULATED UMP WW/BS 2": 1
+        },
+        "sites": {
+          "LIS": 7,
+          "ECO": 1,
+          "MODEL": 2
+        },
+        "prints": 0,
+        "outcomes": {
+          "StatTrak™ AWP | Wildfire (Field-Tested)": [
+            0.25,
+            13.1731616
+          ],
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": [
+            0.25,
+            -18.6783421
+          ],
+          "StatTrak™ Glock-18 | Gold Toof (Field-Tested)": [
+            0.25,
+            -18.8164364
+          ],
+          "StatTrak™ M4A1-S | Vaporwave (Field-Tested)": [
+            0.25,
+            22.5646032
+          ]
+        }
+      }
+    }
+  }
+}
