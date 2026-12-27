@@ -1,0 +1,499 @@
+{
+  "observed": {
+    "initial": 699,
+    "grades": 17,
+    "retained": 699,
+    "raised_ceiling": 4,
+    "flags": 14,
+    "priced_reference": 631,
+    "outputs": 8,
+    "min_orders": 5,
+    "titles_with_three_distinct_known": 0,
+    "extra": 0.0
+  },
+  "results": {
+    "free_mix": {
+      "observed": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 7
+        },
+        "cost": 41.6801756,
+        "net": [
+          -6.0131838,
+          -6.7052155,
+          -7.0077734,
+          -7.5410722
+        ],
+        "guard3": -7.7052155,
+        "guard4": -7.7052155
+      },
+      "no_signals": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 7
+        },
+        "cost": 41.6801756,
+        "net": [
+          -6.0131838,
+          -6.7052155,
+          -7.0077734,
+          -7.5410722
+        ],
+        "guard3": -7.7052155,
+        "guard4": -7.7052155
+      },
+      "simulated20_6": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 7
+        },
+        "cost": 37.7971691,
+        "net": [
+          -2.1301773,
+          -2.822209,
+          -3.1247669,
+          -3.6580657
+        ],
+        "guard3": -3.822209,
+        "guard4": -3.822209
+      }
+    },
+    "3322": {
+      "observed": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 2,
+          "Breakout": 2,
+          "Glove": 3
+        },
+        "cost": 79.6587087,
+        "net": [
+          -9.9819603,
+          -11.2432232,
+          -12.3746615,
+          -13.3261037
+        ],
+        "guard3": -12.3746615,
+        "guard4": -13.3261037
+      },
+      "no_signals": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 2,
+          "Breakout": 2,
+          "Glove": 3
+        },
+        "cost": 79.8502513,
+        "net": [
+          -10.173503,
+          -11.4347659,
+          -12.5662041,
+          -13.5176463
+        ],
+        "guard3": -12.5662041,
+        "guard4": -13.5176463
+      },
+      "simulated20_6": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Glove": 3,
+          "Snakebite": 2,
+          "Breakout": 2
+        },
+        "cost": 70.9229903,
+        "net": [
+          -1.2462419,
+          -2.5075048,
+          -3.6389431,
+          -4.5903852
+        ],
+        "guard3": -3.6389431,
+        "guard4": -4.5903852
+      }
+    },
+    "532": {
+      "observed": {
+        "mix": {
+          "Dreams & Nightmares": 5,
+          "Breakout": 3,
+          "Glove": 2
+        },
+        "cost": 86.7197615,
+        "net": [
+          -10.2827663,
+          -11.7313838,
+          -12.8845152,
+          -14.1963319
+        ],
+        "guard3": -12.8845152,
+        "guard4": -14.1963319
+      },
+      "no_signals": {
+        "mix": {
+          "Dreams & Nightmares": 5,
+          "Breakout": 3,
+          "Glove": 2
+        },
+        "cost": 86.7197615,
+        "net": [
+          -10.2827663,
+          -11.7313838,
+          -12.8845152,
+          -14.1963319
+        ],
+        "guard3": -12.8845152,
+        "guard4": -14.1963319
+      },
+      "simulated20_6": {
+        "mix": {
+          "Dreams & Nightmares": 5,
+          "Glove": 2,
+          "Breakout": 3
+        },
+        "cost": 77.5469095,
+        "net": [
+          -1.1099142,
+          -2.5585317,
+          -3.7116632,
+          -5.0234798
+        ],
+        "guard3": -3.7116632,
+        "guard4": -5.0234798
+      }
+    },
+    "37": {
+      "observed": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 7
+        },
+        "cost": 41.6801756,
+        "net": [
+          -6.0131838,
+          -6.7052155,
+          -7.0077734,
+          -7.5410722
+        ],
+        "guard3": -7.7052155,
+        "guard4": -7.7052155
+      },
+      "no_signals": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 7
+        },
+        "cost": 41.6801756,
+        "net": [
+          -6.0131838,
+          -6.7052155,
+          -7.0077734,
+          -7.5410722
+        ],
+        "guard3": -7.7052155,
+        "guard4": -7.7052155
+      },
+      "simulated20_6": {
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Snakebite": 7
+        },
+        "cost": 37.7971691,
+        "net": [
+          -2.1301773,
+          -2.822209,
+          -3.1247669,
+          -3.6580657
+        ],
+        "guard3": -3.822209,
+        "guard4": -3.822209
+      }
+    }
+  },
+  "units": "USD per contract incl fixed fee once",
+  "simulated20_6_joint3": {
+    "mix": {
+      "Dreams & Nightmares": 4,
+      "Glove": 3,
+      "Snakebite": 1,
+      "Breakout": 2
+    },
+    "cost": 71.6962604,
+    "net": [
+      -0.9888945,
+      -2.2645399,
+      -3.4248387,
+      -4.4339542
+    ],
+    "guard3": -3.4248387,
+    "guard4": -4.4339542
+  },
+  "paired": {
+    "search": {
+      "fowl": 115,
+      "pairs": 6555,
+      "feasible": 6555,
+      "base_rows": 584,
+      "relaxed_rows": 67,
+      "relaxed_solves": 106,
+      "full_fallbacks": 0
+    },
+    "budgets": {
+      "lowest_pair": {
+        "pair_face": 25.275,
+        "eight_face": 52.064,
+        "wear_sum": 0.8130079,
+        "flags_in_pair": 0,
+        "pair_face_limit": [
+          11.2826326,
+          10.3686567
+        ],
+        "cost": 81.8499981,
+        "net": [
+          -13.4345127,
+          -14.5659509,
+          -15.5173931
+        ]
+      },
+      "lowest_bill": {
+        "pair_face": 26.916,
+        "eight_face": 48.318,
+        "wear_sum": 0.6298077,
+        "flags_in_pair": 0,
+        "pair_face_limit": [
+          15.0286326,
+          14.1146567
+        ],
+        "cost": 79.6587087,
+        "net": [
+          -11.2432232,
+          -12.3746615,
+          -13.3261037
+        ]
+      },
+      "two_signals": {
+        "pair_face": 30.787,
+        "eight_face": 46.704,
+        "wear_sum": 0.4380812,
+        "flags_in_pair": 2,
+        "pair_face_limit": [
+          16.6426326,
+          15.7286567
+        ],
+        "cost": 82.008229,
+        "net": [
+          -13.5927435,
+          -14.7241818,
+          -15.675624
+        ]
+      },
+      "minimum_single_fowl_cut": [
+        0.794912,
+        0.847009
+      ],
+      "base0": {
+        "pair20": {
+          "pair_face": 28.349,
+          "eight_face": 46.982,
+          "wear_sum": 0.4803226,
+          "flags_in_pair": 0,
+          "pair_face_limit": [
+            16.3646326,
+            15.4506567
+          ],
+          "cost": 73.8574651,
+          "net": [
+            -5.4419797,
+            -6.5734179,
+            -7.5248601
+          ]
+        },
+        "minimum_pair_cut": [
+          0.4227439,
+          0.4549841
+        ]
+      },
+      "base6": {
+        "pair20": {
+          "pair_face": 28.349,
+          "eight_face": 46.982,
+          "wear_sum": 0.4803226,
+          "flags_in_pair": 0,
+          "pair_face_limit": [
+            19.1835526,
+            18.2695767
+          ],
+          "cost": 70.9229903,
+          "net": [
+            -2.5075048,
+            -3.6389431,
+            -4.5903852
+          ]
+        },
+        "minimum_pair_cut": [
+          0.3233076,
+          0.3555478
+        ]
+      },
+      "minimum_eight_cut_at_pair20": [
+        0.134404,
+        0.1535275
+      ]
+    }
+  },
+  "independent_exit_scenarios": {
+    "prior": [
+      67.4470831,
+      66.3155493,
+      65.1334617
+    ],
+    "pulse": [
+      67.4254855,
+      66.2940472,
+      65.342605
+    ],
+    "adverse_by_title": [
+      67.2020552,
+      66.1787006,
+      64.9893024
+    ]
+  },
+  "historical_USD_stress_only": {
+    "actual3322": {
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Breakout": 2,
+        "Glove": 3,
+        "Snakebite": 2
+      },
+      "sources": {
+        "LIS": 6,
+        "Land": 2,
+        "SkinLab": 2
+      },
+      "ordinary_face": 72.98,
+      "special_face": 0,
+      "cost": 75.5723609,
+      "net": [
+        -6.0686324,
+        -7.3803057,
+        -8.4036603,
+        -9.5930585
+      ]
+    },
+    "sim3322": {
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Glove": 3,
+        "Snakebite": 2,
+        "Breakout": 2
+      },
+      "sources": {
+        "LIS": 6,
+        "Land": 2,
+        "SkinLab": 2
+      },
+      "ordinary_face": 46.27,
+      "special_face": 26.71,
+      "cost": 67.2759163,
+      "net": [
+        2.2278121,
+        0.9161389,
+        -0.1072157,
+        -1.296614
+      ]
+    },
+    "raw": {
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Snakebite": 7
+      },
+      "sources": {
+        "LIS": 7,
+        "Land": 2,
+        "haloskins": 1
+      },
+      "ordinary_face": 37.457,
+      "special_face": 0,
+      "cost": 39.269412,
+      "net": [
+        -3.6673565,
+        -4.3810336,
+        -4.6186553,
+        -5.598958
+      ]
+    },
+    "sim": {
+      "mix": {
+        "Dreams & Nightmares": 1,
+        "Glove": 6,
+        "Snakebite": 1,
+        "Breakout": 2
+      },
+      "sources": {
+        "LIS": 8,
+        "SkinLab": 2
+      },
+      "ordinary_face": 56.86,
+      "special_face": 28.61,
+      "cost": 79.0024545,
+      "net": [
+        3.1422858,
+        1.7225766,
+        0.2595288,
+        -0.836216
+      ]
+    },
+    "pair_only_boundaries": {
+      "3": {
+        "state": "boundary",
+        "rate": 0.3078664,
+        "margin": 0.0,
+        "mix": {
+          "Dreams & Nightmares": 3,
+          "Glove": 3,
+          "Snakebite": 2,
+          "Breakout": 2
+        },
+        "ordinary": 46.27,
+        "special": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+          "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+        },
+        "special_before": 26.71,
+        "cap": [
+          18.48,
+          17.32
+        ],
+        "avg_window": [
+          0.215,
+          0.299
+        ]
+      },
+      "4": {
+        "state": "boundary",
+        "rate": 0.3478452,
+        "margin": 0.0,
+        "mix": {
+          "Dreams & Nightmares": 1,
+          "Glove": 6,
+          "Snakebite": 1,
+          "Breakout": 2
+        },
+        "ordinary": 56.86,
+        "special": {
+          "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2
+        },
+        "special_before": 28.61,
+        "cap": [
+          19.73,
+          18.65
+        ],
+        "avg_window": [
+          0.215,
+          0.299
+        ]
+      }
+    }
+  }
+}
