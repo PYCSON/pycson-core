@@ -1,0 +1,418 @@
+{
+  "3_1": {
+    "twenty": {
+      "points": 200,
+      "net": [
+        6.409051490176024,
+        3.540963713776028,
+        -2.497769679223973,
+        -3.9541279248739674
+      ],
+      "passed": false,
+      "mix": {
+        "CS20": 7,
+        "Prisma": 1,
+        "Chroma 2": 2
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+      },
+      "peak": 0.41878379553273704,
+      "replaced": {
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+      },
+      "face_before": 7.88,
+      "face_after": 6.304,
+      "spend": 50.458063660273965
+    },
+    "previous": {
+      "points": 370,
+      "net": [
+        8.84943519312945,
+        6.61150104852946,
+        -0.0050165206705392595,
+        -1.5322359913705432
+      ],
+      "passed": false,
+      "mix": {
+        "CS20": 8,
+        "Chroma 2": 1,
+        "Spectrum": 1
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1,
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "peak": 0.4300845486009348,
+      "replaced": {
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "face_before": 14.460000000000003,
+      "face_after": 9.109800000000002,
+      "spend": 53.37656607452054
+    },
+    "first": {
+      "points": 371,
+      "net": [
+        8.864212679266435,
+        6.6262785346664455,
+        0.009760965466446114,
+        -1.5174585052335579
+      ],
+      "passed": true,
+      "mix": {
+        "CS20": 8,
+        "Chroma 2": 1,
+        "Spectrum": 1
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1,
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "peak": 0.4300845486009348,
+      "replaced": {
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "face_before": 14.46,
+      "face_after": 9.09534,
+      "spend": 53.361788588383554
+    }
+  },
+  "3_2": {
+    "twenty": {
+      "eight": 46.46834679452055,
+      "source_counts": {
+        "Land": 2,
+        "LIS": 8
+      },
+      "normalized": 0.29821387911002434,
+      "room": 0.000785894001086561,
+      "sensitivity": [
+        {
+          "cut": 0.0,
+          "net3": -0.6655016689273998,
+          "net4": -1.8475892255774033,
+          "max_two_3": 19.42079626727549,
+          "max_two_4": 18.264105209628188
+        },
+        {
+          "cut": 0.04,
+          "net3": 1.1932322028534221,
+          "net4": 0.011144646203418596,
+          "max_two_3": 21.23959626727549,
+          "max_two_4": 20.082905209628187
+        },
+        {
+          "cut": 0.06,
+          "net3": 2.1225991387438334,
+          "net4": 0.9405115820938297,
+          "max_two_3": 22.148996267275493,
+          "max_two_4": 20.99230520962819
+        }
+      ],
+      "points": 200,
+      "net": [
+        1.5326775604725975,
+        0.4660321614225944,
+        -0.6655016689273998,
+        -1.8475892255774033
+      ],
+      "passed": false,
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Glove": 3,
+        "Snakebite": 2,
+        "Breakout": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "peak": 0.20315934250755782,
+      "replaced": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "face_before": 25.090000000000003,
+      "face_after": 20.072000000000003,
+      "spend": 66.98105092602741
+    },
+    "previous": {
+      "points": 225,
+      "net": [
+        2.1736995645821846,
+        1.1070541655321813,
+        -0.02447966481781294,
+        -1.2065672214678165
+      ],
+      "passed": false,
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Glove": 3,
+        "Snakebite": 2,
+        "Breakout": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "peak": 0.20315934250755782,
+      "replaced": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "face_before": 25.09,
+      "face_after": 19.44475,
+      "spend": 66.34002892191782
+    },
+    "first": {
+      "points": 226,
+      "net": [
+        2.199340444746573,
+        1.1326950456965699,
+        0.0011612153465756503,
+        -1.1809263413034279
+      ],
+      "passed": true,
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Glove": 3,
+        "Snakebite": 2,
+        "Breakout": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "peak": 0.20315934250755782,
+      "replaced": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "face_before": 25.09,
+      "face_after": 19.41966,
+      "spend": 66.31438804175343
+    }
+  },
+  "4_1": {
+    "twenty": {
+      "points": 200,
+      "net": [
+        6.409051490176024,
+        3.540963713776028,
+        -2.497769679223973,
+        -3.9541279248739674
+      ],
+      "passed": false,
+      "mix": {
+        "CS20": 7,
+        "Prisma": 1,
+        "Chroma 2": 2
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+        "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 2
+      },
+      "peak": 0.41878379553273704,
+      "replaced": {
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+      },
+      "face_before": 7.88,
+      "face_after": 6.304,
+      "spend": 50.458063660273965
+    },
+    "previous": {
+      "points": 473,
+      "net": [
+        10.371516265239036,
+        8.133582120639046,
+        1.5170645514390466,
+        -0.010154919260957351
+      ],
+      "passed": false,
+      "mix": {
+        "CS20": 8,
+        "Chroma 2": 1,
+        "Spectrum": 1
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1,
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "peak": 0.4300845486009348,
+      "replaced": {
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "face_before": 14.46,
+      "face_after": 7.620420000000001,
+      "spend": 51.854485002410954
+    },
+    "first": {
+      "points": 474,
+      "net": [
+        10.386293751376021,
+        8.148359606776031,
+        1.531842037576032,
+        0.0046225668760280225
+      ],
+      "passed": true,
+      "mix": {
+        "CS20": 8,
+        "Chroma 2": 1,
+        "Spectrum": 1
+      },
+      "materials": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 8,
+        "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1,
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "peak": 0.4300845486009348,
+      "replaced": {
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "face_before": 14.46,
+      "face_after": 7.6059600000000005,
+      "spend": 51.83970751627397
+    }
+  },
+  "4_2": {
+    "twenty": {
+      "eight": 46.46834679452055,
+      "source_counts": {
+        "Land": 2,
+        "LIS": 8
+      },
+      "normalized": 0.29821387911002434,
+      "room": 0.000785894001086561,
+      "sensitivity": [
+        {
+          "cut": 0.0,
+          "net3": -0.6655016689273998,
+          "net4": -1.8475892255774033,
+          "max_two_3": 19.42079626727549,
+          "max_two_4": 18.264105209628188
+        },
+        {
+          "cut": 0.04,
+          "net3": 1.1932322028534221,
+          "net4": 0.011144646203418596,
+          "max_two_3": 21.23959626727549,
+          "max_two_4": 20.082905209628187
+        },
+        {
+          "cut": 0.06,
+          "net3": 2.1225991387438334,
+          "net4": 0.9405115820938297,
+          "max_two_3": 22.148996267275493,
+          "max_two_4": 20.99230520962819
+        }
+      ],
+      "points": 200,
+      "net": [
+        1.5326775604725975,
+        0.4660321614225944,
+        -0.6655016689273998,
+        -1.8475892255774033
+      ],
+      "passed": false,
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Glove": 3,
+        "Snakebite": 2,
+        "Breakout": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "peak": 0.20315934250755782,
+      "replaced": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "face_before": 25.090000000000003,
+      "face_after": 20.072000000000003,
+      "spend": 66.98105092602741
+    },
+    "previous": {
+      "points": 272,
+      "net": [
+        3.378820932308221,
+        2.312175533258218,
+        1.1806417029082235,
+        -0.0014458537417800787
+      ],
+      "passed": false,
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Glove": 3,
+        "Snakebite": 2,
+        "Breakout": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "peak": 0.20315934250755782,
+      "replaced": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "face_before": 25.09,
+      "face_after": 18.26552,
+      "spend": 65.13490755419178
+    },
+    "first": {
+      "points": 273,
+      "net": [
+        3.4044618124726096,
+        2.3378164134226065,
+        1.206282583072612,
+        0.024195026422608512
+      ],
+      "passed": true,
+      "mix": {
+        "Dreams & Nightmares": 3,
+        "Glove": 3,
+        "Snakebite": 2,
+        "Breakout": 2
+      },
+      "materials": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "peak": 0.20315934250755782,
+      "replaced": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+      },
+      "face_before": 25.089999999999996,
+      "face_after": 18.240429999999996,
+      "spend": 65.1092666740274
+    }
+  }
+}

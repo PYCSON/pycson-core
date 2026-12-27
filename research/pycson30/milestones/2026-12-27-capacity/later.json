@@ -1,0 +1,354 @@
+{
+  "status": "separate_asks_prior_exit_assumptions",
+  "counts": {
+    "total": 1431,
+    "matched": 0,
+    "internal": 678,
+    "retained": 753,
+    "channels": {
+      "LIS": 665,
+      "Land": 88
+    }
+  },
+  "titles": 15,
+  "fixed3322": [
+    {
+      "fowl_cut": 0,
+      "eight_cut": 0,
+      "face": 26.72,
+      "eight": 47.449424712328764,
+      "spend": 74.75609342465754,
+      "income": [
+        68.5137284865,
+        67.44708308745,
+        66.3155492571,
+        65.13346170045
+      ],
+      "net": [
+        -6.242364938157536,
+        -7.309010337207539,
+        -8.440544167557533,
+        -9.622631724207537
+      ],
+      "limits": [
+        18.460796267275498,
+        17.304105209628194
+      ],
+      "sources": {
+        "LIS": 8,
+        "Land": 2
+      },
+      "mean": 0.2981681826846022,
+      "room": 0.000831590426508687
+    },
+    {
+      "fowl_cut": 0.2,
+      "eight_cut": 0,
+      "face": 26.72,
+      "eight": 47.449424712328764,
+      "spend": 69.29475968219178,
+      "income": [
+        68.5137284865,
+        67.44708308745,
+        66.3155492571,
+        65.13346170045
+      ],
+      "net": [
+        -0.7810311956917815,
+        -1.8476765947417846,
+        -2.979210425091779,
+        -4.161297981741782
+      ],
+      "limits": [
+        18.460796267275498,
+        17.304105209628194
+      ],
+      "sources": {
+        "LIS": 8,
+        "Land": 2
+      },
+      "mean": 0.2981681826846022,
+      "room": 0.000831590426508687
+    },
+    {
+      "fowl_cut": 0.2,
+      "eight_cut": 0.04,
+      "face": 26.72,
+      "eight": 47.449424712328764,
+      "spend": 67.39678269369863,
+      "income": [
+        68.5137284865,
+        67.44708308745,
+        66.3155492571,
+        65.13346170045
+      ],
+      "net": [
+        1.1169457928013742,
+        0.050300393751371075,
+        -1.0812334365986231,
+        -2.2633209932486267
+      ],
+      "limits": [
+        20.317996267275504,
+        19.1613052096282
+      ],
+      "sources": {
+        "LIS": 8,
+        "Land": 2
+      },
+      "mean": 0.2981681826846022,
+      "room": 0.000831590426508687
+    },
+    {
+      "fowl_cut": 0.2,
+      "eight_cut": 0.06,
+      "face": 26.72,
+      "eight": 47.449424712328764,
+      "spend": 66.44779419945205,
+      "income": [
+        68.5137284865,
+        67.44708308745,
+        66.3155492571,
+        65.13346170045
+      ],
+      "net": [
+        2.065934287047952,
+        0.9992888879979489,
+        -0.1322449423520453,
+        -1.3143324990020488
+      ],
+      "limits": [
+        21.2465962672755,
+        20.089905209628196
+      ],
+      "sources": {
+        "LIS": 8,
+        "Land": 2
+      },
+      "mean": 0.2981681826846022,
+      "room": 0.000831590426508687
+    }
+  ],
+  "routes": {
+    "631": {
+      "full": {
+        "mix": {
+          "Glove": 1,
+          "CS20": 6,
+          "Prisma": 3
+        },
+        "materials": {
+          "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 6,
+          "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 3
+        },
+        "weights": {
+          "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.05,
+          "StatTrak™ SSG 08 | Dragonfire (Field-Tested)": 0.05,
+          "StatTrak™ AWP | Wildfire (Well-Worn)": 0.3,
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": 0.3,
+          "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.15,
+          "StatTrak™ M4A4 | The Emperor (Well-Worn)": 0.15
+        },
+        "spend": 47.85820717808219,
+        "net": [
+          5.739526667130981,
+          4.717258308917806,
+          3.218419168167806,
+          null
+        ],
+        "peak": 0.42884791306519365,
+        "loss3": 0.44999999999999996,
+        "mean": 0.5386415904791158,
+        "room": 0.0016846192105731683,
+        "past": 0,
+        "past_cost": 0.0,
+        "ordinary": 47.85820717808219,
+        "sources": {
+          "LIS": 8,
+          "Land": 2
+        },
+        "fourth_floor": [
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+          19.482163781107314
+        ]
+      },
+      "stress": {
+        "name": "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        "net": 23.450453585083153,
+        "possible": true,
+        "wax_face": 25.574771421961408
+      }
+    },
+    "721": {
+      "full": {
+        "mix": {
+          "Glove": 2,
+          "CS20": 7,
+          "Chroma 2": 1
+        },
+        "materials": {
+          "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 2,
+          "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 1
+        },
+        "weights": {
+          "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.1,
+          "StatTrak™ SSG 08 | Dragonfire (Field-Tested)": 0.1,
+          "StatTrak™ AWP | Wildfire (Well-Worn)": 0.35,
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)": 0.35,
+          "StatTrak™ M4A1-S | Hyper Beast (Battle-Scarred)": 0.05,
+          "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.05
+        },
+        "spend": 54.25565276712329,
+        "net": [
+          6.094528698517664,
+          4.74170279337671,
+          3.273277294626709,
+          null
+        ],
+        "peak": 0.4442076132837892,
+        "loss3": 0.35,
+        "mean": 0.5387236133333333,
+        "room": 0.0017666259275361806,
+        "past": 0,
+        "past_cost": 0.0,
+        "ordinary": 54.25565276712329,
+        "sources": {
+          "LIS": 10
+        },
+        "fourth_floor": [
+          "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+          19.757672742994938
+        ]
+      },
+      "stress": {
+        "name": "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        "net": 22.33359345777483,
+        "possible": true,
+        "wax_face": 24.406076153406886
+      }
+    },
+    "811": {
+      "full": {
+        "mix": {
+          "Chroma 2": 8,
+          "Prisma": 1,
+          "Dreams & Nightmares": 1
+        },
+        "materials": {
+          "StatTrak™ FAMAS | Djinn (Field-Tested)": 1,
+          "StatTrak™ FAMAS | Djinn (Well-Worn)": 3,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 4,
+          "StatTrak™ AUG | Momentum (Battle-Scarred)": 1,
+          "StatTrak™ MP7 | Abyssal Apparition (Battle-Scarred)": 1
+        },
+        "weights": {
+          "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+          "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+          "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.05,
+          "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.05,
+          "StatTrak™ AK-47 | Nightwish (Well-Worn)": 0.05,
+          "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.05
+        },
+        "spend": 75.23641282191781,
+        "net": [
+          1.5021368507259751,
+          1.1822891515753327,
+          -0.410178006667806,
+          -1.4535217888173122
+        ],
+        "peak": 0.4474589031864029,
+        "loss3": 0.2,
+        "mean": 0.4479733189473684,
+        "room": 0.0015264598947368586,
+        "past": 0,
+        "past_cost": 0.0,
+        "ordinary": 75.23641282191781,
+        "sources": {
+          "LIS": 10
+        },
+        "fourth_floor": null
+      },
+      "stress": null
+    },
+    "8D": {
+      "full": {
+        "mix": {
+          "Chroma 2": 8,
+          "Dreams & Nightmares": 2
+        },
+        "materials": {
+          "StatTrak™ FAMAS | Djinn (Field-Tested)": 2,
+          "StatTrak™ FAMAS | Djinn (Well-Worn)": 3,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 3,
+          "StatTrak™ MP7 | Abyssal Apparition (Battle-Scarred)": 2
+        },
+        "weights": {
+          "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+          "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+          "StatTrak™ AK-47 | Nightwish (Well-Worn)": 0.1,
+          "StatTrak™ MP9 | Starlight Protector (Field-Tested)": 0.1
+        },
+        "spend": 75.27729106849314,
+        "net": [
+          1.313407596794434,
+          1.0334207784931522,
+          -0.7701464944931331,
+          -1.6878648453926388
+        ],
+        "peak": 0.4493752263817631,
+        "loss3": 0.2,
+        "mean": 0.44670731999999996,
+        "room": 0.0027924600000000474,
+        "past": 0,
+        "past_cost": 0.0,
+        "ordinary": 75.27729106849314,
+        "sources": {
+          "LIS": 10
+        },
+        "fourth_floor": null
+      },
+      "stress": null
+    },
+    "8P": {
+      "full": {
+        "mix": {
+          "Chroma 2": 8,
+          "Prisma": 2
+        },
+        "materials": {
+          "StatTrak™ FAMAS | Djinn (Field-Tested)": 1,
+          "StatTrak™ FAMAS | Djinn (Well-Worn)": 3,
+          "StatTrak™ FAMAS | Djinn (Battle-Scarred)": 4,
+          "StatTrak™ AUG | Momentum (Battle-Scarred)": 2
+        },
+        "weights": {
+          "StatTrak™ M4A1-S | Hyper Beast (Well-Worn)": 0.4,
+          "StatTrak™ MAC-10 | Neon Rider (Field-Tested)": 0.4,
+          "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)": 0.1,
+          "StatTrak™ M4A4 | The Emperor (Field-Tested)": 0.1
+        },
+        "spend": 75.44080405479453,
+        "net": [
+          1.445596625205468,
+          1.085888045205479,
+          -0.29547899829451296,
+          -1.4644482116940196
+        ],
+        "peak": 0.4455588545904342,
+        "loss3": 0.2,
+        "mean": 0.44516829631578947,
+        "room": 0.004331481368421068,
+        "past": 0,
+        "past_cost": 0.0,
+        "ordinary": 75.44080405479453,
+        "sources": {
+          "LIS": 10
+        },
+        "fourth_floor": null
+      },
+      "stress": null
+    }
+  }
+}

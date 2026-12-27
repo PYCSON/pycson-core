@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.15.2 market research
+# PYCSON · 2.0–3.15.3 market research
+
+[3.15.3　八件降本、两件折扣与五条候选的共同依赖](milestones/2026-12-27-capacity/README.md) · [窗口](app/README3153.txt) · [后组重配](milestones/2026-12-27-capacity/later.json)
 
 [3.15.2　跨站卖出和八件补料](milestones/2026-12-27-venue/README.md) · [分开核算买单深度和卖场排名](lab/venue315.py) · [汇总](milestones/2026-12-27-venue/aggregate.json)
 
