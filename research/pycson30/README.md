@@ -1,4 +1,8 @@
-# PYCSON · 2.0–3.15.4 market research
+# PYCSON · 2.0–3.16 market research
+
+[3.16　Waxpeer 持续只读观察与本地归档](app/README316.txt) · [订阅](app/stream316.py) · [快照](app/feed316.py) · [数据库](app/journal316.py) · [运行与重连](app/monitor316.py) · [窗口](app/window316.py) · [构建](app/build316.py)
+
+13 个系列的公开行情按事件保存。可选材料与买单快照，分别统计第三、第四笔订单深度和不同买家数。模拟服务验收不代表实盘覆盖率。
 
 [画廊 5 ＋ CS20 5　十三系列配平、产物限磨求购与八件采购上限](milestones/2026-12-27-conditional315/README.md) · [研究程序](lab/conditional315.py) · [汇总](milestones/2026-12-27-conditional315/aggregate.json)
 
