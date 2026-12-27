@@ -1,0 +1,176 @@
+{
+  "1": {
+    "third": {
+      "reduction": 0.3038646,
+      "price_before": 15.08,
+      "combined_target": 10.4977217,
+      "fixed": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+      },
+      "fixed_face": 40.62,
+      "outputs": [
+        "StatTrak™ AK-47 | Bloodsport (Field-Tested)",
+        "StatTrak™ AWP | Wildfire (Field-Tested)",
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)",
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)",
+        "StatTrak™ USP-S | Neo-Noir (Field-Tested)"
+      ],
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "required_norm_sum": [
+        0.2606872,
+        0.3865502
+      ],
+      "combined_joint_target_one_pct_cost_up": 9.5729653,
+      "repriced": {
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "mix": {
+        "CS20": 4,
+        "Gallery": 5,
+        "Spectrum": 1
+      },
+      "net_at_boundary": [
+        1.0059258,
+        0.0,
+        -0.4321104
+      ],
+      "qualified_tiles": 2,
+      "steps": 2
+    },
+    "joint": {
+      "reduction": 0.3319035,
+      "price_before": 15.08,
+      "combined_target": 10.074895,
+      "fixed": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 5
+      },
+      "fixed_face": 40.62,
+      "outputs": [
+        "StatTrak™ AK-47 | Bloodsport (Field-Tested)",
+        "StatTrak™ AWP | Wildfire (Field-Tested)",
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)",
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)",
+        "StatTrak™ USP-S | Neo-Noir (Field-Tested)"
+      ],
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "required_norm_sum": [
+        0.2606872,
+        0.3865502
+      ],
+      "combined_joint_target_one_pct_cost_up": 9.5729653,
+      "repriced": {
+        "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+      },
+      "mix": {
+        "CS20": 4,
+        "Gallery": 5,
+        "Spectrum": 1
+      },
+      "net_at_boundary": [
+        1.4380362,
+        0.4321104,
+        0.0
+      ],
+      "qualified_tiles": 1,
+      "steps": 2
+    }
+  },
+  "2": {
+    "third": {
+      "reduction": 0.2015239,
+      "price_before": 14.43,
+      "combined_target": 11.5220104,
+      "fixed": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+      },
+      "fixed_face": 35.79,
+      "outputs": [
+        "StatTrak™ AWP | Wildfire (Field-Tested)",
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)",
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)",
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)",
+        "StatTrak™ SSG 08 | Dragonfire (Field-Tested)"
+      ],
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "required_norm_sum": [
+        1.0409511,
+        1.1668138
+      ],
+      "combined_joint_target_one_pct_cost_up": 10.6422306,
+      "repriced": {
+        "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+      },
+      "mix": {
+        "CS20": 5,
+        "Gallery": 3,
+        "Glove": 2
+      },
+      "net_at_boundary": [
+        0.6447624,
+        0.0,
+        -0.4245793
+      ],
+      "qualified_tiles": 2,
+      "steps": 4
+    },
+    "joint": {
+      "reduction": 0.2303151,
+      "price_before": 14.43,
+      "combined_target": 11.1065529,
+      "fixed": {
+        "StatTrak™ AUG | Death by Puppy (Field-Tested)": 5,
+        "StatTrak™ UMP-45 | Neo-Noir (Battle-Scarred)": 3
+      },
+      "fixed_face": 35.79,
+      "outputs": [
+        "StatTrak™ AWP | Wildfire (Field-Tested)",
+        "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+        "StatTrak™ Glock-18 | Gold Toof (Field-Tested)",
+        "StatTrak™ M4A1-S | Vaporwave (Field-Tested)",
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)",
+        "StatTrak™ SSG 08 | Dragonfire (Field-Tested)"
+      ],
+      "band": [
+        0.5069231,
+        0.51951
+      ],
+      "required_norm_sum": [
+        1.0409511,
+        1.1668138
+      ],
+      "combined_joint_target_one_pct_cost_up": 10.6422306,
+      "repriced": {
+        "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Battle-Scarred)": 1
+      },
+      "mix": {
+        "CS20": 5,
+        "Gallery": 3,
+        "Glove": 2
+      },
+      "net_at_boundary": [
+        1.0693417,
+        0.4245793,
+        0.0
+      ],
+      "qualified_tiles": 1,
+      "steps": 3
+    }
+  }
+}

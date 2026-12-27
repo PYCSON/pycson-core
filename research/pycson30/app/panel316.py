@@ -12,7 +12,8 @@ import journal316 as j
 import study316 as study
 
 ZH={'Dreams & Nightmares':'梦魇','Glove':'手套','Snakebite':'蛇噬','Breakout':'突围',
-    'Gallery':'画廊','CS20':'CS20'}
+    'Gallery':'画廊','CS20':'CS20','Recoil':'反冲','Danger Zone':'头号特训',
+    'Chroma 2':'幻彩 2','Fracture':'裂空','Prisma':'棱彩','Revolution':'变革','Spectrum':'光谱'}
 TITLES={'best':'综合优先','best3':'第三笔优先','classic':'原四系列','r1612':'固定 1612','g55':'画廊与 CS20 各五件'}
 FOLLOW={'no_predecessor':'没有可衔接的上轮','no_pick':'上轮无组合','unseen':'原十件未全部复现',
         'exit_unavailable':'产物买单不满足条件','gap':'期间有数据缺口','shortfall':'原十件仍可见，未过线',
@@ -27,7 +28,7 @@ def stamp(t):
     return datetime.fromtimestamp(t/1000).strftime('%m-%d %H:%M:%S')
 
 
-def display(report,backlog=False):
+def display(report,backlog=False,wide=False):
     if not report or not report['latest']:
         return ('等待买单快照','研究需要两轮相邻的挂牌和买单快照。\n\n'
                 '仅公开模式可积累市场动态，无法判断卖价。\n'
@@ -44,7 +45,15 @@ def display(report,backlog=False):
         if r['gap']:
             lines.append('推送存在缺口。本次只作快照对照，不计入通过。')
             title='记录有缺口'
-        lines.append(f"两次匹配 {r['rows']} 件材料   ·   {r['eligible']} 种配比满足买单条件")
+        if wide:
+            lines.append(f"复现 {r['rows']} 件材料    深度合格 {r['depth']} 个产物档    可配 {r['groups']} 个系列")
+            lines.append(f"磨损分区 {r['regions']}    精算 {r['evaluated']} 种配方    跳过无改善可能的分支 {r['pruned']} 个")
+            if report.get('coverage'):
+                lines.append('重点产物双次匹配，最多显示 5 笔。括号内按可区分买家计。')
+                for name,(depth,buyers) in report['coverage'].items():
+                    lines.append(f'{name}    {depth}（{buyers}）')
+        else:
+            lines.append(f"两次匹配 {r['rows']} 件材料   ·   {r['eligible']} 种配比满足买单条件")
         if r['status']=='limit':
             title='计算已达上限'
             lines.append('本次超出计算预算，没有采用不完整的解。')
@@ -60,34 +69,65 @@ def display(report,backlog=False):
                           f'第二笔 {second:+.3f}    第三笔 {third:+.3f}    第四笔 {fourth:+.3f}    美元 / 炉'])
             if k=='best':
                 lines.append(f"采购含费 {plan['cost']:.3f}    三项余量 {plan['margin']:+.3f}    第四笔亏损概率 {plan['loss_weight4']:.0%}")
+                if wide:
+                    lines.append('归一化平均磨损 %.6f' % plan['mean'])
+                    lines.extend('    '+title.removeprefix('StatTrak™ ') for pair in plan['outputs'].values() for title in pair)
+                    lines.append('维持这十件和买单不变，三项过线还需少付 %.3f 美元（含费）' % max(0.,-plan['margin']))
                 if not plan['distinct_net']:lines.append('不同买家深度不足或受限，不能确认独立买家支撑。')
                 else:lines.append('按可区分买家重算    '+' / '.join(f'{x:+.3f}' for x in plan['distinct_net']))
         lines.extend(['','固定上轮选中的十件    '+FOLLOW[r['follow']]])
         if r['followup']:
             lines.append('沿用上轮材料重估    '+' / '.join(f'{x:+.3f}' for x in r['followup']['net']))
+        if r.get('watch'):
+            lines.extend(['','专项试算    十件按本轮可配最低价，固定其余材料。金额为美元。'])
+            for slug,v in r['watch'].items():
+                topic='相柳久经一件' if slug=='xiang' else 'P90 破损加战痕两件合计'
+                if v['status']!='fit':
+                    lines.append(topic+'    '+{'depth':'产物买单不足或受限','supply':'材料缺件',
+                                 'wear':'磨损不符','limit':'计算超限'}[v['status']])
+                    continue
+                limits=' / '.join('不可行' if v[t] is None else f'{v[t]:.3f}'
+                                   for t in ('third_cap','joint_cap','stress_cap'))
+                lines.append(f"{topic}  {v['price']:.3f}    其余 {v['fixed']:.3f}")
+                lines.append('第三笔、三项、成本再涨 1% 的面价上限    '+limits)
+        alt=r.get('repair')
+        if alt:
+            lines.append('单独试补 '+str(alt['replace'])+' 件，保留其余材料及产物档。换料不计同炉确认。')
+            if alt['status']=='depth':
+                lines.append('本轮产物买单不足或受限。')
+            else:
+                def cap(k):
+                    return '无可行价格' if alt[k] is None else f"${alt[k]:.3f}"
+                lines.append('补料总面价上限    第三笔转正 '+cap('third_cap')+'    三项通过 '+cap('joint_cap'))
+                if alt['status']=='fit':
+                    lines.append(f"可见补料合计 ${alt['price']:.3f}    换料后净期望 "+' / '.join(f'{x:+.3f}' for x in alt['net']))
+                else:
+                    lines.append('当前无符合系列和磨损的替代材料。')
     lines.extend(['','最近处理的买单快照，最多 1,440 轮',
                   f"成功配对 {c['pairs']}    有缺口 {c['gaps']}    计算超限 {c['limits']}",
                   f"无已知缺口且能配料 {c['with_fit']}    三项通过 {c['screen_pass']}    连续通过时段 {c['onset']}",
                   f"最优第三笔不低于 −1 美元 {c['within_dollar']}    第三笔为正 {c['positive_third']}",
                   f"同炉下一轮仍过线 {c['confirmed']}    其中可区分买家也通过 {c['buyer_confirmed']}"])
+    if wide:
+        lines.append(f"缺一两件 {c['repair_attempt']}    能补齐 {c['repair_fit']}    换料当轮过线 {c['repair_pass']}")
     if report['best'].get('best'):
         b=report['best']['best']
         lines.append(f"综合余量最高    {stamp(b['end_ms'])}    {label(b['mix'])}    {b['margin']:+.3f} 美元")
     lines.extend(['','每种产物先撤最高买单。第二笔至少 +1 美元，第三笔为正，第四笔不亏。',
                   '沿用 3.15.4 成本假设，额外费用按零。报价再次出现不能证明能成交。',
-                  '脱敏汇总已保存到 Reports 文件夹的 review3161.json。'])
+                  '脱敏汇总已保存到 Reports 文件夹的 '+report['format']+'.json。'])
     return ('历史回放中' if backlog else title),'\n'.join(lines)
 
 
-def worker(folder,stop,out):
-    replay=study.Replay(folder)
+def worker(folder,stop,out,model=None):
+    replay=study.Replay(folder,model)
     last=None
     try:
         with j.sole_writer(folder/'analysis'):
             while not stop.is_set():
                 try:
                     report,more=replay.step(stop)
-                    message=display(report,more)
+                    message=display(report,more,model is not None)
                 except j.UserError as exc:
                     message=('研究已暂停',str(exc))
                     more=False
@@ -99,11 +139,12 @@ def worker(folder,stop,out):
                     last=message
                 stop.wait(.1 if more else 10)
     except (j.UserError,OSError):
-        out.put(('研究窗口已占用','请检查是否已有一个 3.16.1 研究窗口，或目录不可写。'))
+        out.put(('研究窗口已占用','请检查是否已有一个研究窗口，或目录不可写。'))
 
 
 class Research(ui.Viewer):
     version='3.16.1'
+    model=None
 
     def __init__(self,root):
         super().__init__(root)
@@ -117,7 +158,7 @@ class Research(ui.Viewer):
         self.progress=self.text(bar,'读取本地库',13,'#bce1ed')
         self.progress.pack(side='left',padx=8)
         self.interval.configure(values=ui.INTERVALS[:2])
-        self.research=threading.Thread(target=worker,args=(ui.m.home(),self.finish,self.feed),daemon=True)
+        self.research=threading.Thread(target=worker,args=(ui.m.home(),self.finish,self.feed,self.model),daemon=True)
         self.research.start()
         root.after(250,self.update_study)
 
@@ -133,7 +174,7 @@ class Research(ui.Viewer):
             self.details.lift()
             return
         win=self.details=tk.Toplevel(self.root)
-        win.title('PYCSON 3.16.1   /   本地配方回放')
+        win.title(f'PYCSON {self.version}   /   本地配方回放')
         win.geometry(f'{min(780,win.winfo_screenwidth()-20)}x{min(720,win.winfo_screenheight()-90)}')
         self.body=ScrolledText(win,wrap='word',font=(ui.FACE,-15),fg=ui.INK,bg=ui.PAPER,
                                relief='flat',padx=18,pady=12,spacing3=3)
@@ -157,9 +198,9 @@ class Research(ui.Viewer):
         super().close(event)
 
 
-def main():
+def main(window=Research):
     root=tk.Tk()
-    viewer=Research(root)
+    viewer=window(root)
     if sys.argv[1:]==['--public']:root.after_idle(viewer.start)
     root.mainloop()
     viewer.finish.set()

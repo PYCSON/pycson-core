@@ -18,13 +18,14 @@ FACE = 'Microsoft YaHei UI' if os.name == 'nt' else 'Noto Sans CJK SC'
 INTERVALS = ('60 秒', '120 秒', '300 秒')
 
 
-def job(action, events, *args):
+def job(action, events, *args, feed_module=None):
     """The only cross-thread data are status snapshots, public errors and paths."""
     message, result = '', None
     try:
         folder = m.home()
         if action == 'run':
-            m.run(folder, *args, lambda info: events.put(('status', dict(info))))
+            opts = {} if feed_module is None else {'feed_module': feed_module}
+            m.run(folder, *args, lambda info: events.put(('status', dict(info))), **opts)
         elif action == 'export':
             result = m.export(folder)
         else:
@@ -181,7 +182,8 @@ class Viewer:
             line.config(wraplength=max(260, event.width-114))
 
     def launch(self, action, *args):
-        thread = threading.Thread(target=job, args=(action, self.events, *args), daemon=False)
+        thread = threading.Thread(target=job, args=(action, self.events, *args),
+                                  kwargs={'feed_module':getattr(self, 'feed_module', None)}, daemon=False)
         self.jobs[action] = thread
         thread.start()
 

@@ -1,4 +1,6 @@
-# PYCSON · 2.0–3.16.1 market research
+# PYCSON · 2.0–3.17 market research
+
+[3.17　十三系列逆向配平与一两件低价料的实际门槛](milestones/2026-12-27-reverse317/README.md) · [启动说明](app/README317.txt) · [实时配平模型](app/fit317.py) · [跨平台研究](lab/reverse317.py) · [单件与双件限价](lab/limit317.py)
 
 [3.16.1　六系列自动配平、下一轮同炉检验和两件降价门槛](milestones/2026-12-27-replay3161/README.md) · [启动说明](app/README3161.txt) · [计算程序](app/study316.py) · [折扣试验](lab/repricing316.py)
 

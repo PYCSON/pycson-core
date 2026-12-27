@@ -74,11 +74,11 @@ def _health(db, span):
     return gap or last is None or end - last > 8_000
 
 
-def _materials(db, span, names, left, right):
+def _materials(db, span, names, left, right, inputs=INPUTS):
     keep = {}
     for key, a in left.items():
         b = right.get(key)
-        if (not b or a[0] != b[0] or a[3:6] != b[3:6] or names.get(a[0]) not in INPUTS
+        if (not b or a[0] != b[0] or a[3:6] != b[3:6] or names.get(a[0]) not in inputs
                 or a[6] not in _DELIVERY or b[6] not in _DELIVERY):
             continue
         keep[key] = max(a[2], b[2])
@@ -105,9 +105,9 @@ def _materials(db, span, names, left, right):
     return rows, list(keep)
 
 
-def _depth(names, left, right):
-    prices = {name: [] for name in OUTPUTS}
-    buyers = {name: {} for name in OUTPUTS}
+def _depth(names, left, right, outputs=OUTPUTS):
+    prices = {name: [] for name in outputs}
+    buyers = {name: {} for name in outputs}
     for key, a in left.items():
         b = right.get(key)
         name, buyer = names.get(a[0]), a[3]
@@ -126,13 +126,17 @@ def _depth(names, left, right):
             {n: top(group.values()) for n, group in buyers.items()})
 
 
-def frames(path, since_ms=0, until_ms=None, stats=None):
+def frames(path, since_ms=0, until_ms=None, stats=None, *, profile=None):
     """Yield USD frames in the closed interval of the *last* bid's end_ms.
 
     Counters count scans ending in that interval only. Read at most 180 s of
     preceding context so incremental calls can recover straddling pairs.
     Consume promptly or close the generator to release its WAL snapshot.
+    The requested profile selects eligible names. On older databases a
+    newly requested output without observations has no usable depth.
     """
+    inputs = INPUTS if profile is None else frozenset(profile['inputs'])
+    outputs = OUTPUTS if profile is None else tuple(profile['outputs'])
     if stats is None:
         stats = Counter()
     for k in ('scans', 'asks', 'bids', 'pairs', 'rejected'):
@@ -169,8 +173,8 @@ def frames(path, since_ms=0, until_ms=None, stats=None):
             if gap is None:
                 stats['rejected'] += 1
                 continue
-            rows, keys = _materials(db, span, names, a.data, c.data)
-            book, known = _depth(names, b.data, d.data)
+            rows, keys = _materials(db, span, names, a.data, c.data, inputs)
+            book, known = _depth(names, b.data, d.data, outputs)
             stats['pairs'] += 1
             yield dict(sid=sid, seq=seq, prev_seq=b.seq, start_ms=a.start, end_ms=end,
                        rows=rows, keys=keys, book=book, known=known, gap=gap)

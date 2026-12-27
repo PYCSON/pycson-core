@@ -76,9 +76,9 @@ def safe_error(ex):
     return code if re.fullmatch(r'HTTP_[1-5][0-9]{2}',code) else 'INTERNAL'
 
 
-def snapshots(key,period,cooldown,stop,bus):
+def snapshots(key,period,cooldown,stop,bus,feed_module=feed316):
     """No catch-up bursts. A stream failure doesn't touch HTTP and vice versa."""
-    try:feed=feed316.Feed(key,stop)
+    try:feed=feed_module.Feed(key,stop)
     except Exception:
         bus.put(mark('http_error','CREDENTIALS'))
         return
@@ -179,11 +179,11 @@ class Status:
                       'seen','saved','new','update','removed','lost','asks','bids')})
 
 
-def record(journal,key,period,stop,send):
+def record(journal,key,period,stop,send,feed_module=feed316):
     bus=Bus()
     status=Status(bool(key))
     jobs=[Thread(target=public,args=(stop,bus),daemon=True)]
-    if key:jobs.append(Thread(target=snapshots,args=(key,period,journal.cooldown,stop,bus),daemon=True))
+    if key:jobs.append(Thread(target=snapshots,args=(key,period,journal.cooldown,stop,bus,feed_module),daemon=True))
     send(status.display(journal))
     lost=0
     last=time.time()
@@ -226,16 +226,16 @@ def record(journal,key,period,stop,send):
             if job.is_alive():job.join(timeout=1.)
 
 
-def run(folder,key,interval,stop,send):
+def run(folder,key,interval,stop,send,feed_module=feed316):
     if interval not in (60,120,300):raise UserError('快照间隔无效。')
     if stream316.OFFLINE.exists():raise UserError('离线测试目录不能启动采集。')
-    if set(feed316.INPUTS+feed316.OUTPUTS)-log.NAMES:raise UserError('品名配置不完整。')
+    if set(feed_module.INPUTS+feed_module.OUTPUTS)-log.NAMES:raise UserError('品名配置不完整。')
     try:
         with log.sole_writer(folder):
             journal=log.Journal(Path(folder),bool(key),interval)
             ok=False
             try:
-                record(journal,key,interval,stop,send)
+                record(journal,key,interval,stop,send,feed_module)
                 ok=True
             finally:journal.close(ok)
     except (OSError,log.sqlite3.Error):

@@ -39,12 +39,12 @@ _ERRORS = frozenset({'SCHEMA', 'BATCH_SCHEMA', 'REFUSED', 'STOPPED', 'CLOCK',
                      'TOO_SLOW', 'OFFLINE_FIXTURE'})
 
 
-def _discover(groups):
+def _discover(groups, inputs=INPUTS):
     """Discard ambiguous IDs across ALL titles, even if one copy is locked."""
-    if type(groups) is not dict or set(groups).difference(INPUTS):
+    if type(groups) is not dict or set(groups).difference(inputs):
         raise wx.Problem('BATCH_SCHEMA')
     coverage, refs, seen = {}, {}, set()
-    for name in INPUTS:
+    for name in inputs:
         group = groups.get(name)
         if group is not None and type(group) is not dict:
             raise wx.Problem('BATCH_SCHEMA')
@@ -71,7 +71,7 @@ def _discover(groups):
     return refs, coverage
 
 
-def _listings(raw, refs, coverage):
+def _listings(raw, refs, coverage, profile=P):
     if type(raw) is not list or any(type(x) is not dict for x in raw):
         raise wx.Problem('SCHEMA')
     candidates = {}
@@ -99,7 +99,7 @@ def _listings(raw, refs, coverage):
     for i, mills in valid.items():
         obj = candidates[i]
         try:
-            item = engine.item(P, [obj['name'], 'W', obj['w'], mills / 1000])
+            item = engine.item(profile, [obj['name'], 'W', obj['w'], mills / 1000])
         except (ValueError, TypeError, OverflowError):
             continue
         rows.append(dict(id=i, name=item.skin, wear=item.raw, mills=mills,
@@ -108,11 +108,13 @@ def _listings(raw, refs, coverage):
     return dict(rows=rows, coverage=coverage)
 
 
-def _depth(public, own):
+def _depth(public, own, outputs=OUTPUTS):
     if len({r['id'] for r in public}) != len(public):
         raise wx.Problem('ORDER_DUPLICATE')
     excluded = {r['id'] for r in own}
-    by_title = {name: [] for name in OUTPUTS}
+    if len(excluded) != len(own):
+        raise wx.Problem('OWN_INCOMPLETE')
+    by_title = {name: [] for name in outputs}
     for r in public:
         if r['id'] in excluded or not wx.eligible(r) or r['filters'] is not None:
             continue
@@ -142,12 +144,20 @@ class Feed:
     failed pages never return a partial result as a successful snapshot.
     """
     __slots__ = ('_key', '_stop', '_notify', '_ready', '_blocked', '_deadline',
-                 '_pages', 'total_calls')
+                 '_pages', 'total_calls', '_profile')
 
-    def __init__(self, key, stop, notify=lambda message: None):
+    def __init__(self, key, stop, notify=lambda message: None, *, profile=None):
         if (type(key) is not str or not 1 <= len(key) <= 512 or
                 not key.isascii() or not key.isprintable() or any(t.isspace() for t in key)):
             raise wx.Problem('CREDENTIALS')
+        # 20 x 50 listings fit one 1,000-ID check. Three title batches
+        # share a single request budget, clock and cooldown.
+        src = P if profile is None else profile
+        if (not isinstance(src, dict) or
+                any(not isinstance(src.get(side), dict) or not 1 <= len(src[side]) <= limit
+                    for side, limit in (('inputs', 20), ('outputs', 42)))):
+            raise wx.Problem('BATCH_SCHEMA')
+        self._profile = {side: dict(src[side]) for side in ('inputs', 'outputs')}
         self._key, self._stop, self._notify = key, stop, notify
         self._ready = self._blocked = 0.0
         self.total_calls = 0
@@ -172,15 +182,16 @@ class Feed:
         self.total_calls += 1
         try:
             if bulk:
-                return speed.mass_info(self._key, dict(enumerate(INPUTS)))
+                return speed.mass_info(self._key, dict(enumerate(self._profile['inputs'])))
             return wx.request_once(self._key, params, ids, None)
         finally:
             self._ready = time.monotonic() + _GAP
 
     def _ask_sample(self):
-        refs, coverage = _discover(self._request('重新发现挂牌', bulk=True))
+        refs, coverage = _discover(self._request('重新发现挂牌', bulk=True),
+                                   self._profile['inputs'])
         raw = self._request('逐件核验', ids=list(refs)) if refs else []
-        return _listings(raw, refs, coverage)
+        return _listings(raw, refs, coverage, self._profile)
 
     def call(self, key, stage, params):
         """Meter for collector.read. Refuse oversized books instead of
@@ -194,9 +205,17 @@ class Feed:
 
     def _bid_sample(self):
         self._pages = Counter()
-        public = wx.read(self._key, list(OUTPUTS), False, self, '产物求购')
-        own = wx.read(self._key, list(OUTPUTS), True, self, '排除本人') if public else []
-        return _depth(public, own)
+        outputs = list(self._profile['outputs'])
+        public, own, active = [], [], []
+        for i in range(0, len(outputs), 14):
+            group = outputs[i:i+14]
+            rows = wx.read(self._key, group, False, self, '产物求购')
+            if rows:
+                active.append(group)
+                public.extend(rows)
+        for group in active:
+            own.extend(wx.read(self._key, group, True, self, '排除本人'))
+        return _depth(public, own, outputs)
 
     def _sample(self, action):
         self._deadline = time.monotonic() + _LIMIT

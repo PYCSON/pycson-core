@@ -29,10 +29,10 @@ def signature(obj):
     return hashlib.sha256(compact(obj).encode('utf-8')).hexdigest()
 
 
-def score(mix,book,cost):
+def score(mix,book,cost,profile=P):
     """Reconstruct the exit from the five observed orders per title."""
-    allocation={g:mix.get(g,0) for g,*_ in P['outputs'].values()}
-    w=e.weight(P,allocation)
+    allocation={g:mix.get(g,0) for g,*_ in profile['outputs'].values()}
+    w=e.weight(profile,allocation)
     if any(len(book.get(n,()))<5 for n in w):return None
     cash={n:[.99*(e.SELL*q-.99) for q in book[n]] for n in w}
     if min(v[3] for v in cash.values())<12:return None
@@ -44,37 +44,46 @@ def score(mix,book,cost):
                 loss_weight4=sum(w[n] for n,v in cash.items() if v[4]<cost))
 
 
-def index(rows,keys):
+def index(rows,keys,profile=P):
     if len(rows)!=len(keys) or len(set(keys))!=len(keys):raise ValueError('identity')
     # Do not infer a listing identifier from the price or from wear alone.
-    return {key:e.item(P,r) for r,key in zip(rows,keys)}
+    return {key:e.item(profile,r) for r,key in zip(rows,keys)}
 
 
-def verify(plan,book,known):
+def verify(plan,book,known,profile=P):
     """Independent reconstruction before any result is recorded."""
-    picked=[e.item(P,r) for r in plan['items']]
+    picked=[e.item(profile,r) for r in plan['items']]
     if len(picked)!=10 or len({x.key for x in picked})!=10 or any(x.site!='W' for x in picked):
         raise ValueError('composition')
-    mix=dict(Counter(P['inputs'][x.skin][0] for x in picked))
+    mix=dict(Counter(profile['inputs'][x.skin][0] for x in picked))
     if len(mix)<2 or mix!={k:n for k,n in plan['mix'].items() if n}:raise ValueError('mix')
     mean=sum(x.norm for x in picked)/(10*e.UNIT)
-    lo,hi=e.target.limits({'outputs':{n:a for n,a in P['outputs'].items() if a[0] in mix}})
+    if 'outputs' in plan:
+        names=plan['outputs']
+        if set(names)!=set(mix):raise ValueError('missing outcome')
+        for g,titles in names.items():
+            if (len(titles)!=2 or len({t.rsplit(' (',1)[0] for t in titles})!=2 or
+                    any(profile['outputs'][t][0]!=g for t in titles)):
+                raise ValueError('outcome mismatch')
+        profile={'outputs':{n:profile['outputs'][n] for pair in names.values() for n in pair}}
+    lo,hi=e.target.limits({'outputs':{n:a for n,a in profile['outputs'].items() if a[0] in mix}})
     if not lo<=mean<hi:raise ValueError('outside grade')
     cost=e.expense({'W':sum(x.price for x in picked)/1000})-.99  # sale charge is in score()
-    tested=score(mix,book,cost)
+    tested=score(mix,book,cost,profile)
     if (not tested or abs(cost-plan['cost'])>1e-6 or len(plan['net'])!=3 or
             any(abs(x-y)>1e-6 for x,y in zip(tested['net'],plan['net']))):
         raise ValueError('reconstruction')
-    distinct=score(mix,known,cost)
+    distinct=score(mix,known,cost,profile)
     return dict(mix=mix,cost=cost,**tested,
+                **(dict(mean=mean,outputs=plan['outputs']) if 'outputs' in plan else {}),
                 distinct_net=distinct['net'] if distinct else None,
                 distinct_pass=bool(distinct and distinct['margin']>=0))
 
 
-def lock(plan,by_id):
+def lock(plan,by_id,profile=P):
     selected=[]
     for row in plan['items']:
-        x=e.item(P,row)
+        x=e.item(profile,row)
         matches=[key for key,v in by_id.items() if v==x]
         if not matches:raise ValueError('not observed')
         # A tie in price and wear is a single choice, selected before looking ahead.
@@ -82,7 +91,7 @@ def lock(plan,by_id):
     return selected
 
 
-def follow(prior,frame,by_id):
+def follow(prior,frame,by_id,profile=P):
     if (not prior or prior['sid']!=frame['sid'] or prior['seq']!=frame['prev_seq']
             or frame['end_ms']<=prior['end_ms']):return 'no_predecessor',None
     if prior['gap'] or frame['gap']:return 'gap',None
@@ -94,31 +103,40 @@ def follow(prior,frame,by_id):
         spend+=max(price,x.price)
     cost=e.expense({'W':spend/1000})-.99
     mix=prior['mix']
-    outcome=score(mix,frame['book'],cost)
+    if prior.get('outputs'):
+        profile={'outputs':{n:profile['outputs'][n] for ns in prior['outputs'].values() for n in ns}}
+    outcome=score(mix,frame['book'],cost,profile)
     if not outcome:return 'exit_unavailable',None
-    distinct=score(mix,frame['known'],cost)
+    distinct=score(mix,frame['known'],cost,profile)
     report=dict(**outcome,cost=cost,distinct_pass=bool(distinct and distinct['margin']>=0))
     return ('pass' if outcome['margin']>=0 else 'shortfall'),report
 
 
-def evaluate(frame,prior=None):
+def evaluate(frame,prior=None,model=None):
     """Reuse a solve only on an identical economic input, including wear."""
-    by_id=index(frame['rows'],frame['keys'])
-    check,followup=follow(prior,frame,by_id)
+    profile=model.ST if model else P
+    by_id=index(frame['rows'],frame['keys'],profile)
+    check,followup=follow(prior,frame,by_id,profile)
     digest=signature([sorted(frame['rows']),frame['book']])
     reusable=bool(prior and prior.get('digest')==digest)
     status='complete'
     try:
-        result=prior['result'] if reusable else fit316.solve(frame['rows'],frame['book'])
+        result=prior['result'] if reusable else (model or fit316).solve(frame['rows'],frame['book'])
     except e.Budget:
         result={}
         status='limit'
     obs=dict(end_ms=frame['end_ms'],gap=bool(frame['gap']),rows=len(by_id),
              eligible=result.get('eligible',0),status=status,reused=reusable,
              follow=check,followup=followup,plans={})
+    if model:
+        obs.update({k:result.get(k,0) for k in ('groups','depth','regions','pruned','evaluated')})
+    if model:obs['coverage']=model.coverage(frame['book'],frame['known'])
+    if model:obs['watch']=result.get('watch',{})
+    if model and check=='unseen':
+        obs['repair']=model.repair(prior,frame,by_id)
     for k in OPTIONS:
         v=result.get(k)
-        if v:obs['plans'][k]=verify(v,frame['book'],frame['known'])
+        if v:obs['plans'][k]=verify(v,frame['book'],frame['known'],profile)
     best=obs['plans'].get('best')
     flag=bool(best and best['margin']>=0 and not frame['gap'])
     obs['screen_pass']=flag
@@ -132,7 +150,7 @@ def evaluate(frame,prior=None):
     state.update(flag=flag,distinct=bool(best and best['distinct_pass']),
                  digest=digest if result else '',result=result)
     if best:
-        state.update(locked=lock(result['best'],by_id),mix=best['mix'])
+        state.update(locked=lock(result['best'],by_id,profile),mix=best['mix'],outputs=best.get('outputs'))
     return obs,state
 
 
@@ -165,6 +183,17 @@ def summary(db):
         counts['follow_'+row['follow']]+=1
         for k in ('screen_pass','onset','confirmed','buyer_confirmed'):counts[k]+=int(row[k])
         if row['gap']:continue
+        for name,x in row.get('watch',{}).items():
+            counts[name+'_'+x['status']]+=1
+            if x['status']=='fit':
+                for key in ('third_cap','joint_cap','stress_cap'):
+                    counts[name+'_'+key]+=int(x[key] is not None and x['price']<=x[key])
+        repair=row.get('repair')
+        if repair:
+            counts['repair_attempt']+=1
+            if repair['status']=='fit':
+                counts['repair_fit']+=1
+                counts['repair_pass']+=int(repair['margin']>=0)
         counts['with_fit']+=int('best' in row['plans'])
         if row['plans'].get('best3'):
             q=row['plans']['best3']['net'][1]
@@ -180,7 +209,10 @@ def summary(db):
 
 class Replay:
     """One resumable private cache next to, never inside, the observation DB."""
-    def __init__(self,folder):
+    def __init__(self,folder,model=None):
+        self.model=model
+        self.cache='study317.sqlite3' if model else CACHE
+        self.save='review317.json' if model else SAVE
         self.folder=Path(folder)
         self.path=self.folder/j.DB
         self.last_summary=None
@@ -188,24 +220,24 @@ class Replay:
     def step(self,stop=None):
         if not self.path.exists():return None,False
         j.room(self.folder)
-        with closing(sqlite3.connect(self.folder/CACHE,timeout=4)) as db:
+        with closing(sqlite3.connect(self.folder/self.cache,timeout=4)) as db:
             db.executescript('CREATE TABLE IF NOT EXISTS replay(seq INTEGER PRIMARY KEY,data TEXT);'
                 'CREATE TABLE IF NOT EXISTS cursor(id INTEGER PRIMARY KEY,source TEXT,pos INTEGER,tail TEXT);')
             state=db.execute('SELECT source,pos,tail FROM cursor WHERE id=1').fetchone()
             last=state[1] if state else 0
             source,rows=pending(self.path,last)
-            if state and source!=state[0]:raise j.UserError('观察库已改变。请先备份并移走旧研究缓存 study3161.sqlite3。')
+            if state and source!=state[0]:raise j.UserError('观察库已改变。请先备份并移走对应版本的旧研究缓存。')
             if not rows and self.last_summary is not None:return self.last_summary,False
             prior=json.loads(state[2]) if state else None
             if rows:
                 times=[r[1] for r in rows]
                 wanted={r[0] for r in rows}
-                frames={f['seq']:f for f in pair316.frames(self.path,min(times),max(times))
+                frames={f['seq']:f for f in pair316.frames(self.path,min(times),max(times),profile=self.model.ST if self.model else None)
                         if f['seq'] in wanted}
                 for seq,end in rows:
                     if stop and stop.is_set():break
                     if seq in frames:
-                        obs,prior=evaluate(frames[seq],prior)
+                        obs,prior=evaluate(frames[seq],prior,self.model)
                     else:
                         obs,prior=dict(status='unpaired',end_ms=end),None
                     with db:
@@ -215,8 +247,11 @@ class Replay:
             # No item, buyer or order aliases in the shareable report.
             out=self.folder/'Reports'
             out.mkdir(exist_ok=True)
-            target=out/SAVE
-            tmp=out/(SAVE+'.writing')
+            if self.model:
+                report['format']='review317'
+                report['coverage']=(report.get('latest') or {}).get('coverage',{})
+            target=out/self.save
+            tmp=out/(self.save+'.writing')
             tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
             tmp.replace(target)
             self.last_summary=report
