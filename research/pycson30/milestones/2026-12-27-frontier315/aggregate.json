@@ -1,0 +1,3447 @@
+{
+  "note": "Offline pooled observations, not contemporaneous. Sales are not inventory.",
+  "cash_sources": {
+    "total": 5674,
+    "matched": 0,
+    "internal": 3009,
+    "retained": 2665,
+    "channels": {
+      "LIS": 2121,
+      "Land": 214,
+      "CSMoney": 14,
+      "ECO": 49,
+      "buycs2": 26,
+      "SIH": 39,
+      "JJ": 40,
+      "Baltic": 81,
+      "SkinSwap": 4,
+      "Trackly": 2,
+      "haloskins": 4,
+      "SkinLab": 25,
+      "Bandit": 46
+    }
+  },
+  "titles": 54,
+  "windows": 785,
+  "mixes": 603,
+  "independent_windows": 191,
+  "eco_windows": 629,
+  "wx_exits": [
+    "StatTrak™ FAMAS | Commemoration (Field-Tested)",
+    "StatTrak™ Five-SeveN | Angry Mob (Field-Tested)",
+    "StatTrak™ M4A4 | The Emperor (Well-Worn)"
+  ],
+  "ideal_one": {
+    "Chroma 2": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": 2.3557827,
+          "max_face": 2.30517,
+          "mix": {
+            "Chroma 2": 2,
+            "CS20": 7,
+            "Prisma": 1
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": 0.353759,
+          "max_face": 0.3461587,
+          "mix": {
+            "Chroma 2": 1,
+            "CS20": 6,
+            "Prisma": 3
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 7.87,
+      "min_print": 7.15
+    },
+    "CS20": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": 0.5541973,
+          "max_face": 0.5422907,
+          "mix": {
+            "CS20": 4,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 5
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": 0.5095523,
+          "max_face": 0.4986049,
+          "mix": {
+            "CS20": 5,
+            "Snakebite": 5
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 4.44,
+      "min_print": 4.44
+    },
+    "Prisma": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": -1.2569646,
+          "max_face": -1.2299594,
+          "mix": {
+            "CS20": 6,
+            "Prisma": 4
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": -1.8679826,
+          "max_face": -1.82785,
+          "mix": {
+            "CS20": 6,
+            "Prisma": 4
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 4.27,
+      "min_print": 3.64
+    },
+    "Spectrum": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": 9.2949139,
+          "max_face": 9.0952178,
+          "mix": {
+            "CS20": 3,
+            "Spectrum": 1,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 5
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": 8.9371552,
+          "max_face": 8.7451454,
+          "mix": {
+            "Spectrum": 1,
+            "Snakebite": 9
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 14.75,
+      "min_print": 13.3
+    },
+    "Breakout": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": 7.8505583,
+          "max_face": 7.6818934,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 7
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": 7.5812462,
+          "max_face": 7.4183673,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 7
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 12.79,
+      "min_print": 11.4
+    },
+    "Dreams & Nightmares": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": 0.4684262,
+          "max_face": 0.4583623,
+          "mix": {
+            "CS20": 3,
+            "Dreams & Nightmares": 2,
+            "Snakebite": 5
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": 0.4050241,
+          "max_face": 0.3963224,
+          "mix": {
+            "CS20": 2,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 7
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 4.21,
+      "min_print": 4
+    },
+    "Snakebite": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": 0.0727855,
+          "max_face": 0.0712217,
+          "mix": {
+            "Dreams & Nightmares": 6,
+            "Snakebite": 4
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": -0.2060228,
+          "max_face": -0.2015966,
+          "mix": {
+            "Dreams & Nightmares": 6,
+            "Snakebite": 4
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 3.1,
+      "min_print": 2.91
+    },
+    "Glove": {
+      "bounds": {
+        "cap3": {
+          "max_all_in": 2.7254837,
+          "max_face": 2.6669281,
+          "mix": {
+            "Dreams & Nightmares": 2,
+            "Snakebite": 2,
+            "Glove": 6
+          },
+          "interval_possible": true
+        },
+        "cap4": {
+          "max_all_in": 2.6836206,
+          "max_face": 2.6259645,
+          "mix": {
+            "Dreams & Nightmares": 2,
+            "Snakebite": 2,
+            "Glove": 6
+          },
+          "interval_possible": true
+        }
+      },
+      "min_ask": 6.99,
+      "min_print": 6.2
+    }
+  },
+  "pair_filter": {
+    "by_pair": [
+      {
+        "groups": [
+          "Breakout",
+          "Breakout"
+        ],
+        "pairs": 123,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 23.5129309,
+            "max_face": 23.0077686,
+            "mix": {
+              "Breakout": 2,
+              "Dreams & Nightmares": 4,
+              "Snakebite": 4
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 23.1754261,
+            "max_face": 22.6775149,
+            "mix": {
+              "Breakout": 2,
+              "Dreams & Nightmares": 4,
+              "Snakebite": 4
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 22.83,
+        "cap3": {
+          "price_pass": 1,
+          "min_sum": 0.8153318,
+          "bound_at_min": {
+            "max_all_in": 18.8227155,
+            "max_face": 18.4183199,
+            "mix": {
+              "Breakout": 2,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 1,
+              "Glove": 5
+            },
+            "interval_possible": true
+          },
+          "survivors": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Breakout",
+          "CS20"
+        ],
+        "pairs": 82,
+        "ceilings": {},
+        "cheapest": 16.16
+      },
+      {
+        "groups": [
+          "Breakout",
+          "Chroma 2"
+        ],
+        "pairs": 175,
+        "ceilings": {},
+        "cheapest": 19.15
+      },
+      {
+        "groups": [
+          "Breakout",
+          "Dreams & Nightmares"
+        ],
+        "pairs": 131,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 15.691621,
+            "max_face": 15.3544952,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 5,
+              "Snakebite": 4
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 15.3834644,
+            "max_face": 15.0529591,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 5,
+              "Snakebite": 4
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 16.41,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Breakout",
+          "Glove"
+        ],
+        "pairs": 372,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 17.0455518,
+            "max_face": 16.6793376,
+            "mix": {
+              "Breakout": 1,
+              "Snakebite": 2,
+              "Glove": 7
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 16.8349363,
+            "max_face": 16.473247,
+            "mix": {
+              "Breakout": 1,
+              "Snakebite": 2,
+              "Glove": 7
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 18.15,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Breakout",
+          "Prisma"
+        ],
+        "pairs": 274,
+        "ceilings": {},
+        "cheapest": 15.04
+      },
+      {
+        "groups": [
+          "Breakout",
+          "Snakebite"
+        ],
+        "pairs": 328,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 15.9337441,
+            "max_face": 15.5914164,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 4,
+              "Snakebite": 5
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 15.6475987,
+            "max_face": 15.3114187,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 4,
+              "Snakebite": 5
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 14.31,
+        "cap3": {
+          "price_pass": 54,
+          "min_sum": 0.6229358,
+          "bound_at_min": {
+            "max_all_in": 10.3592479,
+            "max_face": 10.1366852,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          },
+          "survivors": 0
+        },
+        "cap4": {
+          "price_pass": 39,
+          "wear_ceiling_at_cheapest": {
+            "upper": 0.0584622,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 5,
+              "Snakebite": 4
+            }
+          },
+          "min_sum": 0.6229358,
+          "bound_at_min": {
+            "max_all_in": 10.0972729,
+            "max_face": 9.8803386,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          },
+          "survivors": 0
+        }
+      },
+      {
+        "groups": [
+          "Breakout",
+          "Spectrum"
+        ],
+        "pairs": 110,
+        "ceilings": {},
+        "cheapest": 25.3
+      },
+      {
+        "groups": [
+          "CS20",
+          "CS20"
+        ],
+        "pairs": 9,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 5.7396353,
+            "max_face": 5.6163224,
+            "mix": {
+              "CS20": 2,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 5.7396353,
+            "max_face": 5.6163224,
+            "mix": {
+              "CS20": 2,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 9.2,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "CS20",
+          "Chroma 2"
+        ],
+        "pairs": 49,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 6.9137072,
+            "max_face": 6.76517,
+            "mix": {
+              "Chroma 2": 2,
+              "CS20": 7,
+              "Prisma": 1
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 4.9525617,
+            "max_face": 4.8461587,
+            "mix": {
+              "Chroma 2": 1,
+              "CS20": 6,
+              "Prisma": 3
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 11.59,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "CS20",
+          "Dreams & Nightmares"
+        ],
+        "pairs": 42,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 5.6538642,
+            "max_face": 5.5323941,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 5.6285166,
+            "max_face": 5.5075911,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 12.36,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "CS20",
+          "Glove"
+        ],
+        "pairs": 113,
+        "ceilings": {},
+        "cheapest": 10.64
+      },
+      {
+        "groups": [
+          "CS20",
+          "Prisma"
+        ],
+        "pairs": 73,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 3.3418381,
+            "max_face": 3.2700406,
+            "mix": {
+              "CS20": 6,
+              "Prisma": 4
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 2.7308202,
+            "max_face": 2.67215,
+            "mix": {
+              "CS20": 6,
+              "Prisma": 4
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 8.08,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "CS20",
+          "Snakebite"
+        ],
+        "pairs": 80,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 4.5030684,
+            "max_face": 4.4063224,
+            "mix": {
+              "CS20": 2,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 4.5030684,
+            "max_face": 4.4063224,
+            "mix": {
+              "CS20": 2,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 7.38,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "CS20",
+          "Spectrum"
+        ],
+        "pairs": 33,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 14.4803519,
+            "max_face": 14.1692496,
+            "mix": {
+              "CS20": 1,
+              "Spectrum": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 14.1028253,
+            "max_face": 13.7998339,
+            "mix": {
+              "CS20": 1,
+              "Spectrum": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 18.34,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Chroma 2",
+          "Chroma 2"
+        ],
+        "pairs": 290,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 10.4087973,
+            "max_face": 10.18517,
+            "mix": {
+              "Chroma 2": 2,
+              "CS20": 7,
+              "Prisma": 1
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 7.5144393,
+            "max_face": 7.3529958,
+            "mix": {
+              "Chroma 2": 2,
+              "CS20": 7,
+              "Prisma": 1
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 14.95,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Chroma 2",
+          "Dreams & Nightmares"
+        ],
+        "pairs": 954,
+        "ceilings": {},
+        "cheapest": 11.15
+      },
+      {
+        "groups": [
+          "Chroma 2",
+          "Glove"
+        ],
+        "pairs": 265,
+        "ceilings": {},
+        "cheapest": 13.98
+      },
+      {
+        "groups": [
+          "Chroma 2",
+          "Prisma"
+        ],
+        "pairs": 672,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 6.7297551,
+            "max_face": 6.58517,
+            "mix": {
+              "Chroma 2": 2,
+              "CS20": 7,
+              "Prisma": 1
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 4.8094878,
+            "max_face": 4.7061587,
+            "mix": {
+              "Chroma 2": 1,
+              "CS20": 6,
+              "Prisma": 3
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 11.15,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Chroma 2",
+          "Snakebite"
+        ],
+        "pairs": 986,
+        "ceilings": {},
+        "cheapest": 10.09
+      },
+      {
+        "groups": [
+          "Chroma 2",
+          "Spectrum"
+        ],
+        "pairs": 60,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 16.4177353,
+            "max_face": 16.0650094,
+            "mix": {
+              "Chroma 2": 1,
+              "CS20": 8,
+              "Spectrum": 1
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 14.7391005,
+            "max_face": 14.422439,
+            "mix": {
+              "Chroma 2": 1,
+              "CS20": 8,
+              "Spectrum": 1
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 20.45,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Dreams & Nightmares",
+          "Dreams & Nightmares"
+        ],
+        "pairs": 780,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 7.870311,
+            "max_face": 7.7012217,
+            "mix": {
+              "Dreams & Nightmares": 6,
+              "Snakebite": 4
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 7.5915027,
+            "max_face": 7.4284034,
+            "mix": {
+              "Dreams & Nightmares": 6,
+              "Snakebite": 4
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 8,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Dreams & Nightmares",
+          "Glove"
+        ],
+        "pairs": 241,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 8.5465598,
+            "max_face": 8.3629416,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 8.5046967,
+            "max_face": 8.321978,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 11.81,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Dreams & Nightmares",
+          "Prisma"
+        ],
+        "pairs": 1042,
+        "ceilings": {},
+        "cheapest": 8
+      },
+      {
+        "groups": [
+          "Dreams & Nightmares",
+          "Snakebite"
+        ],
+        "pairs": 1566,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 8.1124341,
+            "max_face": 7.9381429,
+            "mix": {
+              "Dreams & Nightmares": 5,
+              "Snakebite": 5
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 7.855637,
+            "max_face": 7.686863,
+            "mix": {
+              "Dreams & Nightmares": 5,
+              "Snakebite": 5
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 6.94,
+        "cap3": {
+          "price_pass": 48,
+          "min_sum": 0.5720968,
+          "bound_at_min": {
+            "max_all_in": 3.490383,
+            "max_face": 3.4153941,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "survivors": 0
+        },
+        "cap4": {
+          "price_pass": 36,
+          "wear_ceiling_at_cheapest": {
+            "upper": 0.0488335,
+            "mix": {
+              "Dreams & Nightmares": 5,
+              "Snakebite": 5
+            }
+          },
+          "min_sum": 0.6255388,
+          "bound_at_min": {
+            "max_all_in": 3.3536586,
+            "max_face": 3.2816071,
+            "mix": {
+              "CS20": 3,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 6
+            },
+            "interval_possible": true
+          },
+          "survivors": 0
+        }
+      },
+      {
+        "groups": [
+          "Dreams & Nightmares",
+          "Spectrum"
+        ],
+        "pairs": 80,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 14.3945809,
+            "max_face": 14.0853212,
+            "mix": {
+              "Spectrum": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 13.9858646,
+            "max_face": 13.685386,
+            "mix": {
+              "Spectrum": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 17.3,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Glove",
+          "Glove"
+        ],
+        "pairs": 243,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 11.874372,
+            "max_face": 11.6192577,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 11.8325089,
+            "max_face": 11.578294,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 12.95,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Glove",
+          "Prisma"
+        ],
+        "pairs": 388,
+        "ceilings": {},
+        "cheapest": 9.84
+      },
+      {
+        "groups": [
+          "Glove",
+          "Snakebite"
+        ],
+        "pairs": 455,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 7.3663261,
+            "max_face": 7.2080646,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 7.324463,
+            "max_face": 7.167101,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 9.16,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Glove",
+          "Spectrum"
+        ],
+        "pairs": 129,
+        "ceilings": {},
+        "cheapest": 20.21
+      },
+      {
+        "groups": [
+          "Prisma",
+          "Prisma"
+        ],
+        "pairs": 360,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 3.1987643,
+            "max_face": 3.1300406,
+            "mix": {
+              "CS20": 6,
+              "Prisma": 4
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 2.5877463,
+            "max_face": 2.53215,
+            "mix": {
+              "CS20": 6,
+              "Prisma": 4
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 7.66,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Prisma",
+          "Snakebite"
+        ],
+        "pairs": 1072,
+        "ceilings": {},
+        "cheapest": 6.6
+      },
+      {
+        "groups": [
+          "Prisma",
+          "Spectrum"
+        ],
+        "pairs": 97,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 12.6382299,
+            "max_face": 12.3667045,
+            "mix": {
+              "CS20": 7,
+              "Prisma": 2,
+              "Spectrum": 1
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 12.0648077,
+            "max_face": 11.8056019,
+            "mix": {
+              "CS20": 7,
+              "Prisma": 2,
+              "Spectrum": 1
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 17.3,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Snakebite",
+          "Snakebite"
+        ],
+        "pairs": 775,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 8.3545572,
+            "max_face": 8.1750642,
+            "mix": {
+              "Dreams & Nightmares": 4,
+              "Snakebite": 6
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 8.1197713,
+            "max_face": 7.9453225,
+            "mix": {
+              "Dreams & Nightmares": 4,
+              "Snakebite": 6
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 5.87,
+        "cap3": {
+          "price_pass": 59,
+          "min_sum": 0.6125278,
+          "bound_at_min": {
+            "max_all_in": 2.2894381,
+            "max_face": 2.2402508,
+            "mix": {
+              "CS20": 3,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "survivors": 0
+        },
+        "cap4": {
+          "price_pass": 54,
+          "wear_ceiling_at_cheapest": {
+            "upper": 0.1361797,
+            "mix": {
+              "Dreams & Nightmares": 5,
+              "Snakebite": 5
+            }
+          },
+          "min_sum": 0.8040398,
+          "bound_at_min": {
+            "max_all_in": 1.6752971,
+            "max_face": 1.6393042,
+            "mix": {
+              "CS20": 2,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "survivors": 0
+        }
+      },
+      {
+        "groups": [
+          "Snakebite",
+          "Spectrum"
+        ],
+        "pairs": 133,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 13.3086954,
+            "max_face": 13.0227654,
+            "mix": {
+              "Spectrum": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 8
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 12.9586757,
+            "max_face": 12.6802657,
+            "mix": {
+              "Spectrum": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 8
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 16.24,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      },
+      {
+        "groups": [
+          "Spectrum",
+          "Spectrum"
+        ],
+        "pairs": 45,
+        "ceilings": {
+          "cap3": {
+            "max_all_in": 22.9150711,
+            "max_face": 22.4227534,
+            "mix": {
+              "Spectrum": 2,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          },
+          "cap4": {
+            "max_all_in": 22.4601732,
+            "max_face": 21.9776288,
+            "mix": {
+              "Spectrum": 2,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 7
+            },
+            "interval_possible": true
+          }
+        },
+        "cheapest": 27.2,
+        "cap3": {
+          "price_pass": 0
+        },
+        "cap4": {
+          "price_pass": 0
+        }
+      }
+    ],
+    "total": 12627,
+    "with_supply": 7037,
+    "by_gate": {
+      "cap3": {
+        "price": 162,
+        "after_wear": 0
+      },
+      "cap4": {
+        "price": 129,
+        "after_wear": 0
+      }
+    }
+  },
+  "eco_latest_two": {
+    "margin": -3.5008509,
+    "mix": {
+      "CS20": 1,
+      "Dreams & Nightmares": 2,
+      "Snakebite": 7
+    },
+    "ordinary_basis": 28.1957706,
+    "cost": 36.3714199,
+    "fraction": 1.0,
+    "filled_in_replay": 2,
+    "separation_days": 0,
+    "historical": {
+      "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+    },
+    "remaining": {
+      "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+      "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+    },
+    "net": [
+      -2.5008509,
+      -3.0144454,
+      -3.4986916
+    ],
+    "probability_loss4": 0.4,
+    "max_share": 0.409016,
+    "mean_range": [
+      0.3774805,
+      0.3774814
+    ]
+  },
+  "glove7_breakout3": {
+    "band": [
+      0.215,
+      0.299
+    ],
+    "gate": {
+      "ordinary": [
+        93.6529644,
+        91.6792942,
+        90.7915095
+      ],
+      "worst": [
+        91.6792942,
+        90.7915095,
+        89.9110619
+      ],
+      "peak": 0.3476346,
+      "cap3": 90.6792942,
+      "cap4": 89.9110619,
+      "safe": 87.5897627,
+      "probability": {
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 0.15,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 0.15,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 0.35,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 0.35
+      },
+      "outcomes": {
+        "StatTrak™ M4A1-S | Cyrex (Minimal Wear)": 130.1401824,
+        "StatTrak™ P90 | Asiimov (Field-Tested)": 111.210558,
+        "StatTrak™ M4A4 | Buzz Kill (Field-Tested)": 64.9870563,
+        "StatTrak™ SSG 08 | Dragonfire (Minimal Wear)": 88.4656603
+      }
+    },
+    "listed": {
+      "margin": -10.1821733,
+      "mix": {
+        "Breakout": 3,
+        "Glove": 7
+      },
+      "ordinary_basis": 100.0932352,
+      "cost": 100.0932352,
+      "fraction": 1.0,
+      "filled_in_replay": 0,
+      "separation_days": null,
+      "historical": {},
+      "remaining": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+        -8.413941,
+        -9.3017257,
+        -10.1821733
+      ],
+      "probability_loss4": 0.7,
+      "max_share": 0.3476346,
+      "mean_range": [
+        0.2989073,
+        0.298981
+      ]
+    },
+    "latest_two": {
+      "margin": -8.5495672,
+      "mix": {
+        "Breakout": 3,
+        "Glove": 7
+      },
+      "ordinary_basis": 84.9708077,
+      "cost": 98.460629,
+      "fraction": 1.0,
+      "filled_in_replay": 1,
+      "separation_days": 0,
+      "historical": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+      },
+      "remaining": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+        -6.7813348,
+        -7.6691195,
+        -8.5495672
+      ],
+      "probability_loss4": 0.7,
+      "max_share": 0.3476346,
+      "mean_range": [
+        0.2988671,
+        0.2989413
+      ]
+    },
+    "rolling_two": {
+      "margin": -5.6698457,
+      "mix": {
+        "Breakout": 3,
+        "Glove": 7
+      },
+      "ordinary_basis": 76.9813054,
+      "cost": 95.5809076,
+      "fraction": 1.0,
+      "filled_in_replay": 2,
+      "separation_days": 5,
+      "historical": {
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+      },
+      "remaining": {
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+      },
+      "net": [
+        -3.9016133,
+        -4.789398,
+        -5.6698457
+      ],
+      "probability_loss4": 0.7,
+      "max_share": 0.3476346,
+      "mean_range": [
+        0.2974284,
+        0.2975026
+      ]
+    }
+  },
+  "fixed_1612_latest": {
+    "0": {
+      "margin": -8.3538319,
+      "mix": {
+        "Breakout": 2,
+        "Dreams & Nightmares": 1,
+        "Snakebite": 1,
+        "Glove": 6
+      },
+      "ordinary_basis": 85.4910658,
+      "cost": 85.4910658,
+      "fraction": 1.0,
+      "filled_in_replay": 0,
+      "separation_days": null,
+      "historical": {},
+      "remaining": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "net": [
+        -6.8130485,
+        -7.5467549,
+        -8.3538319
+      ],
+      "probability_loss4": 0.5,
+      "max_share": 0.3468668,
+      "mean_range": [
+        0.2986728,
+        0.2987199
+      ]
+    },
+    "2": {
+      "margin": -6.3843308,
+      "mix": {
+        "Breakout": 2,
+        "Dreams & Nightmares": 1,
+        "Snakebite": 1,
+        "Glove": 6
+      },
+      "ordinary_basis": 65.9439187,
+      "cost": 83.5215647,
+      "fraction": 1.0,
+      "filled_in_replay": 2,
+      "separation_days": 3,
+      "historical": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+      },
+      "remaining": {
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "net": [
+        -4.8435474,
+        -5.5772538,
+        -6.3843308
+      ],
+      "probability_loss4": 0.5,
+      "max_share": 0.3468668,
+      "mean_range": [
+        0.2980624,
+        0.2981165
+      ]
+    },
+    "10": {
+      "margin": -6.3843308,
+      "mix": {
+        "Breakout": 2,
+        "Dreams & Nightmares": 1,
+        "Snakebite": 1,
+        "Glove": 6
+      },
+      "ordinary_basis": 65.9439187,
+      "cost": 83.5215647,
+      "fraction": 1.0,
+      "filled_in_replay": 2,
+      "separation_days": 3,
+      "historical": {
+        "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+        "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+      },
+      "remaining": {
+        "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+        "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+        "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+        "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+      },
+      "net": [
+        -4.8435474,
+        -5.5772538,
+        -6.3843308
+      ],
+      "probability_loss4": 0.5,
+      "max_share": 0.3468668,
+      "mean_range": [
+        0.2980624,
+        0.2981165
+      ]
+    }
+  },
+  "independent_latest_two": {
+    "margin": -5.7274492,
+    "mix": {
+      "CS20": 7,
+      "Prisma": 2,
+      "Spectrum": 1
+    },
+    "ordinary_basis": 36.2692243,
+    "cost": 53.9490659,
+    "fraction": 1.0,
+    "filled_in_replay": 2,
+    "separation_days": 2,
+    "historical": {
+      "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 1,
+      "StatTrak™ CZ75-Auto | Xiangliu (Battle-Scarred)": 1
+    },
+    "remaining": {
+      "StatTrak™ AUG | Death by Puppy (Field-Tested)": 7,
+      "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1
+    },
+    "net": [
+      -3.9608131,
+      -5.1540268,
+      -5.7274492
+    ],
+    "probability_loss4": 0.55,
+    "max_share": 0.4157637,
+    "mean_range": [
+      0.5290818,
+      0.5290835
+    ]
+  },
+  "calendar": {
+    "windows": [
+      {
+        "end": "2026-12-07",
+        "count": 21,
+        "best_net": [
+          -3.4980154,
+          -4.0637174,
+          -4.5471873
+        ]
+      },
+      {
+        "end": "2026-12-08",
+        "count": 21,
+        "best_net": [
+          -3.4440363,
+          -3.9690104,
+          -4.4381943
+        ]
+      },
+      {
+        "end": "2026-12-09",
+        "count": 20,
+        "best_net": [
+          -3.7974525,
+          -4.3224265,
+          -4.7916105
+        ]
+      },
+      {
+        "end": "2026-12-10",
+        "count": 23,
+        "best_net": [
+          -3.4236447,
+          -3.9486188,
+          -4.4178027
+        ]
+      },
+      {
+        "end": "2026-12-11",
+        "count": 27,
+        "best_net": [
+          -3.6496257,
+          -4.1949637,
+          -4.6712906
+        ]
+      },
+      {
+        "end": "2026-12-12",
+        "count": 29,
+        "best_net": [
+          0.4964142,
+          0.1882575,
+          -0.5454489
+        ]
+      },
+      {
+        "end": "2026-12-13",
+        "count": 28,
+        "best_net": [
+          1.3353185,
+          0.9831394,
+          0.2347589
+        ],
+        "min_cap3": 6,
+        "min_cap4": 6,
+        "threshold_net": [
+          1.3353185,
+          0.9831394,
+          0.2347589
+        ],
+        "before_threshold_net": [
+          0.7827366,
+          0.4745799,
+          -0.2591265
+        ]
+      },
+      {
+        "end": "2026-12-14",
+        "count": 33,
+        "best_net": [
+          2.2413736,
+          1.7791385,
+          0.9720615
+        ],
+        "min_cap3": 6,
+        "min_cap4": 6,
+        "threshold_net": [
+          1.4831314,
+          1.1749748,
+          0.4412684
+        ],
+        "before_threshold_net": [
+          0.7779817,
+          0.469825,
+          -0.2638814
+        ],
+        "pure_net": [
+          -7.5680056,
+          -9.078897,
+          -9.7901427
+        ]
+      },
+      {
+        "end": "2026-12-15",
+        "count": 33,
+        "best_net": [
+          2.3787284,
+          1.9164934,
+          1.1094164
+        ],
+        "min_cap3": 6,
+        "min_cap4": 6,
+        "threshold_net": [
+          1.4774222,
+          1.1692656,
+          0.4355592
+        ],
+        "before_threshold_net": [
+          0.7732268,
+          0.4650701,
+          -0.2686362
+        ],
+        "pure_net": [
+          -6.6322673,
+          -8.1431588,
+          -8.8544045
+        ]
+      },
+      {
+        "end": "2026-12-16",
+        "count": 40,
+        "best_net": [
+          2.5448333,
+          2.0825983,
+          1.2755213
+        ],
+        "min_cap3": 6,
+        "min_cap4": 6,
+        "threshold_net": [
+          1.471713,
+          1.1635563,
+          0.42985
+        ],
+        "before_threshold_net": [
+          0.7684719,
+          0.4603153,
+          -0.2733911
+        ],
+        "min_safe": 9,
+        "pure_net": [
+          1.7394825,
+          1.1231692,
+          0.2427215
+        ],
+        "first_used": "2026-12-12",
+        "last_used": "2026-12-16"
+      },
+      {
+        "end": "2026-12-17",
+        "count": 42,
+        "best_net": [
+          4.5884428,
+          3.7006581,
+          2.8202105
+        ],
+        "min_cap3": 5,
+        "min_cap4": 6,
+        "threshold_net": [
+          2.1018623,
+          1.6836497,
+          0.8912468
+        ],
+        "before_threshold_net": [
+          1.2003824,
+          0.7821697,
+          -0.0102332
+        ],
+        "min_safe": 7,
+        "pure_net": [
+          4.5884428,
+          3.7006581,
+          2.8202105
+        ],
+        "first_used": "2026-12-12",
+        "last_used": "2026-12-17"
+      },
+      {
+        "end": "2026-12-18",
+        "count": 40,
+        "best_net": [
+          4.5765396,
+          3.6887548,
+          2.8083072
+        ],
+        "min_cap3": 5,
+        "min_cap4": 6,
+        "threshold_net": [
+          2.0954307,
+          1.6772181,
+          0.8848152
+        ],
+        "before_threshold_net": [
+          1.1949512,
+          0.7767386,
+          -0.0156643
+        ],
+        "min_safe": 7,
+        "pure_net": [
+          4.5765396,
+          3.6887548,
+          2.8083072
+        ],
+        "first_used": "2026-12-12",
+        "last_used": "2026-12-17"
+      },
+      {
+        "end": "2026-12-19",
+        "count": 43,
+        "best_net": [
+          -0.2075689,
+          -0.9412753,
+          -1.7483523
+        ]
+      },
+      {
+        "end": "2026-12-20",
+        "count": 48,
+        "best_net": [
+          -1.3397786,
+          -1.9927773,
+          -2.8292026
+        ]
+      },
+      {
+        "end": "2026-12-21",
+        "count": 52,
+        "best_net": [
+          -2.5132318,
+          -3.0382059,
+          -3.5073898
+        ]
+      },
+      {
+        "end": "2026-12-22",
+        "count": 65,
+        "best_net": [
+          -2.5153109,
+          -3.040285,
+          -3.5094689
+        ]
+      },
+      {
+        "end": "2026-12-23",
+        "count": 89,
+        "best_net": [
+          -2.4151944,
+          -2.9401685,
+          -3.4093524
+        ]
+      },
+      {
+        "end": "2026-12-24",
+        "count": 112,
+        "best_net": [
+          -0.6951654,
+          -1.2641618,
+          -1.7480199
+        ]
+      },
+      {
+        "end": "2026-12-25",
+        "count": 131,
+        "best_net": [
+          -0.8444696,
+          -1.5048053,
+          -2.0183998
+        ]
+      },
+      {
+        "end": "2026-12-26",
+        "count": 129,
+        "best_net": [
+          -1.5300218,
+          -2.1463351,
+          -2.6452554
+        ]
+      },
+      {
+        "end": "2026-12-27",
+        "count": 119,
+        "best_net": [
+          -1.5331977,
+          -2.1495111,
+          -2.6484314
+        ]
+      }
+    ],
+    "positive_details": {
+      "13": {
+        "least": {
+          "margin": 0.2347589,
+          "mix": {
+            "Dreams & Nightmares": 3,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "ordinary_basis": 19.0799216,
+          "cost": 60.7609347,
+          "fraction": 1.0,
+          "filled_in_replay": 6,
+          "separation_days": 2,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 3,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "net": [
+            1.3353185,
+            0.9831394,
+            0.2347589
+          ],
+          "probability_loss4": 0.4,
+          "max_share": 0.4372996,
+          "mean_range": [
+            0.2948917,
+            0.2948937
+          ]
+        }
+      },
+      "14": {
+        "least": {
+          "margin": 0.4412684,
+          "mix": {
+            "Dreams & Nightmares": 2,
+            "Snakebite": 2,
+            "Glove": 6
+          },
+          "ordinary_basis": 17.7615981,
+          "cost": 59.5272363,
+          "fraction": 1.0,
+          "filled_in_replay": 6,
+          "separation_days": 2,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+          },
+          "net": [
+            1.4831314,
+            1.1749748,
+            0.4412684
+          ],
+          "probability_loss4": 0.4,
+          "max_share": 0.4447568,
+          "mean_range": [
+            0.2975198,
+            0.2975217
+          ]
+        },
+        "pure": {
+          "margin": -9.7901427,
+          "mix": {
+            "CS20": 3,
+            "Prisma": 6,
+            "Spectrum": 1
+          },
+          "ordinary_basis": 0.0,
+          "cost": 55.4657458,
+          "fraction": 1.0,
+          "filled_in_replay": 10,
+          "separation_days": 5,
+          "historical": {
+            "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3,
+            "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 5,
+            "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+            "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+          },
+          "remaining": {},
+          "net": [
+            -7.5680056,
+            -9.078897,
+            -9.7901427
+          ],
+          "probability_loss4": 0.75,
+          "max_share": 0.2423745,
+          "mean_range": [
+            0.5126196,
+            0.5126241
+          ]
+        }
+      },
+      "15": {
+        "least": {
+          "margin": 0.4355592,
+          "mix": {
+            "Dreams & Nightmares": 2,
+            "Snakebite": 2,
+            "Glove": 6
+          },
+          "ordinary_basis": 17.7615981,
+          "cost": 59.5329455,
+          "fraction": 1.0,
+          "filled_in_replay": 6,
+          "separation_days": 2,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+          },
+          "net": [
+            1.4774222,
+            1.1692656,
+            0.4355592
+          ],
+          "probability_loss4": 0.4,
+          "max_share": 0.4447568,
+          "mean_range": [
+            0.2979068,
+            0.2979088
+          ]
+        },
+        "pure": {
+          "margin": -8.8544045,
+          "mix": {
+            "CS20": 3,
+            "Prisma": 6,
+            "Spectrum": 1
+          },
+          "ordinary_basis": 0.0,
+          "cost": 54.5300076,
+          "fraction": 1.0,
+          "filled_in_replay": 10,
+          "separation_days": 5,
+          "historical": {
+            "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3,
+            "StatTrak™ R8 Revolver | Skull Crusher (Battle-Scarred)": 5,
+            "StatTrak™ XM1014 | Incinegator (Battle-Scarred)": 1,
+            "StatTrak™ CZ75-Auto | Xiangliu (Field-Tested)": 1
+          },
+          "remaining": {},
+          "net": [
+            -6.6322673,
+            -8.1431588,
+            -8.8544045
+          ],
+          "probability_loss4": 0.75,
+          "max_share": 0.2423745,
+          "mean_range": [
+            0.5079769,
+            0.5079815
+          ]
+        }
+      },
+      "16": {
+        "least": {
+          "margin": 0.42985,
+          "mix": {
+            "Dreams & Nightmares": 2,
+            "Snakebite": 2,
+            "Glove": 6
+          },
+          "ordinary_basis": 17.7615981,
+          "cost": 59.5386547,
+          "fraction": 1.0,
+          "filled_in_replay": 6,
+          "separation_days": 2,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 2
+          },
+          "net": [
+            1.471713,
+            1.1635563,
+            0.42985
+          ],
+          "probability_loss4": 0.4,
+          "max_share": 0.4447568,
+          "mean_range": [
+            0.2975198,
+            0.2975217
+          ]
+        },
+        "pure": {
+          "margin": 0.2427215,
+          "mix": {
+            "Breakout": 2,
+            "Glove": 8
+          },
+          "ordinary_basis": 0.0,
+          "cost": 85.2734392,
+          "fraction": 1.0,
+          "filled_in_replay": 10,
+          "separation_days": 4,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 2,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {},
+          "net": [
+            1.7394825,
+            1.1231692,
+            0.2427215
+          ],
+          "probability_loss4": 0.4,
+          "max_share": 0.417378,
+          "mean_range": [
+            0.2985207,
+            0.2985235
+          ]
+        },
+        "buy_total_before_fees": 83.42,
+        "wait_cost": 0.0218559,
+        "same_ten_wax_net": [
+          0.3990406,
+          -0.8426086,
+          -2.1121675
+        ],
+        "after_excluding_ten_net": [
+          -4.7820861,
+          -5.9818854,
+          -6.7347299
+        ],
+        "leave_one": {
+          "cases": 10,
+          "pass_count": 0,
+          "worst_margin": -6.7347299
+        }
+      },
+      "17": {
+        "least": {
+          "margin": 0.8912468,
+          "mix": {
+            "Breakout": 1,
+            "Snakebite": 2,
+            "Glove": 7
+          },
+          "ordinary_basis": 23.7604808,
+          "cost": 70.823897,
+          "fraction": 1.0,
+          "filled_in_replay": 6,
+          "separation_days": 5,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+          },
+          "net": [
+            2.1018623,
+            1.6836497,
+            0.8912468
+          ],
+          "probability_loss4": 0.55,
+          "max_share": 0.4348137,
+          "mean_range": [
+            0.29747,
+            0.297472
+          ]
+        },
+        "pure": {
+          "margin": 2.8202105,
+          "mix": {
+            "Breakout": 3,
+            "Glove": 7
+          },
+          "ordinary_basis": 0.0,
+          "cost": 87.0908514,
+          "fraction": 1.0,
+          "filled_in_replay": 10,
+          "separation_days": 5,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 3,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {},
+          "net": [
+            4.5884428,
+            3.7006581,
+            2.8202105
+          ],
+          "probability_loss4": 0.35,
+          "max_share": 0.3476346,
+          "mean_range": [
+            0.2978431,
+            0.2978459
+          ]
+        },
+        "buy_total_before_fees": 85.19,
+        "wait_cost": 0.0304058,
+        "same_ten_wax_net": [
+          3.0552647,
+          1.6923267,
+          0.322766
+        ],
+        "after_excluding_ten_net": [
+          -8.1210289,
+          -9.5525009,
+          -10.2292908
+        ],
+        "leave_one": {
+          "cases": 10,
+          "pass_count": 10,
+          "worst_margin": 0.7908492
+        }
+      },
+      "18": {
+        "least": {
+          "margin": 0.8848152,
+          "mix": {
+            "Breakout": 1,
+            "Snakebite": 2,
+            "Glove": 7
+          },
+          "ordinary_basis": 23.7604808,
+          "cost": 70.8303286,
+          "fraction": 1.0,
+          "filled_in_replay": 6,
+          "separation_days": 5,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+          },
+          "net": [
+            2.0954307,
+            1.6772181,
+            0.8848152
+          ],
+          "probability_loss4": 0.55,
+          "max_share": 0.4348137,
+          "mean_range": [
+            0.29747,
+            0.297472
+          ]
+        },
+        "pure": {
+          "margin": 2.8083072,
+          "mix": {
+            "Breakout": 3,
+            "Glove": 7
+          },
+          "ordinary_basis": 0.0,
+          "cost": 87.1027547,
+          "fraction": 1.0,
+          "filled_in_replay": 10,
+          "separation_days": 5,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+            "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 3,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 2
+          },
+          "remaining": {},
+          "net": [
+            4.5765396,
+            3.6887548,
+            2.8083072
+          ],
+          "probability_loss4": 0.35,
+          "max_share": 0.3476346,
+          "mean_range": [
+            0.2978431,
+            0.2978459
+          ]
+        },
+        "buy_total_before_fees": 85.19,
+        "wait_cost": 0.042309,
+        "same_ten_wax_net": [
+          3.0433614,
+          1.6804234,
+          0.3108628
+        ],
+        "after_excluding_ten_net": null,
+        "leave_one": {
+          "cases": 10,
+          "pass_count": 10,
+          "worst_margin": 0.7786679
+        }
+      }
+    },
+    "disjoint": {
+      "eligible_windows_and_mixes": 12,
+      "pairs": 78,
+      "best": null
+    }
+  },
+  "scenarios": {
+    "latest7": {
+      "sales": 119,
+      "titles": 20,
+      "0": {
+        "as_seen": {
+          "cap3": {
+            "margin": -5.1727718,
+            "mix": {
+              "CS20": 3,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 5
+            },
+            "ordinary_basis": 40.4357396,
+            "cost": 40.4357396,
+            "fraction": 1.0,
+            "filled_in_replay": 0,
+            "separation_days": null,
+            "historical": {},
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3
+            },
+            "net": [
+              -4.1727718,
+              -4.7621322,
+              -5.2531333
+            ],
+            "probability_loss4": 0.85,
+            "max_share": 0.273642,
+            "mean_range": [
+              0.3784548,
+              0.3784554
+            ]
+          },
+          "cap4": {
+            "margin": -5.2486064,
+            "mix": {
+              "CS20": 4,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 5
+            },
+            "ordinary_basis": 40.5481733,
+            "cost": 40.5481733,
+            "fraction": 1.0,
+            "filled_in_replay": 0,
+            "separation_days": null,
+            "historical": {},
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4
+            },
+            "net": [
+              -4.1994345,
+              -4.7651365,
+              -5.2486064
+            ],
+            "probability_loss4": 0.8,
+            "max_share": 0.32321,
+            "mean_range": [
+              0.3787268,
+              0.3787275
+            ]
+          },
+          "safe": {
+            "margin": -5.598107,
+            "mix": {
+              "CS20": 4,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 5
+            },
+            "ordinary_basis": 40.5481733,
+            "cost": 40.5481733,
+            "fraction": 1.0,
+            "filled_in_replay": 0,
+            "separation_days": null,
+            "historical": {},
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4
+            },
+            "net": [
+              -4.1994345,
+              -4.7651365,
+              -5.2486064
+            ],
+            "probability_loss4": 0.8,
+            "max_share": 0.32321,
+            "mean_range": [
+              0.3787268,
+              0.3787275
+            ]
+          }
+        }
+      },
+      "1": {
+        "as_seen": {
+          "cap3": {
+            "margin": -4.1814743,
+            "mix": {
+              "CS20": 3,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 5
+            },
+            "ordinary_basis": 35.3566174,
+            "cost": 39.4444421,
+            "fraction": 1.0,
+            "filled_in_replay": 1,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+            },
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Well-Worn)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 3
+            },
+            "net": [
+              -3.1814743,
+              -3.7708347,
+              -4.2618358
+            ],
+            "probability_loss4": 0.65,
+            "max_share": 0.273642,
+            "mean_range": [
+              0.3794096,
+              0.3794104
+            ]
+          },
+          "cap4": {
+            "margin": -4.2368697,
+            "mix": {
+              "CS20": 4,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 5
+            },
+            "ordinary_basis": 35.4486121,
+            "cost": 39.5364367,
+            "fraction": 1.0,
+            "filled_in_replay": 1,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+            },
+            "remaining": {
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4
+            },
+            "net": [
+              -3.1876979,
+              -3.7533999,
+              -4.2368697
+            ],
+            "probability_loss4": 0.7,
+            "max_share": 0.32321,
+            "mean_range": [
+              0.3792092,
+              0.3792101
+            ]
+          },
+          "safe": {
+            "margin": -4.5863704,
+            "mix": {
+              "CS20": 4,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 5
+            },
+            "ordinary_basis": 35.4486121,
+            "cost": 39.5364367,
+            "fraction": 1.0,
+            "filled_in_replay": 1,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+            },
+            "remaining": {
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 4,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 4
+            },
+            "net": [
+              -3.1876979,
+              -3.7533999,
+              -4.2368697
+            ],
+            "probability_loss4": 0.7,
+            "max_share": 0.32321,
+            "mean_range": [
+              0.3792092,
+              0.3792101
+            ]
+          }
+        },
+        "required": {
+          "cap3": {
+            "cut": 0.0813767,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 2,
+                "Glove": 7
+              },
+              "ordinary_basis": 76.2115523,
+              "cost": 74.0975302,
+              "fraction": 0.9186233,
+              "filled_in_replay": 1,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+              },
+              "net": [
+                1.0,
+                0.4937426,
+                -0.3280085
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4227321,
+              "mean_range": [
+                0.2979736,
+                0.2980276
+              ]
+            }
+          },
+          "cap4": {
+            "cut": 0.0856807,
+            "at_limit": {
+              "margin": -0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 2,
+                "Glove": 7
+              },
+              "ordinary_basis": 76.2115523,
+              "cost": 73.7695216,
+              "fraction": 0.9143193,
+              "filled_in_replay": 1,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+              },
+              "net": [
+                1.3280085,
+                0.8217511,
+                -0.0
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4227321,
+              "mean_range": [
+                0.2979736,
+                0.2980276
+              ]
+            }
+          },
+          "safe": {
+            "cut": 0.0989884,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Dreams & Nightmares": 3,
+                "Snakebite": 1,
+                "Glove": 6
+              },
+              "ordinary_basis": 62.4897069,
+              "cost": 60.3917759,
+              "fraction": 0.9010116,
+              "filled_in_replay": 1,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+                "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+                "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+              },
+              "net": [
+                1.7044773,
+                1.3522983,
+                0.6039178
+              ],
+              "probability_loss4": 0.4,
+              "max_share": 0.4372996,
+              "mean_range": [
+                0.298251,
+                0.2983049
+              ]
+            }
+          }
+        },
+        "cut6": {
+          "margin": -1.8324555,
+          "mix": {
+            "Dreams & Nightmares": 3,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "ordinary_basis": 62.4897069,
+          "cost": 62.8281491,
+          "fraction": 0.94,
+          "filled_in_replay": 1,
+          "separation_days": 0,
+          "historical": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "net": [
+            -0.7318959,
+            -1.084075,
+            -1.8324555
+          ],
+          "probability_loss4": 0.4,
+          "max_share": 0.4372996,
+          "mean_range": [
+            0.298251,
+            0.2983049
+          ]
+        }
+      },
+      "2": {
+        "as_seen": {
+          "cap3": {
+            "margin": -3.4517652,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "ordinary_basis": 28.1957706,
+            "cost": 36.3714199,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+            },
+            "remaining": {
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+            },
+            "net": [
+              -2.4517652,
+              -3.0003977,
+              -3.4771128
+            ],
+            "probability_loss4": 0.4,
+            "max_share": 0.4088462,
+            "mean_range": [
+              0.3774805,
+              0.3774814
+            ]
+          },
+          "cap4": {
+            "margin": -3.4771128,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "ordinary_basis": 28.1957706,
+            "cost": 36.3714199,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+            },
+            "remaining": {
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+            },
+            "net": [
+              -2.4517652,
+              -3.0003977,
+              -3.4771128
+            ],
+            "probability_loss4": 0.4,
+            "max_share": 0.4088462,
+            "mean_range": [
+              0.3774805,
+              0.3774814
+            ]
+          },
+          "safe": {
+            "margin": -3.802799,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "ordinary_basis": 28.1957706,
+            "cost": 36.3714199,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+            },
+            "remaining": {
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+            },
+            "net": [
+              -2.4517652,
+              -3.0003977,
+              -3.4771128
+            ],
+            "probability_loss4": 0.4,
+            "max_share": 0.4088462,
+            "mean_range": [
+              0.3774805,
+              0.3774814
+            ]
+          }
+        },
+        "required": {
+          "cap3": {
+            "cut": 0.0778661,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 2,
+                "Glove": 7
+              },
+              "ordinary_basis": 71.4884019,
+              "cost": 74.0975302,
+              "fraction": 0.9221339,
+              "filled_in_replay": 2,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+              },
+              "remaining": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+              },
+              "net": [
+                1.0,
+                0.4937426,
+                -0.3280085
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4227321,
+              "mean_range": [
+                0.296512,
+                0.2965861
+              ]
+            }
+          },
+          "cap4": {
+            "cut": 0.0824543,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 2,
+                "Glove": 7
+              },
+              "ordinary_basis": 71.4884019,
+              "cost": 73.7695216,
+              "fraction": 0.9175457,
+              "filled_in_replay": 2,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+              },
+              "remaining": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+              },
+              "net": [
+                1.3280085,
+                0.8217511,
+                0.0
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4227321,
+              "mean_range": [
+                0.296512,
+                0.2965861
+              ]
+            }
+          },
+          "safe": {
+            "cut": 0.0929799,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Dreams & Nightmares": 3,
+                "Snakebite": 1,
+                "Glove": 6
+              },
+              "ordinary_basis": 57.568877,
+              "cost": 60.3917759,
+              "fraction": 0.9070201,
+              "filled_in_replay": 2,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+                "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+                "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+              },
+              "net": [
+                1.7044773,
+                1.3522983,
+                0.6039178
+              ],
+              "probability_loss4": 0.4,
+              "max_share": 0.4372996,
+              "mean_range": [
+                0.2988076,
+                0.2988617
+              ]
+            }
+          }
+        },
+        "cut6": {
+          "margin": -1.2947,
+          "mix": {
+            "Dreams & Nightmares": 3,
+            "Snakebite": 1,
+            "Glove": 6
+          },
+          "ordinary_basis": 57.568877,
+          "cost": 62.2903937,
+          "fraction": 0.94,
+          "filled_in_replay": 2,
+          "separation_days": 0,
+          "historical": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ P90 | Shallow Grave (Well-Worn)": 1,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "net": [
+            -0.1941405,
+            -0.5463195,
+            -1.2947
+          ],
+          "probability_loss4": 0.4,
+          "max_share": 0.4372996,
+          "mean_range": [
+            0.2988076,
+            0.2988617
+          ]
+        }
+      }
+    },
+    "rolling7": {
+      "sales": 212,
+      "titles": 31,
+      "2": {
+        "as_seen": {
+          "cap3": {
+            "margin": -3.3562268,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 1,
+              "Glove": 7
+            },
+            "ordinary_basis": 57.7682694,
+            "cost": 76.3678716,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 5,
+            "historical": {
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+            },
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+              "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+            },
+            "net": [
+              -2.3562268,
+              -2.8184618,
+              -3.6255389
+            ],
+            "probability_loss4": 0.55,
+            "max_share": 0.4286878,
+            "mean_range": [
+              0.2987901,
+              0.2988443
+            ]
+          },
+          "cap4": {
+            "margin": -3.439816,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "ordinary_basis": 50.1739884,
+            "cost": 63.4083207,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+            },
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+              "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+            },
+            "net": [
+              -2.3979529,
+              -2.7061096,
+              -3.439816
+            ],
+            "probability_loss4": 0.4,
+            "max_share": 0.4447568,
+            "mean_range": [
+              0.2986196,
+              0.2986472
+            ]
+          },
+          "safe": {
+            "margin": -3.802799,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "ordinary_basis": 28.1957706,
+            "cost": 36.3714199,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+            },
+            "remaining": {
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+            },
+            "net": [
+              -2.4517652,
+              -3.0003977,
+              -3.4771128
+            ],
+            "probability_loss4": 0.4,
+            "max_share": 0.4088462,
+            "mean_range": [
+              0.3774805,
+              0.3774814
+            ]
+          }
+        },
+        "required": {
+          "cap3": {
+            "cut": 0.057659,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 1,
+                "Snakebite": 1,
+                "Glove": 7
+              },
+              "ordinary_basis": 63.4349054,
+              "cost": 73.0116447,
+              "fraction": 0.942341,
+              "filled_in_replay": 2,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+                "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+              },
+              "net": [
+                1.0,
+                0.537765,
+                -0.269312
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4286878,
+              "mean_range": [
+                0.2975519,
+                0.2976062
+              ]
+            }
+          },
+          "cap4": {
+            "cut": 0.0619045,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 1,
+                "Snakebite": 1,
+                "Glove": 7
+              },
+              "ordinary_basis": 63.4349054,
+              "cost": 72.7423327,
+              "fraction": 0.9380955,
+              "filled_in_replay": 2,
+              "separation_days": 0,
+              "historical": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+                "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+              },
+              "net": [
+                1.269312,
+                0.807077,
+                0.0
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4286878,
+              "mean_range": [
+                0.2975519,
+                0.2976062
+              ]
+            }
+          },
+          "safe": {
+            "cut": 0.0780084,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 2,
+                "Glove": 8
+              },
+              "ordinary_basis": 71.6599396,
+              "cost": 84.669466,
+              "fraction": 0.9219916,
+              "filled_in_replay": 2,
+              "separation_days": 5,
+              "historical": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "remaining": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+              },
+              "net": [
+                2.3434557,
+                1.7271423,
+                0.8466947
+              ],
+              "probability_loss4": 0.4,
+              "max_share": 0.417378,
+              "mean_range": [
+                0.2969369,
+                0.2970111
+              ]
+            }
+          }
+        },
+        "cut6": {
+          "margin": -0.1208107,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 7
+          },
+          "ordinary_basis": 63.4349054,
+          "cost": 72.8631434,
+          "fraction": 0.94,
+          "filled_in_replay": 2,
+          "separation_days": 0,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+            "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 4,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "net": [
+            1.1485014,
+            0.6862664,
+            -0.1208107
+          ],
+          "probability_loss4": 0.55,
+          "max_share": 0.4286878,
+          "mean_range": [
+            0.2975519,
+            0.2976062
+          ]
+        }
+      }
+    },
+    "month_relaxed": {
+      "sales": 212,
+      "titles": 31,
+      "2": {
+        "as_seen": {
+          "cap3": {
+            "margin": -3.3407865,
+            "mix": {
+              "Breakout": 1,
+              "Dreams & Nightmares": 1,
+              "Snakebite": 1,
+              "Glove": 7
+            },
+            "ordinary_basis": 58.3660028,
+            "cost": 76.3524313,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 7,
+            "historical": {
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+              "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+            },
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+              "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+            },
+            "net": [
+              -2.3407865,
+              -2.8030216,
+              -3.6100986
+            ],
+            "probability_loss4": 0.55,
+            "max_share": 0.4286878,
+            "mean_range": [
+              0.2982822,
+              0.2983364
+            ]
+          },
+          "cap4": {
+            "margin": -3.439816,
+            "mix": {
+              "Dreams & Nightmares": 2,
+              "Snakebite": 2,
+              "Glove": 6
+            },
+            "ordinary_basis": 50.1739884,
+            "cost": 63.4083207,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 2
+            },
+            "remaining": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2,
+              "StatTrak™ P90 | Shallow Grave (Field-Tested)": 3,
+              "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 1
+            },
+            "net": [
+              -2.3979529,
+              -2.7061096,
+              -3.439816
+            ],
+            "probability_loss4": 0.4,
+            "max_share": 0.4447568,
+            "mean_range": [
+              0.2986196,
+              0.2986472
+            ]
+          },
+          "safe": {
+            "margin": -3.802799,
+            "mix": {
+              "CS20": 1,
+              "Dreams & Nightmares": 2,
+              "Snakebite": 7
+            },
+            "ordinary_basis": 28.1957706,
+            "cost": 36.3714199,
+            "fraction": 1.0,
+            "filled_in_replay": 2,
+            "separation_days": 0,
+            "historical": {
+              "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 2
+            },
+            "remaining": {
+              "StatTrak™ XM1014 | XOXO (Field-Tested)": 1,
+              "StatTrak™ XM1014 | XOXO (Well-Worn)": 6,
+              "StatTrak™ AUG | Death by Puppy (Field-Tested)": 1
+            },
+            "net": [
+              -2.4517652,
+              -3.0003977,
+              -3.4771128
+            ],
+            "probability_loss4": 0.4,
+            "max_share": 0.4088462,
+            "mean_range": [
+              0.3774805,
+              0.3774814
+            ]
+          }
+        },
+        "required": {
+          "cap3": {
+            "cut": 0.0572386,
+            "at_limit": {
+              "margin": -0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 1,
+                "Snakebite": 1,
+                "Glove": 7
+              },
+              "ordinary_basis": 58.3660028,
+              "cost": 73.0116447,
+              "fraction": 0.9427614,
+              "filled_in_replay": 2,
+              "separation_days": 7,
+              "historical": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+                "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+              },
+              "net": [
+                1.0,
+                0.537765,
+                -0.269312
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4286878,
+              "mean_range": [
+                0.2982822,
+                0.2983364
+              ]
+            }
+          },
+          "cap4": {
+            "cut": 0.0618528,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 1,
+                "Dreams & Nightmares": 1,
+                "Snakebite": 1,
+                "Glove": 7
+              },
+              "ordinary_basis": 58.3660028,
+              "cost": 72.7423327,
+              "fraction": 0.9381472,
+              "filled_in_replay": 2,
+              "separation_days": 7,
+              "historical": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+              },
+              "remaining": {
+                "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+                "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+              },
+              "net": [
+                1.269312,
+                0.807077,
+                0.0
+              ],
+              "probability_loss4": 0.55,
+              "max_share": 0.4286878,
+              "mean_range": [
+                0.2982822,
+                0.2983364
+              ]
+            }
+          },
+          "safe": {
+            "cut": 0.0780084,
+            "at_limit": {
+              "margin": 0.0,
+              "mix": {
+                "Breakout": 2,
+                "Glove": 8
+              },
+              "ordinary_basis": 71.6599396,
+              "cost": 84.669466,
+              "fraction": 0.9219916,
+              "filled_in_replay": 2,
+              "separation_days": 5,
+              "historical": {
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1
+              },
+              "remaining": {
+                "StatTrak™ Five-SeveN | Fowl Play (Field-Tested)": 1,
+                "StatTrak™ P90 | Shallow Grave (Field-Tested)": 6,
+                "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1
+              },
+              "net": [
+                2.3434557,
+                1.7271423,
+                0.8466947
+              ],
+              "probability_loss4": 0.4,
+              "max_share": 0.417378,
+              "mean_range": [
+                0.2969369,
+                0.2970111
+              ]
+            }
+          }
+        },
+        "cut6": {
+          "margin": -0.1081384,
+          "mix": {
+            "Breakout": 1,
+            "Dreams & Nightmares": 1,
+            "Snakebite": 1,
+            "Glove": 7
+          },
+          "ordinary_basis": 58.3660028,
+          "cost": 72.8504711,
+          "fraction": 0.94,
+          "filled_in_replay": 2,
+          "separation_days": 7,
+          "historical": {
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 1,
+            "StatTrak™ Five-SeveN | Fowl Play (Well-Worn)": 1
+          },
+          "remaining": {
+            "StatTrak™ Dual Berettas | Melondrama (Field-Tested)": 1,
+            "StatTrak™ P90 | Shallow Grave (Field-Tested)": 5,
+            "StatTrak™ Sawed-Off | Wasteland Princess (Field-Tested)": 1,
+            "StatTrak™ XM1014 | XOXO (Field-Tested)": 1
+          },
+          "net": [
+            1.1611736,
+            0.6989386,
+            -0.1081384
+          ],
+          "probability_loss4": 0.55,
+          "max_share": 0.4286878,
+          "mean_range": [
+            0.2982822,
+            0.2983364
+          ]
+        }
+      }
+    }
+  }
+}

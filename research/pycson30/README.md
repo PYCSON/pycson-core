@@ -1,5 +1,7 @@
 # PYCSON · 2.0–3.15.3 market research
 
+[3.15.3　双件价格和磨损筛选、七天累积与两炉互斥检验](milestones/2026-12-27-frontier315/README.md) · [离线研究](lab/frontier315.py) · [脱敏结果](milestones/2026-12-27-frontier315/aggregate.json)
+
 [3.15.3　CS20 与光谱 8＋2 的两件求购条件、两炉联合配料与三炉成本下界](milestones/2026-12-27-reverse82/README.md) · [离线重配](lab/reverse82.py) · [脱敏汇总](milestones/2026-12-27-reverse82/aggregate.json)
 
 [3.15.3　只捡漏一两件的价格门槛与 0802 直接卖料对照](milestones/2026-12-27-spot315/README.md) · [离线逆算](lab/spot315.py) · [脱敏汇总](milestones/2026-12-27-spot315/aggregate.json)
