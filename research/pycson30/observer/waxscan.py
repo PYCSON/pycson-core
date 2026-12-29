@@ -588,7 +588,7 @@ class Track:
             raise Skip('repeat_limit_unknown' if t['repeat_full'] else 'same_order_depth_short')
         if 'refresh' in extra:
             import waxrefresh
-            rep['refresh'].update(waxrefresh.compare(extra,self.x))
+            rep['refresh'].update(waxrefresh.compare(extra,self.x,db,pin,t))
             rep['refresh'].update(accepted=True,span_ms=snapshot_lock['spans_ms'][0])
         if 'cut_lock' in rep and len(self.pins)==1 and 'return_check' in extra:
             import waxreturn

@@ -83,6 +83,7 @@ def seal(info,alias,codes=None):
     if info.get('basis')=='focus_head_pair':
         data['basis']='focus_head_pair'
         data['repeat']=_sealed(info['repeat'],alias) if info['repeat'] else None
+        if 'pair_filled' in info:data['pair_filled']=info['pair_filled']
         if 'refresh' in info:
             import waxrefresh
             data['refresh']=waxrefresh.seal(info['refresh'],alias)

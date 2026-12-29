@@ -79,7 +79,7 @@ class Watch:
 
 
 class Feed(feed324.Feed):
-    __slots__=('watch','focus_pages','targets','by_left','last_asks','scope_left','prev_prices','cur_prices','ask_start_ms','prior_short')
+    __slots__=('watch','focus_pages','targets','by_left','last_asks','scope_left','prev_prices','cur_prices','ask_start_ms','prior_short','prior_pair')
     def __init__(self,key,stop,watch):
         super().__init__(key,stop)
         self.watch=watch
@@ -88,6 +88,7 @@ class Feed(feed324.Feed):
         self.prev_prices=self.cur_prices=None
         self.ask_start_ms=None
         self.prior_short=None
+        self.prior_pair=frozenset()
         self.last_asks=frozenset()
         self.targets=None
 
@@ -134,10 +135,14 @@ class Feed(feed324.Feed):
         # Actual eligibility is rechecked on the journal, never inferred here.
         before=self.last_asks
         self.last_asks=frozenset(targets or ())
-        initial=head()
         import waxrefresh
         preliminary=None
-        if waxrefresh.request(self,initial):
+        try:
+            initial=head()
+            refresh=waxrefresh.request(self,initial)
+        finally:
+            self.prior_pair=frozenset()
+        if refresh:
             self.scope_left-=1
             preliminary=(self.focus_pages,initial)
             self.focus_pages=[]
@@ -275,6 +280,7 @@ class Feed(feed324.Feed):
             if view and any(row[1] in excluded for row in view['rows']):
                 raise base.wx.Problem('OWN_INCOMPLETE')
         data['buyer_trace327']=buyer327.trace(public,excluded,data['orders'],base.wx.eligible)
+        if self.scope_left:self.prior_pair=waxrefresh.remember(info,traces)
         data['wax_window']=info
         return data
 

@@ -7,6 +7,29 @@ from verify import check
 EMPTY=('null','blank','missing')
 
 
+def ticket(row):
+    # Only a volatile scheduling hint. Collisions cannot grant depth.
+    i,k,_,p,n,f,span,allow=waxreturn.key(row)
+    return hash((i,k,p,n,f,span,allow))
+
+
+def remember(info,traces):
+    """Only an ordinary, complete double read can suggest a brief dropout."""
+    if (len(traces)!=2 or not info['repeat'] or len(info['pages'])!=2 or
+        any(k in info for k in ('scope','split','refresh','format_pair','return_check'))):
+        return frozenset()
+    for view in (info,info['repeat']):
+        if waxwire.short(view) or view['pages'][0][2]>=100 or not all(p[1] for p in view['pages']):
+            return frozenset()
+    pair=set(map(waxreturn.key,traces[1]))
+    common=[r for r in traces[0] if r[2] and waxreturn.key(r) in pair]
+    if any(len({r[2] for r in common if r[0]==i})<5 for i in range(4)):return frozenset()
+    # Journal already holds the remaining quantity. Recording filled in row
+    # order allows replay to reject equal balances on different quantities.
+    info['pair_filled']=[[r[6] for r in rows if r[2]] for rows in traces]
+    return frozenset(map(ticket,common))
+
+
 def request(feed,page):
     if not feed.scope_left or not 20<=len(page)<100 or feed.ask_start_ms is None:return False
     stamp=getattr(page,'stamp',None)
@@ -14,12 +37,17 @@ def request(feed,page):
     a,b=feed.prev_prices,feed.cur_prices
     if not a or not b or len(b)<10:return False
     if not b.keys()-a.keys() and not any(a[k][:4]==r[:4] and a[k][4]>r[4] for k,r in b.items()):return False
-    # Even including the user's own orders, at least two products cannot
-    # supply five accounts. Only missing/empty owner fields could close gaps.
+    # Before self exclusion this is a request budget decision only.
     trace=[]
     view=waxwire.collect([],page,set(),scope=trace)
     short=waxwire.short(view)
-    if len(short)<2:return False
+    if not short:return False
+    if len(short)==1:
+        focus=[r for r in trace if r[0]==short[0]]
+        unknown=[r for r in focus if not r[2]]
+        if (len({r[2] for r in focus if r[2]})!=4 or len(unknown)!=1 or
+            unknown[0][3] not in EMPTY or ticket(unknown[0]) not in getattr(feed,'prior_pair',())):
+            return False
     trace=[r for r in trace if r[2] or r[3] in EMPTY]
     if b.keys()-a.keys():
         import waxarrival
@@ -30,7 +58,9 @@ def request(feed,page):
 def seal(data,alias):
     def pack(rows):
         return [waxreturn.seal(rows,i,alias) for i in range(4)]
-    return dict(mixed=data.get('mixed',False),pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
+    # The older journal never enabled single recovery. Keep that default.
+    single=len(waxwire.short(dict(rows=[r for r in data['prior'] if r[2]])))==1
+    return dict(**({'single':True} if single else {}),mixed=data.get('mixed',False),pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
                 reads=[pack(rows) for rows in data['reads']])
 
 
@@ -52,13 +82,41 @@ def clock(info,t,begin):
     t.update(offset_range_ms=[lo,hi],refresh_first=a,pages=t['pages']+1)
 
 
-def compare(info,x):
+def previous(db,pin,t,i,k,terms,x):
+    """Reopen exactly the adjacent A pair. Prior evidence may only veto."""
+    import cue, json, zlib, verify as v, waxscan as s
+    frames,digest=cue.material_hash(db,pin.seq)
+    check(digest==pin.key and frames[1][1]==pin.sid)
+    _,_,start,end,_,_,blob=frames[1]
+    dec=zlib.decompressobj()
+    old=json.loads(dec.decompress(blob,2000000),object_pairs_hook=v.uniq)['wax_window']
+    check(dec.eof and not dec.unused_data and old['basis']=='focus_head_pair')
+    check(not any(a in old for a in ('scope','split','refresh','format_pair','return_check')))
+    a=s.confirm_clock(s.timing(old['pages'],frames[0][3],end,start),old['repeat'],end)
+    check(not a['head_full'] and not a['repeat_full'])
+    lo,hi=a['offset_range_ms']
+    low,high=t['offset_range_ms']
+    if a['last']>=t['refresh_first']-1000 or max(lo,low)>min(hi,high):
+        raise s.Skip('prior_clock_conflict')
+    u,p,n,f,span,allow=terms
+    check(len(old['pair_filled'])==2)
+    for view,filled in zip((old,old['repeat']),old['pair_filled']):
+        rows=view['rows']
+        check(len(rows)==len(filled)<=view['pages'][0][2] and not waxwire.short(view))
+        expected=[i,k,u,p,n-f,span,allow]
+        if expected not in s.compatible(rows,x):raise s.Skip('prior_ticket_conflict')
+        amount=filled[rows.index(expected)]
+        if type(amount)is not int or amount!=f:raise s.Skip('prior_quantity_conflict')
+
+
+def compare(info,x,db=None,pin=None,t=None):
     """On the frozen wear, require five exact tickets per product in BOTH
     complete responses. The preliminary page must contain the same terms."""
     import waxscan as s
     q=info['refresh']
     check(len(q['reads'])==2 and all(len(r)==4 for r in q['reads']))
-    prior=[];common=[];gained=[];remaining=[]
+    prior=[];common=[];gained=[];remaining=[];single=q.get("single",False)
+    check(type(single)is bool)
     for i in range(4):
         before,hidden=waxreturn.read(q['prior'][i],i,x)
         blank={k for k,u,tag,*rest in q['prior'][i] if u is None and tag in EMPTY}
@@ -76,7 +134,17 @@ def compare(info,x):
         known={v[0] for v in before.values()}
         accounts={v[0] for v in left.values()}
         prior.append(len(known));common.append(len(accounts));gained.append(len(accounts-known))
+        if single and len(known)<5:
+            # A single blank must explain exactly the additional fifth owner.
+            if (len(known)!=4 or len(blank)!=1 or len(accounts)!=5 or not known<accounts
+                or not before.items()<=left.items()):
+                raise s.Skip('refresh_fifth_short')
+            k=next(iter(blank))
+            if k not in left or left[k][0] in known:raise s.Skip('refresh_fifth_short')
+            previous(db,pin,t,i,k,left[k],x)
         remaining.extend(r[2]-r[3] for r in left.values())
-    if min(common)<5 or sum(v<5 for v in prior)<2:raise s.Skip('refresh_depth_short')
+    weak=[i for i,v in enumerate(prior) if v<5]
+    if min(common)<5 or not weak or single!=(len(weak)==1):raise s.Skip('refresh_depth_short')
     return dict(before=prior,independent_pair=common,newly_visible=gained,
-                min_remaining=min(remaining),anonymous_used=0)
+                min_remaining=min(remaining),anonymous_used=0,
+                **(dict(returned_fifth=weak[0],prior_checks=2) if single else {}))
