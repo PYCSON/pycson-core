@@ -1,0 +1,980 @@
+{
+  "synthetic": true,
+  "real_windows": 0,
+  "cases": {
+    "steady": {
+      "prefix_stress": true,
+      "status": "D_observed",
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "live": true,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ]
+      ],
+      "stage": true,
+      "stress": true,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false,
+      "B_first": {
+        "view": "B_first",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "C_repeat": {
+        "view": "C_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "D_repeat": {
+        "view": "D_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "recheck": {
+        "basis": "same_six_observed_tickets",
+        "selection": false,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "b_top5_retained": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "spans_ms": [
+          23600,
+          23600,
+          23600
+        ],
+        "head_full": false,
+        "stage": true,
+        "strict": true,
+        "stress": true,
+        "observed_only": true,
+        "min_remaining": 1,
+        "b_top5_at_price": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "status": "revalued",
+        "stage_price_veto": null,
+        "strict_price_veto": null,
+        "stress_price_veto": null
+      }
+    },
+    "stage": {
+      "prefix_stress": true,
+      "status": "D_observed",
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "live": true,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ]
+      ],
+      "stage": false,
+      "stress": false,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false,
+      "B_first": {
+        "view": "B_first",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          -9.873685,
+          -9.873685
+        ],
+        "stress234": [
+          4.330104,
+          -10.189489,
+          -10.189489
+        ],
+        "stage": false,
+        "line": false,
+        "stress_line": false,
+        "price_misses": [
+          "stage",
+          "strict",
+          "stress"
+        ]
+      },
+      "C_repeat": {
+        "view": "C_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "D_repeat": {
+        "view": "D_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "recheck": {
+        "basis": "same_six_observed_tickets",
+        "selection": false,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "b_top5_retained": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "spans_ms": [
+          23600,
+          23600,
+          23600
+        ],
+        "head_full": false,
+        "stage": false,
+        "strict": false,
+        "stress": false,
+        "observed_only": true,
+        "min_remaining": 1,
+        "b_top5_at_price": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "status": "revalued",
+        "stage_price_veto": "B_first",
+        "strict_price_veto": "B_first",
+        "stress_price_veto": "B_first"
+      }
+    },
+    "fourth": {
+      "prefix_stress": true,
+      "status": "D_observed",
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "live": true,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ]
+      ],
+      "stage": true,
+      "stress": false,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false,
+      "B_first": {
+        "view": "B_first",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          -9.873685
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          -10.189489
+        ],
+        "stage": true,
+        "line": false,
+        "stress_line": false,
+        "price_misses": [
+          "strict",
+          "stress"
+        ]
+      },
+      "C_repeat": {
+        "view": "C_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "D_repeat": {
+        "view": "D_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "recheck": {
+        "basis": "same_six_observed_tickets",
+        "selection": false,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "b_top5_retained": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "spans_ms": [
+          23600,
+          23600,
+          23600
+        ],
+        "head_full": false,
+        "stage": true,
+        "strict": false,
+        "stress": false,
+        "observed_only": true,
+        "min_remaining": 1,
+        "b_top5_at_price": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "status": "revalued",
+        "stage_price_veto": null,
+        "strict_price_veto": "B_first",
+        "stress_price_veto": "B_first"
+      }
+    },
+    "same_owner": {
+      "prefix_stress": true,
+      "status": "D_observed",
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "live": true,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ]
+      ],
+      "stage": true,
+      "stress": false,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false,
+      "B_first": {
+        "view": "B_first",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          -9.873685
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          -10.189489
+        ],
+        "stage": true,
+        "line": false,
+        "stress_line": false,
+        "price_misses": [
+          "strict",
+          "stress"
+        ]
+      },
+      "C_repeat": {
+        "view": "C_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "D_repeat": {
+        "view": "D_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "recheck": {
+        "basis": "same_six_observed_tickets",
+        "selection": false,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "b_top5_retained": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "spans_ms": [
+          23600,
+          23600,
+          23600
+        ],
+        "head_full": false,
+        "stage": true,
+        "strict": false,
+        "stress": false,
+        "observed_only": true,
+        "min_remaining": 1,
+        "b_top5_at_price": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "status": "revalued",
+        "stage_price_veto": null,
+        "strict_price_veto": "B_first",
+        "stress_price_veto": "B_first"
+      }
+    },
+    "early_repeat": {
+      "prefix_stress": true,
+      "status": "D_observed",
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "live": true,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          3.42263
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ]
+      ],
+      "stage": false,
+      "stress": false,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false,
+      "B_first": {
+        "view": "B_first",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "C_repeat": {
+        "view": "C_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          -9.873685,
+          -9.873685
+        ],
+        "stress234": [
+          4.330104,
+          -10.189489,
+          -10.189489
+        ],
+        "stage": false,
+        "line": false,
+        "stress_line": false,
+        "price_misses": [
+          "stage",
+          "strict",
+          "stress"
+        ]
+      },
+      "D_repeat": {
+        "view": "D_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "recheck": {
+        "basis": "same_six_observed_tickets",
+        "selection": false,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "b_top5_retained": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "spans_ms": [
+          23600,
+          23600,
+          23600
+        ],
+        "head_full": false,
+        "stage": false,
+        "strict": false,
+        "stress": false,
+        "observed_only": true,
+        "min_remaining": 1,
+        "b_top5_at_price": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "status": "revalued",
+        "stage_price_veto": "C_repeat",
+        "strict_price_veto": "C_repeat",
+        "stress_price_veto": "C_repeat"
+      }
+    },
+    "strong": {
+      "prefix_stress": true,
+      "status": "D_observed",
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "live": true,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ]
+      ],
+      "stage": true,
+      "stress": true,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false,
+      "B_first": {
+        "view": "B_first",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "C_repeat": {
+        "view": "C_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "D_repeat": {
+        "view": "D_repeat",
+        "sale_pct": 6,
+        "controls": true,
+        "net234": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "stress234": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "stage": true,
+        "line": true,
+        "stress_line": true,
+        "price_misses": []
+      },
+      "recheck": {
+        "basis": "same_six_observed_tickets",
+        "selection": false,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "b_top5_retained": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "spans_ms": [
+          23600,
+          23600,
+          23600
+        ],
+        "head_full": false,
+        "stage": true,
+        "strict": true,
+        "stress": true,
+        "observed_only": true,
+        "min_remaining": 1,
+        "b_top5_at_price": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "status": "revalued",
+        "stage_price_veto": null,
+        "strict_price_veto": null,
+        "stress_price_veto": null
+      }
+    },
+    "short": {
+      "prefix_stress": null,
+      "status": "D_observed",
+      "depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "live": true,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        null,
+        null
+      ],
+      "stage": null,
+      "stress": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false,
+      "recheck": {
+        "basis": "same_six_observed_tickets",
+        "selection": false,
+        "accounts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "b_top5_retained": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "spans_ms": [
+          23600,
+          23600,
+          23600
+        ],
+        "head_full": false,
+        "stage": null,
+        "strict": null,
+        "stress": null,
+        "observed_only": true,
+        "status": "common_depth_short"
+      }
+    },
+    "material_loss": {
+      "prefix_stress": null,
+      "status": "original_lost",
+      "depth": null,
+      "live": null,
+      "prefix": [
+        [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        null
+      ],
+      "stage": null,
+      "stress": null,
+      "original": [
+        10,
+        9
+      ],
+      "first": {
+        "bid_seq": 4,
+        "normalized": "200051751360297203/500000000000000000",
+        "gallery": 4,
+        "cs20": 6,
+        "retained": 10,
+        "added": 0,
+        "face_mills": 30000,
+        "min_observed_ms": 62999,
+        "min_price_age_ms": 2999,
+        "tape_only": 0
+      },
+      "replaced": 0,
+      "executed": false
+    }
+  }
+}
