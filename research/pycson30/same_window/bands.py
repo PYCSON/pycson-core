@@ -31,10 +31,10 @@ def intersection(cond, transform, base):
     hi=min(base[1],(h-v.GUARD-a)/m)
     return (lo,hi) if lo<hi else None
 
-def exposure(row):
+def exposure(row,*,require_user=True):
     # Only for ranking visible offers. Never project num into deliverable quantity.
     num,real,fr=(row[k][1] for k in ('num','real','frozen'))
-    return (row['user'] and row['oid'] and row['fen']>0 and row['active']
+    return ((row['user'] or not require_user) and row['oid'] and row['fen']>0 and row['active']
             and row['order_type'] in ('text','integer','prefixed')
             and num and real is not None and real<=num and fr==0
             and row['created'][2]=='past'

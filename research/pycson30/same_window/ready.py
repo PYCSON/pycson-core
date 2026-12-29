@@ -108,6 +108,12 @@ class Gated(follow.Series):
             if now>=until:return stop('no_fit_in_time')
             self.sleep(min(200,until-now)/1000)
 
+    def record(self,kind,data):
+        if self.follow and data.get('stop_reason') in ('prefix_bound','no_common_five','no_ten'):
+            import depthloss
+            depthloss.attach(self,data)
+        return super().record(kind,data)
+
     def early_check(self,first):
         stamp=first['stamps'][0][0]
         if stamp<self.release:return 'before_material'

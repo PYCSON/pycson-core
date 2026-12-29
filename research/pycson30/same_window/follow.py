@@ -340,7 +340,9 @@ class Series(paired.Pair):
 
 def present(data):
     info=data.get('follow')
-    if not info:return paired.present(data)
+    if not info:
+        import depthloss
+        return paired.present(data)+depthloss.present(data)
     text=('首读按字段筛选。' if info.get('basis')=='aligned_now' else '首读字段不足，仅作可见价对照。')
     plan=data.get('first_decision',{}).get('pressure_example',{})
     if plan.get('repriced_count'):
