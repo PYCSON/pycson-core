@@ -42,6 +42,8 @@ const env={
       location='https://buff.163.com/goods/'+m.goods;nav.check(location);reply(true);
       // One offline comparison changes only initial navigation time.
       if(count===1&&process.argv[2]==='eventWide')clock+=3000;
+      // B already contains the cut. Align the virtual server's first response with its fixture.
+      if(count===1&&process.argv[2]==='cut_snapshot')clock+=2800;
       clock+=400;const begun=clock;clock+=100;
       request.receive({request:{method:'GET',url:'https://buff.163.com/api/market/goods/buy_order?game=csgo&goods_id='+m.goods},
         response:{status:200,content:{mimeType:'application/json'},headers:[{name:'Date',value:new Date(begun).toUTCString()}]},

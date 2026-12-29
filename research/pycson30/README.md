@@ -1,6 +1,10 @@
 # PYCSON 市场研究与同窗核验
 
-**最近更新 · 2026-12-30**　[DMarket 求购字段与费率审查](audits/dmarket/README.md) · [六读反例](audits/dmarket/synthetic.json)
+**最近更新 · 2026-12-30**　[BUFF 原件降价与四品同窗核验](same_window/PRICECUT.md) · [两版写入器前后对照](same_window/QA/cut_result.json)
+
+十件均留存也能触发四品求购核验，真实降价与新料共用一至两个补料位。11 组合成对照从 1 组到 5 组走完 D，换号重挂提前排除。真实合格窗口新增 0。保留原十件、原价和 16 页上限。
+
+**上一阶段 · 2026-12-30**　[DMarket 求购字段与费率审查](audits/dmarket/README.md) · [六读反例](audits/dmarket/synthetic.json)
 
 排除 DMarket 已核对的汇总接口用于确认同一批买家。即使每遍每品各有五名且所有价格、条件和数量完全相同，六次共同原单仍可能为零。未新增真实合格窗口，保留 TapeProof 桌面包。
 

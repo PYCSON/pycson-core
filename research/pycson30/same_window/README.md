@@ -11,7 +11,7 @@ python -B QA/run_offline.py
 python -B QA/run_offline.py --all
 ```
 
-快速检查会验证面板语法、八项时钟测试、两份参考结果以及两版数据库的崩溃恢复。完整检查包含 250 项同窗、228 项采集器和 68 项备用渠道测试。复跑同一组数据不增加窗口。
+快速检查会验证面板语法、八项时钟测试、两份参考结果以及两版数据库的崩溃恢复。完整检查包含 254 项同窗、228 项采集器和 68 项备用渠道测试。复跑同一组数据不增加窗口。
 
 ## 本地接入
 
@@ -26,7 +26,7 @@ python -B QA/run_offline.py --all
 
 | 检查点 | 如何判断 | 代码 |
 |---|---|---|
-| B 读页之前 | 只取已写入记录。排除 Falak、缺失字段、冲突物品和负面事件。只在留存 8 或 9 件加新料可配平的条件下继续 | [ready](ready.py)、[cue](cue.py) |
+| B 读页之前 | 只取已写入记录。排除 Falak、缺失字段、冲突物品和负面事件。只在 8 或 9 件底料加新料或[原件降价](PRICECUT.md)可配平时继续 | [ready](ready.py)、[cue](cue.py) |
 | B1 首遍 | 用实际可见的十件、共同磨损和逐品的去重价格选定首炉。尚未到达的降价不可回填 | [ten](ten.py)、[bands](bands.py)、[identity](identity.py) |
 | B2 复读 | 原件必须仍可核对。同单要按账号、店铺、条件、价格、数量、费用和时间逐项核实 | [paired](paired.py)、[accountcheck](accountcheck.py)、[windowproof](windowproof.py) |
 | C 与 D | 同一会话紧接的两次复查，逐次核对原件与价格。失败或断档就停止。后到的低价材料不能修复失效 | [follow](follow.py)、[retained](retained.py) |

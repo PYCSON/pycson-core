@@ -7,15 +7,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from test_one import T,materials,main
 from resume import journal
-import ready
+import ready,calibration
 
 def run(module,mode):
     lib=journal(module)
     stream=journal(module.with_name('stream316.py'))
+    cut=mode.startswith('cut_')
     full=materials()[:10]
     for i,q in enumerate(full):
         q['id']=str(i+4000)
-        if i>=8:q['mills']=2730
+        if not cut and i>=8:q['mills']=2730
     with TemporaryDirectory() as tmp,patch.object(lib.time,'time',return_value=(T-70000)/1000) as clock:
         home=Path(tmp)
         w=lib.Journal(home,True,60)
@@ -24,8 +25,15 @@ def run(module,mode):
             clock.return_value=(T+t)/1000
             w.batch(events)
         def scan(t,asks=True):
+            if cut and t==0 and mode=='cut_snapshot':
+                full[9]['mills']=2730
+            if cut and t==60000 and mode=='cut_rise_C':
+                full[9]['mills']=3000
+            if cut and t==120000 and mode=='cut_lost_D':
+                full[9]['id']='5001'
             data=dict(started=(T+t-2000)/1000,ended=(T+t)/1000,calls=2,
-               rows=full[:8] if t<=0 else full,orders=[],coverage={},book={},known={},truncated={})
+               rows=full[:9] if t<=0 and mode=='cut_mix' else
+                    full[:8] if t<=0 and not cut else full,orders=[],coverage={},book={},known={},truncated={})
             batch(t+200,[dict(kind='asks' if asks else 'bids',ts=(T+t)/1000,data=data)])
         def traffic(start,end):
             batch(end,[dict(kind='traffic',seen=10,invalid=0,ts=(T+t)/1000) for t in range(start,end+1,5000)])
@@ -40,12 +48,24 @@ def run(module,mode):
             a=now[0]-T;now[0]+=round(1000*delta);b=now[0]-T
             if a<3000<=b:
                 traffic(2900,2900)
-                quotes(3000,full[8:9] if mode=='short' else full[8:])
+                if not cut:
+                    quotes(3000,full[8:9] if mode=='short' else full[8:])
+                elif mode=='cut_relist':
+                    quotes(2990,full[9:],'removed')
+                    quotes(3000,[dict(full[9],id='6001',mills=2730)])
+                elif mode=='cut_bounce':
+                    quotes(2990,[dict(full[9],mills=3300)],'update')
+                    quotes(3000,full[9:],'update')
+                else:
+                    count={'cut_two':2,'cut_three':3,'cut_mix':2}.get(mode,1)
+                    for r in full[-count:]:r['mills']=2730
+                    quotes(3000,full[8:9] if mode=='cut_mix' else full[-count:],'update')
+                    if mode=='cut_mix':quotes(3001,full[9:])
             for t in (7500,12500,17500):
                 if a<t<=b:traffic(t,t)
         try:
             scan(-58813);scan(-35000,False);traffic(-62000,-29000)
-            s=ready.Gated(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
+            s=(calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
             ops=[]
             with main.Local(s) as server,subprocess.Popen(['node',str(Path(__file__).with_name('panel_ready.cjs')),mode],
                     text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf8') as js:
@@ -56,6 +76,12 @@ def run(module,mode):
                         ops.append(op)
                         now[0]=msg['clock']
                         if op=='/first':
+                            if mode=='cut_recover':
+                                quotes(4000,[dict(full[9],mills=3000)],'update')
+                                quotes(4100,full[9:],'update')
+                            if mode=='cut_later':
+                                full[9]['mills']=2100
+                                quotes(4000,full[9:],'update')
                             if mode=='withdraw':
                                 quotes(4000,[full[9]],'removed')
                                 quotes(4100,[dict(full[9],id='6010',mills=500)])
@@ -81,6 +107,12 @@ def run(module,mode):
             result=json.loads(s.output.read_bytes())
             q=result['gate']['before_pages']
             assert server.done and not result['confirmed_furnaces'] and result['ev_usd'] is None
+            if cut:
+                assert w.db.execute('pragma quick_check').fetchone()==('ok',)
+                assert not result['execution_verified']
+                f=result.get('follow',{})
+                assert all(v.get('postcheck',{}).get('substitutions',0)==0 for v in f.get('steps',[]))
+                return result,msg['pages']
             if mode=='short':
                 assert ops==['/arm'] and msg['pages']==0 and q['status']=='no_fit_in_time'
             elif mode=='withdraw':

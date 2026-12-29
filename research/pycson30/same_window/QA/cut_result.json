@@ -1,0 +1,527 @@
+{
+  "baseline": {
+    "cases": {
+      "bounce": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "later": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "lost_D": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "mix": {
+        "CD": 2,
+        "before_first_ms": 459,
+        "cuts": null,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29460,
+        "field_stage": true,
+        "pages": 16,
+        "paired": 1,
+        "plan": "9+1",
+        "retained": 9,
+        "saved_mills": null,
+        "stop": "D_observed",
+        "trace": [
+          29460,
+          29460,
+          29460
+        ]
+      },
+      "one": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "recover": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "relist": {
+        "CD": 0,
+        "before_first_ms": 460,
+        "cuts": null,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29730,
+        "field_stage": false,
+        "pages": 8,
+        "paired": 1,
+        "plan": "9+1",
+        "retained": 9,
+        "saved_mills": null,
+        "stop": "C_original_missing",
+        "trace": [
+          29730
+        ]
+      },
+      "rise_C": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "snapshot": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "three": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "two": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      }
+    },
+    "real_ev": null,
+    "real_windows": 0,
+    "synthetic": true,
+    "writers": [
+      "legacy317",
+      "base327"
+    ]
+  },
+  "baseline_commit": "fc375ce8091bcd04377821b0f526ec8b5810a414",
+  "current": {
+    "cases": {
+      "bounce": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "later": {
+        "CD": 2,
+        "before_first_ms": 460,
+        "cuts": 1,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29730,
+        "field_stage": true,
+        "pages": 16,
+        "paired": 1,
+        "plan": "9+1",
+        "retained": 10,
+        "saved_mills": 270,
+        "stop": "D_observed",
+        "trace": [
+          29730,
+          29730,
+          29730
+        ]
+      },
+      "lost_D": {
+        "CD": 1,
+        "before_first_ms": 460,
+        "cuts": 1,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29730,
+        "field_stage": false,
+        "pages": 12,
+        "paired": 1,
+        "plan": "9+1",
+        "retained": 10,
+        "saved_mills": 270,
+        "stop": "D_original_missing",
+        "trace": [
+          29730,
+          29730
+        ]
+      },
+      "mix": {
+        "CD": 2,
+        "before_first_ms": 459,
+        "cuts": 1,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29460,
+        "field_stage": true,
+        "pages": 16,
+        "paired": 1,
+        "plan": "8+2",
+        "retained": 9,
+        "saved_mills": 270,
+        "stop": "D_observed",
+        "trace": [
+          29460,
+          29460,
+          29460
+        ]
+      },
+      "one": {
+        "CD": 2,
+        "before_first_ms": 460,
+        "cuts": 1,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29730,
+        "field_stage": true,
+        "pages": 16,
+        "paired": 1,
+        "plan": "9+1",
+        "retained": 10,
+        "saved_mills": 270,
+        "stop": "D_observed",
+        "trace": [
+          29730,
+          29730,
+          29730
+        ]
+      },
+      "recover": {
+        "CD": 0,
+        "before_first_ms": 460,
+        "cuts": 1,
+        "depth": [],
+        "face_mills": 29730,
+        "field_stage": null,
+        "pages": 4,
+        "paired": 0,
+        "plan": "9+1",
+        "retained": 10,
+        "saved_mills": 270,
+        "stop": "first_lost",
+        "trace": []
+      },
+      "relist": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "rise_C": {
+        "CD": 0,
+        "before_first_ms": 460,
+        "cuts": 1,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29730,
+        "field_stage": false,
+        "pages": 8,
+        "paired": 1,
+        "plan": "9+1",
+        "retained": 10,
+        "saved_mills": 270,
+        "stop": "C_original_missing",
+        "trace": [
+          29730
+        ]
+      },
+      "snapshot": {
+        "CD": 2,
+        "before_first_ms": 3460,
+        "cuts": 1,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29730,
+        "field_stage": true,
+        "pages": 16,
+        "paired": 1,
+        "plan": "9+1",
+        "retained": 10,
+        "saved_mills": 270,
+        "stop": "D_observed",
+        "trace": [
+          29730,
+          29730,
+          29730
+        ]
+      },
+      "three": {
+        "CD": 0,
+        "before_first_ms": null,
+        "cuts": null,
+        "depth": [],
+        "face_mills": null,
+        "field_stage": null,
+        "pages": 0,
+        "paired": 0,
+        "plan": null,
+        "retained": null,
+        "saved_mills": null,
+        "stop": "no_fit_in_time",
+        "trace": []
+      },
+      "two": {
+        "CD": 2,
+        "before_first_ms": 460,
+        "cuts": 2,
+        "depth": [
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "face_mills": 29460,
+        "field_stage": true,
+        "pages": 16,
+        "paired": 1,
+        "plan": "8+2",
+        "retained": 10,
+        "saved_mills": 540,
+        "stop": "D_observed",
+        "trace": [
+          29460,
+          29460,
+          29460
+        ]
+      }
+    },
+    "real_ev": null,
+    "real_windows": 0,
+    "synthetic": true,
+    "writers": [
+      "legacy317",
+      "base327"
+    ]
+  }
+}
