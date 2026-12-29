@@ -1,0 +1,1093 @@
+{
+  "cases": {
+    "all": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 0,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 0
+      },
+      "locked": true,
+      "locked_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "locked_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "locked_status": "revalued",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "disjoint": {
+      "calls": [
+        4,
+        8,
+        4,
+        4
+      ],
+      "cost": null,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 18,
+        "missing": 2,
+        "normalized": "301/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 1,
+        "unidentified_orders": 2
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": null,
+      "locked_pair": [],
+      "locked_status": null,
+      "normal": null,
+      "normal_B": null,
+      "normal_depth": null,
+      "original": [],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "duplicate": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 1,
+        "normalized": "301/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 1,
+        "unidentified_orders": 0
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ]
+      ],
+      "locked_status": "common_depth_short",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "filled": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 19,
+        "missing": 1,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 1,
+        "unidentified_orders": 0
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ]
+      ],
+      "locked_status": "common_depth_short",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "hidden": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 19,
+        "missing": 1,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 1
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ]
+      ],
+      "locked_status": "common_depth_short",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "lower": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 0,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 0
+      },
+      "locked": true,
+      "locked_B": [
+        4.057862,
+        3.150387,
+        1.153943
+      ],
+      "locked_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "locked_status": "revalued",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "none": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 0,
+        "missing": 20,
+        "normalized": "301/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 20,
+        "unidentified_orders": 0
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "locked_pair": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "locked_status": "common_depth_short",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "one_short": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 19,
+        "missing": 1,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 1,
+        "unidentified_orders": 0
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ]
+      ],
+      "locked_status": "common_depth_short",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "removed": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 0,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 0
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": null,
+      "locked_pair": [],
+      "locked_status": null,
+      "normal": null,
+      "normal_B": null,
+      "normal_depth": null,
+      "original": [
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "same_span": {
+      "calls": [
+        4,
+        8,
+        4,
+        4
+      ],
+      "cost": null,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 18,
+        "missing": 2,
+        "normalized": "301/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 2
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": null,
+      "locked_pair": [],
+      "locked_status": null,
+      "normal": null,
+      "normal_B": null,
+      "normal_depth": null,
+      "original": [],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "strong": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 0,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 0
+      },
+      "locked": true,
+      "locked_B": [
+        4.057862,
+        3.150387,
+        2.515155
+      ],
+      "locked_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "locked_status": "revalued",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "switch": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 0,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 0
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "locked_status": "common_depth_short",
+      "normal": null,
+      "normal_B": null,
+      "normal_depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "two": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 0,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 0
+      },
+      "locked": true,
+      "locked_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "locked_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "locked_status": "revalued",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "unknown": {
+      "calls": [
+        4,
+        5,
+        4,
+        4
+      ],
+      "cost": null,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 0,
+        "missing": 20,
+        "normalized": "301/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 20
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": null,
+      "locked_pair": [],
+      "locked_status": null,
+      "normal": null,
+      "normal_B": null,
+      "normal_depth": null,
+      "original": [],
+      "price_veto": null,
+      "substitutions": 0
+    },
+    "weak": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 0,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 0,
+        "unidentified_orders": 0
+      },
+      "locked": false,
+      "locked_B": [
+        4.057862,
+        3.150387,
+        -1.296238
+      ],
+      "locked_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "locked_status": "revalued",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": "B_first",
+      "substitutions": 0
+    },
+    "worn": {
+      "calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cost": 30000,
+      "ev": null,
+      "execution": false,
+      "head": {
+        "accounts": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "anonymous_used": 0,
+        "full": false,
+        "identified_orders": 20,
+        "missing": 1,
+        "normalized": "381/1000",
+        "scope": "eligible_first_page_only",
+        "selection": false,
+        "unavoidable_missing": 1,
+        "unidentified_orders": 0
+      },
+      "locked": null,
+      "locked_B": null,
+      "locked_depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "locked_pair": [
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4
+        ]
+      ],
+      "locked_status": "common_depth_short",
+      "normal": true,
+      "normal_B": [
+        4.330104,
+        3.42263,
+        2.515155
+      ],
+      "normal_depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "price_veto": null,
+      "substitutions": 0
+    }
+  },
+  "market_windows_added": 0,
+  "synthetic": true
+}
