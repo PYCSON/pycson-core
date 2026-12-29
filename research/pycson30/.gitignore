@@ -1,0 +1,23 @@
+# Generated files stay on the machine that observed them.
+Reports/
+Market316/
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.har
+*.zip
+*.writing
+*.env
+**/cookies*.txt
+*cookie*.json
+check316*.json
+review*.json
+research316*
+buff_depth*.json
+one_*.json
+wax_focus*.json
+match_*.json
+__pycache__/
+*.py[cod]
