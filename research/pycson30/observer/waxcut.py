@@ -41,11 +41,16 @@ def choose(pool,books,i,seconds,*,require_cut=True):
     """
     import waxscan as s
     deadline=time.perf_counter()+seconds
-    weak=i if isinstance(i,frozenset) else {i}
+    # Dynamic intervals are used only when the unfiltered counts look full.
+    bands=i if isinstance(i,dict) else None
+    if bands is None:weak=i if isinstance(i,frozenset) else {i}
     search=ten.Finder(pool)
     ends=sorted({z for b in books for v in b.values() for z in v[-1]})
     best=picked=None
     for lo,hi in pairwise(ends):
+        if bands is not None:
+            weak=bands.get((lo,hi))
+            if not weak:continue
         fourth=[]
         for j,book in enumerate(books):
             named={};unknown=[]

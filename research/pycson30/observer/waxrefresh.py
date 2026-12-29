@@ -30,6 +30,35 @@ def remember(info,traces):
     return frozenset(map(ticket,common))
 
 
+def wear_gaps(trace,prior):
+    """Before self exclusion. No direct four-book solution may be displaced.
+    Return only intervals in which a fresh pair might explain the shortage.
+    """
+    from itertools import pairwise
+    import waxscope
+    books=[waxscope.parse(j,waxscope.pack(j,[trace])[0]) for j in range(4)]
+    ends=sorted({z for book in books for r in book.values() for z in r[-1]})
+    # One-product recovery still requires exactly one blank and an adjacent
+    # double-read hint. Verify the exact A binding from the journal later.
+    hints=set()
+    for i in range(4):
+        missing=[r for r in trace if r[0]==i and not r[2]]
+        if len(missing)==1 and ticket(missing[0]) in prior:hints.add(i)
+    gaps={}
+    for lo,hi in pairwise(ends):
+        depth=[];blanks=[]
+        for book in books:
+            active=[r for r in book.values() if r[-1][0]<=lo<r[-1][1]]
+            depth.append(len({r[0] for r in active if r[0]}))
+            blanks.append(sum(r[1] in EMPTY for r in active))
+        weak=frozenset(i for i,v in enumerate(depth) if v<5)
+        if not weak:return {}
+        if any(depth[i]+blanks[i]<5 for i in weak):continue
+        if len(weak)==1 and not weak<=hints:continue
+        gaps[lo,hi]=weak
+    return gaps
+
+
 def request(feed,page):
     if not feed.scope_left or not 20<=len(page)<100 or feed.ask_start_ms is None:return False
     stamp=getattr(page,'stamp',None)
@@ -41,7 +70,7 @@ def request(feed,page):
     trace=[]
     view=waxwire.collect([],page,set(),scope=trace)
     short=waxwire.short(view)
-    if not short:return False
+    if not short and not any(r[3] in EMPTY for r in trace):return False
     if len(short)==1:
         focus=[r for r in trace if r[0]==short[0]]
         unknown=[r for r in focus if not r[2]]
@@ -49,10 +78,13 @@ def request(feed,page):
             unknown[0][3] not in EMPTY or ticket(unknown[0]) not in getattr(feed,'prior_pair',())):
             return False
     trace=[r for r in trace if r[2] or r[3] in EMPTY]
+    weak=frozenset(short) if short else wear_gaps(trace,getattr(feed,'prior_pair',()))
+    if not weak:return False
     if b.keys()-a.keys():
         import waxarrival
-        return waxarrival.preflight(a,b,trace,frozenset(short))
-    return waxcut.preflight(a,b,trace,frozenset(short))
+        probe=waxarrival.preflight(a,b,trace,weak)
+    else:probe=waxcut.preflight(a,b,trace,weak)
+    return 'wear_gap' if probe and not short else probe
 
 
 def seal(data,alias):
@@ -60,7 +92,9 @@ def seal(data,alias):
         return [waxreturn.seal(rows,i,alias) for i in range(4)]
     # The older journal never enabled single recovery. Keep that default.
     single=len(waxwire.short(dict(rows=[r for r in data['prior'] if r[2]])))==1
-    return dict(**({'single':True} if single else {}),mixed=data.get('mixed',False),pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
+    flags={'single':True} if single else {}
+    if data.get('wear_gap'):flags={'wear_gap':True}
+    return dict(**flags,mixed=data.get('mixed',False),pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
                 reads=[pack(rows) for rows in data['reads']])
 
 
@@ -109,6 +143,18 @@ def previous(db,pin,t,i,k,terms,x):
         if type(amount)is not int or amount!=f:raise s.Skip('prior_quantity_conflict')
 
 
+def replay_gap(q):
+    """Use the independently journaled W0 to veto, including failed recovery."""
+    import waxscan as s
+    named=[];raw=[]
+    for i,part in enumerate(q['prior']):
+        raw.append(len({r[1] for r in part if r[1]}))
+        named.extend([i,k,u,p,n-f,span,allow] for k,u,tag,p,n,f,span,allow in part if u)
+    missing=min(s.shortage(b) for lo,hi,b in s.segments(s.prepare(named)))
+    if not missing:raise s.Skip('refresh_direct_available')
+    return dict(before_wear=raw,no_common_wear=True,min_joint_missing=missing)
+
+
 def compare(info,x,db=None,pin=None,t=None):
     """On the frozen wear, require five exact tickets per product in BOTH
     complete responses. The preliminary page must contain the same terms."""
@@ -117,6 +163,14 @@ def compare(info,x,db=None,pin=None,t=None):
     check(len(q['reads'])==2 and all(len(r)==4 for r in q['reads']))
     prior=[];common=[];gained=[];remaining=[];single=q.get("single",False)
     check(type(single)is bool)
+    wear_gap=q.get('wear_gap',False)
+    check(type(wear_gap)is bool)
+    if wear_gap:
+        # At the actual locked wear, the short products can differ from
+        # those in another interval. Recompute rather than trust the hint.
+        check(not single)
+        single=sum(len({v[0] for v in waxreturn.read(part,i,x)[0].values()})<5
+                   for i,part in enumerate(q['prior']))==1
     for i in range(4):
         before,hidden=waxreturn.read(q['prior'][i],i,x)
         blank={k for k,u,tag,*rest in q['prior'][i] if u is None and tag in EMPTY}
