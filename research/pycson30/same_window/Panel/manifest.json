@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "PYCSON 同窗复核 BCD",
+  "version": "1.0",
+  "devtools_page": "devtools.html",
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src http://127.0.0.1:*; object-src 'none'; form-action 'none'; base-uri 'none'"
+  },
+  "background": {
+    "service_worker": "route.js"
+  }
+}

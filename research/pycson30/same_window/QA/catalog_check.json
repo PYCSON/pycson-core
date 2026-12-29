@@ -1,0 +1,1490 @@
+{
+ "game_sha": "741aaab106a118e57764ee5ce210801a71cab02b",
+ "index_sha": "dc3c30a0162ff08d29495e2449353fc3b31137dd",
+ "cases": [
+  {
+   "group": "Breakout",
+   "kind": "inputs",
+   "name": "Desert Eagle | Conspiracy",
+   "paint": "351",
+   "kit": "cu_deagle_aureus",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Breakout Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.3
+   ],
+   "game_range": [
+    0,
+    0.3
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_4_legendary"
+  },
+  {
+   "group": "Breakout",
+   "kind": "inputs",
+   "name": "Five-SeveN | Fowl Play",
+   "paint": "352",
+   "kit": "aq_57_feathers",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Breakout Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_4_legendary"
+  },
+  {
+   "group": "Breakout",
+   "kind": "inputs",
+   "name": "Glock-18 | Water Elemental",
+   "paint": "353",
+   "kit": "cu_glock-liquescent",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Breakout Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_4_legendary"
+  },
+  {
+   "group": "Breakout",
+   "kind": "outputs",
+   "name": "M4A1-S | Cyrex",
+   "paint": "360",
+   "kit": "cu_m4a1s_cyrex",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Breakout Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.5
+   ],
+   "game_range": [
+    0,
+    0.5
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_4_ancient"
+  },
+  {
+   "group": "Breakout",
+   "kind": "outputs",
+   "name": "P90 | Asiimov",
+   "paint": "359",
+   "kit": "cu_p90-asiimov",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Breakout Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.92
+   ],
+   "game_range": [
+    0,
+    0.92
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_4_ancient"
+  },
+  {
+   "group": "CS20",
+   "kind": "inputs",
+   "name": "AUG | Death by Puppy",
+   "paint": "913",
+   "kit": "am_aug_death_by_doggy",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The CS20 Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.4
+   ],
+   "game_range": [
+    0,
+    0.4
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_24_legendary"
+  },
+  {
+   "group": "CS20",
+   "kind": "inputs",
+   "name": "MP9 | Hydra",
+   "paint": "910",
+   "kit": "cu_mp9_hydra",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The CS20 Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_24_legendary"
+  },
+  {
+   "group": "CS20",
+   "kind": "inputs",
+   "name": "P90 | Nostalgia",
+   "paint": "911",
+   "kit": "cu_p90_nostalgia",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The CS20 Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.57
+   ],
+   "game_range": [
+    0,
+    0.57
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_24_legendary"
+  },
+  {
+   "group": "CS20",
+   "kind": "outputs",
+   "name": "AWP | Wildfire",
+   "paint": "917",
+   "kit": "cu_awp_wildfire",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The CS20 Collection",
+   "stattrak": true,
+   "index_range": [
+    0.01,
+    0.7
+   ],
+   "game_range": [
+    0.01,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_24_ancient"
+  },
+  {
+   "group": "CS20",
+   "kind": "outputs",
+   "name": "FAMAS | Commemoration",
+   "paint": "919",
+   "kit": "gs_famas_legacy_gold",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The CS20 Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.5
+   ],
+   "game_range": [
+    0,
+    0.5
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_24_ancient"
+  },
+  {
+   "group": "Chroma 2",
+   "kind": "inputs",
+   "name": "FAMAS | Djinn",
+   "paint": "429",
+   "kit": "aq_famas_jinn",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Chroma 2 Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_7_legendary"
+  },
+  {
+   "group": "Chroma 2",
+   "kind": "inputs",
+   "name": "Five-SeveN | Monkey Business",
+   "paint": "427",
+   "kit": "cu_fiveseven_banana",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Chroma 2 Collection",
+   "stattrak": true,
+   "index_range": [
+    0.1,
+    0.9
+   ],
+   "game_range": [
+    0.1,
+    0.9
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_7_legendary"
+  },
+  {
+   "group": "Chroma 2",
+   "kind": "inputs",
+   "name": "Galil AR | Eco",
+   "paint": "428",
+   "kit": "cu_galil_eco",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Chroma 2 Collection",
+   "stattrak": true,
+   "index_range": [
+    0.1,
+    0.85
+   ],
+   "game_range": [
+    0.1,
+    0.85
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_7_legendary"
+  },
+  {
+   "group": "Chroma 2",
+   "kind": "outputs",
+   "name": "M4A1-S | Hyper Beast",
+   "paint": "430",
+   "kit": "cu_m4a1_hyper_beast",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Chroma 2 Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_7_ancient"
+  },
+  {
+   "group": "Chroma 2",
+   "kind": "outputs",
+   "name": "MAC-10 | Neon Rider",
+   "paint": "433",
+   "kit": "cu_mac10_neonrider",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Chroma 2 Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.45
+   ],
+   "game_range": [
+    0,
+    0.45
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_7_ancient"
+  },
+  {
+   "group": "Danger Zone",
+   "kind": "inputs",
+   "name": "Desert Eagle | Mecha Industries",
+   "paint": "805",
+   "kit": "gs_deagle_mecha",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Danger Zone Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.6
+   ],
+   "game_range": [
+    0,
+    0.6
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_21_legendary"
+  },
+  {
+   "group": "Danger Zone",
+   "kind": "inputs",
+   "name": "MP5-SD | Phosphor",
+   "paint": "810",
+   "kit": "gs_mp5_festival_drip",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Danger Zone Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.8
+   ],
+   "game_range": [
+    0,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_21_legendary"
+  },
+  {
+   "group": "Danger Zone",
+   "kind": "inputs",
+   "name": "UMP-45 | Momentum",
+   "paint": "802",
+   "kit": "cu_ump_arrows",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Danger Zone Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.5
+   ],
+   "game_range": [
+    0,
+    0.5
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_21_legendary"
+  },
+  {
+   "group": "Danger Zone",
+   "kind": "outputs",
+   "name": "AK-47 | Asiimov",
+   "paint": "801",
+   "kit": "cu_ak47_asiimov",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Danger Zone Collection",
+   "stattrak": true,
+   "index_range": [
+    0.05,
+    0.7
+   ],
+   "game_range": [
+    0.05,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_21_ancient"
+  },
+  {
+   "group": "Danger Zone",
+   "kind": "outputs",
+   "name": "AWP | Neo-Noir",
+   "paint": "803",
+   "kit": "cu_awp_neonoir",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Danger Zone Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.5
+   ],
+   "game_range": [
+    0,
+    0.5
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_21_ancient"
+  },
+  {
+   "group": "Dreams & Nightmares",
+   "kind": "inputs",
+   "name": "Dual Berettas | Melondrama",
+   "paint": "1126",
+   "kit": "cu_elites_beware",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Dreams & Nightmares Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_30_legendary"
+  },
+  {
+   "group": "Dreams & Nightmares",
+   "kind": "inputs",
+   "name": "FAMAS | Rapid Eye Movement",
+   "paint": "1127",
+   "kit": "gs_famas_rapid_eyes",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Dreams & Nightmares Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_30_legendary"
+  },
+  {
+   "group": "Dreams & Nightmares",
+   "kind": "inputs",
+   "name": "MP7 | Abyssal Apparition",
+   "paint": "1133",
+   "kit": "cu_mp7_fear",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Dreams & Nightmares Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_30_legendary"
+  },
+  {
+   "group": "Dreams & Nightmares",
+   "kind": "outputs",
+   "name": "AK-47 | Nightwish",
+   "paint": "1141",
+   "kit": "cu_ak47_nightwish",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Dreams & Nightmares Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_30_ancient"
+  },
+  {
+   "group": "Dreams & Nightmares",
+   "kind": "outputs",
+   "name": "MP9 | Starlight Protector",
+   "paint": "1134",
+   "kit": "gs_mp9_starlight",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Dreams & Nightmares Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.8
+   ],
+   "game_range": [
+    0,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_30_ancient"
+  },
+  {
+   "group": "Fracture",
+   "kind": "inputs",
+   "name": "Glock-18 | Vogue",
+   "paint": "963",
+   "kit": "cu_glock_eyecontact",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Fracture Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.75
+   ],
+   "game_range": [
+    0,
+    0.75
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_26_legendary"
+  },
+  {
+   "group": "Fracture",
+   "kind": "inputs",
+   "name": "M4A4 | Tooth Fairy",
+   "paint": "971",
+   "kit": "cu_m4a4_queenfairy",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Fracture Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.73
+   ],
+   "game_range": [
+    0,
+    0.73
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_26_legendary"
+  },
+  {
+   "group": "Fracture",
+   "kind": "inputs",
+   "name": "XM1014 | Entombed",
+   "paint": "970",
+   "kit": "cu_xm1014_amulet_blue",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Fracture Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.5
+   ],
+   "game_range": [
+    0,
+    0.5
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_26_legendary"
+  },
+  {
+   "group": "Fracture",
+   "kind": "outputs",
+   "name": "AK-47 | Legion of Anubis",
+   "paint": "959",
+   "kit": "cu_ak47_anubis",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Fracture Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_26_ancient"
+  },
+  {
+   "group": "Fracture",
+   "kind": "outputs",
+   "name": "Desert Eagle | Printstream",
+   "paint": "962",
+   "kit": "cu_deag_printstream",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Fracture Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.8
+   ],
+   "game_range": [
+    0,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_26_ancient"
+  },
+  {
+   "group": "Gallery",
+   "kind": "inputs",
+   "name": "AK-47 | The Outsiders",
+   "paint": "113",
+   "kit": "ak47_t_bus",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Gallery Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.9
+   ],
+   "game_range": [
+    0,
+    0.9
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_34_legendary"
+  },
+  {
+   "group": "Gallery",
+   "kind": "inputs",
+   "name": "P250 | Epicenter",
+   "paint": "130",
+   "kit": "p250_impact",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Gallery Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.8
+   ],
+   "game_range": [
+    0,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_34_legendary"
+  },
+  {
+   "group": "Gallery",
+   "kind": "inputs",
+   "name": "UMP-45 | Neo-Noir",
+   "paint": "131",
+   "kit": "ump45_neo_noir",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Gallery Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_34_legendary"
+  },
+  {
+   "group": "Gallery",
+   "kind": "outputs",
+   "name": "Glock-18 | Gold Toof",
+   "paint": "129",
+   "kit": "glock_chomper",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Gallery Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.730496
+   ],
+   "game_range": [
+    0,
+    0.730496
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_34_ancient"
+  },
+  {
+   "group": "Gallery",
+   "kind": "outputs",
+   "name": "M4A1-S | Vaporwave",
+   "paint": "106",
+   "kit": "m4a1s_vaporwave",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Gallery Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.597321
+   ],
+   "game_range": [
+    0,
+    0.597321
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_34_ancient"
+  },
+  {
+   "group": "Glove",
+   "kind": "inputs",
+   "name": "FAMAS | Mecha Industries",
+   "paint": "626",
+   "kit": "gs_famas_mecha",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Glove Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.5
+   ],
+   "game_range": [
+    0,
+    0.5
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_15_legendary"
+  },
+  {
+   "group": "Glove",
+   "kind": "inputs",
+   "name": "P90 | Shallow Grave",
+   "paint": "636",
+   "kit": "gs_p90_shallow_grave",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Glove Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.75
+   ],
+   "game_range": [
+    0,
+    0.75
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_15_legendary"
+  },
+  {
+   "group": "Glove",
+   "kind": "inputs",
+   "name": "Sawed-Off | Wasteland Princess",
+   "paint": "638",
+   "kit": "cu_wp_sawedoff",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Glove Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_15_legendary"
+  },
+  {
+   "group": "Glove",
+   "kind": "outputs",
+   "name": "M4A4 | Buzz Kill",
+   "paint": "632",
+   "kit": "gs_m4a4_sector",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Glove Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_15_ancient"
+  },
+  {
+   "group": "Glove",
+   "kind": "outputs",
+   "name": "SSG 08 | Dragonfire",
+   "paint": "624",
+   "kit": "cu_ssg08_dragonfire_scope",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Glove Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.5
+   ],
+   "game_range": [
+    0,
+    0.5
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_15_ancient"
+  },
+  {
+   "group": "Prisma",
+   "kind": "inputs",
+   "name": "AUG | Momentum",
+   "paint": "845",
+   "kit": "cu_aug_momentum",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Prisma Collection",
+   "stattrak": true,
+   "index_range": [
+    0.05,
+    1
+   ],
+   "game_range": [
+    0.05,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_22_legendary"
+  },
+  {
+   "group": "Prisma",
+   "kind": "inputs",
+   "name": "R8 Revolver | Skull Crusher",
+   "paint": "843",
+   "kit": "cu_revolver_oppressor",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Prisma Collection",
+   "stattrak": true,
+   "index_range": [
+    0.25,
+    0.8
+   ],
+   "game_range": [
+    0.25,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_22_legendary"
+  },
+  {
+   "group": "Prisma",
+   "kind": "inputs",
+   "name": "XM1014 | Incinegator",
+   "paint": "850",
+   "kit": "cu_xm1014_incinerator",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Prisma Collection",
+   "stattrak": true,
+   "index_range": [
+    0.14,
+    0.65
+   ],
+   "game_range": [
+    0.14,
+    0.65
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_22_legendary"
+  },
+  {
+   "group": "Prisma",
+   "kind": "outputs",
+   "name": "Five-SeveN | Angry Mob",
+   "paint": "837",
+   "kit": "cu_five_seven_angry",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Prisma Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_22_ancient"
+  },
+  {
+   "group": "Prisma",
+   "kind": "outputs",
+   "name": "M4A4 | The Emperor",
+   "paint": "844",
+   "kit": "gs_m4a4_emperor",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Prisma Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.8
+   ],
+   "game_range": [
+    0,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_22_ancient"
+  },
+  {
+   "group": "Recoil",
+   "kind": "inputs",
+   "name": "AK-47 | Ice Coaled",
+   "paint": "1143",
+   "kit": "cu_ak47_cogthings",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Recoil Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.77
+   ],
+   "game_range": [
+    0,
+    0.77
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_31_legendary"
+  },
+  {
+   "group": "Recoil",
+   "kind": "inputs",
+   "name": "P250 | Visions",
+   "paint": "1153",
+   "kit": "gs_p250_visions",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Recoil Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_31_legendary"
+  },
+  {
+   "group": "Recoil",
+   "kind": "inputs",
+   "name": "Sawed-Off | Kiss♥Love",
+   "paint": "1155",
+   "kit": "cu_sawedoff_kisslove",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Recoil Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_31_legendary"
+  },
+  {
+   "group": "Recoil",
+   "kind": "outputs",
+   "name": "AWP | Chromatic Aberration",
+   "paint": "1144",
+   "kit": "cu_awp_chroma_pink",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Recoil Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_31_ancient"
+  },
+  {
+   "group": "Recoil",
+   "kind": "outputs",
+   "name": "USP-S | Printstream",
+   "paint": "1142",
+   "kit": "cu_usp_printstream",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Recoil Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.85
+   ],
+   "game_range": [
+    0,
+    0.85
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_31_ancient"
+  },
+  {
+   "group": "Revolution",
+   "kind": "inputs",
+   "name": "AWP | Duality",
+   "paint": "1222",
+   "kit": "gs_awp_limbo_snake",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Revolution Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.8
+   ],
+   "game_range": [
+    0,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_32_legendary"
+  },
+  {
+   "group": "Revolution",
+   "kind": "inputs",
+   "name": "P2000 | Wicked Sick",
+   "paint": "1224",
+   "kit": "cu_p2000_decline",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Revolution Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_32_legendary"
+  },
+  {
+   "group": "Revolution",
+   "kind": "inputs",
+   "name": "UMP-45 | Wild Child",
+   "paint": "1236",
+   "kit": "cu_ump_clutch_kick",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Revolution Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_32_legendary"
+  },
+  {
+   "group": "Revolution",
+   "kind": "outputs",
+   "name": "AK-47 | Head Shot",
+   "paint": "1221",
+   "kit": "cu_ak_head_shot_holo",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Revolution Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_32_ancient"
+  },
+  {
+   "group": "Revolution",
+   "kind": "outputs",
+   "name": "M4A4 | Temukau",
+   "paint": "1228",
+   "kit": "cu_m4a4_temukau",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Revolution Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.8
+   ],
+   "game_range": [
+    0,
+    0.8
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_32_ancient"
+  },
+  {
+   "group": "Snakebite",
+   "kind": "inputs",
+   "name": "Galil AR | Chromatic Aberration",
+   "paint": "1038",
+   "kit": "cu_galil_chroma_pink",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Snakebite Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_28_legendary"
+  },
+  {
+   "group": "Snakebite",
+   "kind": "inputs",
+   "name": "MP9 | Food Chain",
+   "paint": "1037",
+   "kit": "cu_mp9_food_chain",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Snakebite Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_28_legendary"
+  },
+  {
+   "group": "Snakebite",
+   "kind": "inputs",
+   "name": "XM1014 | XOXO",
+   "paint": "1046",
+   "kit": "aq_xm1014_punk",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Snakebite Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.9
+   ],
+   "game_range": [
+    0,
+    0.9
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_28_legendary"
+  },
+  {
+   "group": "Snakebite",
+   "kind": "outputs",
+   "name": "M4A4 | In Living Color",
+   "paint": "1041",
+   "kit": "cu_m4a4_love",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Snakebite Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.79
+   ],
+   "game_range": [
+    0,
+    0.79
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_28_ancient"
+  },
+  {
+   "group": "Snakebite",
+   "kind": "outputs",
+   "name": "USP-S | The Traitor",
+   "paint": "1040",
+   "kit": "gs_usps_hangedman",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Snakebite Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    1
+   ],
+   "game_range": [
+    0,
+    1
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_28_ancient"
+  },
+  {
+   "group": "Spectrum",
+   "kind": "inputs",
+   "name": "AWP | Fever Dream",
+   "paint": "640",
+   "kit": "cu_awp_psychopath",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Spectrum Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.55
+   ],
+   "game_range": [
+    0,
+    0.55
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_16_legendary"
+  },
+  {
+   "group": "Spectrum",
+   "kind": "inputs",
+   "name": "CZ75-Auto | Xiangliu",
+   "paint": "643",
+   "kit": "gs_cz_snakes_purple",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Spectrum Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.56
+   ],
+   "game_range": [
+    0,
+    0.56
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_16_legendary"
+  },
+  {
+   "group": "Spectrum",
+   "kind": "inputs",
+   "name": "M4A1-S | Decimator",
+   "paint": "644",
+   "kit": "gs_m4a1_decimator",
+   "rarity": "rarity_legendary_weapon",
+   "collection": "The Spectrum Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.85
+   ],
+   "game_range": [
+    0,
+    0.85
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_16_legendary"
+  },
+  {
+   "group": "Spectrum",
+   "kind": "outputs",
+   "name": "AK-47 | Bloodsport",
+   "paint": "639",
+   "kit": "gs_ak47_bloodsport",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Spectrum Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.45
+   ],
+   "game_range": [
+    0,
+    0.45
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_16_ancient"
+  },
+  {
+   "group": "Spectrum",
+   "kind": "outputs",
+   "name": "USP-S | Neo-Noir",
+   "paint": "653",
+   "kit": "cu_usps_noir",
+   "rarity": "rarity_ancient_weapon",
+   "collection": "The Spectrum Collection",
+   "stattrak": true,
+   "index_range": [
+    0,
+    0.7
+   ],
+   "game_range": [
+    0,
+    0.7
+   ],
+   "default_min": false,
+   "default_max": false,
+   "loot": "crate_community_16_ancient"
+  }
+ ],
+ "pools": {
+  "crate_community_4_legendary": [
+   "cu_deagle_aureus",
+   "aq_57_feathers",
+   "cu_glock-liquescent"
+  ],
+  "crate_community_4_ancient": [
+   "cu_p90-asiimov",
+   "cu_m4a1s_cyrex"
+  ],
+  "crate_community_24_legendary": [
+   "cu_mp9_hydra",
+   "cu_p90_nostalgia",
+   "am_aug_death_by_doggy"
+  ],
+  "crate_community_24_ancient": [
+   "cu_awp_wildfire",
+   "gs_famas_legacy_gold"
+  ],
+  "crate_community_7_legendary": [
+   "cu_fiveseven_banana",
+   "cu_galil_eco",
+   "aq_famas_jinn"
+  ],
+  "crate_community_7_ancient": [
+   "cu_m4a1_hyper_beast",
+   "cu_mac10_neonrider"
+  ],
+  "crate_community_21_legendary": [
+   "cu_ump_arrows",
+   "gs_deagle_mecha",
+   "gs_mp5_festival_drip"
+  ],
+  "crate_community_21_ancient": [
+   "cu_ak47_asiimov",
+   "cu_awp_neonoir"
+  ],
+  "crate_community_30_legendary": [
+   "cu_elites_beware",
+   "gs_famas_rapid_eyes",
+   "cu_mp7_fear"
+  ],
+  "crate_community_30_ancient": [
+   "cu_ak47_nightwish",
+   "gs_mp9_starlight"
+  ],
+  "crate_community_26_legendary": [
+   "cu_m4a4_queenfairy",
+   "cu_glock_eyecontact",
+   "cu_xm1014_amulet_blue"
+  ],
+  "crate_community_26_ancient": [
+   "cu_deag_printstream",
+   "cu_ak47_anubis"
+  ],
+  "crate_community_34_legendary": [
+   "ak47_t_bus",
+   "p250_impact",
+   "ump45_neo_noir"
+  ],
+  "crate_community_34_ancient": [
+   "glock_chomper",
+   "m4a1s_vaporwave"
+  ],
+  "crate_community_15_legendary": [
+   "gs_famas_mecha",
+   "gs_p90_shallow_grave",
+   "cu_wp_sawedoff"
+  ],
+  "crate_community_15_ancient": [
+   "cu_ssg08_dragonfire_scope",
+   "gs_m4a4_sector"
+  ],
+  "crate_community_22_legendary": [
+   "cu_revolver_oppressor",
+   "cu_aug_momentum",
+   "cu_xm1014_incinerator"
+  ],
+  "crate_community_22_ancient": [
+   "cu_five_seven_angry",
+   "gs_m4a4_emperor"
+  ],
+  "crate_community_31_legendary": [
+   "cu_ak47_cogthings",
+   "gs_p250_visions",
+   "cu_sawedoff_kisslove"
+  ],
+  "crate_community_31_ancient": [
+   "cu_usp_printstream",
+   "cu_awp_chroma_pink"
+  ],
+  "crate_community_32_legendary": [
+   "gs_awp_limbo_snake",
+   "cu_ump_clutch_kick",
+   "cu_p2000_decline"
+  ],
+  "crate_community_32_ancient": [
+   "cu_m4a4_temukau",
+   "cu_ak_head_shot_holo"
+  ],
+  "crate_community_28_legendary": [
+   "cu_mp9_food_chain",
+   "aq_xm1014_punk",
+   "cu_galil_chroma_pink"
+  ],
+  "crate_community_28_ancient": [
+   "gs_usps_hangedman",
+   "cu_m4a4_love"
+  ],
+  "crate_community_16_legendary": [
+   "cu_awp_psychopath",
+   "gs_cz_snakes_purple",
+   "gs_m4a1_decimator"
+  ],
+  "crate_community_16_ancient": [
+   "gs_ak47_bloodsport",
+   "cu_usps_noir"
+  ]
+ }
+}

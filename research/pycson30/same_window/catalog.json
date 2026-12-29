@@ -1,0 +1,95 @@
+{
+  "Gallery": {
+    "inputs": [
+      [
+        "AK-47 | The Outsiders",
+        0,
+        90.0
+      ],
+      [
+        "P250 | Epicenter",
+        0,
+        80.0
+      ],
+      [
+        "UMP-45 | Neo-Noir",
+        0,
+        100
+      ]
+    ],
+    "outputs": [
+      [
+        "Glock-18 | Gold Toof",
+        0,
+        73.0496
+      ],
+      [
+        "M4A1-S | Vaporwave",
+        0,
+        59.7321
+      ]
+    ]
+  },
+  "CS20": {
+    "inputs": [
+      [
+        "AUG | Death by Puppy",
+        0,
+        40.0
+      ],
+      [
+        "MP9 | Hydra",
+        0,
+        100
+      ],
+      [
+        "P90 | Nostalgia",
+        0,
+        57.0
+      ]
+    ],
+    "outputs": [
+      [
+        "AWP | Wildfire",
+        1.0,
+        70.0
+      ],
+      [
+        "FAMAS | Commemoration",
+        0,
+        50.0
+      ]
+    ]
+  },
+  "Revolution": {
+    "inputs": [
+      [
+        "AWP | Duality",
+        0,
+        80.0
+      ],
+      [
+        "P2000 | Wicked Sick",
+        0,
+        100
+      ],
+      [
+        "UMP-45 | Wild Child",
+        0,
+        100
+      ]
+    ],
+    "outputs": [
+      [
+        "AK-47 | Head Shot",
+        0,
+        100
+      ],
+      [
+        "M4A4 | Temukau",
+        0,
+        80.0
+      ]
+    ]
+  }
+}

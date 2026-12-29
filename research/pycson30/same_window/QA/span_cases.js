@@ -1,0 +1,36 @@
+'use strict';
+// Every order is synthetic. The single-unit rows never need a decrement.
+module.exports=(mode,x,m,j,i,n,t,start)=>{
+  const focus=j===2&&(i===3||i===4),noise=i>4;
+  x.num=1;x.real_num=0;x.state='progressing';
+  x.price=(noise?(i===5?133:125):(j<2?215:278)-2*i).toFixed(2);
+  x.fee=(Math.ceil(Number(x.price)*1.5)/100).toFixed(2);
+  x.created_at=t+900;
+  if(mode!=='mixed'||i>=3)x.expire_time=null;
+  let delta=n<2?4110:1520;
+  if(mode==='nine'||mode==='lost')delta=n<2?3220:1520;
+  x.updated_at=start+delta+77*j+11*i;
+  if(mode==='second')x.updated_at=(start+(n<2?4000:1000))/1000;
+  if(mode==="batch"&&n===2)x.updated_at=start+2100;
+  if(mode==="partialBatch"&&n===2&&focus)x.updated_at=start+1790;
+  if(mode==='static'&&n>1)x.updated_at=t+4110+77*j+11*i;
+  if(mode==='unanchored'&&n<2)x.updated_at=t+1400;
+  if(mode==='oldC'&&n===2)x.updated_at=t+54200+i;
+  if(mode==='oldD'&&n===3&&focus)x.updated_at=t+112000+i;
+  if(['between','thin'].includes(mode)&&focus&&n===2)x.updated_at=t+54200+i;
+  if(mode==='thin'&&i===6)x.fee='0.00';
+  if(mode==='missing'&&n===2&&focus)delete x.updated_at;
+  if(mode==='edge'&&focus&&n===2)x.updated_at=start;
+  if(mode==='whole'&&focus&&n===2)x.updated_at=start/1000;
+  if(mode==='reissue'&&focus&&n===2)x.id+='_other';
+  if(mode==='switch'&&focus&&n===2)m.shop_id+='_switch';
+  if(mode==='merged'&&i===4)m.shop_id='synthshop_'+j+'_3';
+  if(mode==='counter'&&n===2&&focus)x.num=2,x.real_num=1;
+  if(mode==='frozen'&&focus&&n===2)x.num=2,x.frozen_num=1;
+  if(mode==='term'&&focus&&n===2)x.specific=[{type:'wear',values:[0.02,0.035]}];
+  if(mode==='fee'&&focus&&n===2)x.fee='0.00';
+  if(mode==='price'&&focus&&n===2)x.price='240.00',x.fee='3.60';
+  if(mode==='expire'&&focus&&n===2)x.expire_time=start+12000;
+  if(mode==='bChanged'&&focus&&n===1)x.id+='_sub';
+  if(mode==='typed'&&focus&&n===2)x.num='1';
+};

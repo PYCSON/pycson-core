@@ -1,0 +1,130 @@
+"""Full synthetic chain using original writer, virtual panel and real local handler.
+No transport outside a disposable local loopback test. All time is simulated.
+"""
+import io,sys,contextlib,json,hashlib,http.client,subprocess
+from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from test_one import T,materials,main
+from resume import journal
+import ready
+
+def run(module,mode):
+    lib=journal(module)
+    stream=journal(module.with_name('stream316.py'))
+    full=materials()[:10]
+    for i,q in enumerate(full):
+        q['id']=str(i+4000)
+        if i>=8:q['mills']=2730
+    with TemporaryDirectory() as tmp,patch.object(lib.time,'time',return_value=(T-70000)/1000) as clock:
+        home=Path(tmp)
+        w=lib.Journal(home,True,60)
+        now=[T-29000]
+        def batch(t,events):
+            clock.return_value=(T+t)/1000
+            w.batch(events)
+        def scan(t,asks=True):
+            data=dict(started=(T+t-2000)/1000,ended=(T+t)/1000,calls=2,
+               rows=full[:8] if t<=0 else full,orders=[],coverage={},book={},known={},truncated={})
+            batch(t+200,[dict(kind='asks' if asks else 'bids',ts=(T+t)/1000,data=data)])
+        def traffic(start,end):
+            batch(end,[dict(kind='traffic',seen=10,invalid=0,ts=(T+t)/1000) for t in range(start,end+1,5000)])
+        def quotes(t,items,kind='new'):
+            clock.return_value=(T+t)/1000
+            batch(t+10,[stream._item(kind,dict(game='csgo',name=r['name'],item_id=r['id'],
+                  delivery=r['delivery'],price=r['mills'],float=r['wear']),lib.NAMES) for r in items])
+        def advance(delta):
+            if now[0]==T-29000:
+                traffic(-27000,-500);scan(0);now[0]=T+260
+                return
+            a=now[0]-T;now[0]+=round(1000*delta);b=now[0]-T
+            if a<3000<=b:
+                traffic(2900,2900)
+                quotes(3000,full[8:9] if mode=='short' else full[8:])
+            for t in (7500,12500,17500):
+                if a<t<=b:traffic(t,t)
+        try:
+            scan(-58813);scan(-35000,False);traffic(-62000,-29000)
+            s=ready.Gated(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
+            ops=[]
+            with main.Local(s) as server,subprocess.Popen(['node',str(Path(__file__).with_name('panel_ready.cjs')),mode],
+                    text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf8') as js:
+                try:
+                    for line in js.stdout:
+                        msg=json.loads(line);op=msg['op']
+                        if op=='done':break
+                        ops.append(op)
+                        now[0]=msg['clock']
+                        if op=='/first':
+                            if mode=='withdraw':
+                                quotes(4000,[full[9]],'removed')
+                                quotes(4100,[dict(full[9],id='6010',mills=500)])
+                            traffic(3100,now[0]-T)
+                        if op in ('/finish','/observe'):
+                            t=0 if op=='/finish' else (msg['pages']//4-2)*60000
+                            traffic(t+3000,t+27500);scan(t+30000,False);traffic(t+31000,t+35000)
+                            now[0]=T+t+36000
+                        if op=='/next':
+                            t=(msg['pages']//4-1)*60000
+                            traffic(t-22000,t-500);scan(t);now[0]=T+t+(400 if mode=='early' else 3100)
+                        c=http.client.HTTPConnection(*server.server_address,timeout=8)
+                        c.request('POST',op,json.dumps(msg['body']),headers={'Origin':'chrome-extension://'+'a'*32,
+                            'Content-Type':'application/json','X-Pycson':server.token})
+                        server.handle_request()
+                        response=c.getresponse()
+                        assert response.status==200,(op,response.status,now[0]-T)
+                        out=json.loads(response.read());c.close()
+                        js.stdin.write(json.dumps(dict(clock=now[0],result=out))+'\n');js.stdin.flush()
+                    assert js.wait(timeout=5)==0 and msg['op']=='done'
+                finally:
+                    if js.poll() is None:js.kill()
+            result=json.loads(s.output.read_bytes())
+            q=result['gate']['before_pages']
+            assert server.done and not result['confirmed_furnaces'] and result['ev_usd'] is None
+            if mode=='short':
+                assert ops==['/arm'] and msg['pages']==0 and q['status']=='no_fit_in_time'
+            elif mode=='withdraw':
+                assert ops==['/arm','/first'] and msg['pages']==4 and result['stop_reason']=='first_lost'
+                assert q['at_first']['not_invalidated']==9
+            elif mode=='early':
+                assert msg['pages']==12 and result['follow']['stop_reason']=='C_aligned_depth'
+                assert not result['follow']['field_chain_stage']
+            else:
+                assert msg['pages']==16 and ops==['/arm','/first','/finish','/next','/observe','/next','/observe'],(msg,ops,q,result.get("stop_reason"),result.get("follow",{}).get("stop_reason"))
+                assert result['first_decision']['pressure_example']['support_plan']=='8+2'
+                assert result['follow']['stop_reason']=='D_observed' and result['paired_windows']==1
+                if mode in ('event','eventWide'):
+                    f=result['follow']
+                    assert not f['field_chain_stage']
+                    assert not f['confirmed_furnaces']
+                    assert not f['execution_verified']
+                    assert 'book_events' in f and '"rp"' not in json.dumps(result)
+                    rows=f['book_events']['cuts']
+                    assert len(rows)==3
+                    assert rows[-1]['page_rows'][2]['down']==1
+                    if mode=='event':
+                        assert rows[0]['page_rows'][0]=={'not_before_response':6}
+                        assert all(x['new_or_price']['depth'][0]==0 for x in rows)
+                        assert all(x['new_or_price']['conditional'] is None for x in rows)
+                    else:
+                        assert rows[-1]['new_or_price']['seats']==20
+                        assert not rows[-1]['new_only']['conditional']['pressure_line']
+                        assert rows[-1]['new_or_price']['conditional']['pressure_line_stress']
+                else:
+                    assert result['follow']['field_chain_stage']
+                assert all(v['postcheck']['substitutions']==0 for v in result['follow']['steps'])
+                delta=3000 if mode=='eventWide' else 0
+                assert q['through_second']==10 and q['slack_ms']==12980-delta,q
+                assert q['first_request_after_last_quote_ms']==460+delta
+                assert all(l.key not in s.output.read_text(encoding='utf8') for l in s.locked)
+            assert w.db.execute('pragma quick_check').fetchone()==('ok',)
+            return msg['pages']
+        finally:w.close()
+
+if __name__=='__main__':
+    for name in sys.argv[1:]:
+        path=Path(name).resolve()
+        with contextlib.redirect_stdout(io.StringIO()):
+            counts=[run(path,k) for k in ('short','withdraw','early','normal')]
+        print('PASS synthetic JS panel to local HTTP and original writer. Pages if short, withdrawn, early C, normal',counts,
+            'Normal B 17020 ms, C/D both passed, 0 replacements, 0 live reads. Writer SHA256',hashlib.sha256(path.read_bytes()).hexdigest())

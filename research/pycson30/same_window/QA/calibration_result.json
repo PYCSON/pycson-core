@@ -1,0 +1,355 @@
+{
+  "changed_fee": {
+    "added_samples": 0,
+    "b1_width_ms": 544,
+    "constant_offset": {
+      "conditional_only": null,
+      "depth": [
+        4,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 19
+    },
+    "depth_basis": "insufficient",
+    "execution_verified": false,
+    "expiry_inferred": false,
+    "independent_offsets": {
+      "conditional_only": null,
+      "depth": [
+        4,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 19
+    },
+    "joint_width_ms": 194,
+    "material_reselected": false,
+    "observed_drift_ms": null,
+    "page_filters": [
+      {
+        "changed_or_unlinked": 2,
+        "null_expiry": 4
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      }
+    ],
+    "real_ev_usd": null,
+    "recovered_seats": 0,
+    "scope": "B2",
+    "status": "bounded",
+    "used_for_selection": false,
+    "verified_buyers": 0
+  },
+  "independent": {
+    "added_samples": 0,
+    "b1_width_ms": 544,
+    "constant_offset": {
+      "conditional_only": {
+        "controls_ok": true,
+        "pressure_234_usd": [
+          2.310255,
+          2.165422,
+          2.022051
+        ],
+        "pressure_line": true,
+        "pressure_line_stress": true,
+        "pressure_stage": true,
+        "pressure_stress_234_usd": [
+          2.000072,
+          1.855238,
+          1.711868
+        ],
+        "receipt_verified": false
+      },
+      "depth": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 20
+    },
+    "depth_basis": "independent_offsets",
+    "execution_verified": false,
+    "expiry_inferred": false,
+    "independent_offsets": {
+      "conditional_only": {
+        "controls_ok": true,
+        "pressure_234_usd": [
+          2.310255,
+          2.165422,
+          2.022051
+        ],
+        "pressure_line": true,
+        "pressure_line_stress": true,
+        "pressure_stage": true,
+        "pressure_stress_234_usd": [
+          2.000072,
+          1.855238,
+          1.711868
+        ],
+        "receipt_verified": false
+      },
+      "depth": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 20
+    },
+    "joint_width_ms": 194,
+    "material_reselected": false,
+    "observed_drift_ms": null,
+    "page_filters": [
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      }
+    ],
+    "real_ev_usd": null,
+    "recovered_seats": 0,
+    "scope": "B2",
+    "status": "bounded",
+    "used_for_selection": false,
+    "verified_buyers": 0
+  },
+  "market_windows": 0,
+  "oracle": {
+    "finite": 182,
+    "independent": 241,
+    "never": 1577
+  },
+  "second_sweep_delayed_by_560_ms": {
+    "added_samples": 0,
+    "at_limit": {
+      "conditional_only": {
+        "controls_ok": true,
+        "pressure_234_usd": [
+          2.029187,
+          1.884354,
+          1.740983
+        ],
+        "pressure_line": true,
+        "pressure_line_stress": true,
+        "pressure_stage": true,
+        "pressure_stress_234_usd": [
+          1.716193,
+          1.57136,
+          1.427989
+        ],
+        "receipt_verified": false
+      },
+      "depth": [
+        5,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 20
+    },
+    "b1_width_ms": 544,
+    "constant_offset": {
+      "conditional_only": {
+        "controls_ok": true,
+        "pressure_234_usd": [
+          2.029187,
+          1.884354,
+          1.740983
+        ],
+        "pressure_line": true,
+        "pressure_line_stress": true,
+        "pressure_stage": true,
+        "pressure_stress_234_usd": [
+          1.716193,
+          1.57136,
+          1.427989
+        ],
+        "receipt_verified": false
+      },
+      "depth": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 20
+    },
+    "depth_basis": "depends_on_drift",
+    "execution_verified": false,
+    "expiry_inferred": false,
+    "independent_offsets": {
+      "conditional_only": null,
+      "depth": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 15
+    },
+    "joint_width_ms": 194,
+    "last_full_depth_ms": 96,
+    "material_reselected": false,
+    "observed_drift_ms": null,
+    "one_ms_beyond": {
+      "conditional_only": null,
+      "depth": [
+        4,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 19
+    },
+    "page_filters": [
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      }
+    ],
+    "real_ev_usd": null,
+    "recovered_seats": 5,
+    "scope": "B2",
+    "status": "bounded",
+    "used_for_selection": false,
+    "verified_buyers": 0
+  },
+  "synthetic": true,
+  "unshifted": {
+    "added_samples": 0,
+    "b1_width_ms": 544,
+    "constant_offset": {
+      "conditional_only": null,
+      "depth": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 15
+    },
+    "depth_basis": "insufficient",
+    "execution_verified": false,
+    "expiry_inferred": false,
+    "independent_offsets": {
+      "conditional_only": null,
+      "depth": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "explicit_depth": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats": 15
+    },
+    "joint_width_ms": 524,
+    "material_reselected": false,
+    "observed_drift_ms": null,
+    "page_filters": [
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      },
+      {
+        "null_expiry": 6
+      }
+    ],
+    "real_ev_usd": null,
+    "recovered_seats": 0,
+    "scope": "B2",
+    "status": "bounded",
+    "used_for_selection": false,
+    "verified_buyers": 0
+  }
+}
