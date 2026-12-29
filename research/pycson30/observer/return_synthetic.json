@@ -1,0 +1,306 @@
+{
+  "synthetic": true,
+  "real_windows": 0,
+  "control": {
+    "B": [
+      "bulk",
+      "check",
+      "group",
+      "own",
+      "mid",
+      "group2"
+    ],
+    "trial": "D_observed",
+    "spans": [
+      23600,
+      23600,
+      23600
+    ],
+    "original": [
+      10,
+      10,
+      10
+    ],
+    "first": {
+      "bid_seq": 4,
+      "normalized": "200051751360297203/500000000000000000",
+      "gallery": 4,
+      "cs20": 6,
+      "retained": 10,
+      "added": 0,
+      "face_mills": 30000,
+      "min_observed_ms": 62999,
+      "min_price_age_ms": 2999,
+      "tape_only": 0
+    },
+    "check": null,
+    "stress": true,
+    "six": true,
+    "execution": false
+  },
+  "positive": {
+    "B": [
+      "bulk",
+      "check",
+      "group",
+      "own",
+      "mid",
+      "group2",
+      "single"
+    ],
+    "trial": "D_observed",
+    "spans": [
+      23600,
+      23600,
+      23600
+    ],
+    "original": [
+      10,
+      10,
+      10
+    ],
+    "first": {
+      "bid_seq": 4,
+      "normalized": "200051751360297203/500000000000000000",
+      "gallery": 4,
+      "cs20": 6,
+      "retained": 10,
+      "added": 0,
+      "face_mills": 30000,
+      "min_observed_ms": 62999,
+      "min_price_age_ms": 2999,
+      "tape_only": 0
+    },
+    "check": {
+      "status": "fifth_in_both_and_single",
+      "added_buyers": 0,
+      "used_for_selection": false,
+      "product": 3,
+      "span_ms": 28200,
+      "depth": [
+        4,
+        5,
+        5,
+        5
+      ],
+      "identical_accounts": 5,
+      "prior_accounts_held": 4,
+      "defect_accounts": 1,
+      "min_remaining": 1,
+      "continuity": [
+        {
+          "round": "B",
+          "account": true,
+          "same_ticket": true,
+          "min_remaining": 1,
+          "one_unit_at_B": true
+        },
+        {
+          "round": "C",
+          "account": true,
+          "same_ticket": true,
+          "min_remaining": 1,
+          "one_unit_at_B": true
+        },
+        {
+          "round": "D",
+          "account": true,
+          "same_ticket": true,
+          "min_remaining": 1,
+          "one_unit_at_B": true
+        }
+      ]
+    },
+    "stress": true,
+    "six": true,
+    "execution": false
+  },
+  "negative": {
+    "repeat_loss": {
+      "trial": "same_order_depth_short",
+      "tail": false,
+      "status": null
+    },
+    "only_single": {
+      "trial": "no_ten",
+      "tail": false,
+      "status": null
+    },
+    "unknown": {
+      "trial": "D_observed",
+      "tail": false,
+      "status": null
+    },
+    "tie": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "boundary_tie"
+    },
+    "overtaken": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "not_reproduced"
+    },
+    "replace": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "not_reproduced"
+    },
+    "changed_user": {
+      "trial": "order_binding_conflict",
+      "tail": true,
+      "status": "binding_conflict"
+    },
+    "prior_qty": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "not_reproduced"
+    },
+    "spent": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "not_reproduced"
+    },
+    "terms": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "not_reproduced"
+    },
+    "remove_after": {
+      "trial": "original_lost",
+      "tail": true,
+      "status": "lost_before_tail"
+    },
+    "cache": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "tail_clock_mismatch"
+    },
+    "missing_time": {
+      "trial": "D_observed",
+      "tail": true,
+      "status": "missing_tail_clock"
+    }
+  },
+  "changes": {
+    "C_ticket": [
+      {
+        "round": "B",
+        "account": true,
+        "same_ticket": true,
+        "min_remaining": 1,
+        "one_unit_at_B": true
+      },
+      {
+        "round": "C",
+        "account": true,
+        "same_ticket": false,
+        "min_remaining": null,
+        "one_unit_at_B": false
+      },
+      {
+        "round": "D",
+        "account": true,
+        "same_ticket": false,
+        "min_remaining": null,
+        "one_unit_at_B": false
+      }
+    ],
+    "C_account": [
+      {
+        "round": "B",
+        "account": true,
+        "same_ticket": true,
+        "min_remaining": 1,
+        "one_unit_at_B": true
+      },
+      {
+        "round": "C",
+        "account": false,
+        "same_ticket": false,
+        "min_remaining": null,
+        "one_unit_at_B": false
+      },
+      {
+        "round": "D",
+        "account": false,
+        "same_ticket": false,
+        "min_remaining": null,
+        "one_unit_at_B": false
+      }
+    ],
+    "C_price": [
+      {
+        "round": "B",
+        "account": true,
+        "same_ticket": true,
+        "min_remaining": 1,
+        "one_unit_at_B": true
+      },
+      {
+        "round": "C",
+        "account": true,
+        "same_ticket": true,
+        "min_remaining": 1,
+        "one_unit_at_B": false
+      },
+      {
+        "round": "D",
+        "account": true,
+        "same_ticket": true,
+        "min_remaining": 1,
+        "one_unit_at_B": false
+      }
+    ]
+  },
+  "limits": {
+    "857": {
+      "status": "fifth_in_both_and_single",
+      "added_buyers": 0,
+      "used_for_selection": false,
+      "product": 3,
+      "span_ms": 29999,
+      "depth": [
+        4,
+        5,
+        5,
+        5
+      ],
+      "identical_accounts": 5,
+      "prior_accounts_held": 4,
+      "defect_accounts": 1,
+      "min_remaining": 1,
+      "continuity": [
+        {
+          "round": "B",
+          "account": true,
+          "same_ticket": true,
+          "min_remaining": 1,
+          "one_unit_at_B": true
+        },
+        {
+          "round": "C",
+          "account": true,
+          "same_ticket": true,
+          "min_remaining": 1,
+          "one_unit_at_B": true
+        },
+        {
+          "round": "D",
+          "account": true,
+          "same_ticket": true,
+          "min_remaining": 1,
+          "one_unit_at_B": true
+        }
+      ]
+    },
+    "858": {
+      "status": "tail_over_30s",
+      "added_buyers": 0,
+      "used_for_selection": false,
+      "product": 3,
+      "span_ms": 30006
+    },
+    "1001": null
+  }
+}
