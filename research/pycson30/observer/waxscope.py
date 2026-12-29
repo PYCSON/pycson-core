@@ -47,7 +47,11 @@ def seal(probe):
     i=probe['index']
     check(len(probe['reads'])==4 and len(probe['pages'])==3)
     for rows in probe['reads']:parse(i,rows)
-    return {k:probe[k] for k in ('index','reads','pages','raw','passive')}
+    result={k:probe[k] for k in ('index','reads','pages','raw','passive')}
+    if probe.get('cut_probe') is True:
+        check(probe['passive'] is False)
+        result['cut_probe']=True
+    return result
 
 def trial(pool,first):
     deadline=time.perf_counter()+.25
@@ -122,7 +126,17 @@ def audit(db,pin,clock,end,extra,locked,seq):
         outer.update(offset_range_ms=[lo,hi],first_date=d,repeat_date=e,exclusion_end=b,repeat_start=u)
         s.health(db,pin.sid,pin.end,outer['last'])
         pool=None if locked is not None else ten.material(db,pin,clock['cut'])[0]
-        picked=locked if locked is not None else trial(pool,books[0])
+        cut=probe.get('cut_probe') is True and locked is None
+        if cut:
+            import waxcut
+            rep['cut_probe']=True
+            frames,_=s.cue.material_hash(db,pin.seq)
+            rep['joint_span_ms']=outer['last']-frames[-1][2]
+            if not 0<rep['joint_span_ms']<=30000:raise s.Skip('cut_over_30s')
+            picked,roles,search_pick,meta=waxcut.witness(db,pin,pool,extra,books[0],i)
+            rep['cut']=meta
+        else:
+            picked=locked if locked is not None else trial(pool,books[0])
         if not picked:raise s.Skip('no_material_witness')
         x=sum(r.wear for r in picked)/10
         rep.update(retained=sum(r.stable for r in picked),mean=str(x),
@@ -142,7 +156,12 @@ def audit(db,pin,clock,end,extra,locked,seq):
         if pair and rep['status']!='conflict_unknown':
             import waxjoint
             if len(pair)==2 and pair[0]['pages']==extra['pages'] and pair[1]['pages']==last:
-                rep['outer_veto']=waxjoint.audit(pair,pool,picked)
+                if cut:
+                    check(pair[0]['rows']==extra['rows'] and not probe['passive'])
+                    rep['outer_veto']=waxjoint.audit(pair,roles,search_pick)
+                    rep['cut']['contrast']=waxcut.paired(pair,books,i,x,meta,rep['face_mills'])
+                else:
+                    rep['outer_veto']=waxjoint.audit(pair,pool,picked)
     except s.Skip as ex:rep['status']=str(ex)
     except (s.cue.Stop,ten.Incomplete,KeyError,IndexError,TypeError,ValueError,ArithmeticError,AssertionError):
         rep['status']='invalid_unknown'

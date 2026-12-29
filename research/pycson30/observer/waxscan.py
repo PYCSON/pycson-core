@@ -407,6 +407,9 @@ class Track:
             if self.locked or isinstance(exc,ten.Incomplete):self.done=True
         # Only evaluate after the unmodified first-lock path, even for
         # head_limit_unknown. No cap result is fed back as an order or depth.
+        # The legacy ceiling assumes a newly seen ID. It cannot exclude
+        # a basket of ten retained IDs, even if one price has changed.
+        if 'cut_lock' in rep:self.pending_cap=None
         if self.pending_cap is not None:
             import waxcap
             pin,cut,front,previous=self.pending_cap
@@ -496,6 +499,13 @@ class Track:
         elif repeat:
             t=confirm_clock(t,repeat,end)
             health(db,self.sid,pin.end,t['last'])
+        if 'cut_lock' in rep:
+            if 'split' in extra or not repeat or not extra.get('bridge'):
+                raise Skip('cut_missing_primary_pair')
+            frames,_=cue.material_hash(db,pin.seq)
+            span=t['last']-frames[-1][2]
+            rep['cut_lock']['spans_ms'].append(span)
+            if not 0<span<=30000:raise Skip('cut_over_30s')
         if not self.pins:
             seen=ten.survived(db,pin,self.cut,t['last'],self.locked)
             same=seen['not_invalidated']
@@ -575,6 +585,15 @@ class Track:
                     rep['same_order_stage_chain']=rep['stage_chain'] and all(m['stage'] for m in scenarios)
                     rep['same_order_stress_chain']=rep['stress_chain'] and all(m['stress_line'] for m in scenarios)
 
+class DesktopTrack(Track):
+    """Keep the first existing choice. Add a retained-price branch only on no fit."""
+    def _select(self,db,pin,t,pool,rows):
+        picked=super()._select(db,pin,t,pool,rows)
+        if picked or 'subset_indices' in t:return picked
+        import waxcut
+        return waxcut.live_select(db,pin,pool,rows,self.report)
+
+
 def persist(track):
     if not track.dirty:return
     folder=track.file.parent
@@ -608,10 +627,10 @@ def advance(path,track,now):
                              (sid,)).fetchone()
             if not first:return track
             if b'"focus_head_pair"' not in zlib.decompressobj().decompress(first[0],2000000):
-                track=Track(sid)
+                track=DesktopTrack(sid)
                 track.done=True
                 return track
-            track=Track(sid)
+            track=DesktopTrack(sid)
             # Each process writes a separate private relay. The session + seq
             # is the replay key, never the file name or the number of files.
             track.file=path.parent/'Reports'/('wax_focus_%s_%s.json'%(sid,time.time_ns()))

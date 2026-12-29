@@ -79,12 +79,14 @@ class Watch:
 
 
 class Feed(feed324.Feed):
-    __slots__=('watch','focus_pages','targets','by_left','last_asks','scope_left')
+    __slots__=('watch','focus_pages','targets','by_left','last_asks','scope_left','prev_prices','cur_prices','ask_start_ms')
     def __init__(self,key,stop,watch):
         super().__init__(key,stop)
         self.watch=watch
         self.by_left=3
         self.scope_left=1
+        self.prev_prices=self.cur_prices=None
+        self.ask_start_ms=None
         self.last_asks=frozenset()
         self.targets=None
 
@@ -164,6 +166,7 @@ class Feed(feed324.Feed):
         diagnostic=False
         target=None
         dedicated=False
+        cut_probe=False
         # Preserve the full-page split path. A separate one-shot probe may test a hidden field.
         if (ready and len(initial)==100 and 0<len(short)<4 and len(pages)==2
                 and targets is not None and (targets or fresh)):
@@ -179,8 +182,15 @@ class Feed(feed324.Feed):
                 cut=pages[0][1][0]-1001
                 visible=self.last_asks | {k for k,(_,ts) in fresh.items()
                                           if type(ts) in (int,float) and 0<ts*1000<=cut}
-                if len(visible)>=10 and visible-before:
-                    diagnostic=bool(self.by_left and waxby.possible(waxby.pack(tokens)[0]))
+                # A price move on retained IDs may justify the SAME one-shot
+                # width diagnostic. No new quota, offset page or changed pacing.
+                if (len(visible)>=10 and not visible-before and self.scope_left
+                        and len(short)==1 and len(initial)<100 and self.ask_start_ms is not None
+                        and 0<=pages[-1][1][1]-self.ask_start_ms<=30000-4000*base._GAP):
+                    import waxcut
+                    cut_probe=waxcut.preflight(self.prev_prices,self.cur_prices,traces[0],short[0])
+                if len(visible)>=10 and (visible-before or cut_probe):
+                    diagnostic=bool(not cut_probe and self.by_left and waxby.possible(waxby.pack(tokens)[0]))
                     # Four remaining requests need 16 s of quiet time. The
                     # previous material -> first public gap already cost 4 s.
                     if (not diagnostic and self.scope_left and
@@ -213,6 +223,7 @@ class Feed(feed324.Feed):
                 info['scope']=dict(index=target,reads=waxscope.pack(target,traces),
                     raw=[v['raw'][target] for v in (info,single,later,last)],
                     pages=[v['pages'] for v in (single,later,last)],passive=bool(split))
+                if cut_probe:info['scope']['cut_probe']=True
         self.focus_pages=None
         public=base.wx.read(self._key,focus,False,self,'产物求购',first_page=initial)
         # The existing preview retains all 38 names and its paginated fallback.
@@ -239,6 +250,9 @@ class Feed(feed324.Feed):
         return data
 
     def _ask_sample(self):
+        import waxcut
+        self.ask_start_ms=int(base.time.time()*1000)
+        self.prev_prices,self.cur_prices=self.cur_prices,None
         self.targets=None
         self.watch.consume()
         groups=self._request('重新发现挂牌',bulk=True)
@@ -265,6 +279,7 @@ class Feed(feed324.Feed):
                 continue
             accepted.append(row)
         self.targets={r['id']:dict(name=r['name']) for r in accepted if r['name'] in TARGET}
+        self.cur_prices=waxcut.snapshot(accepted)
         self.watch.open_window()
         return dict(rows=accepted,coverage=coverage)
 
