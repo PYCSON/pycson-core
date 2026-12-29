@@ -141,7 +141,7 @@ class Finder:
                 col[k]=new
             fresh[r.family]=new_cost;self.with_new[ix]=fresh
             pair[r.family]=col;self.tail[ix]=pair
-    def minimum(self,g,lo,hi,deadline,need=8,require_new=False):
+    def minimum(self,g,lo,hi,deadline,need=8,require_new=False,require_cut=False):
         check(1<=g<=9 and 0<=lo<hi<=1 and need in (8,9))
         low=math.ceil(lo*10*self.scale);high=math.ceil(hi*10*self.scale)
         best=10**22;chosen=None;used=set();stack=[]
@@ -151,6 +151,7 @@ class Finder:
             if self.visits%256==1 and time.perf_counter()>deadline:raise Incomplete()
             if require_new and stable>9:return
             if a+b==0:
+                if require_cut and not any(r.source=='cut' for r in stack):return
                 if cost<best and low<=wear<high and stable>=need:
                     best=cost;chosen=tuple(stack)
                 return

@@ -1,0 +1,380 @@
+{
+  "synthetic": true,
+  "real_windows_added": 0,
+  "constant": {
+    "unchanged_observer": "no_ten",
+    "pricecut": {
+      "B_end_ms": 1800000060000,
+      "status": "D_observed",
+      "locked": true,
+      "spans_ms": [
+        15400,
+        15400,
+        15400
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "reprice": {
+        "held": 9,
+        "cut": 1,
+        "other_new": 0,
+        "gallery": 5,
+        "cs20": 5,
+        "face_mills": 27000,
+        "observed_saving_mills": 6000,
+        "all_ids_retained": true,
+        "B_model": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.138988,
+            3.231514,
+            2.324039
+          ],
+          "stress234": [
+            3.854414,
+            2.946939,
+            2.039464
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut_prices": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -2.106967,
+            -3.014442,
+            -3.921916
+          ],
+          "stress234": [
+            -2.454002,
+            -3.361476,
+            -4.268951
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        },
+        "stage_crossed": true,
+        "stress_crossed": true
+      },
+      "steps": [
+        {
+          "round": "B",
+          "original": 10,
+          "reasons": {},
+          "first_only": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "no_app": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "with_app": {
+            "sale_pct": 2,
+            "controls": true,
+            "net234": [
+              5.567778,
+              4.621688,
+              3.675597
+            ],
+            "stress234": [
+              5.283203,
+              4.337113,
+              3.391022
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          }
+        },
+        {
+          "round": "C",
+          "original": 10,
+          "reasons": {},
+          "first_only": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "no_app": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "with_app": {
+            "sale_pct": 2,
+            "controls": true,
+            "net234": [
+              5.567778,
+              4.621688,
+              3.675597
+            ],
+            "stress234": [
+              5.283203,
+              4.337113,
+              3.391022
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          }
+        },
+        {
+          "round": "D",
+          "original": 10,
+          "reasons": {},
+          "first_only": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "no_app": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "with_app": {
+            "sale_pct": 2,
+            "controls": true,
+            "net234": [
+              5.567778,
+              4.621688,
+              3.675597
+            ],
+            "stress234": [
+              5.283203,
+              4.337113,
+              3.391022
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          }
+        }
+      ],
+      "paired_BCD": true,
+      "midpoint_count": 0,
+      "stage_pressure": true,
+      "stress_pressure": true,
+      "six_read_same_order_stress": false
+    }
+  },
+  "rise_one_mill": {
+    "unchanged_observer": "no_ten",
+    "pricecut": {
+      "B_end_ms": 1800000060000,
+      "status": "original_lost",
+      "locked": true,
+      "spans_ms": [
+        15400,
+        15400
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "reprice": {
+        "held": 9,
+        "cut": 1,
+        "other_new": 0,
+        "gallery": 5,
+        "cs20": 5,
+        "face_mills": 27000,
+        "observed_saving_mills": 6000,
+        "all_ids_retained": true,
+        "B_model": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.138988,
+            3.231514,
+            2.324039
+          ],
+          "stress234": [
+            3.854414,
+            2.946939,
+            2.039464
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut_prices": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -2.106967,
+            -3.014442,
+            -3.921916
+          ],
+          "stress234": [
+            -2.454002,
+            -3.361476,
+            -4.268951
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        },
+        "stage_crossed": true,
+        "stress_crossed": true
+      },
+      "steps": [
+        {
+          "round": "B",
+          "original": 10,
+          "reasons": {},
+          "first_only": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "no_app": {
+            "sale_pct": 6,
+            "controls": true,
+            "net234": [
+              4.138988,
+              3.231514,
+              2.324039
+            ],
+            "stress234": [
+              3.854414,
+              2.946939,
+              2.039464
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          },
+          "with_app": {
+            "sale_pct": 2,
+            "controls": true,
+            "net234": [
+              5.567778,
+              4.621688,
+              3.675597
+            ],
+            "stress234": [
+              5.283203,
+              4.337113,
+              3.391022
+            ],
+            "stage": true,
+            "line": true,
+            "stress_line": true
+          }
+        },
+        {
+          "round": "C",
+          "original": 9,
+          "reasons": {
+            "price_rose": 1
+          },
+          "no_app": null,
+          "with_app": null
+        }
+      ],
+      "paired_BCD": false,
+      "midpoint_count": 0,
+      "stage_pressure": false,
+      "stress_pressure": false,
+      "six_read_same_order_stress": false
+    }
+  }
+}

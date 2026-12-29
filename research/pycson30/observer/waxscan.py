@@ -110,14 +110,14 @@ def calc(books,g,cost,sale=6):
     return dict(sale_pct=sale,controls=ok,net234=out(base),stress234=out(stress),
                 stage=ok and base[1]>=-1,line=line(base),stress_line=line(stress))
 
-def choose(items,rows,deadline):
+def choose(items,rows,deadline,require_cut=False):
     search=ten.Finder(items)
     priority=locked=None
     for lo,hi,b in segments(rows):
         if shortage(b):continue
         for g in range(1,10):
             if time.perf_counter()>deadline:raise ten.Incomplete()
-            picked=search.minimum(g,lo,hi,deadline,require_new=True)
+            picked=search.minimum(g,lo,hi,deadline,require_new=True,require_cut=require_cut)
             if not picked:continue
             face=sum(x.cost for x in picked)
             model=calc(b,g,face)
@@ -434,6 +434,9 @@ class Track:
         rep['closed']=self.done
         return True
 
+    def _select(self,db,pin,t,pool,rows):
+        return choose(pool,rows,time.perf_counter()+.8)
+
     def _step(self,db,seq):
         pin,t,rows,extra,end=get(db,self.sid,seq)
         if 'primary_cap' in extra:
@@ -468,7 +471,7 @@ class Track:
             pool,_=ten.material(db,pin,t['cut'])
             # A 60 s scan cycle can contain updated items. Do not treat a
             # stream-only arrival with no price anchor as verified inventory.
-            self.locked=choose(pool,rows,time.perf_counter()+.8)
+            self.locked=self._select(db,pin,t,pool,rows)
             if not self.locked:raise Skip('no_ten')
             self.cut=t['cut']
             self.x=sum(r.wear for r in self.locked)/10
