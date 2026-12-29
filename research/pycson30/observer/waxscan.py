@@ -635,10 +635,12 @@ class Track:
                             rep['same_order_'+tag+'_chain']=prefix and common[tag]
 
 class DesktopTrack(Track):
-    """Keep the first existing choice. Add a retained-price branch only on no fit."""
+    """Assign roles before choosing from the first named primary book."""
     def _select(self,db,pin,t,pool,rows):
-        picked=super()._select(db,pin,t,pool,rows)
-        if picked or 'subset_indices' in t:return picked
+        if 'subset_indices' in t:return super()._select(db,pin,t,pool,rows)
+        if any(not r.stable for r in pool):
+            import waxarrival
+            return waxarrival.lock(db,pin,pool,rows,self.report,direct=True)
         import waxcut
         return waxcut.live_select(db,pin,pool,rows,self.report)
 

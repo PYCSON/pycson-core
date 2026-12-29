@@ -6,13 +6,13 @@ import cue, join, ten, waxcut, waxscope
 from verify import check
 
 
-def classify(pool,previous,buckets):
+def classify(pool,previous,buckets,*,allow_tape=False):
     """previous maps each known key to (bucket, old price) or None.
     Never call a re-keyed physical bucket or a disrupted old ID new.
     """
     roles=[]
     for lot in pool:
-        if lot.source!='B':continue
+        if lot.source!='B' and not (allow_tape and lot.source=='tape'):continue
         if lot.stable:
             old=previous.get(lot.key)
             if not old or old[0]!=lot.bucket:continue
@@ -47,7 +47,7 @@ def preflight(a,b,trace,weak):
         return False
 
 
-def lock(db,pin,pool,rows,report):
+def lock(db,pin,pool,rows,report,*,direct=False):
     """Rebuild from the journal at W1, before reading W2 or later frames."""
     import waxscan as s
     frames,tag=cue.material_hash(db,pin.seq)
@@ -59,14 +59,36 @@ def lock(db,pin,pool,rows,report):
         shape=join.shape(item,names)
         previous[k]=(shape[2:],item[2]) if shape else None
         if shape:buckets.add(shape[2:])
-    # A stream-only arrival, an ID with changed paint, or a changed quote
-    # after the B check cannot justify this particular snapshot comparison.
-    originals={r.key:r for r in pool if r.key in b and r.quote_since==pin.end
-               and b[r.key][2]==r.cost and b[r.key][4:6]==[r.paint,r.seed]}
-    roles=classify(originals.values(),previous,buckets)
+    if direct:
+        # The ordinary primary path already accepts explicit post-snapshot
+        # tape arrivals at the first cutoff. They still need the midpoint.
+        originals={r.key:r for r in pool}
+    else:
+        # A refresh must be supported by the same B snapshot as its gate.
+        originals={r.key:r for r in pool if r.key in b and r.quote_since==pin.end
+                   and b[r.key][2]==r.cost and b[r.key][4:6]==[r.paint,r.seed]}
+    roles=classify(originals.values(),previous,buckets,allow_tape=direct)
+    if direct and len(roles)==len(pool) and not any(r.source=='cut' for r in roles):
+        # No changed role. Preserve the plain arrival trial and its legacy
+        # diagnostic reports (including observations without midpoint data).
+        return s.choose(roles,rows,time.perf_counter()+.8)
+    if direct:
+        report['direct_screen']=dict(seq=pin.seq+1,held=sum(r.stable for r in roles),
+            cuts=sum(r.source=='cut' for r in roles),new=sum(r.key not in a for r in roles),
+            excluded_identity=len(pool)-len(roles))
+        screen=report['direct_screen']
+        screen['selected']=False
+        if len(roles)<10:
+            screen['rejection']='insufficient_distinct_material'
+            return None
+        if screen['held']<8:
+            screen['rejection']='fewer_than_eight_base'
+            return None
     if len(roles)<10:return None
     picked=s.choose(roles,rows,time.perf_counter()+.8)
-    if not picked:return None
+    if not picked:
+        if direct:screen['rejection']='no_compatible_ten'
+        return None
     held=sum(r.stable for r in picked)
     cuts=sum(r.source=='cut' for r in picked)
     arrivals=[r for r in picked if r.key not in a]
@@ -75,7 +97,11 @@ def lock(db,pin,pool,rows,report):
     g=sum(r.family==0 for r in picked)
     books=s.ladder(rows,sum(r.wear for r in picked)/10)
     model=s.calc(books,g,face)
-    if not model['stage']:return None
+    if not model['stage']:
+        if direct:screen.update(rejection='below_stage',B=model)
+        return None
+    if direct:
+        report['direct_screen'].update(selected=True,tape=sum(r.source=='tape' for r in picked))
     report['mix_lock']=dict(held=held,cuts=cuts,new_to_B=len(arrivals),
         retained_only=retained_bound([r for r in originals.values() if r.stable],rows),
         arrival_mills=sum(r.cost for r in arrivals),
