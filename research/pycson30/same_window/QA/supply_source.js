@@ -101,6 +101,20 @@ async function pass(n){
         if(k==='rescue'&&j===3)x.price=(490-i).toFixed(2);
         if(['last','twin'].includes(k)&&j===3)x.price=(80-i).toFixed(2);
         x.fee=(Math.ceil(Number(x.price)*1.5)/100).toFixed(2);
+        if(k==='shapes'&&j===0){
+          if(i===1)delete x.user_id;
+          if(i>1)x.user_id=[null,' ',125,'?'][i-2];
+        }
+        if((['absent','zero','feeGap','frozenBlank','expires'].includes(k)&&j===0 ||
+            k==='fourth'&&j===3 || k==='outside'&&j===1)&&i>=4){
+          if(i===4)x.user_id=null;else delete x.user_id;
+          if(k==='zero')x.real_num=x.num;
+          if(k==='feeGap')x.fee='0.00';
+          if(k==='frozenBlank')x.frozen_num=1;
+          if(k==='expires')x.expire_time=null;
+        }
+        if(['conflict','outside'].includes(k)&&j===0)x.specific=[{type:'wear',values:[0.22,0.27]}];
+        if(k==='conflict'&&j===1)x.specific=[{type:'wear',values:[0.23,0.30]}];
       }
       items.push(x);
     }
@@ -121,7 +135,7 @@ async function pass(n){
       let left=x.num-x.real_num-x.frozen_num;
       if(bad&&mode==='total')left=x.num;
       const attributes={'data-goodsid':String(g),'data-orderid':x.id,'data-price':x.price,
-        'data-buyerid':String(user_infos[x.user_id].user_id),'data-remain-num':String(left)};
+        'data-buyerid':String(user_infos[x.user_id]?.user_id??''),'data-remain-num':String(left)};
       if(own){delete attributes['data-buyerid'];delete attributes['data-goodsid']}
       if(bad&&mode==='wrongGoods')attributes['data-goodsid']='123';
       if(bad&&(mode==='wrongBuyer'||mode==='buyer_wrongBuyer'))attributes['data-buyerid']='other_account';
