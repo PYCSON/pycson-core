@@ -8,7 +8,7 @@ const audit=global.BuffAudit=require('../Panel/audit.js');
 const evidence=require('../Panel/observe.js');
 const T=1800000000000;
 const rows=JSON.parse(execFileSync(process.execPath,[path.join(__dirname,'supply_source.js'),
-   ['event','eventWide'].includes(process.argv[2])?'delta_life_event_later_event_nine':'delta_life_event_future','',JSON.stringify([3460,10440,3500,3500].map(x=>[x,1445,1445,1445])),'wire']));
+   ['event','eventWide'].includes(process.argv[2])?'delta_life_event_later_event_nine':'delta_life_event_future','',JSON.stringify([3460,10440,3500,3500].map(x=>[x,1445,1445,1445])),'wire',process.argv[2]]));
 const input=require('node:readline').createInterface({input:process.stdin})[Symbol.asyncIterator]();
 const url='http://127.0.0.1:12345/pycson-one/#'+'a'.repeat(48);
 let location=url.split('#')[0],clock=T-29000,count=0,dom=null;
@@ -27,7 +27,8 @@ const env={
     console.log(JSON.stringify({op,clock,pages:count,body:JSON.parse(opts.body)}));
     const {value}=await input.next();
     const d=JSON.parse(value);
-    assert(d.clock>=clock);clock=d.clock;
+    if(JSON.parse(opts.body).preview)assert.equal(clock,d.clock+800);
+    else{assert(d.clock>=clock);clock=d.clock;}
     return {ok:true,json:async()=>d.result};
   },
   chrome:{devtools:{network:{onRequestFinished:request,onNavigated:nav},

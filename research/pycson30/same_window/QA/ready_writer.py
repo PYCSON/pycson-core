@@ -16,6 +16,7 @@ def run(module,mode):
     full=materials()[:10]
     for i,q in enumerate(full):
         q['id']=str(i+4000)
+        if mode=='cut_prefix_costly':q['mills']=15000
         if not cut and i>=8:q['mills']=2730
     with TemporaryDirectory() as tmp,patch.object(lib.time,'time',return_value=(T-70000)/1000) as clock:
         home=Path(tmp)
@@ -58,7 +59,8 @@ def run(module,mode):
                     quotes(3000,full[9:],'update')
                 else:
                     count={'cut_two':2,'cut_three':3,'cut_mix':2}.get(mode,1)
-                    for r in full[-count:]:r['mills']=2730
+                    for r in full[-count:]:
+                        r['mills']=r['mills']-1 if mode.startswith('cut_prefix_') else 2730
                     quotes(3000,full[8:9] if mode=='cut_mix' else full[-count:],'update')
                     if mode=='cut_mix':quotes(3001,full[9:])
             for t in (7500,12500,17500):
@@ -75,7 +77,7 @@ def run(module,mode):
                         if op=='done':break
                         ops.append(op)
                         now[0]=msg['clock']
-                        if op=='/first':
+                        if op=='/first' and 'preview' not in msg['body']:
                             if mode=='cut_recover':
                                 quotes(4000,[dict(full[9],mills=3000)],'update')
                                 quotes(4100,full[9:],'update')

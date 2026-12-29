@@ -1,0 +1,450 @@
+{
+  "baseline": {
+    "cases": {
+      "cheap": {
+        "CD": 0,
+        "cut_mills": 1,
+        "first_ms": null,
+        "locked_mills": 29999,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "below_stage_even_relaxed",
+        "stress": [
+          -3.220331,
+          -3.364141,
+          -3.508536
+        ]
+      },
+      "costly": {
+        "CD": 0,
+        "cut_mills": 1,
+        "first_ms": null,
+        "locked_mills": 149999,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "below_stage_even_relaxed",
+        "stress": [
+          -131.679641,
+          -131.823889,
+          -131.967845
+        ]
+      },
+      "frozen": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "keep": {
+        "CD": 2,
+        "cut_mills": 1,
+        "first_ms": 3000,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "prefix": {},
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ]
+      },
+      "last": {
+        "CD": 0,
+        "cut_mills": 1,
+        "first_ms": null,
+        "locked_mills": 29999,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "below_stage_even_relaxed",
+        "stress": [
+          -2.716486,
+          -2.860149,
+          -3.00469
+        ]
+      },
+      "repeat": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "rescue": {
+        "CD": 2,
+        "cut_mills": 1,
+        "first_ms": 3000,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "prefix": {},
+        "stop": "D_observed",
+        "stress": [
+          1.780089,
+          1.635256,
+          1.491885
+        ]
+      },
+      "twin": {
+        "CD": 0,
+        "cut_mills": 1,
+        "first_ms": null,
+        "locked_mills": 29999,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "below_stage_even_relaxed",
+        "stress": [
+          -9.919256,
+          -10.06409,
+          -10.207461
+        ]
+      },
+      "weak": {
+        "CD": 0,
+        "cut_mills": 1,
+        "first_ms": null,
+        "locked_mills": 29999,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "below_stage_even_relaxed",
+        "stress": [
+          -4.186767,
+          -4.330431,
+          -4.474972
+        ]
+      },
+      "wear": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {},
+        "stop": "no_common_five",
+        "stress": null
+      }
+    },
+    "ev_usd": null,
+    "real_windows": 0,
+    "synthetic": true,
+    "total_pages": 64
+  },
+  "baseline_commit": "51c04d827e49ee3655bcce0e2b9855fa705ef76e",
+  "current": {
+    "cases": {
+      "cheap": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 1,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 1,
+          "reason": "floor"
+        },
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "costly": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 2,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 2,
+          "reason": "stage",
+          "upper_micro_usd": -53413170
+        },
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "frozen": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 2,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 4,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 2,
+          "reason": "depth"
+        },
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "keep": {
+        "CD": 2,
+        "cut_mills": 1,
+        "first_ms": 3000,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 3,
+          "reason": "open"
+        },
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ]
+      },
+      "last": {
+        "CD": 0,
+        "cut_mills": 1,
+        "first_ms": null,
+        "locked_mills": 29999,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 3,
+          "reason": "open"
+        },
+        "stop": "below_stage_even_relaxed",
+        "stress": [
+          -2.716486,
+          -2.860149,
+          -3.00469
+        ]
+      },
+      "repeat": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 1,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 4,
+              "ids": 4,
+              "rows": 6
+            }
+          ],
+          "pages": 1,
+          "reason": "depth"
+        },
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "rescue": {
+        "CD": 2,
+        "cut_mills": 1,
+        "first_ms": 3000,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 3,
+          "reason": "open"
+        },
+        "stop": "D_observed",
+        "stress": [
+          1.780089,
+          1.635256,
+          1.491885
+        ]
+      },
+      "twin": {
+        "CD": 0,
+        "cut_mills": 1,
+        "first_ms": null,
+        "locked_mills": 29999,
+        "pages": 4,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 3,
+          "reason": "open"
+        },
+        "stop": "below_stage_even_relaxed",
+        "stress": [
+          -9.919256,
+          -10.06409,
+          -10.207461
+        ]
+      },
+      "weak": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 3,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 3,
+          "reason": "stage",
+          "upper_micro_usd": -7674268
+        },
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "wear": {
+        "CD": 0,
+        "cut_mills": null,
+        "first_ms": null,
+        "locked_mills": null,
+        "pages": 2,
+        "paired": 0,
+        "prefix": {
+          "observed": [
+            {
+              "eligible_upper": 6,
+              "ids": 6,
+              "rows": 6
+            },
+            {
+              "eligible_upper": 0,
+              "ids": 6,
+              "rows": 6
+            }
+          ],
+          "pages": 2,
+          "reason": "depth"
+        },
+        "stop": "prefix_bound",
+        "stress": null
+      }
+    },
+    "ev_usd": null,
+    "real_windows": 0,
+    "synthetic": true,
+    "total_pages": 51
+  }
+}

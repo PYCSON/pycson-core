@@ -87,6 +87,21 @@ async function pass(n){
       else if(jointMode)require('./joint_cases.js').order(jointMode,x,user_infos[u],j,i,n,T);
       else if(updates)updates(scenario,x,user_infos[u],j,i,n,T,start,s);
       if(plan&&n<2&&scenario==='life_event_future')x.created_at=x.updated_at=T+2000;
+      const preview=process.argv[6]||'';
+      if(preview.startsWith('cut_prefix_')){
+        const k=preview.slice('cut_prefix_'.length);
+        if(k==='repeat'&&j===0&&i>=4)x.user_id=items[0].user_id;
+        if(k==='frozen'&&j===1&&i>=4)x.frozen_num=1;
+        if(k==='wear'&&j===1)x.specific=[{type:'wear',values:[0.15,0.16]}];
+        if(k==='cheap'&&j===0 || k==='weak'&&j<3 || ['rescue','twin'].includes(k)&&j<3 || k==='costly'&&j<2){
+          const top={cheap:80,weak:125,rescue:184,twin:184,costly:130}[k];
+          x.price=(top-i).toFixed(2);
+        }
+        if(k==='weak'&&j===3)x.price=(520-i).toFixed(2);
+        if(k==='rescue'&&j===3)x.price=(490-i).toFixed(2);
+        if(['last','twin'].includes(k)&&j===3)x.price=(80-i).toFixed(2);
+        x.fee=(Math.ceil(Number(x.price)*1.5)/100).toFixed(2);
+      }
       items.push(x);
     }
     if((test||updates)&&scenario==='reordered'&&n>=2)items.reverse();
