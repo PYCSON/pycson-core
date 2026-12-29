@@ -104,8 +104,12 @@ def request(feed,page):
             # Use the same accepted float32 values as the stored asks.
             bounds=envelope(([name,k,cost,w,paint,seed,d] for k,(name,w,paint,seed,cost,d)
                              in b.items()),{r[0]:r[0] for r in b.values()})
-            if not bounds or any(intersects(bounds,*band) for band in full):return False
+            if not bounds or not weak:return False
             mode='reach_gap'
+            if any(intersects(bounds,*band) for band in full):
+                import waxtapeproof
+                if not waxtapeproof.request(feed,stamp,full):return False
+                mode='tape_gap'
     if not weak:return False
     if b.keys()-a.keys():
         import waxarrival
@@ -121,6 +125,7 @@ def seal(data,alias):
     single=len(waxwire.short(dict(rows=[r for r in data['prior'] if r[2]])))==1
     flags={'single':True} if single else {}
     if data.get('wear_gap'):flags={'wear_gap':True}
+    if data.get('tape_gap'):flags['tape_gap']=True
     if data.get('reach_gap'):flags['reach_gap']=True
     return dict(**flags,mixed=data.get('mixed',False),pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
                 reads=[pack(rows) for rows in data['reads']])
@@ -180,6 +185,10 @@ def replay_gap(q,db=None,pin=None):
         named.extend([i,k,u,p,n-f,span,allow] for k,u,tag,p,n,f,span,allow in part if u)
     gaps=[(lo,hi,s.shortage(b)) for lo,hi,b in s.segments(s.prepare(named))]
     missing=min(n for _,_,n in gaps)
+    if q.get('tape_gap') is True:
+        import waxtapeproof
+        return dict(before_wear=raw,no_common_wear=missing>0,min_joint_missing=missing,
+                    **waxtapeproof.replay(db,pin,q,gaps))
     if q.get('reach_gap') is True:
         import cue,join
         frames,tag=cue.material_hash(db,pin.seq)
