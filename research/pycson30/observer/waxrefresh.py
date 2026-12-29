@@ -30,9 +30,25 @@ def remember(info,traces):
     return frozenset(map(ticket,common))
 
 
+def envelope(rows,names):
+    """Necessary only. Any eight retained slots come from B. Leave both
+    remaining slots unrestricted, including unseen post-B tape arrivals.
+    Relax ID, role, collision and family constraints outwards only.
+    """
+    import join
+    xs=sorted(r[1] for item in rows if (r:=join.shape(item,names)))
+    if len(xs)<8:return None
+    return sum(xs[:8])/10,(sum(xs[-8:])+2)/10
+
+
+def intersects(bounds,lo,hi):
+    # Material endpoints are closed, whereas the order interval excludes hi.
+    return bounds[0]<hi and lo<=bounds[1]
+
+
 def wear_gaps(trace,prior):
     """Before self exclusion. No direct four-book solution may be displaced.
-    Return only intervals in which a fresh pair might explain the shortage.
+    Separate full-depth intervals from potentially recoverable gaps.
     """
     from itertools import pairwise
     import waxscope
@@ -44,7 +60,7 @@ def wear_gaps(trace,prior):
     for i in range(4):
         missing=[r for r in trace if r[0]==i and not r[2]]
         if len(missing)==1 and ticket(missing[0]) in prior:hints.add(i)
-    gaps={}
+    gaps={};full=[]
     for lo,hi in pairwise(ends):
         depth=[];blanks=[]
         for book in books:
@@ -52,11 +68,13 @@ def wear_gaps(trace,prior):
             depth.append(len({r[0] for r in active if r[0]}))
             blanks.append(sum(r[1] in EMPTY for r in active))
         weak=frozenset(i for i,v in enumerate(depth) if v<5)
-        if not weak:return {}
+        if not weak:
+            full.append((lo,hi))
+            continue
         if any(depth[i]+blanks[i]<5 for i in weak):continue
         if len(weak)==1 and not weak<=hints:continue
         gaps[lo,hi]=weak
-    return gaps
+    return gaps,full
 
 
 def request(feed,page):
@@ -78,13 +96,22 @@ def request(feed,page):
             unknown[0][3] not in EMPTY or ticket(unknown[0]) not in getattr(feed,'prior_pair',())):
             return False
     trace=[r for r in trace if r[2] or r[3] in EMPTY]
-    weak=frozenset(short) if short else wear_gaps(trace,getattr(feed,'prior_pair',()))
+    mode='wear_gap'
+    if short:weak=frozenset(short)
+    else:
+        weak,full=wear_gaps(trace,getattr(feed,'prior_pair',()))
+        if full:
+            # Use the same accepted float32 values as the stored asks.
+            bounds=envelope(([name,k,cost,w,paint,seed,d] for k,(name,w,paint,seed,cost,d)
+                             in b.items()),{r[0]:r[0] for r in b.values()})
+            if not bounds or any(intersects(bounds,*band) for band in full):return False
+            mode='reach_gap'
     if not weak:return False
     if b.keys()-a.keys():
         import waxarrival
         probe=waxarrival.preflight(a,b,trace,weak)
     else:probe=waxcut.preflight(a,b,trace,weak)
-    return 'wear_gap' if probe and not short else probe
+    return mode if probe and not short else probe
 
 
 def seal(data,alias):
@@ -94,6 +121,7 @@ def seal(data,alias):
     single=len(waxwire.short(dict(rows=[r for r in data['prior'] if r[2]])))==1
     flags={'single':True} if single else {}
     if data.get('wear_gap'):flags={'wear_gap':True}
+    if data.get('reach_gap'):flags['reach_gap']=True
     return dict(**flags,mixed=data.get('mixed',False),pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
                 reads=[pack(rows) for rows in data['reads']])
 
@@ -143,14 +171,28 @@ def previous(db,pin,t,i,k,terms,x):
         if type(amount)is not int or amount!=f:raise s.Skip('prior_quantity_conflict')
 
 
-def replay_gap(q):
+def replay_gap(q,db=None,pin=None):
     """Use the independently journaled W0 to veto, including failed recovery."""
     import waxscan as s
     named=[];raw=[]
     for i,part in enumerate(q['prior']):
         raw.append(len({r[1] for r in part if r[1]}))
         named.extend([i,k,u,p,n-f,span,allow] for k,u,tag,p,n,f,span,allow in part if u)
-    missing=min(s.shortage(b) for lo,hi,b in s.segments(s.prepare(named)))
+    gaps=[(lo,hi,s.shortage(b)) for lo,hi,b in s.segments(s.prepare(named))]
+    missing=min(n for _,_,n in gaps)
+    if q.get('reach_gap') is True:
+        import cue,join
+        frames,tag=cue.material_hash(db,pin.seq)
+        check(tag==pin.key)
+        snapshot=join.read_frame('asks',*frames[2][5:7])
+        bounds=envelope(snapshot.values(),dict(db.execute('select n,name from instrument')))
+        if not bounds:raise s.Skip('refresh_bound_unknown')
+        local=min((n for lo,hi,n in gaps if intersects(bounds,lo,hi)),default=None)
+        if local is None:raise s.Skip('refresh_bound_unknown')
+        if not local:raise s.Skip('refresh_direct_available')
+        return dict(before_wear=raw,no_common_wear=missing>0,min_joint_missing=missing,
+                    material_outer=list(map(str,bounds)),free_slots=2,
+                    min_missing_in_outer=local)
     if not missing:raise s.Skip('refresh_direct_available')
     return dict(before_wear=raw,no_common_wear=True,min_joint_missing=missing)
 

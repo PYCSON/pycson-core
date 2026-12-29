@@ -476,7 +476,7 @@ class Track:
             if self.locked is not None:raise Skip('refresh_not_followup')
             if extra['refresh'].get('wear_gap') is True:
                 import waxrefresh
-                rep['refresh'].update(waxrefresh.replay_gap(extra['refresh']))
+                rep['refresh'].update(waxrefresh.replay_gap(extra['refresh'],db,pin))
         if 'scope' in extra:
             import waxscope
             records=rep.setdefault('query_scope',[])

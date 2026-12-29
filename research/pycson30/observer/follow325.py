@@ -192,7 +192,8 @@ class Feed(feed324.Feed):
         if preliminary:
             probe=[]
             old=waxwire.collect(preliminary[0],preliminary[1],excluded,scope=probe)
-            info['refresh']=dict(wear_gap=refresh=='wear_gap',pages=old['pages'],raw=old['raw'],prior=probe,reads=traces,
+            info['refresh']=dict(wear_gap=refresh in ('wear_gap','reach_gap'),
+                                 reach_gap=refresh=='reach_gap',pages=old['pages'],raw=old['raw'],prior=probe,reads=traces,
                                  mixed=bool(self.cur_prices.keys()-self.prev_prices.keys()))
             # Never fall back to another probe on a miss.
             ready=bool(ready and not short and len(pages)==2 and targets and
