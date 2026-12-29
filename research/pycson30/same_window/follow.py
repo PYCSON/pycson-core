@@ -13,7 +13,7 @@ def recheck(db, pins, cut, last, locked, evidence=None):
     check(len(locked)==len({r.key for r in locked})==len({r.bucket for r in locked})==10)
     check(2<=len(pins)<=3 and initial.end<=cut<pins[-1].end<=last<=pins[-1].end+30000)
     source={r.key:r for r in locked}
-    rows,_=ten.material(db,initial,cut)
+    rows,_=ten.material(db,initial,cut,supplements=any(r.gated for r in locked))
     before={r.key:r for r in rows}
     why={k:'late_correction' for k,r in source.items() if before.get(k)!=r}
     names=dict(db.execute('select n,name from instrument'))
@@ -342,6 +342,9 @@ def present(data):
     info=data.get('follow')
     if not info:return paired.present(data)
     text=('首读按字段筛选。' if info.get('basis')=='aligned_now' else '首读字段不足，仅作可见价对照。')
+    plan=data.get('first_decision',{}).get('pressure_example',{})
+    if plan.get('repriced_count'):
+        text+=f"原件降价占 {plan['repriced_count']} 个补料位，锁价较前次快照低 {plan['cut_saving_mills']/1000:.3f} 美元。"
     if 'supply_observation' in info:
         text+='按同页供应余量核对，未确认余额。'
     if info.get('account_trace',{}).get('cuts'):

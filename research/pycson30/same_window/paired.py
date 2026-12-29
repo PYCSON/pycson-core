@@ -319,9 +319,10 @@ class Pair(engine.One):
             else:
                 self.ten,self.locked=ten.decide(lots,self.fixed,first['stop'],require_new=self.use_fields or gated,
                         links=links if self.use_fields or gated else None)
-                self.ten.update(basis=self.basis,requires_one_or_two_nonretained=self.use_fields or gated)
+                self.ten.update(basis=self.basis,requires_one_or_two_nonretained=self.use_fields and not gated,
+                                requires_one_or_two_supplements=self.use_fields or gated)
                 if self.use_fields and self.locked:
-                    check(8<=sum(r.stable for r in self.locked)<=9)
+                    check(8<=sum(r.base for r in self.locked)<=9)
                 if self.use_fields and self.ten['status']=='undecided':reason='field_timeout'
                 if self.use_fields and self.ten['status']=='recheck' and not self.ten['stage_or_better']:
                     reason='field_below_stage'

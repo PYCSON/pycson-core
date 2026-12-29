@@ -14,8 +14,8 @@ B_MIN=2*PASS_MIN+PASS_GAP
 def possible(lots,seconds=.22):
     """Existence only. Do not pick a recipe or assume an exit book here."""
     if (len({q.bucket for q in lots})<10 or
-        len({q.bucket for q in lots if q.stable})<8 or
-        all(q.stable for q in lots)):
+        len({q.bucket for q in lots if q.base})<8 or
+        all(q.base for q in lots)):
         return False
     lo,hi=bands.bounds(exposure.PR)
     deadline=time.perf_counter()+seconds
@@ -82,10 +82,11 @@ class Gated(follow.Series):
                 mark=db.execute('select max(seq) from tape where sid=? and ms between ? and ?',
                                 (pin.sid,frames[0][3],cut)).fetchone()
                 if mark!=last:
-                    lots,counts=ten.material(db,pin,cut)
+                    lots,counts=ten.material(db,pin,cut,supplements=True)
                     last=mark
                     trace.update(probes=trace['probes']+1,distinct=counts['distinct_buckets'],
-                                 retained=counts['retained_buckets'])
+                                 retained=counts['retained_buckets'],
+                                 repriced=sum(r.cut_mills>0 for r in lots))
                     found=possible(lots)
                     if found is None:return stop('wear_search_incomplete')
                     if found:
@@ -119,7 +120,7 @@ class Gated(follow.Series):
     def verify_first(self,first):
         q=self.gate['before_pages']
         last=max(max(r.since,r.quote_since) for r in self.locked)
-        check(last<=self.origin and 8<=sum(r.stable for r in self.locked)<=9)
+        check(last<=self.origin and 8<=sum(r.base for r in self.locked)<=9)
         q.update(last_quote_lag_ms=last-self.pin.end,
                  first_request_after_last_quote_ms=first['stamps'][0][0]-last)
         with cue.read(self.path) as db:

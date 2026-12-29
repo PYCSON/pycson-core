@@ -44,7 +44,7 @@ def measure(rounds,locked,paired):
     x=sum(t.wear for t in locked)/10
     g=sum(t.family==0 for t in locked)
     cost=sum(t.cost for t in locked)
-    plan=sum(t.stable for t in locked)
+    plan=sum(t.base for t in locked)
     links=identity.Links(rounds)
     bad=paired.conflicts(*rounds)
     blocked=collisions(rounds,links,bad)
@@ -136,7 +136,7 @@ def measure(rounds,locked,paired):
     return dict(through=('B2','C','D')[len(rounds)-2],pages=pages,all_pages_bound=timed,
             order_changes=orderchange.summary(moves),
             unchanged_order_content_from_previous=unchanged,
-            original_8_or_9=check_plan,locked_face_mills=cost,
+            original_8_or_9=check_plan,base_count=plan,retained_count=sum(t.stable for t in locked),locked_face_mills=cost,
             groups_by_product=list(map(len,books)),
             equal_only_by_product=list(map(len,ordinary)),
             conditional_234_fen=[[r['fen'] for r,m in b[2:5]] if len(b)>=5 else None for b in books] if timed and check_plan else None,

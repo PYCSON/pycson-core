@@ -20,8 +20,15 @@ class Lot:
     quote_since:int
     source:str
     seed:object=None
+    cut_mills:int=0
+    gated:bool=False
 
-def material(db,pin,cut):
+    @property
+    def base(self):
+        # A retained price cut consumes a supplement slot, never a second item.
+        return self.stable and not self.cut_mills
+
+def material(db,pin,cut,*,supplements=False):
     frames,tag=cue.material_hash(db,pin.seq)
     check(tag==pin.key and pin.end<=cut<=pin.end+30000)
     ae=frames[0][3]
@@ -74,11 +81,24 @@ def material(db,pin,cut):
             r[2]=p
             if paint is not None:r[4]=paint
             current[k]=(r,born,quoted,src)
+    # Only the gated B/C/D path assigns roles. Reject a broken A identity
+    # or its relabelled physical bucket rather than calling it a new fill.
+    old_buckets={s[2:] for item in a.values() if (s:=join.shape(item,names))} if supplements else set()
     lots=[]
     for k,(r,born,quoted,src) in current.items():
         g,x,name,bits=join.shape(r,names)
+        saving=0
+        if supplements:
+            if k in held:
+                if join.shape(a[k],names)!=(g,x,name,bits):
+                    discard['bad_anchor']+=1
+                    continue
+                saving=max(0,a[k][2]-r[2])
+            elif k in a or (name,bits) in old_buckets:
+                discard['ambiguous_return']+=1
+                continue
         lots.append(Lot(k,g,r[2],x,k in held,(name,bits),r[0],r[4],
-            ae if k in held else born,quoted,src,r[5]))
+            ae if k in held else born,quoted,src,r[5],saving,supplements))
     return lots,dict(discarded=dict(discard),at_cut=cut,seen_rows=len(lots),
         distinct_buckets=len({r.bucket for r in lots}),retained_buckets=len({r.bucket for r in lots if r.stable}),
         tape_only_fills=sum(r.source=='tape' for r in lots))
@@ -87,7 +107,7 @@ def survived(db,pin,cut,until,locked):
     # No replacement. A price improvement never reduces the locked cost.
     check(cut<=until<=pin.end+30000)
     original={r.key:r for r in locked}
-    now,_=material(db,pin,cut)
+    now,_=material(db,pin,cut,supplements=any(r.gated for r in locked))
     same={r.key:r for r in now}
     lost={k:'late_correction' for k,r in original.items() if same.get(k)!=r}
     ev=db.execute('SELECT ms,lower(hex(item)),n,kind,mills,wear,delivery,paint FROM tape WHERE sid=? AND ms>? AND ms<=? ORDER BY ms,seq LIMIT 5001',
@@ -107,9 +127,9 @@ def survived(db,pin,cut,until,locked):
 class Incomplete(Exception):pass
 
 class Finder:
-    """Branch over distinct physical buckets, holding >=8. All pruning uses optimistic bounds."""
+    """Branch over distinct physical buckets, holding >=8 base lots. All pruning uses optimistic bounds."""
     def __init__(self,lots):
-        self.rows=sorted(lots,key=lambda r:(r.family,r.cost,not r.stable,r.key))
+        self.rows=sorted(lots,key=lambda r:(r.family,r.cost,not r.base,r.key))
         self.n=len(lots);self.visits=0
         self.scale=math.lcm(*(r.wear.denominator for r in self.rows))
         self.ticks=[int(r.wear*self.scale) for r in self.rows]
@@ -118,7 +138,7 @@ class Finder:
         self.tail=[None]*(self.n+1)
         base=[(0,0,0,0)]+[None]*9
         self.tail[-1]=[base,base]
-        # Extra bound: cheapest suffix of k items containing >=1 non-retained
+        # Extra bound: cheapest suffix of k items containing >=1 supplement
         # listing. Ignores wear and collisions, hence never excludes a cheaper fit.
         self.with_new=[None]*(self.n+1)
         self.with_new[-1]=[[math.inf]*10 for _ in range(2)]
@@ -129,8 +149,8 @@ class Finder:
             old=fresh[r.family];new_cost=old.copy()
             for k in range(1,10):
                 if prev[k-1] is None:break
-                a,b,c,d=prev[k-1];new=(a+r.cost,b+w,c+w,d+r.stable)
-                new_cost[k]=min(old[k],r.cost+(old[k-1] if r.stable else a))
+                a,b,c,d=prev[k-1];new=(a+r.cost,b+w,c+w,d+r.base)
+                new_cost[k]=min(old[k],r.cost+(old[k-1] if r.base else a))
                 if prev[k]:
                     p,q,s,t=prev[k];new=(min(new[0],p),min(new[1],q),max(new[2],s),max(new[3],t))
                 col[k]=new
@@ -161,7 +181,7 @@ class Finder:
                 r=self.rows[i]
                 if (a if r.family==0 else b) and r.bucket not in used:
                     stack.append(r);used.add(r.bucket)
-                    go(i+1,a-(r.family==0),b-(r.family==1),cost+r.cost,wear+self.ticks[i],stable+r.stable)
+                    go(i+1,a-(r.family==0),b-(r.family==1),cost+r.cost,wear+self.ticks[i],stable+r.base)
                     used.remove(r.bucket);stack.pop()
                 i+=1
         go(0,g,10-g,0,0,0)
@@ -228,13 +248,16 @@ def decide(lots,frozen,cut,seconds=.8,require_new=False,links=None):
                     x=sum(r.wear for r in ids)/10
                     info['pressure_example']=dict(gallery=g,cs20=10-g,face_mills=cost,
                         retained=sum(r.stable for r in ids),
-                        has_one_or_two_supplements=sum(r.stable for r in ids) in (8,9),
-                        support_plan={10:'10+0',9:'9+1',8:'8+2'}[sum(r.stable for r in ids)],
+                        base_count=sum(r.base for r in ids),
+                        repriced_count=sum(r.cut_mills>0 for r in ids),
+                        cut_saving_mills=sum(r.cut_mills for r in ids),
+                        has_one_or_two_supplements=sum(r.base for r in ids) in (8,9),
+                        support_plan={10:'10+0',9:'9+1',8:'8+2'}[sum(r.base for r in ids)],
                         normalized_mean=str(x),band=[str(lo),str(hi)],
                         shortest_observed_ms=min(cut-r.since for r in ids),
                         shortest_quote_age_ms=min(cut-r.quote_since for r in ids),
                         rows=[dict(family=r.family,mills=r.cost,normalized=str(r.wear),seen_in_A_and_B=r.stable,
-                                  source=r.source,age_ms=cut-r.since,quote_age_ms=cut-r.quote_since) for r in ids],
+                                  source=r.source,cut_mills=r.cut_mills,age_ms=cut-r.since,quote_age_ms=cut-r.quote_since) for r in ids],
                         **model)
                     if links is not None:
                         info['pressure_example'].update(identity_pressure=joint,identity_depth=list(map(len,merged)),
