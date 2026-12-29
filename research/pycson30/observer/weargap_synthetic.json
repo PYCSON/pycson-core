@@ -1,0 +1,910 @@
+{
+  "cases": {
+    "D_swap": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": null,
+      "substitutions": 0
+    },
+    "all_allow": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": true,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "cut": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "direct": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "mixed": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "no_room": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "old_cut": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "old_mixed": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "old_one": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "old_pair": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "old_single": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "one": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "overlap_ok": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        23600,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "pair": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "persistent": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "failure": "no_ten",
+        "min_joint_missing": 1,
+        "no_common_wear": true,
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "prior_swap": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "failure": "prior_ticket_conflict",
+        "min_joint_missing": 1,
+        "no_common_wear": true,
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1,
+        "prior_ticket_conflict": 1
+      },
+      "spans": null,
+      "status": "prior_ticket_conflict",
+      "stress": null,
+      "substitutions": 0
+    },
+    "replace_C": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        9
+      ],
+      "skips": {
+        "need_previous_material": 1,
+        "original_lost": 1
+      },
+      "spans": null,
+      "status": "original_lost",
+      "stress": null,
+      "substitutions": 0
+    },
+    "single": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 1,
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": true,
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "weak": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "depth_short": 1,
+        "need_previous_material": 1,
+        "no_ten": 2
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    }
+  },
+  "grid": {
+    "disjoint": 15,
+    "one_short": 6,
+    "overlap": 10,
+    "two_short": 9
+  },
+  "market_windows_added": 0,
+  "ms_per_request": 600,
+  "synthetic": true
+}
