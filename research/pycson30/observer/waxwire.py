@@ -83,6 +83,16 @@ def seal(info,alias,codes=None):
     if info.get('basis')=='focus_head_pair':
         data['basis']='focus_head_pair'
         data['repeat']=_sealed(info['repeat'],alias) if info['repeat'] else None
+        if 'return_hint' in info:
+            import waxreturn
+            h=info['return_hint']
+            data['return_hint']=dict(index=h['index'],rows=waxreturn.seal(h['trace'],h['index'],alias))
+        if 'return_check' in info:
+            import waxreturn
+            probe=info['return_check']
+            i=probe['index']
+            first,second,single=[waxreturn.seal(r,i,alias) for r in probe['traces']]
+            data['return_check']=dict(index=i,pages=probe['pages'],first=first,second=second,single=single)
         if 'scope' in info:
             import waxscope
             data['scope']=waxscope.seal(info['scope'])

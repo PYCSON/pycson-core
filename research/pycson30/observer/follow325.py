@@ -79,7 +79,7 @@ class Watch:
 
 
 class Feed(feed324.Feed):
-    __slots__=('watch','focus_pages','targets','by_left','last_asks','scope_left','prev_prices','cur_prices','ask_start_ms')
+    __slots__=('watch','focus_pages','targets','by_left','last_asks','scope_left','prev_prices','cur_prices','ask_start_ms','prior_short')
     def __init__(self,key,stop,watch):
         super().__init__(key,stop)
         self.watch=watch
@@ -87,6 +87,7 @@ class Feed(feed324.Feed):
         self.scope_left=1
         self.prev_prices=self.cur_prices=None
         self.ask_start_ms=None
+        self.prior_short=None
         self.last_asks=frozenset()
         self.targets=None
 
@@ -161,7 +162,13 @@ class Feed(feed324.Feed):
             if names==focus and target is not None:view['gross']=gross(data)
             return view
         ready=all(stamp for _,stamp,_ in pages)
+        import waxreturn
         short=waxwire.short(info)
+        prior,self.prior_short=self.prior_short,None
+        if ready and self.scope_left:
+            self.prior_short=waxreturn.hint(info,traces[0])
+            if self.prior_short is not None:
+                info['return_hint']=dict(index=self.prior_short,trace=traces[0])
         split=None
         diagnostic=False
         target=None
@@ -224,6 +231,12 @@ class Feed(feed324.Feed):
                     raw=[v['raw'][target] for v in (info,single,later,last)],
                     pages=[v['pages'] for v in (single,later,last)],passive=bool(split))
                 if cut_probe:info['scope']['cut_probe']=True
+            if (not short and not split and len(pages)==2 and info.get('bridge',{}).get('stamp')
+                    and waxreturn.trigger(self,prior,traces[0],traces[1],info['repeat'],targets)):
+                # The primary pair and material midpoint are already fixed.
+                self.scope_left-=1
+                one=restricted([focus[prior]])
+                info['return_check']=dict(index=prior,pages=one['pages'],traces=traces)
         self.focus_pages=None
         public=base.wx.read(self._key,focus,False,self,'产物求购',first_page=initial)
         # The existing preview retains all 38 names and its paginated fallback.
@@ -237,7 +250,7 @@ class Feed(feed324.Feed):
         if active:own.extend(base.wx.read(self._key,active,True,self,'排除本人'))
         data=base._depth(public,own,titles)
         excluded={r['id'] for r in own}
-        if 'scope' in info and any(row[1] in excluded for group in traces for row in group):
+        if ('scope' in info or 'return_check' in info) and any(row[1] in excluded for group in traces for row in group):
             raise base.wx.Problem('OWN_INCOMPLETE')
         if diagnostic and any(row[1] in excluded for row in tokens+again):
             raise base.wx.Problem('OWN_INCOMPLETE')

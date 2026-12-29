@@ -377,6 +377,7 @@ class Track:
         self.seats=Seats()
         self.any_full=False
         self.locked=None
+        self.return_anchors=[]
         self.b_books=None
         self.done=False
         self.dirty=False
@@ -558,6 +559,13 @@ class Track:
                     (t['subset_after_full'] if i in t['subset_indices'] else t['outer_after_full'])]
                 raise Skip('repeat_limit_unknown' if step['possibly_censored'] else 'same_order_depth_short')
             raise Skip('repeat_limit_unknown' if t['repeat_full'] else 'same_order_depth_short')
+        if 'cut_lock' in rep and len(self.pins)==1 and 'return_check' in extra:
+            import waxreturn
+            rep['return_check']=waxreturn.audit(db,pin,t,extra,end,self.locked,self.x,self.return_anchors)
+            if rep['return_check']['status']=='binding_conflict':raise Skip('order_binding_conflict')
+        if self.return_anchors:
+            import waxreturn
+            waxreturn.follow(rep['return_check'],self.return_anchors,self.seats,agreed)
         step.update(no_app=calc(verified,self.g,self.cost),with_app=calc(verified,self.g,self.cost,2))
         rep['status']=step['round']+'_observed'
         if len(self.pins)==3:

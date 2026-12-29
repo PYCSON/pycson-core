@@ -10,7 +10,7 @@ class Sim(Clock):
     def time(self):return self.ms/1000
 
 
-def run(case='null',delay=200,old=False,desktop=False):
+def run(case='null',delay=200,old=False,desktop=False,scenario=None):
     clock=Sim()
     feed=follow325.Session().Feed('fixture',clock)
     history=[]
@@ -54,8 +54,16 @@ def run(case='null',delay=200,old=False,desktop=False):
         if case=='weak' and n==2:
             for r in rows:r['price']-=9000
         if case=='outer_loss' and mode=='group2':rows=[r for r in rows if r['id']!=1]
-        return response(mode,[r for r in rows if r['name'] in names])
+        if scenario:scenario.book(t,rows,n,mode)
+        result=response(mode,[r for r in rows if r['name'] in names])
+        if scenario:scenario.stamp(result,n,mode)
+        return result
+    # Synthetic CPU ticks keep the tiny fixture independent of host preemption.
+    # The request meter and journal timestamps still run on the transport clock.
+    import itertools, time
+    ticks=itertools.count()
     with (tempfile.TemporaryDirectory() as folder, patch.object(feed316,'time',clock),
+          patch.object(time,'perf_counter',lambda:next(ticks)/1_000_000),
           patch.object(feed316.speed,'mass_info',bulk), patch.object(feed316.wx,'request_once',http)):
         journal=t.j.Journal(Path(folder),True,60)
         track=None if desktop else (t.s.Track if old else t.s.DesktopTrack)(journal.sid)
@@ -71,6 +79,7 @@ def run(case='null',delay=200,old=False,desktop=False):
                 events.extend(dict(kind=kind,ts=data['ended'],data=data) for kind,data in [('asks',a),('bids',b)])
                 if case=='remove' and n==1:
                     events.append(dict(kind='removed',ts=(base+11000)/1000,name=item(9)['name'],id='9009',mills=3000,delivery='instant'))
+                if scenario:scenario.events(events,base,n)
                 journal.batch(sorted(events,key=lambda x:x['ts']))
                 path=Path(folder)/t.j.DB
                 if desktop:
@@ -85,6 +94,7 @@ def run(case='null',delay=200,old=False,desktop=False):
                     with t.s.cue.read(path) as db:track.accept(db,2*n+2)
             rep=json.loads(track.file.read_text(encoding='utf8')) if desktop else track.report
             assert 'abcdef12' not in json.dumps(rep)
+            if scenario:scenario.inspect(rep,journal)
             return dict(calls=history,checks=rep.get('query_scope',[]),locked=bool(track.locked),
                         execution=rep['execution_verified'],result=rep['status'],cut_lock=rep.get('cut_lock'),
                         stage_chain=rep['stage_chain'],stress_chain=rep['stress_chain'],
