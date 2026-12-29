@@ -1,0 +1,753 @@
+{
+  "cases": {
+    "cheap_alternative": {
+      "current": {
+        "B_net": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "B_transport_ms": 23600,
+        "accounts": null,
+        "actual": false,
+        "face_mills": 30000,
+        "first_seq": 4,
+        "mix": {
+          "B": {
+            "controls": true,
+            "line": true,
+            "net234": [
+              4.645909,
+              3.738434,
+              2.83096
+            ],
+            "sale_pct": 6,
+            "stage": true,
+            "stress234": [
+              4.330104,
+              3.42263,
+              2.515155
+            ],
+            "stress_line": true
+          },
+          "arrival_mills": 0,
+          "cut_saving_mills": 6000,
+          "cuts": 1,
+          "held": 9,
+          "new_to_B": 0,
+          "retained_only": {
+            "count": 10,
+            "mixes": 1,
+            "stage_excluded": false,
+            "status": "upper_bound_only",
+            "third_max_usd": 3.738434
+          },
+          "spans_ms": [
+            23600,
+            23600
+          ]
+        },
+        "original": [
+          10,
+          9
+        ],
+        "same_order": null,
+        "screen": {
+          "cuts": 1,
+          "excluded_identity": 0,
+          "held": 9,
+          "new": 1,
+          "selected": true,
+          "seq": 4,
+          "tape": 0
+        },
+        "six_stress": [],
+        "skips": {
+          "need_previous_material": 1,
+          "original_lost": 1
+        },
+        "status": "original_lost",
+        "substitutions": 0
+      },
+      "previous": {
+        "B_net": [
+          -9.927988,
+          -10.835462,
+          -11.742937
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          -10.389531,
+          -11.297006,
+          -12.20448
+        ],
+        "B_transport_ms": 23600,
+        "accounts": null,
+        "actual": false,
+        "face_mills": 44000,
+        "first_seq": 4,
+        "mix": null,
+        "original": [
+          10,
+          9
+        ],
+        "same_order": null,
+        "screen": null,
+        "six_stress": [],
+        "skips": {
+          "need_previous_material": 1,
+          "original_lost": 1
+        },
+        "status": "original_lost",
+        "substitutions": 0
+      }
+    },
+    "collision": {
+      "current": {
+        "B_net": null,
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": null,
+        "B_transport_ms": 23600,
+        "accounts": null,
+        "actual": false,
+        "face_mills": null,
+        "first_seq": null,
+        "mix": null,
+        "original": [],
+        "same_order": null,
+        "screen": {
+          "cuts": 0,
+          "excluded_identity": 1,
+          "held": 9,
+          "new": 0,
+          "rejection": "insufficient_distinct_material",
+          "selected": false,
+          "seq": 4
+        },
+        "six_stress": [],
+        "skips": {
+          "need_previous_material": 1,
+          "no_ten": 3
+        },
+        "status": "no_ten",
+        "substitutions": 0
+      },
+      "previous": {
+        "B_net": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "B_transport_ms": 23600,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "actual": false,
+        "face_mills": 30000,
+        "first_seq": 4,
+        "mix": null,
+        "original": [
+          10,
+          10,
+          10
+        ],
+        "same_order": true,
+        "screen": null,
+        "six_stress": [
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ]
+        ],
+        "skips": {
+          "need_previous_material": 1
+        },
+        "status": "D_observed",
+        "substitutions": 0
+      }
+    },
+    "mixed_three": {
+      "current": {
+        "B_net": null,
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": null,
+        "B_transport_ms": 23600,
+        "accounts": null,
+        "actual": false,
+        "face_mills": null,
+        "first_seq": null,
+        "mix": null,
+        "original": [],
+        "same_order": null,
+        "screen": {
+          "cuts": 1,
+          "excluded_identity": 0,
+          "held": 7,
+          "new": 2,
+          "rejection": "fewer_than_eight_base",
+          "selected": false,
+          "seq": 4
+        },
+        "six_stress": [],
+        "skips": {
+          "need_previous_material": 1,
+          "no_ten": 3
+        },
+        "status": "no_ten",
+        "substitutions": 0
+      },
+      "previous": {
+        "B_net": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "B_transport_ms": 23600,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "actual": false,
+        "face_mills": 30000,
+        "first_seq": 4,
+        "mix": null,
+        "original": [
+          10,
+          10,
+          10
+        ],
+        "same_order": true,
+        "screen": null,
+        "six_stress": [
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ]
+        ],
+        "skips": {
+          "need_previous_material": 1
+        },
+        "status": "D_observed",
+        "substitutions": 0
+      }
+    },
+    "moving": {
+      "current": {
+        "B_net": [
+          4.645909,
+          3.738434,
+          2.83096
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          4.330104,
+          3.42263,
+          2.515155
+        ],
+        "B_transport_ms": 23600,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "actual": false,
+        "face_mills": 30000,
+        "first_seq": 4,
+        "mix": {
+          "B": {
+            "controls": true,
+            "line": true,
+            "net234": [
+              4.645909,
+              3.738434,
+              2.83096
+            ],
+            "sale_pct": 6,
+            "stage": true,
+            "stress234": [
+              4.330104,
+              3.42263,
+              2.515155
+            ],
+            "stress_line": true
+          },
+          "arrival_mills": 0,
+          "cut_saving_mills": 6000,
+          "cuts": 1,
+          "held": 9,
+          "new_to_B": 0,
+          "retained_only": {
+            "count": 10,
+            "mixes": 1,
+            "stage_excluded": false,
+            "status": "upper_bound_only",
+            "third_max_usd": 3.738434
+          },
+          "spans_ms": [
+            23600,
+            23600,
+            23600
+          ]
+        },
+        "original": [
+          10,
+          10,
+          10
+        ],
+        "same_order": true,
+        "screen": {
+          "cuts": 1,
+          "excluded_identity": 0,
+          "held": 9,
+          "new": 1,
+          "selected": true,
+          "seq": 4,
+          "tape": 0
+        },
+        "six_stress": [
+          [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          [
+            4.148609,
+            3.241135,
+            2.33366
+          ],
+          [
+            3.967115,
+            3.05964,
+            2.152165
+          ],
+          [
+            3.78562,
+            2.878145,
+            1.97067
+          ],
+          [
+            3.604125,
+            2.69665,
+            1.789176
+          ],
+          [
+            3.42263,
+            2.515155,
+            1.607681
+          ]
+        ],
+        "skips": {
+          "need_previous_material": 1
+        },
+        "status": "D_observed",
+        "substitutions": 0
+      },
+      "previous": {
+        "B_net": [
+          0.169641,
+          -0.737834,
+          -1.645308
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          -0.190926,
+          -1.098401,
+          -2.005876
+        ],
+        "B_transport_ms": 23600,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "actual": false,
+        "face_mills": 34300,
+        "first_seq": 4,
+        "mix": null,
+        "original": [
+          10,
+          10,
+          10
+        ],
+        "same_order": false,
+        "screen": null,
+        "six_stress": [
+          [
+            -0.190926,
+            -1.098401,
+            -2.005876
+          ],
+          [
+            -0.372421,
+            -1.279896,
+            -2.187371
+          ],
+          [
+            -0.553916,
+            -1.461391,
+            -2.368866
+          ],
+          [
+            -0.735411,
+            -1.642886,
+            -2.55036
+          ],
+          [
+            -0.916906,
+            -1.824381,
+            -2.731855
+          ],
+          [
+            -1.098401,
+            -2.005876,
+            -2.91335
+          ]
+        ],
+        "skips": {
+          "need_previous_material": 1
+        },
+        "status": "D_observed",
+        "substitutions": 0
+      }
+    },
+    "prefer_new": {
+      "current": {
+        "B_net": [
+          5.8951,
+          4.987625,
+          4.080151
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          5.591787,
+          4.684313,
+          3.776838
+        ],
+        "B_transport_ms": 23600,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "actual": false,
+        "face_mills": 28800,
+        "first_seq": 4,
+        "mix": {
+          "B": {
+            "controls": true,
+            "line": true,
+            "net234": [
+              5.8951,
+              4.987625,
+              4.080151
+            ],
+            "sale_pct": 6,
+            "stage": true,
+            "stress234": [
+              5.591787,
+              4.684313,
+              3.776838
+            ],
+            "stress_line": true
+          },
+          "arrival_mills": 1800,
+          "cut_saving_mills": 0,
+          "cuts": 0,
+          "held": 9,
+          "new_to_B": 1,
+          "retained_only": {
+            "count": 10,
+            "mixes": 1,
+            "stage_excluded": false,
+            "status": "upper_bound_only",
+            "third_max_usd": 2.072846
+          },
+          "spans_ms": [
+            23600,
+            23600,
+            23600
+          ]
+        },
+        "original": [
+          10,
+          10,
+          10
+        ],
+        "same_order": true,
+        "screen": {
+          "cuts": 1,
+          "excluded_identity": 0,
+          "held": 9,
+          "new": 1,
+          "selected": true,
+          "seq": 4,
+          "tape": 0
+        },
+        "six_stress": [
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ]
+        ],
+        "skips": {
+          "need_previous_material": 1
+        },
+        "status": "D_observed",
+        "substitutions": 0
+      },
+      "previous": {
+        "B_net": [
+          5.8951,
+          4.987625,
+          4.080151
+        ],
+        "B_requests": [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        "B_stress": [
+          5.591787,
+          4.684313,
+          3.776838
+        ],
+        "B_transport_ms": 23600,
+        "accounts": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "actual": false,
+        "face_mills": 28800,
+        "first_seq": 4,
+        "mix": null,
+        "original": [
+          10,
+          10,
+          10
+        ],
+        "same_order": true,
+        "screen": null,
+        "six_stress": [
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ],
+          [
+            5.591787,
+            4.684313,
+            3.776838
+          ]
+        ],
+        "skips": {
+          "need_previous_material": 1
+        },
+        "status": "D_observed",
+        "substitutions": 0
+      }
+    }
+  },
+  "oracle": {
+    "eligible_baskets_per_permutation": 6,
+    "permutations": 24,
+    "wins_by_arrival_count": [
+      4,
+      16,
+      4
+    ]
+  },
+  "real_windows": 0,
+  "synthetic": true
+}
