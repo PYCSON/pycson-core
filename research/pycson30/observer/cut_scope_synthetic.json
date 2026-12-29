@@ -1,0 +1,709 @@
+{
+  "synthetic": true,
+  "real_windows": 0,
+  "disabled": {
+    "B": [
+      "bulk",
+      "check",
+      "group",
+      "own"
+    ],
+    "ms": null,
+    "state": null,
+    "held": null,
+    "cuts": null,
+    "contrast": null,
+    "mid_original": null,
+    "formal": false,
+    "executed": false
+  },
+  "cases": {
+    "null": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 29600,
+      "state": "singleton_fifth_observed",
+      "held": 9,
+      "cuts": 1,
+      "contrast": {
+        "outer_same_order": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "same_order_inner_accounts": 5,
+        "combined_response_confirmed": false,
+        "added_buyers": 0,
+        "conditional": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.645909,
+            3.738434,
+            2.83096
+          ],
+          "stress234": [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -1.600047,
+            -2.507521,
+            -3.414996
+          ],
+          "stress234": [
+            -1.978311,
+            -2.885785,
+            -3.79326
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        }
+      },
+      "mid_original": 10,
+      "formal": false,
+      "executed": false
+    },
+    "double": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 29600,
+      "state": "singleton_fifth_observed",
+      "held": 8,
+      "cuts": 2,
+      "contrast": {
+        "outer_same_order": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "same_order_inner_accounts": 5,
+        "combined_response_confirmed": false,
+        "added_buyers": 0,
+        "conditional": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.645909,
+            3.738434,
+            2.83096
+          ],
+          "stress234": [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -7.846002,
+            -8.753477,
+            -9.660952
+          ],
+          "stress234": [
+            -8.286726,
+            -9.194201,
+            -10.101675
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        }
+      },
+      "mid_original": 10,
+      "formal": false,
+      "executed": false
+    },
+    "alias": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 29600,
+      "state": "no_distinct_gain",
+      "held": 9,
+      "cuts": 1,
+      "contrast": {
+        "outer_same_order": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "same_order_inner_accounts": 4,
+        "combined_response_confirmed": false,
+        "added_buyers": 0
+      },
+      "mid_original": 10,
+      "formal": false,
+      "executed": false
+    },
+    "mid_rise": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 29600,
+      "state": "material_not_verified",
+      "held": 9,
+      "cuts": 1,
+      "contrast": null,
+      "mid_original": 9,
+      "formal": false,
+      "executed": false
+    },
+    "outer_loss": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 29600,
+      "state": "singleton_fifth_observed",
+      "held": 9,
+      "cuts": 1,
+      "contrast": {
+        "outer_same_order": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "same_order_inner_accounts": 5,
+        "combined_response_confirmed": false,
+        "added_buyers": 0
+      },
+      "mid_original": 10,
+      "formal": false,
+      "executed": false
+    },
+    "remove": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 29600,
+      "state": "material_not_verified",
+      "held": 9,
+      "cuts": 1,
+      "contrast": null,
+      "mid_original": 10,
+      "formal": false,
+      "executed": false
+    },
+    "expensive": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own"
+      ],
+      "ms": null,
+      "state": null,
+      "held": null,
+      "cuts": null,
+      "contrast": null,
+      "mid_original": null,
+      "formal": false,
+      "executed": false
+    }
+  },
+  "direct": {
+    "strict": {
+      "calls": [
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ]
+      ],
+      "checks": [],
+      "locked": true,
+      "execution": false,
+      "result": "D_observed",
+      "cut_lock": {
+        "cuts": 1,
+        "held": 9,
+        "saving_mills": 6000,
+        "B": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.645909,
+            3.738434,
+            2.83096
+          ],
+          "stress234": [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -1.600047,
+            -2.507521,
+            -3.414996
+          ],
+          "stress234": [
+            -1.978311,
+            -2.885785,
+            -3.79326
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        },
+        "spans_ms": [
+          21200,
+          21200,
+          21200
+        ]
+      },
+      "stage_chain": true,
+      "stress_chain": true,
+      "six_read": true,
+      "orig": [
+        10,
+        10,
+        10
+      ]
+    },
+    "rise": {
+      "calls": [
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ]
+      ],
+      "checks": [],
+      "locked": true,
+      "execution": false,
+      "result": "original_lost",
+      "cut_lock": {
+        "cuts": 1,
+        "held": 9,
+        "saving_mills": 6000,
+        "B": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.645909,
+            3.738434,
+            2.83096
+          ],
+          "stress234": [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -1.600047,
+            -2.507521,
+            -3.414996
+          ],
+          "stress234": [
+            -1.978311,
+            -2.885785,
+            -3.79326
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        },
+        "spans_ms": [
+          21200,
+          21200
+        ]
+      },
+      "stage_chain": null,
+      "stress_chain": null,
+      "six_read": null,
+      "orig": [
+        10,
+        9
+      ]
+    },
+    "weak": {
+      "calls": [
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ],
+        [
+          "bulk",
+          "check",
+          "group",
+          "own",
+          "mid",
+          "group2"
+        ]
+      ],
+      "checks": [],
+      "locked": true,
+      "execution": false,
+      "result": "D_observed",
+      "cut_lock": {
+        "cuts": 1,
+        "held": 9,
+        "saving_mills": 6000,
+        "B": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.645909,
+            3.738434,
+            2.83096
+          ],
+          "stress234": [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -1.600047,
+            -2.507521,
+            -3.414996
+          ],
+          "stress234": [
+            -1.978311,
+            -2.885785,
+            -3.79326
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        },
+        "spans_ms": [
+          21200,
+          21200,
+          21200
+        ]
+      },
+      "stage_chain": false,
+      "stress_chain": false,
+      "six_read": false,
+      "orig": [
+        10,
+        10,
+        10
+      ]
+    }
+  },
+  "direct_disabled": {
+    "calls": [
+      [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ]
+    ],
+    "checks": [],
+    "locked": false,
+    "execution": false,
+    "result": "no_ten",
+    "cut_lock": null,
+    "stage_chain": null,
+    "stress_chain": null,
+    "six_read": null,
+    "orig": []
+  },
+  "timing": {
+    "250": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 30000,
+      "state": "singleton_fifth_observed",
+      "held": 9,
+      "cuts": 1,
+      "contrast": {
+        "outer_same_order": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "same_order_inner_accounts": 5,
+        "combined_response_confirmed": false,
+        "added_buyers": 0,
+        "conditional": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            4.645909,
+            3.738434,
+            2.83096
+          ],
+          "stress234": [
+            4.330104,
+            3.42263,
+            2.515155
+          ],
+          "stage": true,
+          "line": true,
+          "stress_line": true
+        },
+        "restore_only_cut": {
+          "sale_pct": 6,
+          "controls": true,
+          "net234": [
+            -1.600047,
+            -2.507521,
+            -3.414996
+          ],
+          "stress234": [
+            -1.978311,
+            -2.885785,
+            -3.79326
+          ],
+          "stage": false,
+          "line": false,
+          "stress_line": false
+        }
+      },
+      "mid_original": 10,
+      "formal": false,
+      "executed": false
+    },
+    "251": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 30008,
+      "state": "cut_over_30s",
+      "held": null,
+      "cuts": null,
+      "contrast": null,
+      "mid_original": null,
+      "formal": false,
+      "executed": false
+    },
+    "400": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "ms": 31200,
+      "state": "cut_over_30s",
+      "held": null,
+      "cuts": null,
+      "contrast": null,
+      "mid_original": null,
+      "formal": false,
+      "executed": false
+    },
+    "600": {
+      "B": [
+        "bulk",
+        "check",
+        "group",
+        "own"
+      ],
+      "ms": null,
+      "state": null,
+      "held": null,
+      "cuts": null,
+      "contrast": null,
+      "mid_original": null,
+      "formal": false,
+      "executed": false
+    }
+  }
+}
