@@ -1,4 +1,19 @@
-# PYCSON · 2.0–3.19 market research
+# PYCSON 市场研究与同窗核验
+
+**最近更新 · 2026-12-29**　[研究进度与复核方法](milestones/2026-12-29-clock-pair/README.md)
+
+本阶段只回答一个问题。十件材料仍可见时，两个系列的四种产物，能否在同一磨损条件下各找到至少五组有时间依据的合格买单。第二遍现在能报告这个判断需要多精确的时钟。合成对照已通过，尚无新增经确认的真实整炉。
+
+| 从这里开始 | 作用 |
+|---|---|
+| [持续采集和恢复](observer/README327.txt) · [买家统计](observer/buyer327.py) | 保留 316 格式，追踪买家字段在筛选前后如何变化 |
+| [本机同窗核验](same_window/README.md) · [离线入口](same_window/QA/run_offline.py) | 固定 B1 十件，B2 检查同单，紧邻 C、D 逐次检查原件和退出价 |
+| [两遍时差边界](same_window/calibration.py) · [合成结果](same_window/QA/calibration_result.json) | 同一批合格单在时差变化下能否维持每品五组，明确期限单独计数 |
+| [备用渠道字段核验](audits/README.md) | 单独评估 CSFloat 和悠悠有品的求购证据，禁止跨站直接拼接 |
+
+以下保留既有研究记录。历史限价、回放和跨时对照均不代表当前可交易的报价。
+
+## 2.0–3.19 研究归档
 
 [3.19　八九件起配、全池动态补料和两件折扣边界](milestones/2026-12-27-support319/README.md) · [启动说明](app/README319.txt) · [逐条事件](app/pulse319.py) · [折扣实验](lab/discount319.py) · [去货源对照](lab/venue319.py)
 
