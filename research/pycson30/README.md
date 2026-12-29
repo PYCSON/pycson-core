@@ -1,6 +1,10 @@
 # PYCSON 市场研究与同窗核验
 
-**最近更新 · 2026-12-30**　[按首张表截止前的动态补料复查四品](observer/TAPEPROOF.md) · [十组前包对照及强制误触发测试](observer/tapeproof_synthetic.json)
+**最近更新 · 2026-12-30**　[DMarket 求购字段与费率审查](audits/dmarket/README.md) · [六读反例](audits/dmarket/synthetic.json)
+
+排除 DMarket 已核对的汇总接口用于确认同一批买家。即使每遍每品各有五名且所有价格、条件和数量完全相同，六次共同原单仍可能为零。未新增真实合格窗口，保留 TapeProof 桌面包。
+
+**上一阶段 · 2026-12-30**　[按首张表截止前的动态补料复查四品](observer/TAPEPROOF.md) · [十组前包对照及强制误触发测试](observer/tapeproof_synthetic.json)
 
 两件补料在理论上可行时，用本地接收进度和动态挂牌核对能否配出十件。六组合成漏查在复读后通过原件和六读同单检查，四组保留直接路径。真实合格窗口新增 0。缺少接收证据、存在可行组合或求解超时均放弃新分支。
 
@@ -57,7 +61,7 @@
 | [持续采集和恢复](observer/README327.txt) · [买家统计](observer/buyer327.py) | 保留 316 格式，追踪买家字段在筛选前后如何变化 |
 | [本机同窗核验](same_window/README.md) · [离线入口](same_window/QA/run_offline.py) | 固定 B1 十件，B2 检查同单，紧邻 C、D 逐次检查原件和退出价 |
 | [两遍时差边界](same_window/calibration.py) · [合成结果](same_window/QA/calibration_result.json) | 同一批合格单在时差变化下能否维持每品五组，明确期限单独计数 |
-| [备用渠道字段核验](audits/README.md) | 单独评估 CSFloat 和悠悠有品的求购证据，禁止跨站直接拼接 |
+| [备用渠道字段核验](audits/README.md) | 单独评估 CSFloat、悠悠有品和 DMarket 的求购证据，禁止跨站直接拼接 |
 
 以下保留既有研究记录。历史限价、回放和跨时对照均不代表当前可交易的报价。
 
