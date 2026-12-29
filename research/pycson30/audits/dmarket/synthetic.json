@@ -1,0 +1,40 @@
+{
+  "buyers_each_product_each_read": 5,
+  "executed": false,
+  "guaranteed_common_buyers_per_product": 0,
+  "guaranteed_common_tickets_per_product": 0,
+  "net_ev": null,
+  "paired_rounds": 3,
+  "possible_joint_depth_vectors": 1296,
+  "products": [
+    "StatTrak™ Glock-18 | Gold Toof (Field-Tested)",
+    "StatTrak™ M4A1-S | Vaporwave (Field-Tested)",
+    "StatTrak™ AWP | Wildfire (Field-Tested)",
+    "StatTrak™ FAMAS | Commemoration (Field-Tested)"
+  ],
+  "real_windows_added": 0,
+  "same_observable_order_multiset": true,
+  "synthetic": true,
+  "unchanged_accounts_reissued_tickets": [
+    [
+      5,
+      5,
+      5,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "vectors_by_weakest_product": {
+    "0": 671,
+    "1": 369,
+    "2": 175,
+    "3": 65,
+    "4": 15,
+    "5": 1
+  }
+}
