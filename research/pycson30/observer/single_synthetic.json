@@ -1,0 +1,633 @@
+{
+  "cases": {
+    "D_swap": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "six": null,
+      "status": "D_observed"
+    },
+    "cut": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "six": true,
+      "status": "D_observed"
+    },
+    "duplicate": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "depth_short",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 19000,
+      "execution": false,
+      "fees": false,
+      "locked": false,
+      "net": null,
+      "original": [],
+      "six": null,
+      "status": "no_ten"
+    },
+    "mixed": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "six": true,
+      "status": "D_observed"
+    },
+    "ms857": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 29999
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 29999,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "six": true,
+      "status": "D_observed"
+    },
+    "ms858": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "cut_over_30s",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 30006,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [],
+      "six": null,
+      "status": "cut_over_30s"
+    },
+    "new_owner": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "prior_ticket_conflict",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10
+      ],
+      "six": null,
+      "status": "prior_ticket_conflict"
+    },
+    "old_cache": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "repeat_date_mismatch",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10
+      ],
+      "six": null,
+      "status": "repeat_date_mismatch"
+    },
+    "old_flip": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 32800,
+      "execution": false,
+      "fees": false,
+      "locked": false,
+      "net": null,
+      "original": [],
+      "six": null,
+      "status": "no_ten"
+    },
+    "one": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "six": true,
+      "status": "D_observed"
+    },
+    "pair": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "six": true,
+      "status": "D_observed"
+    },
+    "persistent": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "depth_short",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 19000,
+      "execution": false,
+      "fees": false,
+      "locked": false,
+      "net": null,
+      "original": [],
+      "six": null,
+      "status": "no_ten"
+    },
+    "previous": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 32800,
+      "execution": false,
+      "fees": false,
+      "locked": false,
+      "net": null,
+      "original": [],
+      "six": null,
+      "status": "no_ten"
+    },
+    "previous_fast": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "single",
+        "mid",
+        "single2",
+        "group2"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 29600,
+      "execution": false,
+      "fees": false,
+      "locked": false,
+      "net": null,
+      "original": [],
+      "six": null,
+      "status": "no_ten"
+    },
+    "qty": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "refresh_not_same_terms",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10
+      ],
+      "six": null,
+      "status": "refresh_not_same_terms"
+    },
+    "replace_C": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_remaining": 1,
+        "newly_visible": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "prior_checks": 2,
+        "returned_fifth": 3,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "changes": 0,
+      "depth": null,
+      "elapsed": 28200,
+      "execution": false,
+      "fees": false,
+      "locked": true,
+      "net": null,
+      "original": [
+        10,
+        9
+      ],
+      "six": null,
+      "status": "original_lost"
+    }
+  },
+  "default_ms": 600,
+  "market_windows_added": 0,
+  "synthetic": true
+}
