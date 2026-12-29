@@ -1,0 +1,1042 @@
+{
+  "cases": {
+    "D_swap": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": null,
+      "substitutions": 0
+    },
+    "cut": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "drift": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "failure": "refresh_pair_changed",
+        "free_slots": 2,
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "no_common_wear": false,
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1,
+        "refresh_pair_changed": 1
+      },
+      "spans": null,
+      "status": "refresh_pair_changed",
+      "stress": null,
+      "substitutions": 0
+    },
+    "high": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "617721995711326601/2000000000000000000",
+          "50890249535441399/100000000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "inner": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "late_price": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        9
+      ],
+      "skips": {
+        "need_previous_material": 1,
+        "original_lost": 1
+      },
+      "spans": null,
+      "status": "original_lost",
+      "stress": null,
+      "substitutions": 0
+    },
+    "mixed": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "one": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "pair": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        28200,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "qty": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "failure": "refresh_not_same_terms",
+        "free_slots": 2,
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "no_common_wear": false,
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1,
+        "refresh_not_same_terms": 1
+      },
+      "spans": null,
+      "status": "refresh_not_same_terms",
+      "stress": null,
+      "substitutions": 0
+    },
+    "replace_C": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "free_slots": 2,
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        9
+      ],
+      "skips": {
+        "need_previous_material": 1,
+        "original_lost": 1
+      },
+      "spans": null,
+      "status": "original_lost",
+      "stress": null,
+      "substitutions": 0
+    },
+    "self": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "failure": "no_ten",
+        "free_slots": 2,
+        "material_outer": [
+          "640122005343437197/2000000000000000000",
+          "6501281289383769/12500000000000000"
+        ],
+        "min_joint_missing": 0,
+        "min_missing_in_outer": 2,
+        "no_common_wear": false,
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "elapsed": 28200,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "usable": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        23600,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    },
+    "weak": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    }
+  },
+  "controls": {
+    "cut": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "high": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "inner": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "mixed": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "one": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "pair": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": false,
+      "locked_listing": null,
+      "original": [],
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "spans": null,
+      "status": "no_ten",
+      "stress": null,
+      "substitutions": 0
+    },
+    "usable": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "elapsed": 23600,
+      "ev": null,
+      "executed": false,
+      "locked": true,
+      "locked_listing": null,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "skips": {
+        "need_previous_material": 1
+      },
+      "spans": [
+        23600,
+        23600,
+        23600
+      ],
+      "status": "D_observed",
+      "stress": true,
+      "substitutions": 0
+    }
+  },
+  "market_windows_added": 0,
+  "ms_per_request": 600,
+  "oracle": {
+    "checked": 8800,
+    "outer": [
+      "401/1250",
+      "27/50"
+    ],
+    "outside": 0
+  },
+  "synthetic": true
+}
