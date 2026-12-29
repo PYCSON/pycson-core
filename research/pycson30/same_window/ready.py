@@ -100,6 +100,9 @@ class Gated(follow.Series):
                         trace.update(status='ready',prefix_lag_ms=cut-pin.end,
                             released_after_scan_ms=release-start,remaining_ms=self.deadline-release)
                         if self.extended:reply.update(released=release,until=self.deadline)
+                        if self.extended and trace['repriced']:
+                            self.preview_pages=[]
+                            reply['preview']=True
                         return reply
             now=self.now()
             if now>=until:return stop('no_fit_in_time')

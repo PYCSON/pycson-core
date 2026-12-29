@@ -68,7 +68,14 @@ class Handler(BaseHTTPRequestHandler):
                 v.check(body=={})
                 result=s.one.next_window()
             elif self.path=='/observe':result=s.one.observe(body)
-            elif self.path=='/first':result=s.one.first(body)
+            elif self.path=='/first':
+                if hasattr(s.one,'preview_pages') and set(body)=={'preview'}:
+                    import prefixbound
+                    result=prefixbound.preview(s.one,body['preview'])
+                else:
+                    seen=getattr(s.one,'preview_pages',[])
+                    if seen:v.check(len(seen)==3 and body['record']['pages'][:3]==seen)
+                    result=s.one.first(body)
             else:result=s.one.finish(body)
             s.done=s.one.state in ('skipped','finished')
             self.send(200,json.dumps(result).encode(),origin)

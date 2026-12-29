@@ -139,13 +139,20 @@ async function run(follow=false){
       say((n===1?'首读':n===2?'复核原单':n+' 核对同期买单')+' '+(i+1)+' / 4。出现登录或访问限制请停止。');
       const [p,q]=await collect(goods[i],previous,alias,profiles);
       previous=at(goods[i]);pages.push(p);rendered.push(q);
-      if(i!==goods.length-1)await sleep(800);
+      if(i!==goods.length-1){
+        if(follow&&n===1&&gate.preview===true){
+          // Reuse the mandatory page gap. This call only goes to local loopback.
+          const [z]=await Promise.all([local('first',{preview:p},3000),sleep(800)]);
+          if(z.skip)return null;
+        }else await sleep(800);
+      }
     }
     check();
     const record={format:'pycson.buff.passive.1',reason:'complete',start,stop:Date.now(),pages,execution_verified:false};
     return {record,profiles:profiles.summary(),rendered};
   }
   const first=await pass(1);
+  if(!first)return halt('已读求购页不足以支持本轮条件，提前停止。详见本机报告。');
   say('本机检查首读账号、显示数量和相容磨损。');
   const next=await local('first',first,6000);
   if(!next.again)return halt('首读证据或剩余时间不足，不再访问市场。详见本机报告。');
