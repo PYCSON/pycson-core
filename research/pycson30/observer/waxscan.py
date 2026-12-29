@@ -424,7 +424,7 @@ class Track:
         # head_limit_unknown. No cap result is fed back as an order or depth.
         # The legacy ceiling assumes a newly seen ID. It cannot exclude
         # a basket of ten retained IDs, even if one price has changed.
-        if 'cut_lock' in rep:self.pending_cap=None
+        if 'cut_lock' in rep or 'mix_lock' in rep:self.pending_cap=None
         if self.pending_cap is not None:
             import waxcap
             pin,cut,front,previous=self.pending_cap
@@ -494,7 +494,10 @@ class Track:
             pool,_=ten.material(db,pin,t['cut'])
             # A 60 s scan cycle can contain updated items. Do not treat a
             # stream-only arrival with no price anchor as verified inventory.
-            if 'refresh' in extra:
+            if extra.get('refresh',{}).get('mixed') is True:
+                import waxarrival
+                self.locked=waxarrival.lock(db,pin,pool,rows,rep)
+            elif 'refresh' in extra:
                 import waxcut
                 self.locked=waxcut.live_select(db,pin,pool,rows,rep)
             else:
@@ -523,12 +526,13 @@ class Track:
         elif repeat:
             t=confirm_clock(t,repeat,end)
             health(db,self.sid,pin.end,t['last'])
-        if 'cut_lock' in rep:
+        snapshot_lock=rep.get('mix_lock') or rep.get('cut_lock')
+        if snapshot_lock:
             if 'split' in extra or not repeat or not extra.get('bridge'):
                 raise Skip('cut_missing_primary_pair')
             frames,_=cue.material_hash(db,pin.seq)
             span=t['last']-frames[-1][2]
-            rep['cut_lock']['spans_ms'].append(span)
+            snapshot_lock['spans_ms'].append(span)
             if not 0<span<=30000:raise Skip('cut_over_30s')
         if not self.pins:
             seen=ten.survived(db,pin,self.cut,t['last'],self.locked)
@@ -585,7 +589,7 @@ class Track:
         if 'refresh' in extra:
             import waxrefresh
             rep['refresh'].update(waxrefresh.compare(extra,self.x))
-            rep['refresh'].update(accepted=True,span_ms=rep['cut_lock']['spans_ms'][0])
+            rep['refresh'].update(accepted=True,span_ms=snapshot_lock['spans_ms'][0])
         if 'cut_lock' in rep and len(self.pins)==1 and 'return_check' in extra:
             import waxreturn
             rep['return_check']=waxreturn.audit(db,pin,t,extra,end,self.locked,self.x,self.return_anchors)

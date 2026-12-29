@@ -44,7 +44,20 @@ class Scope(unittest.TestCase):
             self.assertNotIn('matched_single_uuid',x)
     def test_selection(self):
         self.assertEqual(self.detail('first_title')['index'],0)
-        self.assertEqual(self.detail('all_hidden')['matched_group_uuid'],0)
+        # The legacy single-title diagnostic remains a control. New snapshot
+        # arrivals now spend the same one-shot on a second four-title read.
+        import waxarrival
+        with patch.object(waxarrival,'preflight',return_value=False):
+            old=q.run(t,p,'all_hidden')
+        self.assertEqual(old['checks'][0]['matched_group_uuid'],0)
+        self.assertEqual(old['checks'][0]['added_buyers'],0)
+        self.assertTrue(old['checks'][0]['diagnostic_only'])
+        empty=self.out['all_hidden']
+        self.assertEqual(empty['calls'][1],['group','group2','own'])
+        self.assertEqual(empty['checks'],[])
+        self.assertEqual(empty['accounts'],[0]*4)
+        self.assertEqual(empty['state'],'depth_short')
+        self.assertIsNone(empty['formal_lock'])
         self.assertEqual(self.detail('duplicate_opaque')['status'],'singleton_gain_only')
         for key in ('own','wrong_wear','unknown_terms','four','strict','opaque','empty'):
             self.assertEqual(self.out[key]['checks'],[])

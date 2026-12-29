@@ -12,8 +12,8 @@ def request(feed,page):
     stamp=getattr(page,'stamp',None)
     if not stamp or not 0<stamp[1]-feed.ask_start_ms<=14000:return False
     a,b=feed.prev_prices,feed.cur_prices
-    if not a or not b or len(b)<10 or b.keys()-a.keys():return False
-    if not any(a[k][:4]==r[:4] and a[k][4]>r[4] for k,r in b.items()):return False
+    if not a or not b or len(b)<10:return False
+    if not b.keys()-a.keys() and not any(a[k][:4]==r[:4] and a[k][4]>r[4] for k,r in b.items()):return False
     # Even including the user's own orders, at least two products cannot
     # supply five accounts. Only missing/empty owner fields could close gaps.
     trace=[]
@@ -21,13 +21,16 @@ def request(feed,page):
     short=waxwire.short(view)
     if len(short)<2:return False
     trace=[r for r in trace if r[2] or r[3] in EMPTY]
+    if b.keys()-a.keys():
+        import waxarrival
+        return waxarrival.preflight(a,b,trace,frozenset(short))
     return waxcut.preflight(a,b,trace,frozenset(short))
 
 
 def seal(data,alias):
     def pack(rows):
         return [waxreturn.seal(rows,i,alias) for i in range(4)]
-    return dict(pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
+    return dict(mixed=data.get('mixed',False),pages=data['pages'],raw=data['raw'],prior=pack(data['prior']),
                 reads=[pack(rows) for rows in data['reads']])
 
 

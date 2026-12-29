@@ -21,20 +21,22 @@ def run(case='null',delay=200,old=False,desktop=False,scenario=None):
         if case=='expensive':price+=7000
         if case=='rise' and n==2 and cut:price+=1
         if case=='mid_rise' and len(calls)>2 and k==9:price+=1
-        return dict(name='StatTrak™ '+('UMP-45 | Neo-Noir (Well-Worn)' if k<4 else 'AUG | Death by Puppy (Field-Tested)'),
+        row=dict(name='StatTrak™ '+('UMP-45 | Neo-Noir (Well-Worn)' if k<4 else 'AUG | Death by Puppy (Field-Tested)'),
              item_id=str(9000+k),float=round((.4 if k<4 else .16)+k*.00001,6),price=price,
              delivery='instant',paint_index=55,paint_seed=29 if case!='seed' or n==0 or k!=9 else 30)
+        return scenario.item(row,n,k,len(calls)) if hasattr(scenario,'item') else row
     def response(mode,rows):
         a=clock.ms
         clock.ms+=delay
         calls.append(mode)
+        if hasattr(scenario,'observe'):scenario.observe(mode,n,clock.ms-base)
         r=t.c.TimedPage(rows)
         r.stamp=[a,clock.ms,a//1000*1000]
         if mode=='single2' and case=='cache':r.stamp[2]-=60000
         return r
     def bulk(k,names):
         data={}
-        for i in range(10):
+        for i in (scenario.indices(n) if hasattr(scenario,'indices') else range(10)):
             r=item(i)
             data.setdefault(r['name'],dict(listings=[]))['listings'].append(r)
         response('bulk',[])

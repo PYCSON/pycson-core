@@ -35,7 +35,7 @@ def preflight(a,b,trace,i):
         return False
 
 
-def choose(pool,books,i,seconds):
+def choose(pool,books,i,seconds,*,require_cut=True):
     """Optimistic fourth row bound for spending a single diagnostic slot.
     Non-UUID rows are prices only. No cross-product account counts.
     """
@@ -60,7 +60,7 @@ def choose(pool,books,i,seconds):
         if len(fourth)<4:continue
         for g in range(1,10):
             if time.perf_counter()>deadline:raise ten.Incomplete()
-            lots=search.minimum(g,lo,hi,deadline,require_new=True,require_cut=True)
+            lots=search.minimum(g,lo,hi,deadline,require_new=True,require_cut=require_cut)
             if not lots:continue
             spend=s.purchase_cost(sum(r.cost for r in lots))
             upper=sum(w*y for w,y in zip((g,g,10-g,10-g),fourth))/20-spend
