@@ -92,7 +92,7 @@ def purchase_cost(cost):
 def cash(p,sale):
     return F('.99')*(F(p,1000)*F(100-sale,100)*F('.985')*F('.99')-F('.99'))
 
-def calc(books,g,cost,sale=6):
+def calc(books,g,cost,sale=6,*,price_bounds=False):
     """The 3.27 Waxpeer fee model, with explicit mobile / unconfirmed fee cases."""
     check(1<=g<=9 and len(books)==4 and sale in (2,6))
     if shortage(books):return None
@@ -105,10 +105,16 @@ def calc(books,g,cost,sale=6):
     stress=[y-F('1.01')*spend for y in revenue]
     ok=(min(y[1] for y in net)>=12 and all(w*y[0]<=F('.45')*(revenue[1]+w*(y[0]-y[1]))
                                          for w,y in zip(weights,net)))
-    line=lambda a:ok and a[0]>=1 and a[1]>0 and a[2]>=0
+    price_line=lambda a:a[0]>=1 and a[1]>0 and a[2]>=0
+    line=lambda a:ok and price_line(a)
     out=lambda seq:[round(float(y),6) for y in seq]
-    return dict(sale_pct=sale,controls=ok,net234=out(base),stress234=out(stress),
+    result=dict(sale_pct=sale,controls=ok,net234=out(base),stress234=out(stress),
                 stage=ok and base[1]>=-1,line=line(base),stress_line=line(stress))
+
+    if price_bounds:
+        result['price_misses']=[tag for tag,passed in [('stage',base[1]>=-1),
+            ('strict',price_line(base)),('stress',price_line(stress))] if not passed]
+    return result
 
 def choose(items,rows,deadline,require_cut=False):
     search=ten.Finder(items)
@@ -236,9 +242,13 @@ class Seats:
         self.live={}
         self.owners=set()
         self.rounds=0
+        self.views=[]
+        self.full_seen=False
 
     def read(self,first,second,agreed,x,g,cost,full):
         left,right,pair=[compatible(raw,x) for raw in (first,second,agreed)]
+        self.views.append((left,right,pair))
+        self.full_seen |= bool(full)
         now=ranked(left)
         check(all(len(b)>=5 for b in now))
         if self.anchor is None:
@@ -588,10 +598,20 @@ class Track:
             if rep['midpoint_rounds']==3:
                 rep['midpoint_stage_chain']=rep['stage_chain']
                 rep['midpoint_stress_chain']=rep['stress_chain']
+                import waxcommon
+                spans=[step['clock']['last']-cue.material_hash(db,p.seq)[0][-1][2]
+                       for step,p in zip(rep['steps'],self.pins)]
+                common=waxcommon.audit(self.seats,self.x,self.g,self.cost,spans)
+                rep['common_exit']=common
                 scenarios=[x['seats']['no_app'] for x in rep['steps']]
                 if all(model is not None for model in scenarios):
-                    rep['same_order_stage_chain']=rep['stage_chain'] and all(m['stage'] for m in scenarios)
-                    rep['same_order_stress_chain']=rep['stress_chain'] and all(m['stress_line'] for m in scenarios)
+                    # Retain the former, expanding-history metric as a separate
+                    # control. D's intersection must also support B and C.
+                    for tag,metric in [('stage','stage'),('stress','stress_line')]:
+                        prefix=rep[tag+'_chain'] and all(m[metric] for m in scenarios)
+                        rep['prefix_'+tag+'_chain']=prefix
+                        if common[tag] is not None:
+                            rep['same_order_'+tag+'_chain']=prefix and common[tag]
 
 class DesktopTrack(Track):
     """Keep the first existing choice. Add a retained-price branch only on no fit."""

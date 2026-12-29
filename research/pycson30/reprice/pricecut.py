@@ -117,6 +117,7 @@ def trial(db,w):
         paired_BCD=full,midpoint_count=r['midpoint_rounds'],
         stage_pressure=full and r['stage_chain'] is True,
         stress_pressure=full and r['stress_chain'] is True,
+        common_exit=r.get('common_exit') if full else None,
         six_read_same_order_stress=full and r['same_order_stress_chain'] is True)
 
 
