@@ -1,0 +1,1175 @@
+{
+  "cases": {
+    "D_swap": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": null,
+      "tape_selected": 0
+    },
+    "distinct": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 2
+    },
+    "drift": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "failure": "refresh_pair_changed",
+        "min_joint_missing": 0,
+        "no_common_wear": false,
+        "seq": 4,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "refresh_pair_changed": 1
+      },
+      "status": "refresh_pair_changed",
+      "stress": null,
+      "tape_selected": 0
+    },
+    "edge": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 1
+    },
+    "forced_no_mark": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "refresh_uncovered_cut",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 2,
+        "refresh_uncovered_cut": 1
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "forced_save": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "failure": "refresh_possible_or_unresolved",
+        "seq": 4
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 2,
+        "refresh_possible_or_unresolved": 1
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "inner": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 0
+    },
+    "invalid": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "interrupted": 2,
+        "need_previous_material": 1,
+        "no_ten": 1
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "irrelevant": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 11,
+        "w0_no_fit": true,
+        "w0_tape": 1
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 0
+    },
+    "late": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 0
+    },
+    "missing_mark": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 1
+    },
+    "mixed": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 0
+    },
+    "pair": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 0
+    },
+    "qty": {
+      "B": {
+        "accepted": false,
+        "anonymous_used": 0,
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "failure": "refresh_not_same_terms",
+        "min_joint_missing": 0,
+        "no_common_wear": false,
+        "seq": 4,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "refresh_not_same_terms": 1
+      },
+      "status": "refresh_not_same_terms",
+      "stress": null,
+      "tape_selected": 0
+    },
+    "replace_C": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 10,
+        "w0_no_fit": true,
+        "w0_tape": 0
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        9
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "original_lost": 1
+      },
+      "status": "original_lost",
+      "stress": null,
+      "tape_selected": 0
+    },
+    "save": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 1
+    },
+    "twins": {
+      "B": {
+        "accepted": true,
+        "anonymous_used": 0,
+        "before": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "before_wear": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "independent_pair": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "min_joint_missing": 0,
+        "min_remaining": 1,
+        "newly_visible": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "no_common_wear": false,
+        "seq": 4,
+        "span_ms": 28200,
+        "traffic_past_cut_ms": 800,
+        "w0_cut_ms": 1798400068199,
+        "w0_full_bands": 1,
+        "w0_material": 12,
+        "w0_no_fit": true,
+        "w0_tape": 2
+      },
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "group2",
+        "own",
+        "mid",
+        "group3"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 28200,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 0
+    },
+    "unknown": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    }
+  },
+  "controls": {
+    "distinct": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 2
+    },
+    "edge": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 1
+    },
+    "inner": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "irrelevant": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "late": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "missing_mark": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 1
+    },
+    "mixed": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "pair": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    },
+    "save": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [
+        10,
+        10,
+        10
+      ],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1
+      },
+      "status": "D_observed",
+      "stress": true,
+      "tape_selected": 1
+    },
+    "twins": {
+      "B": {},
+      "calls": [
+        "bulk",
+        "check",
+        "group",
+        "own",
+        "mid",
+        "group2"
+      ],
+      "depth": null,
+      "ev": null,
+      "execution": false,
+      "ms": 23600,
+      "original": [],
+      "replacements": 0,
+      "skips": {
+        "need_previous_material": 1,
+        "no_ten": 3
+      },
+      "status": "no_ten",
+      "stress": null,
+      "tape_selected": null
+    }
+  },
+  "market_windows_added": 0,
+  "ms_per_request": 600,
+  "synthetic": true
+}
