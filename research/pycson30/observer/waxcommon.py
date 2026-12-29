@@ -6,12 +6,15 @@ cannot repair B. The final intersection is a retrospective diagnostic only.
 from verify import check
 
 
-def audit(seats,x,g,cost,spans):
+def audit(seats,x,g,cost,spans,*,locked=False):
     import waxscan as s
     check(len(seats.views)==len(spans)==3)
-    keys=set(seats.live)
-    original={s.seatkey(r):r[3] for b in seats.anchor for r in b[:5]}
-    check(len(original)==20)
+    keys={k for k in seats.live if not locked or k[-1] is True}
+    anchor=seats.anchor
+    if locked:
+        anchor=s.ranked([r for r in seats.views[0][0] if r[6] is True])
+    original={s.seatkey(r):r[3] for b in anchor for r in b[:5]}
+    check(locked or len(original)==20)
     counts=lambda pool:[len({k[2] for k in pool if k[0]==i}) for i in range(4)]
     depth=counts(keys)
     retained=keys & original.keys()
@@ -24,7 +27,7 @@ def audit(seats,x,g,cost,spans):
         return dict(out,status='page_limit_unknown' if seats.full_seen else 'common_depth_short')
     # Each product is an alternative output, not another simultaneous unit.
     # Never pool duplicate orders to establish two accounts.
-    out['min_remaining']=min(seats.live.values())
+    out['min_remaining']=min(seats.live[k] for k in keys)
     above=set(retained)
     checks=[]
     for j,views in enumerate(seats.views):

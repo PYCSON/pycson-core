@@ -154,6 +154,8 @@ class Feed(feed324.Feed):
         traces=[[]]
         info=waxwire.collect(pages,initial,{r['id'] for r in own},tokens,traces[0])
         info['basis']='focus_head_pair'
+        # No IDs or prices for unidentified orders. Only a necessary count bound.
+        info['locked_unidentified']=[[r[0],r[7]] for r in traces[0] if not r[2] and r[8] is True]
         if len(initial)==100:
             # Before filtering, self-removal, or subgroup rereads. Only
             # catalog offsets and integer gross amounts, never raw IDs.

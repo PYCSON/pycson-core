@@ -463,6 +463,9 @@ class Track:
         rep=self.report
         near=min(segments(rows),key=lambda trip:shortage(trip[2]))
         diag=dict(evidence(rows,near[0]),clock=t,raw=raw,bid_seq=seq)
+        if 'split' not in extra:
+            import waxroute
+            diag['if_locked']=waxroute.primary(extra)
         rep['last_depth']=diag
         if 'closest_depth' not in rep or diag['missing_after']<rep['closest_depth']['missing_after']:
             rep['closest_depth']=diag
@@ -624,6 +627,8 @@ class Track:
                        for step,p in zip(rep['steps'],self.pins)]
                 common=waxcommon.audit(self.seats,self.x,self.g,self.cost,spans)
                 rep['common_exit']=common
+                import waxroute
+                rep['if_locked']=waxroute.six(self.seats,self.x,self.g,self.cost,spans)
                 scenarios=[x['seats']['no_app'] for x in rep['steps']]
                 if all(model is not None for model in scenarios):
                     # Retain the former, expanding-history metric as a separate
