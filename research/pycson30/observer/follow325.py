@@ -135,6 +135,13 @@ class Feed(feed324.Feed):
         before=self.last_asks
         self.last_asks=frozenset(targets or ())
         initial=head()
+        import waxrefresh
+        preliminary=None
+        if waxrefresh.request(self,initial):
+            self.scope_left-=1
+            preliminary=(self.focus_pages,initial)
+            self.focus_pages=[]
+            initial=head()
         fresh=self.watch.consume()
         own=base.wx.read(self._key,focus,True,self,'排除本人') if initial else []
         pages=self.focus_pages
@@ -175,7 +182,14 @@ class Feed(feed324.Feed):
         dedicated=False
         cut_probe=False
         # Preserve the full-page split path. A separate one-shot probe may test a hidden field.
-        if (ready and len(initial)==100 and 0<len(short)<4 and len(pages)==2
+        if preliminary:
+            probe=[]
+            old=waxwire.collect(preliminary[0],preliminary[1],excluded,scope=probe)
+            info['refresh']=dict(pages=old['pages'],raw=old['raw'],prior=probe,reads=traces)
+            # Never fall back to another probe on a miss.
+            ready=bool(ready and not short and len(pages)==2 and targets and
+                       0<pages[-1][1][1]-self.ask_start_ms<=22000)
+        elif (ready and len(initial)==100 and 0<len(short)<4 and len(pages)==2
                 and targets is not None and (targets or fresh)):
             names=[focus[i] for i in short]
             if len(short)==1:target=waxscope.target(traces[0],short)
@@ -250,7 +264,8 @@ class Feed(feed324.Feed):
         if active:own.extend(base.wx.read(self._key,active,True,self,'排除本人'))
         data=base._depth(public,own,titles)
         excluded={r['id'] for r in own}
-        if ('scope' in info or 'return_check' in info) and any(row[1] in excluded for group in traces for row in group):
+        if preliminary and any(row[1] in excluded for row in probe):raise base.wx.Problem('OWN_INCOMPLETE')
+        if ('scope' in info or 'return_check' in info or preliminary) and any(row[1] in excluded for group in traces for row in group):
             raise base.wx.Problem('OWN_INCOMPLETE')
         if diagnostic and any(row[1] in excluded for row in tokens+again):
             raise base.wx.Problem('OWN_INCOMPLETE')

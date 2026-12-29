@@ -47,10 +47,11 @@ def run(case='null',delay=200,old=False,desktop=False,scenario=None):
         if not set(names)&set(t.w.NAMES):return response('other',[])
         if params.get('own'):
             mine=[r for r in scope_probe.book(t,'strict',n,'own') if r['id']==35] if case=='own' else []
+            if scenario and hasattr(scenario,'own'):mine=scenario.own(t,n,mine)
             return response('own',mine)
         mode='group' if len(names)==4 else 'single'
-        if mode in calls:mode+='2'
-        rows=scope_probe.book(t,'strict' if case in ('rise','strict','weak') else case,n,mode)
+        if mode in calls:mode+=('3' if mode+'2' in calls else '2')
+        rows=scope_probe.book(t,'strict' if case in ('rise','strict','weak') or getattr(scenario,'strict_book',False) else case,n,mode)
         if case=='weak' and n==2:
             for r in rows:r['price']-=9000
         if case=='outer_loss' and mode=='group2':rows=[r for r in rows if r['id']!=1]

@@ -112,6 +112,7 @@ def trial(db,w):
     full=r['status']=='D_observed' and len(spans)==3 and max(spans)<=30000
     return dict(status=r['status'],locked=bool(t.locked),spans_ms=spans,
         depth=(r.get('closest_depth') or {}).get('accounts'),reprice=r.get('reprice'),
+        refresh=r.get('refresh'),cut_lock=r.get('cut_lock'),
         steps=[{k:s[k] for k in ('round','original','reasons','first_only','no_app','with_app')
                 if k in s} for s in r['steps']],
         paired_BCD=full,midpoint_count=r['midpoint_rounds'],

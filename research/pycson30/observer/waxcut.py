@@ -41,6 +41,7 @@ def choose(pool,books,i,seconds):
     """
     import waxscan as s
     deadline=time.perf_counter()+seconds
+    weak=i if isinstance(i,frozenset) else {i}
     search=ten.Finder(pool)
     ends=sorted({z for b in books for v in b.values() for z in v[-1]})
     best=picked=None
@@ -51,8 +52,8 @@ def choose(pool,books,i,seconds):
             for u,tag,p,*rest in book.values():
                 if not rest[-1][0]<=lo<rest[-1][1]:continue
                 if u:named[u]=max(named.get(u,0),p)
-                elif j==i and tag in waxscope.DEFECT:unknown.append(p)
-            if j==i and len(named)>=5:break
+                elif j in weak and tag in waxscope.DEFECT:unknown.append(p)
+            if j in weak and len(named)>=5:break
             prices=sorted([*named.values(),*unknown],reverse=True)
             if len(prices)<5:break
             fourth.append(s.cash(prices[3],6))

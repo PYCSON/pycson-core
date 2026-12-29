@@ -361,6 +361,9 @@ def get(db,sid,seq):
     check(frames[-1][1]==sid and pin.end<=start<=end)
     if pin.end-frames[0][2]>150000:raise Skip('nonadjacent')
     clock=timing(extra['pages'],pin.end,end,start)
+    if 'refresh' in extra:
+        import waxrefresh
+        waxrefresh.clock(extra,clock,start)
     if 'scope' in extra:extra=dict(extra,scope_clock=dict(clock))
     if clock['head_full']:
         # Keep original primary evidence separate from both nested groups.
@@ -415,6 +418,7 @@ class Track:
                     else 'history_invalid')
             rep['skips'][status]=rep['skips'].get(status,0)+1
             rep['status']=status
+            if rep.get('refresh',{}).get('seq')==seq:rep['refresh']['failure']=status
             if self.locked or isinstance(exc,ten.Incomplete):self.done=True
         # Only evaluate after the unmodified first-lock path, even for
         # head_limit_unknown. No cap result is fed back as an order or depth.
@@ -462,6 +466,11 @@ class Track:
         rep['last_depth']=diag
         if 'closest_depth' not in rep or diag['missing_after']<rep['closest_depth']['missing_after']:
             rep['closest_depth']=diag
+        if 'refresh' in extra:
+            rep['refresh']=dict(seq=seq,raw_before=extra['refresh']['raw'],raw_new=raw,
+                                raw_repeat=(extra.get('repeat') or {}).get('raw'),
+                                accepted=False,anonymous_used=0)
+            if self.locked is not None:raise Skip('refresh_not_followup')
         if 'scope' in extra:
             import waxscope
             records=rep.setdefault('query_scope',[])
@@ -485,7 +494,11 @@ class Track:
             pool,_=ten.material(db,pin,t['cut'])
             # A 60 s scan cycle can contain updated items. Do not treat a
             # stream-only arrival with no price anchor as verified inventory.
-            self.locked=self._select(db,pin,t,pool,rows)
+            if 'refresh' in extra:
+                import waxcut
+                self.locked=waxcut.live_select(db,pin,pool,rows,rep)
+            else:
+                self.locked=self._select(db,pin,t,pool,rows)
             if not self.locked:raise Skip('no_ten')
             self.cut=t['cut']
             self.x=sum(r.wear for r in self.locked)/10
@@ -569,6 +582,10 @@ class Track:
                     (t['subset_after_full'] if i in t['subset_indices'] else t['outer_after_full'])]
                 raise Skip('repeat_limit_unknown' if step['possibly_censored'] else 'same_order_depth_short')
             raise Skip('repeat_limit_unknown' if t['repeat_full'] else 'same_order_depth_short')
+        if 'refresh' in extra:
+            import waxrefresh
+            rep['refresh'].update(waxrefresh.compare(extra,self.x))
+            rep['refresh'].update(accepted=True,span_ms=rep['cut_lock']['spans_ms'][0])
         if 'cut_lock' in rep and len(self.pins)==1 and 'return_check' in extra:
             import waxreturn
             rep['return_check']=waxreturn.audit(db,pin,t,extra,end,self.locked,self.x,self.return_anchors)
