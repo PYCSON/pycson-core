@@ -103,6 +103,9 @@ class One:
         print('首个新窗口已固定，正在等待四个页面。',flush=True)
         return dict(ok=True,end=pin.end)
     def record(self,kind,data):
+        if hasattr(self,'pool'):
+            import qtycheck
+            qtycheck.attach(self,data)
         # Run after selection and all available rechecks, even on a B1 rejection.
         if kind=='result' and hasattr(self,'first_report'):
             report=self.first_report()

@@ -339,6 +339,10 @@ class Series(paired.Pair):
         return dict(ok=True,more=True)
 
 def present(data):
+    import qtycheck
+    return _present(data)+qtycheck.present(data)
+
+def _present(data):
     info=data.get('follow')
     if not info:
         import depthloss

@@ -413,7 +413,8 @@ def present(data):
     q=data.get('gate',{}).get('before_pages')
     if data.get('stop_reason')=='prefix_bound':
         z=q['prefix_bound']
-        label={'depth':'共同磨损下账号上限不足五组','floor':'第四组回款上限不足 12 美元',
+        label={'zero_supply':'剔除逐单核对的零余量后，原材料可达磨损无法同时满足每品五个账号',
+               'depth':'共同磨损下账号上限不足五组','floor':'第四组回款上限不足 12 美元',
                'stage':'集中度限制下第三笔乐观上界低于阶段线'}[z['reason']]
         return f"首遍读到第 {z['pages']} 页停止。{label}。没有锁炉或新增完整窗口。"
     if q and data.get('exit_pages')==0:

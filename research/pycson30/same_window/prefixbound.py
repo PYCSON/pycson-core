@@ -95,6 +95,10 @@ def preview(s,page):
     v.diagnostics(page)
     seen.append(page)
     out=bound(seen,s.pool[0])
+    import qtycheck
+    s.quantity_preview=qtycheck.audit(s,seen,seconds=.12)
+    if out['reason']=='open' and qtycheck.blocks(s.quantity_preview):
+        out['reason']='zero_supply'
     s.gate['before_pages']['prefix_bound']=out
     if out['reason'] in ('open','unknown'):return dict(ok=True,skip=False)
     s.state='skipped'
