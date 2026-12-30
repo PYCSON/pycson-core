@@ -113,6 +113,9 @@ class One:
         if kind=='result' and hasattr(self,'second_report'):
             report=self.second_report()
             if report is not None:data['second_birth']=report
+        if kind=='result' and hasattr(self,'left') and 'exit_observation' in data:
+            import ReviewReports
+            data['first_counters']=ReviewReports.enrich(self.left)
         data.update(confirmed_furnaces=0,execution_verified=False,ev_usd=None)
         data['market_basis']=dict(input='waxpeer_ask_usd',output='buff_bid_cny',
             purpose='current_quote_pressure_only',steam_wallet_included=False,

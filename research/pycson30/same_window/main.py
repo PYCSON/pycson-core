@@ -107,6 +107,11 @@ def main():
         data=json.loads(one.output.read_text(encoding="utf8"))
         print(follow.present(data),present(data))
         print('脱敏报告',one.output.name)
+        try:
+            import ReviewReports
+            print(ReviewReports.message(ReviewReports.update(one.out)))
+        except Exception:
+            print('本地索引未更新，原报告已保存。')
         if os.name=='nt':os.startfile(str(one.out))
     else:print('未收到完整的有效观测。没有改用其他窗口。')
 if __name__=='__main__':

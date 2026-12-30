@@ -98,7 +98,7 @@ async function pass(n){
             if(k==='qty0lower'&&i===5)x.user_id=items[4].user_id;
             if(k==='qty0wear'&&i===5)x.specific=[{type:'wear',values:[0.22,0.27]}];
             if(['qty0swap','qty0tie'].includes(k)&&i===5)x.price=items[4].price;
-            if(k==='qty0fee'&&i===5)x.real_num=0;
+            if(['qty0fee','qty0shift'].includes(k)&&i===5)x.real_num=0;
           }
         }
         if(k==='repeat'&&j===0&&i>=4)x.user_id=items[0].user_id;
@@ -113,6 +113,7 @@ async function pass(n){
         if(['last','twin'].includes(k)&&j===3)x.price=(80-i).toFixed(2);
         x.fee=(Math.ceil(Number(x.price)*1.5)/100).toFixed(2);
         if(k==='qty0fee'&&j===0&&i===5)x.fee='0.00';
+        if(k==='qty0shift'&&j===1&&i===5)x.fee='0.00';
         if(k.startsWith('standing_'))require('./standing_cases.js')(k.slice(9),x,items,j,i,n,T);
         if(k==='shapes'&&j===0){
           if(i===1)delete x.user_id;
