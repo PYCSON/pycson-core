@@ -410,6 +410,8 @@ class Pair(engine.One):
         return dict(ok=True,matched=ok)
 
 def present(data):
+    if 'repeat8' in data:return '首读未齐十件，仅核对原八九件与四页求购。'
+
     q=data.get('gate',{}).get('before_pages')
     if data.get('stop_reason')=='prefix_bound':
         z=q['prefix_bound']

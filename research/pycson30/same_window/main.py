@@ -84,7 +84,11 @@ class Handler(BaseHTTPRequestHandler):
             print(str(err) if isinstance(err,cue.Stop) else '未通过数据、时钟或本机文件检查。停止本轮。',flush=True)
             self.send(400,b'{}',origin)
 def main():
-    from source8 import Observed,present
+    if sys.argv[1:]==['--repeat8']:
+        from repeat8 import Observed,present
+        print('只看 B 时，若稳定底料有八或九件且四页各五组过筛，将复读原四页。总计最多八页。',flush=True)
+    else:
+        from source8 import Observed,present
     one=Observed(v.DB,Path(__file__).resolve().parent/'Reports')
     with cue.read(v.DB) as db:cue.arm(db,cue.millis())
     with Local(one) as s:

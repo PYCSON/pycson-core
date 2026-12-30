@@ -7,14 +7,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from test_one import T,materials,main
 from resume import journal
-import ready,calibration,source8
+import ready,calibration,source8,repeat8
 
 def run(module,mode):
     lib=journal(module)
     stream=journal(module.with_name('stream316.py'))
     cut=mode.startswith('cut_')
+    repeat=mode.startswith('source8_pair')
     eight=mode.startswith('source8') or mode=='chain8'
     full=materials()[:10]
+    initial=9 if mode.endswith('_nine') else 8
     for i,q in enumerate(full):
         q['id']=str(i+4000)
         if mode=='cut_prefix_costly':q['mills']=15000
@@ -35,7 +37,7 @@ def run(module,mode):
                 full[9]['id']='5001'
             data=dict(started=(T+t-2000)/1000,ended=(T+t)/1000,calls=2,
                rows=full[:9] if t<=0 and mode=='cut_mix' else
-                    full[:8] if t<=0 and not cut else full,orders=[],coverage={},book={},known={},truncated={})
+                    full[:initial] if t<=0 and not cut else full,orders=[],coverage={},book={},known={},truncated={})
             batch(t+200,[dict(kind='asks' if asks else 'bids',ts=(T+t)/1000,data=data)])
         def traffic(start,end):
             batch(end,[dict(kind='traffic',seen=10,invalid=0,ts=(T+t)/1000) for t in range(start,end+1,5000)])
@@ -64,7 +66,7 @@ def run(module,mode):
                         r['mills']=r['mills']-1 if mode.startswith('cut_prefix_') else 2730
                     quotes(3000,full[8:9] if mode=='cut_mix' else full[-count:],'update')
                     if mode=='cut_mix':quotes(3001,full[9:])
-            for t in (7500,12500,17500):
+            for t in (() if mode in ('source8_pair_pending','source8_pair_timeout') else (7500,12500,17500)):
                 if a<t<=b:
                     if mode=='source8_pending':continue
                     if t==12500 and mode=='source8_late':
@@ -74,7 +76,7 @@ def run(module,mode):
                     traffic(t,t)
         try:
             scan(-58813);scan(-35000,False);traffic(-62000,-29000)
-            s=(source8.Observed if eight else calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
+            s=(repeat8.Observed if repeat else source8.Observed if eight else calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
             ops=[]
             with main.Local(s) as server,subprocess.Popen(['node',str(Path(__file__).with_name('panel_ready.cjs')),mode],
                     text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf8') as js:
@@ -95,13 +97,24 @@ def run(module,mode):
                                 quotes(4000,[full[9]],'removed')
                                 quotes(4100,[dict(full[9],id='6010',mills=500)])
                             traffic(3100,now[0]-T)
-                            if mode=='source8_rise':
+                            if mode in ('source8_rise','source8_pair_rise'):
                                 quotes(4300,[dict(full[0],mills=3100)],'update')
                                 quotes(4500,full[:1],'update')
                             if mode=='source8_cut':
                                 quotes(4300,[dict(full[0],mills=2800)],'update')
                             if eight and mode!='source8_gap':traffic(6500,6500)
-                        if op in ('/finish','/observe'):
+                        if repeat and op=='/finish':
+                            if mode!='source8_pair_gap':traffic(11000,11000)
+                            if mode in ('source8_pair_lost','source8_pair_lost_nine'):
+                                quotes(12200,full[:1],'removed')
+                                quotes(12250,[dict(full[0],id='8000')])
+                            if mode in ('source8_pair_later','source8_pair_edge'):
+                                quotes(msg['body']['record']['stop']-T+int(mode.endswith('_later')),full[:1],'removed')
+                            if mode=='source8_pair_gap':traffic(15500,15500)
+                            if mode=='source8_pair_pending':batch(16900,[])
+                            elif mode!='source8_pair_timeout':traffic(16500,16500)
+                            now[0]=T+17000
+                        elif op in ('/finish','/observe'):
                             t=0 if op=='/finish' else (msg['pages']//4-2)*60000
                             traffic(t+3000,t+27500);scan(t+30000,False);traffic(t+31000,t+35000)
                             now[0]=T+t+36000
