@@ -121,7 +121,7 @@ def assess(db,seq):
         {names[int(k)] for k in body['book']}!=set(OUTPUTS)):return report
     focusgroups.audit(prev['focus4'],prev.get('first_groups'))
     if groups:
-        check('first_groups' not in prev and focusgroups.split(prev['focus4'])==[g[0] for g in groups])
+        report['group_trigger']=focusgroups.trigger(prev,groups)
     report.update(ask_start_ms=b[2],ask_end_ms=b[3])
     if 'bid_link' in report:
         report['bid_link']['margin_ms']=b[2]+30000-stop

@@ -1,13 +1,50 @@
 """One fresh head per disjoint title group, read on both sides of the material check."""
+from fractions import Fraction
 import focusbook as book
 from verify import check
 
-def split(stats):
-    # Choose the partition before the next round. Do not carry any prices.
-    if sum(s['public'] for s in stats)!=100:return None
-    small=[i for i,s in enumerate(stats) if s['public']<5]
-    if not small:return None
-    return [small,[i for i in range(4) if i not in small]]
+def split(stats,wear=None):
+    # A previous page can choose the query, never contribute orders.
+    public=[s['public'] for s in stats]
+    if sum(public)!=100:return None
+    small=[i for i,n in enumerate(public) if n<5]
+    if small:return [small,[i for i in range(4) if i not in small]]
+    if not wear or wear.get('conflict') or wear['bands']:return None
+    # At least five rows for every title, yet no shared wear interval
+    # with five distinct eligible accounts per title.
+    closest=wear['closest']
+    check(len(closest)==4 and all(type(n)is int and stats[i]['accounts']<=n<=public[i]
+                                for i,n in enumerate(closest)))
+    need=[max(0,5-n) for n in closest]
+    if not any(need):return None
+    # Each title belongs to one head only. Maximize the worst nominal
+    # spare slots per missing buyer, assuming prior row counts persist.
+    # This scheduling heuristic implies nothing about available buyers.
+    def rank(group):
+        space=100-sum(public[i] for i in group)
+        missing=sum(need[i] for i in group)
+        return Fraction(space,missing) if missing else Fraction(101)
+    choices=[]
+    for mask in range(1,8):
+        groups=[[i for i in range(4) if bool(mask & (1<<i))==side] for side in (True,False)]
+        groups.sort(key=lambda g:(rank(g),g))
+        choices.append(groups)
+    return max(choices,key=lambda groups:tuple(map(rank,groups)))
+
+
+def trigger(prev,groups):
+    check('first_groups' not in prev)
+    stats=prev['focus4']
+    raw=split(stats)
+    wear=prev.get('wear4')
+    expected=raw or split(stats,wear)
+    check(expected and expected==[g[0] for g in groups])
+    result=dict(reason='row_short' if raw else 'eligible_short',
+                public=[s['public'] for s in stats],
+                plain_accounts=[s['accounts'] for s in stats])
+    if not raw:
+        result.update(closest=wear['closest'],first_page=stats)
+    return result
 
 
 def classify(pages,excluded,accepted):

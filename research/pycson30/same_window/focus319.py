@@ -143,8 +143,6 @@ class Focus(feed.Feed):
             for group,page in pages:
                 if len(page)==100:
                     for i in group:book['truncated'][names[i]]=True
-            if not self.groups and len(self.material)>=8:
-                self.next_groups=focusgroups.split(stats)
             self._pair=self.paired_page(names,public,own,self._pending_wear[0],(begin,finish))
         book['trace']=stats
         return book
@@ -169,6 +167,8 @@ class Focus(feed.Feed):
         if self.pair_enabled:
             data['scope319']['pair4']=self._pair
             if self.groups:data['scope319']['first_groups']=self.trace
+            elif len(self.material)>=8:
+                self.next_groups=focusgroups.split(data['scope319']['focus4'],details)
         return data
 
 

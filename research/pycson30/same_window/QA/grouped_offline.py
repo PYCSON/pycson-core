@@ -22,13 +22,14 @@ def simulate(case,transport=None):
             fresh=[dict(r) for r in lots]
             if t>=120:
                 for r in fresh[-2:]:r['price']=2900
-            if case in ('missing','flow_lost') and 135<=t<150:fresh.pop(0)
+            if case in ('missing','flow_lost','split_lost') and 135<=t<150:fresh.pop(0)
             return fresh
         names=params['name']
         assert params['skip']==0
         if params.get('own'):
             assert tuple(names)==OUTPUTS
             calls.append((clock.now,'own'))
+            if case=='split_own' and t>=60:return [bid(20,name=OUTPUTS[3])]
             if case=='own' and 147<=t<160:return [bid(20,name=OUTPUTS[3])]
             if case=='late' and 147<=t<160:clock.now+=3
             return []
@@ -37,8 +38,16 @@ def simulate(case,transport=None):
         for i,n in enumerate(OUTPUTS):
             if n not in names:continue
             count=100 if i==0 and t>=60 else 5
+            split=case.startswith('split_') and t>=60
+            if split:
+                count=[84 if case=='split_under' else 85,5,5,
+                       5 if case in ('split_exact','split_under') else 6][i]
             for k in range(count):
                 oid=1+i*5+k if k<5 else 1000+k
+                if split and i==3 and k==4 and case=='split_repeat':oid=777
+                if split and i==3 and k==5:
+                    if case=='split_gone' and 139<=t<160:continue
+                    oid=2000+k
                 user=f'abcdef01-ff00-4000-aaaa-{oid:012d}'
                 if i==3 and k==4:
                     if case=='blank':user=''
@@ -58,6 +67,18 @@ def simulate(case,transport=None):
                             if case=='flow_lock':r['allow_trade_locked']=True
                             if case=='flow_anonymous':r['by']=None
                             if case=='flow_filter':r['filters']={'float_max':.8}
+                if split and i==3 and k==4:
+                    if case=='split_null':r['by']=None
+                    elif case=='split_missing':del r['by']
+                    elif case=='split_type':r['by']=42
+                    elif case in ('split_repeat','split_conflict'):r['by']=rows[-1]['by'].upper()
+                    elif case=='split_filled':r['filled']=9
+                    elif case=='split_seed':r['filters']={'paint_seeds':[19]}
+                    elif case=='split_wear':r['filters']={'float_max':.01}
+                    elif case=='split_compatible':r['filters']={'float_max':.8}
+                    elif case not in ('split_good','split_own'):r['by']=''
+                if split and case=='split_anon6' and i==3 and k==5:r['by']=None
+                if split and case=='split_flow' and k==3 and 139<=t<160:r['filled']=8
                 rows.append(r)
         return rows[:100]
     with tempfile.TemporaryDirectory() as folder,ExitStack() as st:
@@ -88,7 +109,9 @@ def simulate(case,transport=None):
         u=q.get('pair4',{})
         if transport is not None:transport.link=q.get('bid_link')
         assert 'fill_trace' not in raw
-        return dict(active=u.get('flow4'),strict=u.get('status'),
+        return dict(reason=q.get('group_trigger',{}).get('reason'),
+                    prior_public=[s['public'] for s in qs[1]['first_page']],
+                    active=u.get('flow4'),strict=u.get('status'),
                     first_flow=report.get('first_flow4',{}).get('scan'),
                     first_flow_ten=report.get('first_flow_ten',{}).get('scan'),
                     original_increases=u.get('increased_filled'),trigger=qs[1]['depth'],depth=q['depth'],status=u.get('status',q['status']),
