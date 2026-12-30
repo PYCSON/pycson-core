@@ -83,14 +83,22 @@ class Handler(BaseHTTPRequestHandler):
             s.done=True
             print(str(err) if isinstance(err,cue.Stop) else '未通过数据、时钟或本机文件检查。停止本轮。',flush=True)
             self.send(400,b'{}',origin)
+def locations(args):
+    root=Path(__file__).resolve().parent
+    if args==['--repeat8-319']:
+        return v.DB.parent.parent/'Market319'/v.DB.name,root/'Reports319'
+    return v.DB,root/'Reports'
+
+
 def main():
-    if sys.argv[1:]==['--repeat8']:
+    path,out=locations(sys.argv[1:])
+    if sys.argv[1:] in (['--repeat8'],['--repeat8-319']):
         from repeat8 import Observed,present
         print('只看 B 时，未选出十件时，若至少八件底料和四页各五组过筛且时间足够，可复读原四页。总计最多八页。',flush=True)
     else:
         from source8 import Observed,present
-    one=Observed(v.DB,Path(__file__).resolve().parent/'Reports')
-    with cue.read(v.DB) as db:cue.arm(db,cue.millis())
+    one=Observed(path,out)
+    with cue.read(path) as db:cue.arm(db,cue.millis())
     with Local(one) as s:
         url='http://'+s.host+'/pycson-one/#'+s.token
         print(NOTE,flush=True)

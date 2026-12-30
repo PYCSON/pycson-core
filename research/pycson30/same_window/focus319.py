@@ -1,0 +1,124 @@
+"""Opt-in four-output desktop feed. Requires the unmodified 3.19 desktop package."""
+import json
+import sys
+from collections import Counter
+from functools import partial
+from pathlib import Path
+from types import SimpleNamespace
+import focusbook as audit
+
+ROOT=Path(__file__).resolve().parent.parent/'desktop319'
+if ROOT.is_dir():sys.path.insert(0,str(ROOT))
+import feed319 as feed
+import panel319 as panel
+import study319 as study
+
+wide318=True
+
+
+def bind(j,bus):
+    # Preserve the rotating collector's cursor and original cooldown/locking.
+    row=j.db.execute('select v from setting where k=?',(feed.CURSOR,)).fetchone()
+    pos=int(row[0]) if row else 0
+    if not 0<=pos<10**12:raise feed.journal.UserError('原进度异常，停止。')
+    return SimpleNamespace(Feed=partial(Focus,start=pos,bus=bus,sid=j.sid))
+
+
+class Focus(feed.Feed):
+    def profile(self):
+        self.active=('SCla',.415,audit.INPUTS,audit.OUTPUTS)
+        return feed.plan.parts(self.active,0)
+
+    def advance(self,overflow=False):
+        # A missing exit is a reason to keep observing this exact pair.
+        if overflow:self.clean=0
+
+    def _bid_sample(self):
+        self._pages=Counter()
+        wx=feed.base.wx
+        names=list(audit.OUTPUTS)
+        public=wx.read(self._key,names,False,self,'四品求购')
+        own=wx.read(self._key,names,True,self,'排除本人') if public else []
+        stats=audit.first_page(public[:100],{r['id'] for r in own})
+        # Never promote an unrecognised account, a later page or an unknown
+        # schema to named depth in the parent replay. Keep anonymous prices separate.
+        rows=[]
+        for i,r in enumerate(public):
+            if not wx.eligible(r):continue
+            known=(i<100 and audit.shape(r)=='uuid' and not set(r)-audit.FIELDS
+                   and type(r.get('allow_trade_locked')) is bool and r['amount']<=250
+                   and r['price']<10**9)
+            rows.append(dict(r,by=r['by'].lower() if known else None))
+        if len({r['id'] for r in public})!=len(public):raise wx.Problem('ORDER_DUPLICATE')
+        book=feed.base._depth(rows,own,names)
+        book['trace']=stats
+        return book
+
+    def bids(self):
+        data=super().bids()
+        data['scope319'].update(adaptive=False,early='',focus4=data.pop('trace'))
+        return data
+
+
+class Replay(study.Replay):
+    def __init__(self,folder):
+        super().__init__(folder)
+        self.last=None
+        self.candidate=None
+
+    def observe(self):
+        if not self.path.exists():return
+        with audit.cue.read(self.path) as db:
+            row=db.execute('select max(sid) from session').fetchone()[0]
+            if self.last and self.last['session']!=row:self.last=self.candidate=None
+            pos=self.last['scan'] if self.last else 0
+            if self.last and self.last['status']=='waiting_traffic':pos-=1
+            scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
+                             (row,pos)).fetchall()
+            current=self.last
+            candidate=self.candidate
+            for seq, in scans:
+                try:
+                    q=audit.assess(db,seq)
+                except (audit.cue.Stop,ValueError,KeyError,TypeError,OverflowError):
+                    q=dict(session=row,scan=seq,status='unknown')
+                if q is None:continue
+                current=q
+                if q['status']=='screen_only' and not candidate:candidate=q
+        if not current or current==self.last:return
+        out=self.folder/'Reports'
+        out.mkdir(exist_ok=True)
+        dest=out/f'focus4_{row}.json'
+        tmp=dest.with_suffix('.writing')
+        report=dict(latest=current,first_screen=candidate,independent_samples_asserted=0,
+                    fee_scenarios_bps=[200,600],withdrawal_verified=False)
+        tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
+        tmp.replace(dest)
+        self.last,self.candidate=current,candidate
+
+    def step(self,stop=None):
+        self.observe()
+        report,more=super().step(stop)
+        return (dict(report,focus=self.last) if report else report),more
+
+
+def display(report,backlog=False,wide=True):
+    title,text=panel.display(report,backlog,wide)
+    q=(report or {}).get('focus')
+    if not q:return '等四品','暂缺本次四品数据。下方是原回放。\n'+text
+    depth=' / '.join(map(str,q.get('depth',[]))) or '未知'
+    label='初筛通过' if q['status']=='screen_only' else '待核验'
+    return label,(f"四品首屏账号组   {depth}    原八件留存 {q.get('retained','未知')}    {q['status']}\n"
+                  "顺序为 Gold Toof、Vaporwave、Wildfire、Commemoration。仅初筛。下方为原研究估值。\n"+text)
+
+
+class Research(panel.Research):
+    version='3.19 四品'
+    model=sys.modules[__name__]
+    feed_module=sys.modules[__name__]
+    def __init__(self,root):
+        super().__init__(root)
+        self.file_note.configure(text='只观察画廊与 CS20。报告自动存入 Market319 / Reports / focus4_会话号.json。')
+
+
+if __name__=='__main__':panel.ui.main(Research)
