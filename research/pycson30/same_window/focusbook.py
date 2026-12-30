@@ -61,7 +61,7 @@ def first_page(page,excluded,accepted=None):
     return stats
 
 
-def validate(stats):
+def validate(stats,limit=100):
     check(type(stats) is list and len(stats)==4)
     for s in stats:
         check(set(s)==set(KEYS) and all(type(n) is int and 0<=n<=25000 for n in s.values()))
@@ -70,7 +70,7 @@ def validate(stats):
         check(s['plain']==sum(s['after_'+k] for k in SHAPES))
         check(all(s['after_'+k]<=s['before_'+k] for k in SHAPES))
         check(s['accounts']<=s['after_uuid']<=s['remaining']<=s['after_uuid']*250)
-    check(sum(s['public'] for s in stats)<=100)
+    check(sum(s['public'] for s in stats)<=limit)
 
 
 def identities(body,names):
@@ -95,12 +95,17 @@ def assess(db,seq):
     route=body.get('scope319',{})
     if 'focus4' not in route:return None
     stats=route['focus4']
-    validate(stats)
+    import focusgroups
+    groups=route.get("first_groups")
+    full=focusgroups.audit(stats,groups)
     depth=[s['accounts'] for s in stats]
     report=dict(session=sid,scan=seq,bid_start_ms=start,bid_end_ms=stop,products=list(OUTPUTS),
-                first_page=stats,depth=depth,first_page_full=sum(s['public'] for s in stats)==100,
+                first_page=stats,depth=depth,first_page_full=full,
                 status='no_anchor',verified_buyers=0,net_ev_usd=None,execution_verified=False,
                 continuous_presence_proven=False,fee_verified=False)
+    if groups:
+        check(start<=groups[0][1]<=groups[-1][2]<=stop)
+        report.update(first_groups=groups,material_scope='previous_ids_rechecked')
     if route['round']<2 or seq<4:return report
     frames,key=cue.material_hash(db,seq-1)
     a,prior,b=frames
@@ -110,7 +115,9 @@ def assess(db,seq):
     if (b[1]!=sid or 'focus4' not in prev or prev['round']+1!=route['round']
         or prev['block']!=route['block'] or
         {names[int(k)] for k in body['book']}!=set(OUTPUTS)):return report
-    validate(prev['focus4'])
+    focusgroups.audit(prev['focus4'],prev.get('first_groups'))
+    if groups:
+        check('first_groups' not in prev and focusgroups.split(prev['focus4'])==[g[0] for g in groups])
     report.update(ask_start_ms=b[2],ask_end_ms=b[3])
     # Reserve one second for the documented public response cache.
     if not (b[3]-a[2]<=150000 and b[3]+1000<start<=stop<=b[2]+30000):
@@ -156,7 +163,7 @@ def assess(db,seq):
         report['wear_screen']=focuswear.screen(db,pin,stop,report,route,chosen,lots,selected=selected)
         if 'pair4' in route:
             import focuspair
-            report['pair4']=focuspair.assess(route['pair4'],start,stop,chosen,report['wear_screen'])
+            report['pair4']=focuspair.assess(route['pair4'],start,stop,chosen,report['wear_screen'],groups)
             if 'midpoint' in route['pair4']:
                 import focusmid
                 keys=join.read_frame('asks',b[5],b[6])

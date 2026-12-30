@@ -50,7 +50,7 @@ def compare(left,right):
     return dict(status='read_twice',bands=bands)
 
 
-def assess(info,start,stop,chosen,wear):
+def assess(info,start,stop,chosen,wear,groups=None):
     result=dict(status=info['status'],execution_verified=False,verified_buyers=0,
                 fee_verified=False,independent_samples_added=0,net_ev_usd=None)
     if info['status']!='read_twice':
@@ -60,7 +60,14 @@ def assess(info,start,stop,chosen,wear):
     a,b,c,d=info['bounds']
     if not (start<=a<=b and b+1000<c<=d<=stop):
         return dict(result,status='clock_or_cache')
-    focusbook.validate(info['second_page'])
+    import focusgroups
+    second=info.get('second_groups')
+    check(bool(groups)==bool(second))
+    focusgroups.audit(info['second_page'],second)
+    if groups:
+        check([g[0] for g in groups]==[g[0] for g in second])
+        check(a<=groups[0][1]<=groups[-1][2]<=b and c<=second[0][1]<=second[-1][2]<=d)
+        result.update(second_groups=second,atomic_snapshot=False)
     result.update(bounds=info['bounds'],second_page=info['second_page'],
                   cache_clearance_ms=c-b-1000)
     # Select by first-page eligibility and the B material prefix alone.

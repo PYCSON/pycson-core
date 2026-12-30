@@ -6,6 +6,7 @@ from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
 import focusbook as audit
+import focusgroups
 
 ROOT=Path(__file__).resolve().parent.parent/'desktop319'
 if ROOT.is_dir():sys.path.insert(0,str(ROOT))
@@ -34,6 +35,32 @@ class Focus(feed.Feed):
         self.item_alias=item_alias
         super().__init__(*args,**kwargs)
 
+    def _ask_sample(self):
+        self.groups=getattr(self,'next_groups',None) if self.pair_enabled else None
+        self.next_groups=None
+        if not self.groups:return super()._ask_sample()
+        # Spend the discovery slot on a second group. Reuse IDs only. The
+        # first call in this bracket MUST return fresh price and item data.
+        refs={r['id']:dict(name=r['name'],paint_seed=r['seed'],paint_index=r['paint'])
+              for r in self.material}
+        coverage={n:dict(seen=sum(r['name']==n for r in refs.values()),
+                         accepted=0,capped=False,missing=True) for n in audit.INPUTS}
+        raw=self._request('原批逐件重查',ids=list(refs))
+        return feed.base._listings(raw,refs,coverage,self._profile)
+
+    def heads(self,stage):
+        pages=[]
+        trace=[]
+        for group in self.groups or [list(range(4))]:
+            self._wait()
+            begin=feed.journal.ms(feed.base.time.time())
+            page=self.public_head([audit.OUTPUTS[i] for i in group],stage)
+            trace.append([group,begin,feed.journal.ms(feed.base.time.time())])
+            pages.append((group,page))
+        rows=[r for group,page in pages for r in page]
+        if len({r['id'] for r in rows})!=len(rows):raise feed.base.wx.Problem('ORDER_DUPLICATE')
+        return pages,rows,trace
+
     def public_head(self,names,stage):
         wx=feed.base.wx
         page=self.call(self._key,stage,dict(name=names,skip=0))
@@ -50,31 +77,32 @@ class Focus(feed.Feed):
         ms=feed.journal.ms
         if not self.completed or len(self.material)<8:return dict(status='no_anchor')
         if not focuswear.sweep(left,{})['bands']:return dict(status='first_short')
-        # Three more paced calls at minimum. No retry, no second budget.
-        if (sum(self._pages.values())+2>feed.MAX_BID_CALLS or self._pages[True]>=5
-            or now()+3*feed.base._GAP>=self.open_start+30):
+        extra=1 if self.groups else 0
+        if (sum(self._pages.values())+2+extra>feed.MAX_BID_CALLS or self._pages[True]>=5
+            or now()+(3+extra)*feed.base._GAP>=self.open_start+30):
             return dict(status='budget')
         self._wait()
         begin=ms(now())
         raw=self._request('原材料中点复核',ids=[r['id'] for r in self.material])
         finish=ms(now())
-        if now()+2*feed.base._GAP>=self.open_start+30:return dict(status='budget')
+        if now()+(2+extra)*feed.base._GAP>=self.open_start+30:return dict(status='budget')
         mid=focusmid.capture(self.material,raw,self.item_alias,ms(self.open_start),begin,finish)
         self._wait()
         start=ms(now())
         if start<=bounds[1]+1000:return dict(status='clock_or_cache')
-        second=self.public_head(names,'原四品复读')
+        pages,second,trace=self.heads('原四品复读')
         end=ms(now())
         if end>ms(self.open_start)+30000:return dict(status='late')
         own2=wx.read(self._key,names,True,self,'复核本人')
         initial={r['id'] for r in own}
         excluded=initial|{r['id'] for r in own2}
-        if (excluded-initial).intersection(r['id'] for r in public[:100]):
+        if (excluded-initial).intersection(r['id'] for r in public):
             return dict(status='self_changed')
         accepted=[]
-        stats=audit.first_page(second,excluded,accepted)
+        stats=focusgroups.classify(pages,excluded,accepted)
         right,_=focuswear.page(accepted,self._wear_salt)
-        return dict(focuspair.compare(left,right),bounds=[*bounds,start,end],second_page=stats,midpoint=mid)
+        return dict(focuspair.compare(left,right),bounds=[*bounds,start,end],second_page=stats,midpoint=mid,
+                    second_groups=trace if self.groups else None)
 
     def profile(self):
         self.active=('SCla',.415,audit.INPUTS,audit.OUTPUTS)
@@ -89,12 +117,15 @@ class Focus(feed.Feed):
         wx=feed.base.wx
         names=list(audit.OUTPUTS)
         begin=feed.journal.ms(feed.base.time.time())
-        public=(self.public_head(names,'四品求购首页') if self.pair_enabled
-                else wx.read(self._key,names,False,self,'四品求购'))
+        if self.pair_enabled:
+            pages,public,self.trace=self.heads('四品求购首页')
+        else:
+            public=wx.read(self._key,names,False,self,'四品求购')
+            pages=[(list(range(4)),public[:100])]
         finish=feed.journal.ms(feed.base.time.time())
         own=wx.read(self._key,names,True,self,'排除本人') if public else []
         accepted=[]
-        stats=audit.first_page(public[:100],{r['id'] for r in own},accepted)
+        stats=focusgroups.classify(pages,{r['id'] for r in own},accepted)
         if not hasattr(self,'_wear_salt'):self._wear_salt=secrets.token_bytes(32)
         self._pending_wear=focuswear.page(accepted,self._wear_salt)
         # Never promote an unrecognised account, a later page or an unknown
@@ -102,14 +133,18 @@ class Focus(feed.Feed):
         rows=[]
         for i,r in enumerate(public):
             if not wx.eligible(r):continue
-            known=(i<100 and audit.shape(r)=='uuid' and not set(r)-audit.FIELDS
+            known=((self.pair_enabled or i<100) and audit.shape(r)=='uuid' and not set(r)-audit.FIELDS
                    and type(r.get('allow_trade_locked')) is bool and r['amount']<=250
                    and r['price']<10**9)
             rows.append(dict(r,by=r['by'].lower() if known else None))
         if len({r['id'] for r in public})!=len(public):raise wx.Problem('ORDER_DUPLICATE')
         book=feed.base._depth(rows,own,names)
         if self.pair_enabled:
-            if len(public)==100:book['truncated']=dict.fromkeys(names,True)
+            for group,page in pages:
+                if len(page)==100:
+                    for i in group:book['truncated'][names[i]]=True
+            if not self.groups and len(self.material)>=8:
+                self.next_groups=focusgroups.split(stats)
             self._pair=self.paired_page(names,public,own,self._pending_wear[0],(begin,finish))
         book['trace']=stats
         return book
@@ -122,7 +157,9 @@ class Focus(feed.Feed):
         self._wear_prior=([feed.journal.ms(data[k]) for k in ('started','ended')],current)
         data['scope319'].update(adaptive=False,early='',focus4=data.pop('trace'),
                                 wear4=dict(details,counts=counts,prior=prior))
-        if self.pair_enabled:data['scope319']['pair4']=self._pair
+        if self.pair_enabled:
+            data['scope319']['pair4']=self._pair
+            if self.groups:data['scope319']['first_groups']=self.trace
         return data
 
 
@@ -131,13 +168,13 @@ class Replay(study.Replay):
         super().__init__(folder)
         self.last=None
         self.candidate=None
-        self.wear=self.paired=self.paired_ten=None
+        self.wear=self.paired=self.paired_ten=self.grouped=None
 
     def observe(self):
         if not self.path.exists():return
         with audit.cue.read(self.path) as db:
             row=db.execute('select max(sid) from session').fetchone()[0]
-            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=None
+            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=None
             pos=self.last['scan'] if self.last else 0
             if self.last and self.last['status']=='waiting_traffic':pos-=1
             scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
@@ -147,12 +184,14 @@ class Replay(study.Replay):
             wear=self.wear
             paired=self.paired
             paired_ten=self.paired_ten
+            grouped=self.grouped
             for seq, in scans:
                 try:
                     q=audit.assess(db,seq)
                 except (audit.cue.Stop,ValueError,KeyError,TypeError,OverflowError):
                     q=dict(session=row,scan=seq,status='unknown')
                 if q is None:continue
+                if q.get("first_groups"):grouped=q
                 if q.get('pair4',{}).get('status')=='original_twice' and 'midpoint' in q['pair4']:
                     if not paired:paired=q
                     if not paired_ten and q['pair4']['support']=='ten':paired_ten=q
@@ -168,9 +207,11 @@ class Replay(study.Replay):
                     fee_scenarios_bps=[200,600],withdrawal_verified=False)
         if paired_ten:report['first_pair_ten']=paired_ten
         if paired:report['first_pair4']=paired
+        if grouped:report["last_grouped"]=grouped
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
         tmp.replace(dest)
         self.paired_ten=paired_ten
+        self.grouped=grouped
         self.last,self.candidate,self.wear,self.paired=current,candidate,wear,paired
 
     def step(self,stop=None):
