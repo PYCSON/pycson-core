@@ -1,0 +1,87 @@
+"""Two separately timed four-name reads inside one material bracket. Only store aggregates."""
+from fractions import Fraction as F
+from itertools import pairwise
+import focusbook
+import focuswear
+from verify import check
+
+
+def ladder(page,x):
+    books=[{} for _ in range(4)]
+    for key,(i,user,(lo,hi),price,*_) in page.items():
+        if lo<=x<hi:
+            old=books[i].get(user)
+            if not old or price>old[0]:books[i][user]=(price,key)
+    # Preserve the page's priority within a tie, never compare aliases.
+    return [dict(sorted(d.items(),key=lambda t:-t[1][0])[:5]) for d in books]
+
+
+def compare(left,right):
+    if any(left[k][:2]!=right[k][:2] for k in left.keys()&right.keys()):
+        return dict(status='order_conflict')
+    cuts=sorted({*focuswear.BASE,*(x for page in (left,right) for r in page.values() for x in r[2])})
+    bands=[]
+    for a,b in pairwise(cuts):
+        first=ladder(left,a)
+        if min(map(len,first))<5:continue
+        second=ladder(right,a)
+        same=[]
+        terms=[]
+        fills=[]
+        for p,q in zip(first,second):
+            same.append(len(p.keys()&q.keys()))
+            terms.append(sum(q.get(u)==(price,k) and left[k]==right[k]
+                             for u,(price,k) in p.items()))
+            # Filled counts changing on an otherwise unchanged eligible
+            # order are activity evidence only, never a settlement receipt.
+            advanced=0
+            for u,(price,k) in p.items():
+                if q.get(u)!=(price,k):continue
+                old,new=left[k],right[k]
+                if (old[:4]==new[:4] and old[5]==new[5] and
+                    old[6][::2]==new[6][::2] and old[6][1]<new[6][1]):
+                    advanced+=1
+            fills.append(advanced)
+        bands.append(dict(increased_filled=fills,lo=str(a),hi=str(b),second_top=list(map(len,second)),
+            original_accounts=same,original_orders=terms,
+            distinct_across_four=len(set().union(*first)),
+            first_prices=[[p for p,k in d.values()] for d in first],
+            min_remaining=min(left[k][4] for d in first for p,k in d.values())))
+    return dict(status='read_twice',bands=bands)
+
+
+def assess(info,start,stop,chosen,wear):
+    result=dict(status=info['status'],execution_verified=False,verified_buyers=0,
+                fee_verified=False,independent_samples_added=0,net_ev_usd=None)
+    if info['status']!='read_twice':
+        check(info['status'] in ('no_anchor','first_short','budget','clock_or_cache','late',
+                                 'self_changed','order_conflict'))
+        return result
+    a,b,c,d=info['bounds']
+    if not (start<=a<=b and b+1000<c<=d<=stop):
+        return dict(result,status='clock_or_cache')
+    focusbook.validate(info['second_page'])
+    result.update(bounds=info['bounds'],second_page=info['second_page'],
+                  cache_clearance_ms=c-b-1000)
+    # Select by first-page eligibility and the B material prefix alone.
+    # A missing first order never permits switching to another band.
+    ten=wear['status']=='ten_screen'
+    low=sum(r.wear for r in chosen)/10
+    for band in info['bands']:
+        lo,hi=F(band['lo']),F(band['hi'])
+        check(focuswear.BASE[0]<=lo<hi<=focuswear.BASE[1])
+        x=F(wear['normalized_mean']) if ten else max(low,lo)
+        if not lo<=x<hi or x>low+F(1,5):continue
+        check(set(band)=={'lo','hi','second_top','original_accounts','original_orders',
+                          'distinct_across_four','first_prices','min_remaining','increased_filled'})
+        check(all(len(band[k])==4 and all(type(v) is int and 0<=v<=5 for v in band[k])
+                  for k in ('second_top','original_accounts','original_orders','increased_filled')))
+        check(all(n+f<=m<=d for n,f,m,d in zip(band['original_orders'],band['increased_filled'],
+                                               band['original_accounts'],band['second_top'])))
+        if ten:check(band['first_prices']==wear['top5_mills'])
+        result.update(band,normalized_mean=str(x),support='ten' if ten else 'eight_outer_only')
+        if min(band['original_accounts'])<5:return dict(result,status='buyer_short')
+        if min(band['original_orders'])<5:return dict(result,status='terms_short')
+        if ten:result['pressure_only']=wear['pressure_only']
+        return dict(result,status='original_twice')
+    return dict(result,status='no_shared_support')

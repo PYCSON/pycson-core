@@ -18,13 +18,14 @@ from focusbook import OUTPUTS,INPUTS
 
 class TestDesktop(unittest.TestCase):
     def run_case(self,mode):
+        pair=mode.startswith('pair_')
         clock=Sim(3)
         lots=[sale(i+1,name=INPUTS[0 if i%2 else 1],price=3000+i,
                    float=(.16 if i%2 else .4)+i*.00001) for i in range(12)]
         calls=[]
         def mass(key,d):
             self.assertEqual(tuple(d.values()),INPUTS)
-            if mode.startswith('wear_') and mode!='wear_outer' and clock.now>=1700000120:
+            if (mode.startswith('wear_') or pair) and mode not in ('wear_outer','pair_outer') and clock.now>=1700000120:
                 lots[-1]['price']=2900
                 if mode!='wear_9':lots[-2]['price']=2900
             return {n:dict(listings=[x for x in lots if x['name']==n]) for n in d.values()}
@@ -32,6 +33,8 @@ class TestDesktop(unittest.TestCase):
             if ids is not None:return lots
             self.assertEqual(tuple(params['name']),OUTPUTS)
             calls.append(clock.now)
+            if pair and params.get('own') and mode=='pair_self' and len(calls)==10:
+                return [bid(1,name=OUTPUTS[0])]
             if params.get('own'):return [bid(1,name=OUTPUTS[0])] if mode=='own' else []
             rows=[]
             for i,n in enumerate(OUTPUTS):
@@ -57,10 +60,24 @@ class TestDesktop(unittest.TestCase):
                                 r.update(id=901,by='abcdef01-ff00-4000-aaaa-222222222222')
                         if i==1 and mode=='wear_split':r['filters']={'float_min':.24}
                     rows.append(r)
+            if pair:
+                if mode=='pair_short':rows[4]['by']=None
+                if mode=='pair_wear':rows[4]['filters']={'float_min':.28,'float_max':.31}
+                if len(calls)==9:
+                    if mode=='pair_swap':rows[4].update(id=801,by='abcdef01-1234-4321-abcd-123456789011')
+                    if mode=='pair_qty':rows[4]['filled']+=1
+                    if mode=='pair_lock':rows[4]['allow_trade_locked']=True
+                    if mode=='pair_new':rows[4]['id']=802
+                    if mode=='pair_ownchange':rows[4]['by']=rows[3]['by']
+                    if mode=='pair_price':rows[4]['price']-=1
+                    if mode=='pair_missing':del rows[4]['by']
+                    if mode=='pair_condition':rows[4]['filters']={'float_max':.23}
+                    if mode=='pair_six':rows.append(dict(rows[4],id=804,price=39000,by='abcdef01-1234-4321-abcd-123456789012'))
             if mode=='short':rows=rows[5:]
             return rows
         with tempfile.TemporaryDirectory() as folder,ExitStack() as st:
             root=Path(folder)
+            st.enter_context(patch.object(app.Focus,'pair_enabled',pair))
             for m in (monitor,base,journal):st.enter_context(patch.object(m,'time',clock))
             st.enter_context(patch.object(base.speed,'mass_info',mass))
             st.enter_context(patch.object(base.wx,'request_once',response))
@@ -70,11 +87,15 @@ class TestDesktop(unittest.TestCase):
                 log.db.execute('INSERT INTO setting VALUES(?,?)',(app.feed.CURSOR,17))
                 monitor.snapshots('offline-fixture',60,0,clock,clock.bus,app.bind(log,clock.bus))
                 events=list(clock.bus.q.queue)
-                self.assertEqual(len(calls),6)
+                double=pair and mode!='pair_short'
+                self.assertEqual(len(calls),10 if double else 6)
                 self.assertTrue(all(b-a>=4 for a,b in zip(calls,calls[1:])))
                 bids=[x['data'] for x in events if x['kind']=='bids']
                 self.assertEqual([x['scope319']['round'] for x in bids],[1,2,3])
-                self.assertEqual([x['calls'] for x in bids],[2]*3)
+                self.assertEqual([x['calls'] for x in bids],[2,4,4] if double else [2]*3)
+                if mode in ('pair_loss','pair_supp'):
+                    events.append(dict(kind='removed',id='1' if mode=='pair_loss' else '11',
+                                   name=INPUTS[1],mills=3000,delivery='instant',ts=bids[-1]['started']+6))
                 if mode=='wear_lost':
                     events.append(dict(kind='removed',id='11',name=INPUTS[1],mills=2900,
                                   delivery='instant',ts=bids[-1]['started']+1))
@@ -97,6 +118,25 @@ class TestDesktop(unittest.TestCase):
             self.assertNotIn('abcdef01',report)
             self.assertNotIn('offline-fixture',report)
             q=json.loads(report)['latest']
+            if pair:
+                info=json.loads(report)
+                if mode=='pair_loss':
+                    self.assertEqual(q['status'],'original_lost')
+                    self.assertNotIn('pair4',q)
+                    return q
+                u=q['pair4']
+                self.assertEqual(u['independent_samples_added'],0)
+                self.assertFalse(u['execution_verified'] or u['fee_verified'] or u['verified_buyers'])
+                if double:
+                    self.assertEqual(info['first_pair4']['scan'],4)
+                    self.assertEqual(info['first_pair4']['pair4']['support'],'eight_outer_only')
+                self.assertEqual('first_pair_ten' in info,u['status']=='original_twice' and u['support']=='ten')
+                if u['status']=='original_twice' and u['support']=='ten':
+                    self.assertEqual(u['original_orders'],[5]*4)
+                    self.assertEqual(u['cache_clearance_ms'],7000)
+                    self.assertEqual(u['pressure_only'],q['wear_screen']['pressure_only'])
+                else:self.assertNotIn('pressure_only',u)
+                return q
             if mode in ('ok','decline'):
                 self.assertEqual(json.loads(report)['first_screen']['scan'],4)
                 app.Replay(root).step()
@@ -132,6 +172,27 @@ class TestDesktop(unittest.TestCase):
                     self.assertEqual(out['base_count'],9 if name=='9' else 8)
                     if name=='8':self.assertEqual(out['face_mills'],29828)
                 else:self.assertNotIn('pressure_only',out)
+
+    def test_dual(self):
+        for mode in ('ok','wear','outer','swap','new','qty','price','lock','six','self',
+                     'condition','ownchange','missing','short','loss','supp'):
+            with self.subTest(mode=mode):
+                q=self.run_case('pair_'+mode)
+                if mode=='loss':continue
+                u=q['pair4']
+                expect='buyer_short'
+                if mode in ('ok','wear','outer','supp'):expect='original_twice'
+                if mode in ('new','qty','price','lock'):expect='terms_short'
+                if mode=='short':expect='first_short'
+                if mode=='self':expect='self_changed'
+                if mode=='ownchange':expect='order_conflict'
+                self.assertEqual(u['status'],expect)
+                if mode in ('outer','supp'):self.assertEqual(u['support'],'eight_outer_only')
+                if mode=='qty':self.assertEqual(u['increased_filled'],[1,0,0,0])
+                if mode=='ok':self.assertEqual(u['increased_filled'],[0]*4)
+                if mode=='six':self.assertEqual(u['original_accounts'],[4,5,5,5])
+                if mode in ('ok','wear'):self.assertEqual(u['support'],'ten')
+                if mode=='missing':self.assertEqual(u['second_page'][0]['before_missing'],1)
 
     def test_routes(self):
         for mode in ('short','ok','replace','conflict','decline','own','condition','filled','missing','merged','null','loss','gap'):

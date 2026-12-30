@@ -28,6 +28,38 @@ focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values(
 
 
 class Focus(feed.Feed):
+    pair_enabled=False
+
+    def paired_page(self,names,public,own,left,bounds):
+        import focuspair
+        wx=feed.base.wx
+        now=feed.base.time.time
+        ms=feed.journal.ms
+        if not self.completed or len(self.material)<8:return dict(status='no_anchor')
+        if not focuswear.sweep(left,{})['bands']:return dict(status='first_short')
+        # Two more paced calls at minimum. No retry, no second budget.
+        if (sum(self._pages.values())+2>feed.MAX_BID_CALLS or self._pages[True]>=5
+            or now()+2*feed.base._GAP>=self.open_start+30):
+            return dict(status='budget')
+        self._wait()
+        start=ms(now())
+        if start<=bounds[1]+1000:return dict(status='clock_or_cache')
+        second=self.call(self._key,'原四品复读',dict(name=names,skip=0))
+        end=ms(now())
+        if end>ms(self.open_start)+30000:return dict(status='late')
+        if len(second)>100 or any(type(r.get('id')) is not int or r['id']<=0
+                                  or r.get('name') not in names for r in second):
+            raise wx.Problem('SCHEMA')
+        own2=wx.read(self._key,names,True,self,'复核本人')
+        initial={r['id'] for r in own}
+        excluded=initial|{r['id'] for r in own2}
+        if (excluded-initial).intersection(r['id'] for r in public[:100]):
+            return dict(status='self_changed')
+        accepted=[]
+        stats=audit.first_page(second,excluded,accepted)
+        right,_=focuswear.page(accepted,self._wear_salt)
+        return dict(focuspair.compare(left,right),bounds=[*bounds,start,end],second_page=stats)
+
     def profile(self):
         self.active=('SCla',.415,audit.INPUTS,audit.OUTPUTS)
         return feed.plan.parts(self.active,0)
@@ -40,7 +72,9 @@ class Focus(feed.Feed):
         self._pages=Counter()
         wx=feed.base.wx
         names=list(audit.OUTPUTS)
+        begin=feed.journal.ms(feed.base.time.time())
         public=wx.read(self._key,names,False,self,'四品求购')
+        finish=feed.journal.ms(feed.base.time.time())
         own=wx.read(self._key,names,True,self,'排除本人') if public else []
         accepted=[]
         stats=audit.first_page(public[:100],{r['id'] for r in own},accepted)
@@ -57,6 +91,8 @@ class Focus(feed.Feed):
             rows.append(dict(r,by=r['by'].lower() if known else None))
         if len({r['id'] for r in public})!=len(public):raise wx.Problem('ORDER_DUPLICATE')
         book=feed.base._depth(rows,own,names)
+        if self.pair_enabled:
+            self._pair=self.paired_page(names,public,own,self._pending_wear[0],(begin,finish))
         book['trace']=stats
         return book
 
@@ -68,6 +104,7 @@ class Focus(feed.Feed):
         self._wear_prior=([feed.journal.ms(data[k]) for k in ('started','ended')],current)
         data['scope319'].update(adaptive=False,early='',focus4=data.pop('trace'),
                                 wear4=dict(details,counts=counts,prior=prior))
+        if self.pair_enabled:data['scope319']['pair4']=self._pair
         return data
 
 
@@ -76,13 +113,13 @@ class Replay(study.Replay):
         super().__init__(folder)
         self.last=None
         self.candidate=None
-        self.wear=None
+        self.wear=self.paired=self.paired_ten=None
 
     def observe(self):
         if not self.path.exists():return
         with audit.cue.read(self.path) as db:
             row=db.execute('select max(sid) from session').fetchone()[0]
-            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=None
+            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=None
             pos=self.last['scan'] if self.last else 0
             if self.last and self.last['status']=='waiting_traffic':pos-=1
             scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
@@ -90,12 +127,17 @@ class Replay(study.Replay):
             current=self.last
             candidate=self.candidate
             wear=self.wear
+            paired=self.paired
+            paired_ten=self.paired_ten
             for seq, in scans:
                 try:
                     q=audit.assess(db,seq)
                 except (audit.cue.Stop,ValueError,KeyError,TypeError,OverflowError):
                     q=dict(session=row,scan=seq,status='unknown')
                 if q is None:continue
+                if q.get('pair4',{}).get('status')=='original_twice':
+                    if not paired:paired=q
+                    if not paired_ten and q['pair4']['support']=='ten':paired_ten=q
                 current=q
                 if not wear and q.get('wear_screen',{}).get('status')=='ten_screen':wear=q
                 if q['status']=='screen_only' and not candidate:candidate=q
@@ -106,9 +148,12 @@ class Replay(study.Replay):
         tmp=dest.with_suffix('.writing')
         report=dict(latest=current,first_screen=candidate,first_wear_ten=wear,independent_samples_asserted=0,
                     fee_scenarios_bps=[200,600],withdrawal_verified=False)
+        if paired_ten:report['first_pair_ten']=paired_ten
+        if paired:report['first_pair4']=paired
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
         tmp.replace(dest)
-        self.last,self.candidate,self.wear=current,candidate,wear
+        self.paired_ten=paired_ten
+        self.last,self.candidate,self.wear,self.paired=current,candidate,wear,paired
 
     def step(self,stop=None):
         self.observe()
@@ -122,6 +167,8 @@ def display(report,backlog=False,wide=True):
     if not q:return '等四品','暂缺本次四品数据。下方是原回放。\n'+text
     depth=' / '.join(map(str,q.get('depth',[]))) or '未知'
     label='初筛通过' if q['status']=='screen_only' else '待核验'
+    if Focus.pair_enabled:
+        label='原单复见' if q.get('pair4',{}).get('status')=='original_twice' else '双读待核验'
     detail=q.get('wear_screen',{}).get('status','未核对')
     return label,(f"含限磨单的十件初筛   {detail}   下列账号数仅计无条件单。\n"
                   f"四品首屏账号组   {depth}    原八件留存 {q.get('retained','未知')}    {q['status']}\n"
@@ -137,4 +184,8 @@ class Research(panel.Research):
         self.file_note.configure(text='只观察画廊与 CS20。报告自动存入 Market319 / Reports / focus4_会话号.json。')
 
 
-if __name__=='__main__':panel.ui.main(Research)
+if __name__=='__main__':
+    if sys.argv[1:]==['--pair']:
+        Focus.pair_enabled=True
+        Research.version='3.19 四品同窗双读'
+    panel.ui.main(Research)

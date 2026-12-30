@@ -153,4 +153,7 @@ def assess(db,seq):
     if 'wear4' in route:
         import focuswear
         report['wear_screen']=focuswear.screen(db,pin,stop,report,route,chosen,lots)
+        if 'pair4' in route:
+            import focuspair
+            report['pair4']=focuspair.assess(route['pair4'],start,stop,chosen,report['wear_screen'])
     return dict(report,status='screen_only' if min(depth)>=5 else 'depth_unproven')
