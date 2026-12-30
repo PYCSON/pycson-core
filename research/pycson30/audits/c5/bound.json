@@ -1,0 +1,33 @@
+{
+  "kind": "analytical_bound_only",
+  "market_windows_added": 0,
+  "net_receipts": null,
+  "assumed_original_rank3_ev_usd": -1,
+  "cost_limit_usd_floor": "167.471163",
+  "scenarios": [
+    {
+      "all_in_usd": "40.000000",
+      "rank3_no_premium_cap_usd": "-0.647061",
+      "required_rank3_premium_cny": "4.512745",
+      "rank3_positive_ruled_out_if_no_premium": true
+    },
+    {
+      "all_in_usd": "100.000000",
+      "rank3_no_premium_cap_usd": "-0.342493",
+      "required_rank3_premium_cny": "2.388620",
+      "rank3_positive_ruled_out_if_no_premium": true
+    },
+    {
+      "all_in_usd": "167.470000",
+      "rank3_no_premium_cap_usd": "-0.000005",
+      "required_rank3_premium_cny": "0.000041",
+      "rank3_positive_ruled_out_if_no_premium": true
+    },
+    {
+      "all_in_usd": "167.480000",
+      "rank3_no_premium_cap_usd": "0.000045",
+      "required_rank3_premium_cny": "-0.000313",
+      "rank3_positive_ruled_out_if_no_premium": false
+    }
+  ]
+}
