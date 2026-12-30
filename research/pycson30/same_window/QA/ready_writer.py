@@ -117,6 +117,9 @@ def run(module,mode,driver=None):
                             if mode=='source8_cut':
                                 quotes(4300,[dict(full[0],mills=2800)],'update')
                             if eight and mode!='source8_gap':traffic(6500,6500)
+                        if mode=='bridge_base_lost' and op=='/finish':
+                            quotes(12200,full[:1],'removed')
+                            quotes(12400,[dict(full[0],id='8901')])
                         if repeat and op=='/finish':
                             if mode!='source8_pair_gap':traffic(11000,11000)
                             if mode=='source8_pair_pool_spare':quotes(12200,full[-1:],'removed')
@@ -157,7 +160,8 @@ def run(module,mode,driver=None):
                     assert js.wait(timeout=5)==0 and msg['op']=='done'
                 finally:
                     if js.poll() is None:js.kill()
-            if eight or driver:s.flush_source()
+            if driver:main.finalize(s)
+            elif eight:s.flush_source()
             result=json.loads(s.output.read_bytes())
             assert server.done and not result['confirmed_furnaces'] and result['ev_usd'] is None
             if eight or driver:

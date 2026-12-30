@@ -148,9 +148,28 @@ class Observed(repeat8.Observed):
         if not self.use_fields or proof['status']!='stage':return label+'_live8_'+proof['status']
         return None
 
+    def depth_after_price_stop(self,data):
+        # Reject the ten permanently. Preserve its mean solely as a fixed
+        # coordinate for the eight-item buyer test, never for a second search.
+        if (data.get('stop_reason') not in ('field_below_stage','below_stage_even_relaxed',
+                                             'first_identity_stage') or
+            not self.prelocked8 or not self.locked or not self.use_fields):
+            return False
+        import bridge8
+        if not bridge8.complete_read(self.left):return False
+        check(len(self.locked)==10 and tuple(self.locked[:8])==self.prelocked8)
+        check(max(max(r.since,r.quote_since) for r in self.locked)<self.left['stamps'][0][0])
+        return True
+
     def record(self,kind,data):
         if self.admission is not None:
             data['live8']=dict(self.admission)
+            if kind=='result' and self.depth_after_price_stop(data):
+                data['live8'].update(depth_after_price_stop=True,follow_allowed=False)
+                # Defer writing just as for an eight-only screen. Keep the
+                # original request mode so all B1 quantity diagnostics survive.
+                self.waiting_source=(kind,data)
+                return
             # A separate ten-item result can bypass repeat8. Still audit the
             # original eight at the end of the first pass, without delaying C/D.
             if kind=='result' and hasattr(self,'right') and hasattr(self,'left'):

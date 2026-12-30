@@ -421,6 +421,8 @@ def present(data):
     if 'ten_window' in data:
         import tenwindow
         return tenwindow.present(data['ten_window'])
+    if data.get('live8',{}).get('depth_after_price_stop'):
+        return '原十件未过收益条件，保留首读结论。仅核对原八件的买单深度，不进入 C、D。'
     if 'repeat8' in data:return '首读未齐十件，仅核对原八九件与四页求购。'
 
     q=data.get('gate',{}).get('before_pages')

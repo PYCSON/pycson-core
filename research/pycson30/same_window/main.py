@@ -90,6 +90,16 @@ def locations(args):
     return v.DB,root/'Reports'
 
 
+def finalize(one):
+    # A queued B-only report can coexist with the original ten-item pool.
+    # Never overwrite that evidence with a generic interrupted-chain report.
+    if one.pending is not None:
+        one.end('interrupted_or_invalid')
+    elif one.output is None and one.waiting_source is None and hasattr(one,'pool'):
+        one.abort_b('incomplete_b')
+    one.flush_source()
+
+
 def main():
     path,out=locations(sys.argv[1:])
     sid=None
@@ -121,9 +131,7 @@ def main():
                     limit=88000 if one.state=='waiting_next' else 37000
                     if cue.millis()>one.pins[-1].end+limit:break
         finally:
-            if one.pending is not None:one.end('interrupted_or_invalid')
-            elif one.output is None and hasattr(one,'pool'):one.abort_b('incomplete_b')
-    one.flush_source()
+            finalize(one)
     if one.output:
         data=json.loads(one.output.read_text(encoding="utf8"))
         print(follow.present(data),present(data))

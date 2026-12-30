@@ -111,13 +111,22 @@ class Observed(source8.Observed):
         reply=super().first(body)
         if self.waiting_source is None:return reply
         _,data=self.waiting_source
-        if self.locked or not self.use_fields or self.follow:return reply
-        if data.get('stop_reason') not in ('material_drop','no_ten','field_timeout'):return reply
+        if not self.use_fields:return reply
+        price_stop=data.get('live8',{}).get('depth_after_price_stop',False)
+        if not price_stop and (self.follow or self.locked or data.get('stop_reason') not in
+                               ('material_drop','no_ten','field_timeout')):return reply
         fixed={}
         try:
             with cue.read(self.path) as db:
                 q=source8.inspect(db,self,preview=fixed)
             if q['status']!='screen_only':return reply
+            if price_stop:
+                # The broad envelope can include prices at impossible wear.
+                # Re-pin the original five per product at the rejected ten's exact mean.
+                x=sum(r.wear for r in self.locked)/10
+                if tuple(fixed['base'])!=self.prelocked8:return reply
+                if source8.common(self.left,(x,x),fixed)['status']!='screen_only':return reply
+                if fixed['x']!=x:return reply
             selection=pin_support(self.left,fixed)
             if not selection:return reply
             first=self.left
