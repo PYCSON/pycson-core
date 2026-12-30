@@ -244,6 +244,9 @@ class Series(paired.Pair):
                 self.chain['material_activity']=birthwindow.summarize(self.rounds,self.locked,self.chain)
                 self.chain['conditional_exit']=exitproof.close(self.rounds,self.locked,self.chain)
                 if hasattr(self,"pool"):
+                    if self.use_fields:
+                        import standing
+                        standing.attach(self.chain,self.rounds,self.locked,paired)
                     self.chain["joint_deadline"]=jointdeadline.summarize(self.rounds,self.locked)
                     self.chain["unit_span"]=unitspan.measure(self.rounds,self.locked,paired)
                     if any(any(r.get('_fixed',())) for r in self.rounds):
@@ -339,8 +342,8 @@ class Series(paired.Pair):
         return dict(ok=True,more=True)
 
 def present(data):
-    import qtycheck
-    return _present(data)+qtycheck.present(data)
+    import qtycheck,standing
+    return _present(data)+qtycheck.present(data)+standing.present(data)
 
 def _present(data):
     info=data.get('follow')

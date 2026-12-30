@@ -191,7 +191,12 @@ def rate(books,g,cost):
     if min(map(len,books))<5:return None
     ps=[[r['fen'] for r,m in book[:5]] for book in books]
     check(all(len(set(r['user'] for r,m in b))==len(b) for b in books))
-    net=[[v.payouts(p) for p in xs[2:5]] for xs in ps]
+    return after_removal([xs[1:5] for xs in ps],g,cost)
+
+def after_removal(ladders,g,cost):
+    # Already deduplicated, original strongest group already withdrawn.
+    check(len(ladders)==4 and all(len(xs)==4 and xs==sorted(xs,reverse=True) for xs in ladders))
+    net=[[v.payouts(p) for p in xs[1:4]] for xs in ladders]
     w=[F(g,20)]*2+[F(10-g,20)]*2
     revenue=[sum(t*x[j] for t,x in zip(w,net)) for j in range(3)]
     spend=(F(cost,1000)*F('1.039')+F('.35'))*v.CARRY
