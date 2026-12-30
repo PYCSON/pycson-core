@@ -88,6 +88,19 @@ async function pass(n){
       else if(updates)updates(scenario,x,user_infos[u],j,i,n,T,start,s);
       if(plan&&n<2&&scenario==='life_event_future')x.created_at=x.updated_at=T+2000;
       const preview=process.argv[6]||'';
+      if(preview.startsWith('source8_ten')&&n===1){
+        if(preview==='source8_ten_price'&&i<5){
+          x.price=(140-i*2).toFixed(2);
+          x.fee=(Number(x.price)*.015).toFixed(2);
+        }
+        if(j===0&&i===4){
+          if(preview==='source8_ten_fee')x.fee='0.00';
+          if(preview==='source8_ten_replaced'){
+            x.id+='_new';x.user_id='new_buyer';
+            user_infos[x.user_id]={user_id:x.user_id,shop_id:'new_shop'};
+          }
+        }
+      }
       if(preview.startsWith('source8_pair')&&j===0&&i===4){
         if(preview==='source8_pair_thin')x.fee='0.00';
         if(n===1){

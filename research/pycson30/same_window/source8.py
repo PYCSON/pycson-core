@@ -113,6 +113,18 @@ class Observed(calibration.Observed):
                 and not hasattr(self,'right') and 'exit_observation' in data):
             self.waiting_source=(kind,data)
             return
+        if (kind=='result' and not self.follow and 'original_ten_check' in data
+                and self.locked and hasattr(self,'right') and self.left.get('supply_mode')):
+            import tenwindow
+            q=dict(status='unverified')
+            if data.get('paired_windows') and self.use_fields:
+                try:
+                    with cue.read(self.path) as db:
+                        q=tenwindow.assess(db,self)
+                except (cue.Stop,sqlite3.Error,ValueError,OSError,OverflowError,StopIteration):
+                    pass
+            data['ten_window']=dict(q,added_samples=0,verified_buyers=0,execution_verified=False,
+                continuous_presence_proven=False,net_ev_usd=None,fee_scenario_only=True)
         return super().record(kind,data)
 
     def check_source(self,data):

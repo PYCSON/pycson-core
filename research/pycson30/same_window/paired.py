@@ -410,6 +410,9 @@ class Pair(engine.One):
         return dict(ok=True,matched=ok)
 
 def present(data):
+    if 'ten_window' in data:
+        import tenwindow
+        return tenwindow.present(data['ten_window'])
     if 'repeat8' in data:return '首读未齐十件，仅核对原八九件与四页求购。'
 
     q=data.get('gate',{}).get('before_pages')

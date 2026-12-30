@@ -13,6 +13,7 @@ def run(module,mode):
     lib=journal(module)
     stream=journal(module.with_name('stream316.py'))
     cut=mode.startswith('cut_')
+    ten_case=mode.startswith('source8_ten')
     repeat=mode.startswith('source8_pair')
     eight=mode.startswith('source8') or mode=='chain8'
     full=materials()[:10]
@@ -76,7 +77,7 @@ def run(module,mode):
                     traffic(t,t)
         try:
             scan(-58813);scan(-35000,False);traffic(-62000,-29000)
-            s=(repeat8.Observed if repeat else source8.Observed if eight else calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
+            s=(repeat8.Observed if repeat or ten_case else source8.Observed if eight else calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
             ops=[]
             with main.Local(s) as server,subprocess.Popen(['node',str(Path(__file__).with_name('panel_ready.cjs')),mode],
                     text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf8') as js:
@@ -96,6 +97,14 @@ def run(module,mode):
                             if mode=='withdraw':
                                 quotes(4000,[full[9]],'removed')
                                 quotes(4100,[dict(full[9],id='6010',mills=500)])
+                            if ten_case:
+                                at={'early':3000,'tie':3460,'last':7500,'two':5500,'late':8041}.get(mode.split('_')[-1],4300)
+                                if at<=8040:quotes(at,full[initial:])
+                                if mode=='source8_ten_requote':
+                                    quotes(6800,[dict(full[9],mills=2600)],'update')
+                                if mode=='source8_ten_rise':
+                                    quotes(5000,[dict(full[0],mills=9900)],'update')
+                                    quotes(5300,full[:1],'update')
                             traffic(3100,now[0]-T)
                             if mode in ('source8_rise','source8_pair_rise'):
                                 quotes(4300,[dict(full[0],mills=3100)],'update')
@@ -116,7 +125,14 @@ def run(module,mode):
                             now[0]=T+17000
                         elif op in ('/finish','/observe'):
                             t=0 if op=='/finish' else (msg['pages']//4-2)*60000
-                            traffic(t+3000,t+27500);scan(t+30000,False);traffic(t+31000,t+35000)
+                            if mode=='source8_ten_late':quotes(8041,full[initial:])
+                            if mode=='source8_ten_lost':
+                                quotes(12100,full[-1:],'removed')
+                                quotes(12400,[dict(full[-1],id='9001')])
+                            if mode=='source8_ten_bounce':
+                                quotes(12300,[dict(full[-1],mills=9900)],'update')
+                                quotes(12600,full[-1:],'update')
+                            traffic(t+(11000 if ten_case else 3000),t+27500);scan(t+30000,False);traffic(t+31000,t+35000)
                             now[0]=T+t+36000
                         if op=='/next':
                             t=(msg['pages']//4-1)*60000
