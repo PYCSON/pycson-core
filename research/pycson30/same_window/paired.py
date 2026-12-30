@@ -315,7 +315,7 @@ class Pair(engine.One):
                 if cue.arm(db,self.now())[1]!=self.pin.sid:raise cue.Stop('采集已变化。')
                 fixed8=getattr(self,'prelocked8',None)
                 if fixed8:
-                    lots,counts=ten.material(db,self.pin,first['stop'],supplements=True)
+                    lots,counts=self.pool if gated else ten.material(db,self.pin,first['stop'],supplements=True)
                     if ten.losses(db,self.pin,self.pin.end,first['stop'],fixed8):
                         lots=[]
                         counts=dict(counts,retained_buckets=0,fixed_loss=True)

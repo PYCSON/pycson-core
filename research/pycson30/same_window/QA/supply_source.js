@@ -101,10 +101,10 @@ async function pass(n){
           }
         }
       }
-      if(preview.startsWith('source8_pair')&&j===0&&i===4){
+      if((preview.startsWith('source8_pair')||preview==='bridge_swap')&&j===0&&i===4){
         if(preview==='source8_pair_thin')x.fee='0.00';
         if(n===1){
-          if(preview==='source8_pair_buyer'||preview==='source8_pair_pool_buyer'){
+          if(preview==='bridge_swap'||preview==='source8_pair_buyer'||preview==='source8_pair_pool_buyer'){
             x.id+='_replacement';x.user_id='another_maker';
             user_infos[x.user_id]={user_id:x.user_id,shop_id:'another_shop'};
           }

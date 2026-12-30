@@ -9,7 +9,7 @@ from test_one import T,materials,main
 from resume import journal
 import ready,calibration,source8,repeat8
 
-def run(module,mode):
+def run(module,mode,driver=None):
     lib=journal(module)
     stream=journal(module.with_name('stream316.py'))
     cut=mode.startswith('cut_')
@@ -82,7 +82,7 @@ def run(module,mode):
                     traffic(t,t)
         try:
             scan(-58813);scan(-35000,False);traffic(-62000,-29000)
-            s=(repeat8.Observed if repeat or ten_case else source8.Observed if eight else calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
+            s=(driver or (repeat8.Observed if repeat or ten_case else source8.Observed if eight else calibration.Observed if cut else ready.Gated))(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
             ops=[]
             with main.Local(s) as server,subprocess.Popen(['node',str(Path(__file__).with_name('panel_ready.cjs')),mode],
                     text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf8') as js:
@@ -157,10 +157,10 @@ def run(module,mode):
                     assert js.wait(timeout=5)==0 and msg['op']=='done'
                 finally:
                     if js.poll() is None:js.kill()
-            if eight:s.flush_source()
+            if eight or driver:s.flush_source()
             result=json.loads(s.output.read_bytes())
             assert server.done and not result['confirmed_furnaces'] and result['ev_usd'] is None
-            if eight:
+            if eight or driver:
                 return result,msg['pages'],ops
             q=result['gate']['before_pages']
             if cut:

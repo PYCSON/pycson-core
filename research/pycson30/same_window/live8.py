@@ -4,7 +4,7 @@ import sqlite3,time
 import cue, engine, exposure, repeat8, source8, ten
 from verify import check
 
-MARKETS=('Market316','Market319','Market320','Market321','Market322')
+MARKETS=('Market316','Market319','Market320','Market321','Market322','Market323','Market324')
 WAIT=165000  # The installed panel already caps its B-only arm request at 180 s.
 
 
@@ -75,7 +75,14 @@ class Observed(repeat8.Observed):
             with cue.read(self.path) as db:
                 if cue.arm(db,self.clock())[1]!=self.writer_sid:
                     raise cue.Stop('采集已重启，请勿跨会话核对。')
-        if self.follow:return super().arm()
+        if self.follow and not self.extended:return super().arm()
+        reply=self.wait_eight()
+        if self.follow and not reply.get('skip'):
+            import bridge8
+            return bridge8.release(self,reply,Fixed)
+        return reply
+
+    def wait_eight(self):
         check(self.state=='idle')
         self.state='waiting'
         self.wall=self.clock()
@@ -123,8 +130,23 @@ class Observed(repeat8.Observed):
         return dict(ok=True,skip=True)
 
     def fixed_decision(self,lots,frozen,cut,require_new,links):
+        if self.follow:
+            import bridge8
+            if not self.use_fields or not bridge8.complete_read(self.left):
+                return dict(status='no_ten',stage_or_better=False,reason='unverified_fields'),None
+            frozen=bridge8.book_at_first(self.left,links)
         finder=Fixed(self.prelocked8,lots,self.left['stamps'][0][0])
         return ten.decide(lots,frozen,cut,require_new=True,links=links,finder=finder)
+
+    def rejection(self,label,audit):
+        reason=super().rejection(label,audit)
+        if self.prelocked8 is None:return reason
+        import bridge8
+        proof=bridge8.verify_books(self.rounds,self.locked)
+        self.chain.setdefault('original_eight',[]).append(dict(proof,through=label))
+        if reason:return reason
+        if not self.use_fields or proof['status']!='stage':return label+'_live8_'+proof['status']
+        return None
 
     def record(self,kind,data):
         if self.admission is not None:
