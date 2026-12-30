@@ -1,0 +1,2948 @@
+{
+  "baseline": {
+    "cases": {
+      "badfirst": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.017759,
+          2.586184
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "badlater": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "cheap": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          -11.562461
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "covered": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "early": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "edgeDown": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          -11.562461
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "edgeUp": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          -11.562461
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "fee": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "gap": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "keep": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "last": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "late": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "leader": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "null": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "repriced": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "swap": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "wear": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      },
+      "zero": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": null,
+        "stop": "D_observed"
+      }
+    },
+    "real_windows": 0,
+    "synthetic": true
+  },
+  "current": {
+    "cases": {
+      "badfirst": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.017759,
+          2.586184
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": true,
+          "net_realized_usd": null,
+          "reserve_orders": 0,
+          "stage_all": true,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": true,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "badlater": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": true,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": true,
+          "stage_needs_lower": true,
+          "status": "observed_prefix",
+          "stress_all": true,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "cheap": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          -11.562461
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  -11.246667,
+                  -17.010756
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": false,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  -11.562461,
+                  -17.32655
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  -11.246667,
+                  -17.010756
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": false,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  -11.562461,
+                  -17.32655
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "covered": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": true,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": true,
+          "stage_needs_lower": true,
+          "status": "observed_prefix",
+          "stress_all": true,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "early": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": true,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": true,
+          "stage_needs_lower": true,
+          "status": "observed_prefix",
+          "stress_all": true,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "edgeDown": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          -11.562461
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  -1.000193,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": false,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  -1.315987,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  -1.000193,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": false,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  -1.315987,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "edgeUp": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          -11.562461
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  -0.999754,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  -1.315549,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  -0.999754,
+                  -11.246667
+                ],
+                "pressure_line": false,
+                "pressure_line_stress": false,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  -1.315549,
+                  -11.562461
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": true,
+          "stage_needs_lower": true,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "fee": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "gap": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "keep": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": true,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": true,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": true,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "last": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "C",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 4,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.333553,
+                  2.901978
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.017759,
+                  2.586184
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": true,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": true,
+          "stage_needs_lower": true,
+          "status": "observed_prefix",
+          "stress_all": true,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "late": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 0,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "leader": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 0,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "null": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "repriced": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "swap": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "wear": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 0,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      },
+      "zero": {
+        "CD": 2,
+        "field_stage": true,
+        "gallery": 6,
+        "initial_stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ],
+        "locked_mills": 29999,
+        "normalized": "400090000000000007/1000000000000000000",
+        "pages": 16,
+        "paired": 1,
+        "standing": {
+          "additional_samples": 0,
+          "confirmed_buyers": 0,
+          "cuts": [
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B1",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": {
+                "controls_ok": true,
+                "pressure_234_usd": [
+                  3.621758,
+                  3.478387,
+                  3.333553
+                ],
+                "pressure_line": true,
+                "pressure_line_stress": true,
+                "pressure_stage": true,
+                "pressure_stress_234_usd": [
+                  3.305964,
+                  3.162593,
+                  3.017759
+                ],
+                "receipt_verified": false
+              },
+              "primary": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "through": "B2",
+              "with_reserve": [
+                4,
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "C",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "lower_seats": 0,
+              "pressure": null,
+              "primary": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "through": "D",
+              "with_reserve": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          ],
+          "execution_verified": false,
+          "line_all": false,
+          "net_realized_usd": null,
+          "reserve_orders": 4,
+          "stage_all": false,
+          "stage_needs_lower": false,
+          "status": "observed_prefix",
+          "stress_all": false,
+          "through_D": true,
+          "used_for_selection": false
+        },
+        "stop": "D_observed"
+      }
+    },
+    "real_windows": 0,
+    "synthetic": true
+  }
+}

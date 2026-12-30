@@ -113,6 +113,7 @@ async function pass(n){
         if(['last','twin'].includes(k)&&j===3)x.price=(80-i).toFixed(2);
         x.fee=(Math.ceil(Number(x.price)*1.5)/100).toFixed(2);
         if(k==='qty0fee'&&j===0&&i===5)x.fee='0.00';
+        if(k.startsWith('standing_'))require('./standing_cases.js')(k.slice(9),x,items,j,i,n,T);
         if(k==='shapes'&&j===0){
           if(i===1)delete x.user_id;
           if(i>1)x.user_id=[null,' ',125,'?'][i-2];
