@@ -86,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     if sys.argv[1:]==['--repeat8']:
         from repeat8 import Observed,present
-        print('只看 B 时，若稳定底料有八或九件且四页各五组过筛，将复读原四页。总计最多八页。',flush=True)
+        print('只看 B 时，未选出十件时，若至少八件底料和四页各五组过筛且时间足够，可复读原四页。总计最多八页。',flush=True)
     else:
         from source8 import Observed,present
     one=Observed(v.DB,Path(__file__).resolve().parent/'Reports')

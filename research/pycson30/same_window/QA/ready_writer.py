@@ -22,6 +22,11 @@ def run(module,mode):
         q['id']=str(i+4000)
         if mode=='cut_prefix_costly':q['mills']=15000
         if not cut and i>=8:q['mills']=2730
+    if mode.startswith(('source8_pair_pool','source8_pool')):
+        initial=120
+        full=[dict(full[0 if i%2==0 else 7],id=str(4000+i),
+                   wear=(.4 if i%2==0 else .16)+i*.00001,mills=3000+i)
+              for i in range(initial)]
     with TemporaryDirectory() as tmp,patch.object(lib.time,'time',return_value=(T-70000)/1000) as clock:
         home=Path(tmp)
         w=lib.Journal(home,True,60)
@@ -114,7 +119,11 @@ def run(module,mode):
                             if eight and mode!='source8_gap':traffic(6500,6500)
                         if repeat and op=='/finish':
                             if mode!='source8_pair_gap':traffic(11000,11000)
-                            if mode in ('source8_pair_lost','source8_pair_lost_nine'):
+                            if mode=='source8_pair_pool_spare':quotes(12200,full[-1:],'removed')
+                            if mode=='source8_pair_pool_bounce':
+                                quotes(12200,[dict(full[0],mills=3900)],'update')
+                                quotes(12400,full[:1],'update')
+                            if mode in ('source8_pair_lost','source8_pair_lost_nine','source8_pair_pool_lost'):
                                 quotes(12200,full[:1],'removed')
                                 quotes(12250,[dict(full[0],id='8000')])
                             if mode in ('source8_pair_later','source8_pair_edge'):

@@ -104,7 +104,7 @@ async function pass(n){
       if(preview.startsWith('source8_pair')&&j===0&&i===4){
         if(preview==='source8_pair_thin')x.fee='0.00';
         if(n===1){
-          if(preview==='source8_pair_buyer'){
+          if(preview==='source8_pair_buyer'||preview==='source8_pair_pool_buyer'){
             x.id+='_replacement';x.user_id='another_maker';
             user_infos[x.user_id]={user_id:x.user_id,shop_id:'another_shop'};
           }
@@ -116,7 +116,7 @@ async function pass(n){
         }
       }
       if(j===0&&i>=4){
-        if(preview==='source8_shop')user_infos[u].shop_id=user_infos[items[3].user_id].shop_id;
+        if(preview==='source8_shop'||preview==='source8_pair_pool_thin')user_infos[u].shop_id=user_infos[items[3].user_id].shop_id;
         if(preview==='source8_fee')x.fee='0.00';
         if(preview==='source8_qty')x.frozen_num=1;
         if(preview==='source8_wear')x.specific=[{type:'wear',values:[0.22,0.23]}];
