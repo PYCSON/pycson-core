@@ -1,5 +1,5 @@
 """Opt-in four-output desktop feed. Requires the unmodified 3.19 desktop package."""
-import json
+import json,secrets,focuswear
 import sys
 from collections import Counter
 from functools import partial
@@ -24,6 +24,9 @@ def bind(j,bus):
     return SimpleNamespace(Feed=partial(Focus,start=pos,bus=bus,sid=j.sid))
 
 
+focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values())==audit.OUTPUTS)
+
+
 class Focus(feed.Feed):
     def profile(self):
         self.active=('SCla',.415,audit.INPUTS,audit.OUTPUTS)
@@ -39,7 +42,10 @@ class Focus(feed.Feed):
         names=list(audit.OUTPUTS)
         public=wx.read(self._key,names,False,self,'四品求购')
         own=wx.read(self._key,names,True,self,'排除本人') if public else []
-        stats=audit.first_page(public[:100],{r['id'] for r in own})
+        accepted=[]
+        stats=audit.first_page(public[:100],{r['id'] for r in own},accepted)
+        if not hasattr(self,'_wear_salt'):self._wear_salt=secrets.token_bytes(32)
+        self._pending_wear=focuswear.page(accepted,self._wear_salt)
         # Never promote an unrecognised account, a later page or an unknown
         # schema to named depth in the parent replay. Keep anonymous prices separate.
         rows=[]
@@ -56,7 +62,12 @@ class Focus(feed.Feed):
 
     def bids(self):
         data=super().bids()
-        data['scope319'].update(adaptive=False,early='',focus4=data.pop('trace'))
+        current,counts=self._pending_wear
+        prior,previous=getattr(self,'_wear_prior',(None,{}))
+        details=focuswear.sweep(current,previous)
+        self._wear_prior=([feed.journal.ms(data[k]) for k in ('started','ended')],current)
+        data['scope319'].update(adaptive=False,early='',focus4=data.pop('trace'),
+                                wear4=dict(details,counts=counts,prior=prior))
         return data
 
 
@@ -65,18 +76,20 @@ class Replay(study.Replay):
         super().__init__(folder)
         self.last=None
         self.candidate=None
+        self.wear=None
 
     def observe(self):
         if not self.path.exists():return
         with audit.cue.read(self.path) as db:
             row=db.execute('select max(sid) from session').fetchone()[0]
-            if self.last and self.last['session']!=row:self.last=self.candidate=None
+            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=None
             pos=self.last['scan'] if self.last else 0
             if self.last and self.last['status']=='waiting_traffic':pos-=1
             scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
                              (row,pos)).fetchall()
             current=self.last
             candidate=self.candidate
+            wear=self.wear
             for seq, in scans:
                 try:
                     q=audit.assess(db,seq)
@@ -84,17 +97,18 @@ class Replay(study.Replay):
                     q=dict(session=row,scan=seq,status='unknown')
                 if q is None:continue
                 current=q
+                if not wear and q.get('wear_screen',{}).get('status')=='ten_screen':wear=q
                 if q['status']=='screen_only' and not candidate:candidate=q
         if not current or current==self.last:return
         out=self.folder/'Reports'
         out.mkdir(exist_ok=True)
         dest=out/f'focus4_{row}.json'
         tmp=dest.with_suffix('.writing')
-        report=dict(latest=current,first_screen=candidate,independent_samples_asserted=0,
+        report=dict(latest=current,first_screen=candidate,first_wear_ten=wear,independent_samples_asserted=0,
                     fee_scenarios_bps=[200,600],withdrawal_verified=False)
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
         tmp.replace(dest)
-        self.last,self.candidate=current,candidate
+        self.last,self.candidate,self.wear=current,candidate,wear
 
     def step(self,stop=None):
         self.observe()
@@ -108,7 +122,9 @@ def display(report,backlog=False,wide=True):
     if not q:return '等四品','暂缺本次四品数据。下方是原回放。\n'+text
     depth=' / '.join(map(str,q.get('depth',[]))) or '未知'
     label='初筛通过' if q['status']=='screen_only' else '待核验'
-    return label,(f"四品首屏账号组   {depth}    原八件留存 {q.get('retained','未知')}    {q['status']}\n"
+    detail=q.get('wear_screen',{}).get('status','未核对')
+    return label,(f"含限磨单的十件初筛   {detail}   下列账号数仅计无条件单。\n"
+                  f"四品首屏账号组   {depth}    原八件留存 {q.get('retained','未知')}    {q['status']}\n"
                   "顺序为 Gold Toof、Vaporwave、Wildfire、Commemoration。仅初筛。下方为原研究估值。\n"+text)
 
 

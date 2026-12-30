@@ -28,7 +28,7 @@ def shape(r):
     return 'uuid'
 
 
-def first_page(page,excluded):
+def first_page(page,excluded,accepted=None):
     check(len(page)<=100 and len({r['id'] for r in page})==len(page))
     stats=[Counter(dict.fromkeys(KEYS,0)) for _ in OUTPUTS]
     groups=[set() for _ in OUTPUTS]
@@ -46,9 +46,12 @@ def first_page(page,excluded):
               or not 0<=r['filled']<r['amount']<=250
               or type(r.get('price')) is not int or not 0<r['price']<10**9):
             s['invalid']+=1
-        elif r['filters'] is not None:
-            s['conditional']+=1
+            continue
         else:
+            if tag=='uuid' and accepted is not None:accepted.append((i,r))
+            if r['filters'] is not None:
+                s['conditional']+=1
+                continue
             s['plain']+=1
             s['after_'+tag]+=1
             if tag=='uuid':
@@ -147,4 +150,7 @@ def assess(db,seq):
     report.update(pinned_mills=sum(r.cost for r in chosen),retained=8-len(lost),
                   losses=dict(Counter(lost.values())))
     if lost:return dict(report,status='original_lost')
+    if 'wear4' in route:
+        import focuswear
+        report['wear_screen']=focuswear.screen(db,pin,stop,report,route,chosen,lots)
     return dict(report,status='screen_only' if min(depth)>=5 else 'depth_unproven')

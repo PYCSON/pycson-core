@@ -24,6 +24,9 @@ class TestDesktop(unittest.TestCase):
         calls=[]
         def mass(key,d):
             self.assertEqual(tuple(d.values()),INPUTS)
+            if mode.startswith('wear_') and mode!='wear_outer' and clock.now>=1700000120:
+                lots[-1]['price']=2900
+                if mode!='wear_9':lots[-2]['price']=2900
             return {n:dict(listings=[x for x in lots if x['name']==n]) for n in d.values()}
         def response(key,params,ids,lookup):
             if ids is not None:return lots
@@ -45,6 +48,14 @@ class TestDesktop(unittest.TestCase):
                         r['by']='abcdef01-ff00-4000-aaaa-222222222222'
                         if mode=='replace':r['id']=901
                         if mode=='decline':r['by']=None
+                    if mode.startswith('wear_') and k==4:
+                        if i==0:
+                            r['filters']={'float_min':.28,'float_max':.31}
+                            if mode=='wear_bad':r['filters']={'paint_seeds':[19]}
+                            if mode=='wear_split':r['filters']={'float_max':.27}
+                            if mode=='wear_replaced' and clock.now>=1700000120:
+                                r.update(id=901,by='abcdef01-ff00-4000-aaaa-222222222222')
+                        if i==1 and mode=='wear_split':r['filters']={'float_min':.24}
                     rows.append(r)
             if mode=='short':rows=rows[5:]
             return rows
@@ -64,6 +75,9 @@ class TestDesktop(unittest.TestCase):
                 bids=[x['data'] for x in events if x['kind']=='bids']
                 self.assertEqual([x['scope319']['round'] for x in bids],[1,2,3])
                 self.assertEqual([x['calls'] for x in bids],[2]*3)
+                if mode=='wear_lost':
+                    events.append(dict(kind='removed',id='11',name=INPUTS[1],mills=2900,
+                                  delivery='instant',ts=bids[-1]['started']+1))
                 if mode=='loss':
                     events.append(dict(kind='removed',id='1',name=INPUTS[1],mills=3000,
                                   delivery='instant',ts=bids[-1]['started']+1))
@@ -94,7 +108,30 @@ class TestDesktop(unittest.TestCase):
             self.assertFalse(q['execution_verified'])
             self.assertIsNone(q['net_ev_usd'])
             self.assertIn('四品',app.display(r)[1])
+            if mode.startswith('wear_'):
+                self.assertEqual(q['retained'],8)
+                self.assertEqual(q['depth'],[4,4,5,5] if mode=='wear_split' else [4,5,5,5])
+                first=json.loads(report)['first_wear_ten']
+                if q['wear_screen']['status']=='ten_screen':
+                    self.assertEqual(first['scan'],6)
+                    self.assertEqual(first,q)
+                else:self.assertIsNone(first)
             return q
+
+    def test_wear(self):
+        for name,status in [('8','ten_screen'),('9','ten_screen'),('bad','no_shared_support'),
+                            ('split','no_shared_support'),('outer','outer_only'),
+                            ('replaced','ten_screen'),('lost','supplement_lost')]:
+            with self.subTest(name=name):
+                out=self.run_case('wear_'+name)['wear_screen']
+                self.assertEqual(out['status'],status)
+                self.assertIsNone(out['net_ev_usd'])
+                if status=='ten_screen':
+                    self.assertEqual(out['depth'],[5]*4)
+                    self.assertEqual(out['repeated_accounts'],[4,5,5,5] if name=='replaced' else [5]*4)
+                    self.assertEqual(out['base_count'],9 if name=='9' else 8)
+                    if name=='8':self.assertEqual(out['face_mills'],29828)
+                else:self.assertNotIn('pressure_only',out)
 
     def test_routes(self):
         for mode in ('short','ok','replace','conflict','decline','own','condition','filled','missing','merged','null','loss','gap'):
