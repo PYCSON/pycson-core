@@ -173,7 +173,13 @@ class Focus(feed.Feed):
             data=super().bids()
         current,counts=self._pending_wear
         prior,previous=getattr(self,'_wear_prior',(None,{}))
-        details=focuswear.sweep(current,previous)
+        stats=data['trace']
+        ranges=()
+        if (self.pair_enabled and not self.groups and len(self.material)>=10
+            and sum(s['public'] for s in stats)==100 and min(s['public'] for s in stats)>=5):
+            import focusrange
+            ranges=focusrange.live(self.material)
+        details=focuswear.sweep(current,previous,ranges=ranges)
         self._wear_prior=([feed.journal.ms(data[k]) for k in ('started','ended')],current)
         data['scope319'].update(adaptive=False,early='',focus4=data.pop('trace'),
                                 wear4=dict(details,counts=counts,prior=prior))

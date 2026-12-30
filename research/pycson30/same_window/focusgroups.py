@@ -9,10 +9,11 @@ def split(stats,wear=None):
     if sum(public)!=100:return None
     small=[i for i,n in enumerate(public) if n<5]
     if small:return [small,[i for i in range(4) if i not in small]]
-    if not wear or wear.get('conflict') or wear['bands']:return None
-    # At least five rows for every title, yet no shared wear interval
-    # with five distinct eligible accounts per title.
-    closest=wear['closest']
+    if not wear or wear.get('conflict'):return None
+    if wear['bands']:
+        if 'material_gap' not in wear:return None
+        closest=wear['material_gap']['closest']
+    else:closest=wear['closest']
     check(len(closest)==4 and all(type(n)is int and stats[i]['accounts']<=n<=public[i]
                                 for i,n in enumerate(closest)))
     need=[max(0,5-n) for n in closest]
@@ -32,7 +33,7 @@ def split(stats,wear=None):
     return max(choices,key=lambda groups:tuple(map(rank,groups)))
 
 
-def trigger(prev,groups):
+def trigger(prev,groups,frame=None,names=None):
     check('first_groups' not in prev)
     stats=prev['focus4']
     raw=split(stats)
@@ -44,6 +45,13 @@ def trigger(prev,groups):
                 plain_accounts=[s['accounts'] for s in stats])
     if not raw:
         result.update(closest=wear['closest'],first_page=stats)
+        if wear['bands']:
+            import focusrange
+            check(frame is not None and names is not None)
+            gap=wear['material_gap']
+            focusrange.verify(gap,wear,frame,names)
+            result.update(reason='material_short',material_closest=gap['closest'],
+                          gallery_bounds=gap['ranges'])
     return result
 
 

@@ -42,12 +42,13 @@ def page(accepted,salt):
     return rows,counters
 
 
-def sweep(current,previous):
+def sweep(current,previous,*,ranges=()):
+    import focusrange
     # Keep both sets of endpoints so repeated buyers are tested at the same x.
     if any(current[k][:2]!=previous[k][:2] for k in current.keys()&previous.keys()):
         return dict(conflict=True)
     ends=sorted({*BASE,*(x for p in (current,previous) for r in p.values() for x in r[2])})
-    best=None
+    best=within=None
     bands=[]
     for a,b in pairwise(ends):
         bids=[{} for _ in TRANS]
@@ -63,6 +64,8 @@ def sweep(current,previous):
         depth=list(map(len,bids))
         rank=sum(max(0,5-d) for d in depth),-min(depth),a
         if best is None or rank<best[0]:best=rank,depth
+        if ranges and (within is None or rank<within[0]) and focusrange.intersects(ranges,a,b):
+            within=rank,depth
         if min(depth)<5:continue
         top=[sorted(d.values(),reverse=True)[:5] for d in bids]
         bands.append(dict(lo=str(a),hi=str(b),depth=depth,
@@ -70,7 +73,10 @@ def sweep(current,previous):
             same_terms=list(map(len,same)),
             prices=[[p for p,q in group] for group in top],
             min_remaining=min(q for group in top for p,q in group)))
-    return dict(closest=best[1],bands=bands)
+    out=dict(closest=best[1],bands=bands)
+    if bands and within and min(within[1])<5:
+        out['material_gap']=dict(closest=within[1],ranges=focusrange.encode(ranges))
+    return out
 
 
 def evaluate(info,chosen,pool,previous_ok):
