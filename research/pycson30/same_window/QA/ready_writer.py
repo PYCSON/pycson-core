@@ -7,13 +7,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from test_one import T,materials,main
 from resume import journal
-import ready,calibration
+import ready,calibration,source8
 
 def run(module,mode):
     lib=journal(module)
     stream=journal(module.with_name('stream316.py'))
     cut=mode.startswith('cut_')
-    eight=mode in ('source8','chain8')
+    eight=mode.startswith('source8') or mode=='chain8'
     full=materials()[:10]
     for i,q in enumerate(full):
         q['id']=str(i+4000)
@@ -65,10 +65,16 @@ def run(module,mode):
                     quotes(3000,full[8:9] if mode=='cut_mix' else full[-count:],'update')
                     if mode=='cut_mix':quotes(3001,full[9:])
             for t in (7500,12500,17500):
-                if a<t<=b:traffic(t,t)
+                if a<t<=b:
+                    if mode=='source8_pending':continue
+                    if t==12500 and mode=='source8_late':
+                        quotes(4300,full[:1],'removed')
+                        quotes(4500,[dict(full[0],id='8000')])
+                    if t==12500 and mode=='source8_after':quotes(9000,full[:1],'removed')
+                    traffic(t,t)
         try:
             scan(-58813);scan(-35000,False);traffic(-62000,-29000)
-            s=(calibration.Observed if cut or eight else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
+            s=(source8.Observed if eight else calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
             ops=[]
             with main.Local(s) as server,subprocess.Popen(['node',str(Path(__file__).with_name('panel_ready.cjs')),mode],
                     text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf8') as js:
@@ -89,6 +95,12 @@ def run(module,mode):
                                 quotes(4000,[full[9]],'removed')
                                 quotes(4100,[dict(full[9],id='6010',mills=500)])
                             traffic(3100,now[0]-T)
+                            if mode=='source8_rise':
+                                quotes(4300,[dict(full[0],mills=3100)],'update')
+                                quotes(4500,full[:1],'update')
+                            if mode=='source8_cut':
+                                quotes(4300,[dict(full[0],mills=2800)],'update')
+                            if eight and mode!='source8_gap':traffic(6500,6500)
                         if op in ('/finish','/observe'):
                             t=0 if op=='/finish' else (msg['pages']//4-2)*60000
                             traffic(t+3000,t+27500);scan(t+30000,False);traffic(t+31000,t+35000)
@@ -107,6 +119,7 @@ def run(module,mode):
                     assert js.wait(timeout=5)==0 and msg['op']=='done'
                 finally:
                     if js.poll() is None:js.kill()
+            if eight:s.flush_source()
             result=json.loads(s.output.read_bytes())
             assert server.done and not result['confirmed_furnaces'] and result['ev_usd'] is None
             if eight:

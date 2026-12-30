@@ -84,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
             print(str(err) if isinstance(err,cue.Stop) else '未通过数据、时钟或本机文件检查。停止本轮。',flush=True)
             self.send(400,b'{}',origin)
 def main():
-    from calibration import Observed,present
+    from source8 import Observed,present
     one=Observed(v.DB,Path(__file__).resolve().parent/'Reports')
     with cue.read(v.DB) as db:cue.arm(db,cue.millis())
     with Local(one) as s:
@@ -103,6 +103,7 @@ def main():
         finally:
             if one.pending is not None:one.end('interrupted_or_invalid')
             elif one.output is None and hasattr(one,'pool'):one.abort_b('incomplete_b')
+    one.flush_source()
     if one.output:
         data=json.loads(one.output.read_text(encoding="utf8"))
         print(follow.present(data),present(data))

@@ -54,7 +54,7 @@ const env={
 };
 vm.createContext(env);
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../Panel/panel.js'),'utf8'),env);
-const action=process.argv[2]==='source8' ? ui.go.onclick() :
+const action=process.argv[2].startsWith('source8') ? ui.go.onclick() :
   process.argv[2]==='chain8' ? ui.chain.onclick() : vm.runInContext('run(true)',env);
 action.then(()=>{
    console.log(JSON.stringify({op:'done',pages:count,clock,text:ui.msg.textContent}));process.exit(0);

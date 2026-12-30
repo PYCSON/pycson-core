@@ -103,7 +103,7 @@ def material(db,pin,cut,*,supplements=False):
         distinct_buckets=len({r.bucket for r in lots}),retained_buckets=len({r.bucket for r in lots if r.stable}),
         tape_only_fills=sum(r.source=='tape' for r in lots))
 
-def survived(db,pin,cut,until,locked):
+def losses(db,pin,cut,until,locked):
     # No replacement. A price improvement never reduces the locked cost.
     check(cut<=until<=pin.end+30000)
     original={r.key:r for r in locked}
@@ -121,7 +121,12 @@ def survived(db,pin,cut,until,locked):
         elif p>r.cost:lost[k]='price_rose'
         elif w is not None and struct.pack('f',w)!=r.bucket[1]:lost[k]='float_changed'
         elif paint is not None and r.paint is not None and paint!=r.paint:lost[k]='paint_changed'
-    return dict(original_count=len(original),not_invalidated=len(original)-len(lost),
+    return lost
+
+def survived(db,pin,cut,until,locked):
+    lost=losses(db,pin,cut,until,locked)
+    count=len({r.key for r in locked})
+    return dict(original_count=count,not_invalidated=count-len(lost),
         causes=dict(Counter(lost.values())),replacement_allowed=False,through_ms=until)
 
 class Incomplete(Exception):pass
