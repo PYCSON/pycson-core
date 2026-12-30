@@ -97,7 +97,9 @@ def compare(first,second,pinned):
         if n<len(keep):drops['merged']=len(keep)-n
         depth.append(n)
         causes.append(dict(drops))
-    return dict(status='same_orders_twice' if min(depth)==5 else 'lost_orders',
+    import gap8
+    activity=gap8.measure(rounds,pinned['books'],current,links,bad)
+    return dict(gap_activity=activity,status='same_orders_twice' if min(depth)==5 else 'lost_orders',
                 second_depth=current_depth,same_accounts=same_accounts,
                 same_top5=depth,drops=causes,common_gap_ms=end-start,x_screen=str(pinned['x']),
                 x_ge=pinned['band'][0],x_lt=pinned['band'][1])

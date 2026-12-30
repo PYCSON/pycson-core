@@ -134,7 +134,8 @@ def main():
             finalize(one)
     if one.output:
         data=json.loads(one.output.read_text(encoding="utf8"))
-        print(follow.present(data),present(data))
+        import gap8
+        print(follow.present(data),present(data),gap8.present(data))
         print('脱敏报告',one.output.name)
         try:
             import ReviewReports

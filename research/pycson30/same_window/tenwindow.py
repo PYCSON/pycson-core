@@ -73,7 +73,7 @@ def assess(db,s):
                 span_ms=check['span_ms'],watermark_lag_ms=check['watermark_lag_ms'],
                 reads=reads,two_full_reads=both,same_top5=repeated['same_top5'],
                 same_top5_timed=both and min(repeated['same_top5'])==5,
-                common_gap_ms=repeated['common_gap_ms'])
+                gap_activity=repeated['gap_activity'],common_gap_ms=repeated['common_gap_ms'])
 
 
 def present(q):

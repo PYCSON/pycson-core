@@ -163,6 +163,25 @@ async function pass(n){
         if(['conflict','outside'].includes(k)&&j===0)x.specific=[{type:'wear',values:[0.22,0.27]}];
         if(k==='conflict'&&j===1)x.specific=[{type:'wear',values:[0.23,0.30]}];
       }
+      if(preview.startsWith('gap8_')){
+        const kind=preview.slice(5);
+        if(kind==='chain'&&n===2){
+          x.id='#trade_'+g+'_'+i+'_second';
+          x.created_at=x.updated_at=T+9000;
+        }else if(kind==='quantity'||kind==='tick'||kind==='untimed'){
+          x.num=4;
+          if(n===1&&kind!=='tick')x.real_num=1;
+          if(n===1&&kind!=='untimed')x.updated_at=T+9000;
+        }else if(n===1&&kind!=='flat'&&(kind!=='partial'||j!==2)&&(kind!=='spare'||i===5)){
+          x.id+='_second';
+          x.created_at=x.updated_at=kind==='old'?T+3000:kind==='edge'?T+8040:T+9000;
+          if(kind==='seconds')x.created_at=x.updated_at=(T+9000)/1000;
+          if(kind==='swap'&&j===0&&i===4){
+            x.user_id='other_maker';
+            user_infos[x.user_id]={user_id:x.user_id,shop_id:'other_shop'};
+          }
+        }
+      }
       items.push(x);
     }
     if((test||updates)&&scenario==='reordered'&&n>=2)items.reverse();

@@ -109,6 +109,8 @@ def verify_books(rounds,locked):
     status='stage'
     if any(min(d['used'])<5 for d in reads):status='buyer_gap'
     elif not all(d['pressure'] and d['pressure']['pressure_stage'] for d in reads):status='below_stage'
-    return dict(status=status,reads=reads,locked_mills=cost,
+    import gap8
+    activity=gap8.measure(rounds,links.reduce(rows[-2]),rows[-1],links,bad)
+    return dict(status=status,reads=reads,locked_mills=cost,gap_activity=activity,
                 stress=all(bool(d['pressure'] and d['pressure']['pressure_line_stress']) for d in reads),
                 execution_verified=False)
