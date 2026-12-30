@@ -6,7 +6,7 @@ from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
 import focusbook as audit
-import focusgroups
+import focusgroups,focusarrival
 
 ROOT=Path(__file__).resolve().parent.parent/'desktop319'
 if ROOT.is_dir():sys.path.insert(0,str(ROOT))
@@ -22,7 +22,8 @@ def bind(j,bus):
     row=j.db.execute('select v from setting where k=?',(feed.CURSOR,)).fetchone()
     pos=int(row[0]) if row else 0
     if not 0<=pos<10**12:raise feed.journal.UserError('原进度异常，停止。')
-    return SimpleNamespace(Feed=partial(Focus,item_alias=j.alias,start=pos,bus=bus,sid=j.sid))
+    hints=focusarrival.bind(bus,audit.INPUTS) if Focus.pair_enabled else None
+    return SimpleNamespace(Feed=partial(Focus,hints=hints,item_alias=j.alias,start=pos,bus=bus,sid=j.sid))
 
 
 focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values())==audit.OUTPUTS)
@@ -31,11 +32,19 @@ focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values(
 class Focus(feed.Feed):
     pair_enabled=False
 
-    def __init__(self,*args,item_alias=None,**kwargs):
+    def __init__(self,*args,item_alias=None,hints=None,**kwargs):
+        self.hints=hints
         self.item_alias=item_alias
         super().__init__(*args,**kwargs)
 
+    def asks(self):
+        data=super().asks()
+        if self.hints:
+            self.hints.reset(None if self.groups else data['ended'],self.open_epoch)
+        return data
+
     def _ask_sample(self):
+        self.arrivals=None
         self.groups=getattr(self,'next_groups',None) if self.pair_enabled else None
         self.next_groups=None
         if not self.groups:return super()._ask_sample()
@@ -43,10 +52,14 @@ class Focus(feed.Feed):
         # first call in this bracket MUST return fresh price and item data.
         refs={r['id']:dict(name=r['name'],paint_seed=r['seed'],paint_index=r['paint'])
               for r in self.material}
+        extra=self.hints.take(feed.base.time.time(),self.epoch(),refs) if self.hints else {}
+        refs.update({key:dict(name=r['name'],paint_index=r.get('paint')) for key,r in extra.items()})
         coverage={n:dict(seen=sum(r['name']==n for r in refs.values()),
                          accepted=0,capped=False,missing=True) for n in audit.INPUTS}
         raw=self._request('原批逐件重查',ids=list(refs))
-        return feed.base._listings(raw,refs,coverage,self._profile)
+        result=feed.base._listings(raw,refs,coverage,self._profile)
+        if extra:self.arrivals=focusarrival.screen(result,extra,self.item_alias)
+        return result
 
     def heads(self,stage):
         pages=[]
@@ -166,7 +179,9 @@ class Focus(feed.Feed):
                                 wear4=dict(details,counts=counts,prior=prior))
         if self.pair_enabled:
             data['scope319']['pair4']=self._pair
-            if self.groups:data['scope319']['first_groups']=self.trace
+            if self.groups:
+                data['scope319']['first_groups']=self.trace
+                if self.arrivals:data['scope319']['arrivals']=self.arrivals
             elif len(self.material)>=8:
                 self.next_groups=focusgroups.split(data['scope319']['focus4'],details)
         return data
@@ -177,13 +192,13 @@ class Replay(study.Replay):
         super().__init__(folder)
         self.last=None
         self.candidate=None
-        self.wear=self.paired=self.paired_ten=self.grouped=self.flow=self.flow_ten=None
+        self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=None
 
     def observe(self):
         if not self.path.exists():return
         with audit.cue.read(self.path) as db:
             row=db.execute('select max(sid) from session').fetchone()[0]
-            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=self.flow=self.flow_ten=None
+            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=None
             pos=self.last['scan'] if self.last else 0
             if self.last and self.last['status']=='waiting_traffic':pos-=1
             scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
@@ -194,6 +209,7 @@ class Replay(study.Replay):
             paired=self.paired
             paired_ten=self.paired_ten
             grouped=self.grouped
+            arrival_ten=self.arrival_ten
             flow,flow_ten=self.flow,self.flow_ten
             for seq, in scans:
                 try:
@@ -207,6 +223,8 @@ class Replay(study.Replay):
                     if not flow_ten and 'pressure_only' in progress:flow_ten=q
                 if q.get("first_groups"):grouped=q
                 if q.get('pair4',{}).get('status')=='original_twice' and 'midpoint' in q['pair4']:
+                    if (arrival_ten is None and q.get('arrivals',{}).get('selected')
+                        and q['pair4']['support']=='ten'):arrival_ten=q
                     if not paired:paired=q
                     if not paired_ten and q['pair4']['support']=='ten':paired_ten=q
                 current=q
@@ -219,6 +237,7 @@ class Replay(study.Replay):
         tmp=dest.with_suffix('.writing')
         report=dict(latest=current,first_screen=candidate,first_wear_ten=wear,independent_samples_asserted=0,
                     fee_scenarios_bps=[200,600],withdrawal_verified=False)
+        if arrival_ten:report['first_arrival_ten']=arrival_ten
         if flow:report['first_flow4']=flow
         if flow_ten:report['first_flow_ten']=flow_ten
         if paired_ten:report['first_pair_ten']=paired_ten
@@ -229,6 +248,7 @@ class Replay(study.Replay):
         self.paired_ten=paired_ten
         self.flow,self.flow_ten=flow,flow_ten
         self.grouped=grouped
+        self.arrival_ten=arrival_ten
         self.last,self.candidate,self.wear,self.paired=current,candidate,wear,paired
 
     def step(self,stop=None):

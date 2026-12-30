@@ -107,7 +107,9 @@ def simulate(case,transport=None):
             assert report['last_grouped']==q
             assert 'first_groups' not in qs[3]
         u=q.get('pair4',{})
-        if transport is not None:transport.link=q.get('bid_link')
+        if transport is not None:
+            transport.link=q.get('bid_link')
+            if hasattr(transport,'inspect_report'):transport.inspect_report(q,raw)
         assert 'fill_trace' not in raw
         return dict(reason=q.get('group_trigger',{}).get('reason'),
                     prior_public=[s['public'] for s in qs[1]['first_page']],

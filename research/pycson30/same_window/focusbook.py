@@ -167,6 +167,10 @@ def assess(db,seq):
         import focuswear
         selected=[]
         report['wear_screen']=focuswear.screen(db,pin,stop,report,route,chosen,lots,selected=selected)
+        if groups and 'arrivals' in route:
+            import focusarrival
+            report['material_scope']='previous_and_new_ids_rechecked'
+            report['arrivals']=focusarrival.report(route['arrivals'],frames,chosen,selected,join.read_frame)
         if 'pair4' in route:
             import focuspair
             report['pair4']=focuspair.assess(route['pair4'],start,stop,chosen,report['wear_screen'],groups)
