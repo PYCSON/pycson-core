@@ -92,12 +92,20 @@ def locations(args):
 
 def main():
     path,out=locations(sys.argv[1:])
-    if sys.argv[1:] in (['--repeat8'],['--repeat8-319']):
+    sid=None
+    if sys.argv[1:]==['--live8']:
+        from live8 import Observed,locate
+        from repeat8 import present
+        path,sid=locate(v.DB,cue.millis())
+        out=out.parent/('ReportsLive'+path.parent.name[-3:])
+        print('已接入',path.parent.name,'。选「只看 B」后最多等 165 秒，先固定八件再开页。',flush=True)
+    elif sys.argv[1:] in (['--repeat8'],['--repeat8-319']):
         from repeat8 import Observed,present
         print('只看 B 时，未选出十件时，若至少八件底料和四页各五组过筛且时间足够，可复读原四页。总计最多八页。',flush=True)
     else:
         from source8 import Observed,present
     one=Observed(path,out)
+    if sid is not None:one.writer_sid=sid
     with cue.read(path) as db:cue.arm(db,cue.millis())
     with Local(one) as s:
         url='http://'+s.host+'/pycson-one/#'+s.token

@@ -73,6 +73,8 @@ def inspect(db,s,*,preview=None,repeat=None):
     if gap>8000:return dict(status='stream_gap',max_gap_ms=gap)
     if repeat:
         base=repeat['base']
+    elif getattr(s,'prelocked8',None) is not None:
+        base=s.prelocked8
     else:
         lots,_=ten.material(db,pin,pin.end,supplements=True)
         base=[q for q in lots if q.base]

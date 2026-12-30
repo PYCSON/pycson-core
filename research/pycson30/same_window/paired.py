@@ -313,14 +313,22 @@ class Pair(engine.One):
         if not reason:
             with cue.read(self.path) as db:
                 if cue.arm(db,self.now())[1]!=self.pin.sid:raise cue.Stop('采集已变化。')
-                lots,counts=self.pool if gated else ten.material(db,self.pin,first['stop'])
+                fixed8=getattr(self,'prelocked8',None)
+                if fixed8:
+                    lots,counts=ten.material(db,self.pin,first['stop'],supplements=True)
+                    if ten.losses(db,self.pin,self.pin.end,first['stop'],fixed8):
+                        lots=[]
+                        counts=dict(counts,retained_buckets=0,fixed_loss=True)
+                else:
+                    lots,counts=self.pool if gated else ten.material(db,self.pin,first['stop'])
             if counts['retained_buckets']<8 or counts['distinct_buckets']<10:
                 reason='material_drop'
             else:
-                self.ten,self.locked=ten.decide(lots,self.fixed,first['stop'],require_new=self.use_fields or gated,
+                decide=self.fixed_decision if fixed8 else ten.decide
+                self.ten,self.locked=decide(lots,self.fixed,first['stop'],require_new=self.use_fields or gated,
                         links=links if self.use_fields or gated else None)
-                self.ten.update(basis=self.basis,requires_one_or_two_nonretained=self.use_fields and not gated,
-                                requires_one_or_two_supplements=self.use_fields or gated)
+                self.ten.update(basis=self.basis,requires_one_or_two_nonretained=self.use_fields and not gated and fixed8 is None,
+                                requires_one_or_two_supplements=self.use_fields or gated or bool(fixed8))
                 if self.use_fields and self.locked:
                     check(8<=sum(r.base for r in self.locked)<=9)
                 if self.use_fields and self.ten['status']=='undecided':reason='field_timeout'

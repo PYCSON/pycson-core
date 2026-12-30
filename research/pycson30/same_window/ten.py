@@ -226,10 +226,10 @@ def upper(books,g,cost):
         return (F(after,100)*F('.99')*F('.99')/v.FX-1)*F('.99')
     return sum(t*optimistic(b[2][0]['fen']) for t,b in zip(weights,books))-spend
 
-def decide(lots,frozen,cut,seconds=.8,require_new=False,links=None):
+def decide(lots,frozen,cut,seconds=.8,require_new=False,links=None,*,finder=None):
     if seconds<=0:return dict(status='undecided',complete=False),None
     deadline=time.perf_counter()+seconds
-    f=Finder(lots)
+    f=Finder(lots) if finder is None else finder
     checks=feasible=0;best=None;high=None;pick=None
     info=dict(complete=False,stage_or_better=False,positive_claim=False,earliest_decision_ms=cut)
     try:
