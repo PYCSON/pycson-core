@@ -4,7 +4,7 @@ import sqlite3,time
 import cue, engine, exposure, repeat8, source8, ten
 from verify import check
 
-MARKETS=('Market316','Market319','Market320','Market321','Market322','Market323','Market324')
+MARKETS=('Market316','Market319','Market320','Market321','Market322','Market323','Market324','Market325')
 WAIT=165000  # The installed panel already caps its B-only arm request at 180 s.
 
 
@@ -80,6 +80,13 @@ class Observed(repeat8.Observed):
         if self.follow and not reply.get('skip'):
             import bridge8
             return bridge8.release(self,reply,Fixed)
+        return reply
+
+    def first(self,body):
+        reply=super().first(body)
+        if reply.get('again') and self.prelocked8 and self.frozen8 is not None:
+            import slot8
+            return slot8.apply(self,reply)
         return reply
 
     def wait_eight(self):

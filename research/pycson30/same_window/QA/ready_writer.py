@@ -117,6 +117,8 @@ def run(module,mode,driver=None):
                             if mode=='source8_cut':
                                 quotes(4300,[dict(full[0],mills=2800)],'update')
                             if eight and mode!='source8_gap':traffic(6500,6500)
+                        if mode=='gap8_slow_lost' and op=='/finish':
+                            quotes(18700,full[:1],'removed')
                         if mode=='bridge_base_lost' and op=='/finish':
                             quotes(12200,full[:1],'removed')
                             quotes(12400,[dict(full[0],id='8901')])

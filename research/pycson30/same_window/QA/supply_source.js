@@ -165,7 +165,11 @@ async function pass(n){
       }
       if(preview.startsWith('gap8_')){
         const kind=preview.slice(5);
-        if(kind==='chain'&&n===2){
+        if(kind.startsWith('slow')){
+          const change=n===1&&kind==='slow'&&i===0;
+          if(change)x.id+='_second';
+          x.created_at=x.updated_at=(T+(change?11000:2000))/1000;
+        }else if(kind==='chain'&&n===2){
           x.id='#trade_'+g+'_'+i+'_second';
           x.created_at=x.updated_at=T+9000;
         }else if(kind==='quantity'||kind==='tick'||kind==='untimed'){
