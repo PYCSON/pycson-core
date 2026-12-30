@@ -136,6 +136,29 @@ def oracle():
     return dict(cases=140,feasible=passed)
 
 class TestReady(unittest.TestCase):
+    def test_eight_source_before_selection(self):
+        """Same eight retained items, zero supplements. Only the UI button changes."""
+        import ready_writer
+        for name in ('legacy317', 'base327'):
+            writer=Path(__file__).resolve().parents[2]/'observer'/'fixtures'/name/'journal316.py'
+            with self.subTest(writer=name), contextlib.redirect_stdout(io.StringIO()):
+                chain,n,ops=ready_writer.run(writer,'chain8')
+                self.assertEqual((n,ops),(0,['/arm']))
+                self.assertEqual(chain['gate']['before_pages']['status'],'no_fit_in_time')
+                d,n,ops=ready_writer.run(writer,'source8')
+                self.assertEqual(chain['gate']['retained'],d['gate']['retained'])
+                self.assertEqual(sum(d['gate']['retained']),8)
+                self.assertEqual((n,ops),(4,['/arm','/first']))
+                self.assertEqual(d['stop_reason'],'material_drop')
+                self.assertEqual(d['first_decision']['materials']['distinct_buckets'],8)
+                first=d['exit_observation']['first']
+                self.assertEqual([p['goods'] for p in first['pages']],d['exit_observation']['goods'])
+                self.assertEqual(first['first_coverage']['closest_depth_only']['aligned'],[5]*4)
+                self.assertIsNone(d['exit_observation']['second'])
+                self.assertEqual(d['paired_windows'],0)
+                self.assertNotIn('follow',d)
+                self.assertFalse(d['execution_verified'])
+
     def test_oracle(self):
         self.assertTrue(0<oracle()['feasible']<140)
     def test_actual_arrival(self):

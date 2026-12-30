@@ -13,6 +13,7 @@ def run(module,mode):
     lib=journal(module)
     stream=journal(module.with_name('stream316.py'))
     cut=mode.startswith('cut_')
+    eight=mode in ('source8','chain8')
     full=materials()[:10]
     for i,q in enumerate(full):
         q['id']=str(i+4000)
@@ -44,10 +45,10 @@ def run(module,mode):
                   delivery=r['delivery'],price=r['mills'],float=r['wear']),lib.NAMES) for r in items])
         def advance(delta):
             if now[0]==T-29000:
-                traffic(-27000,-500);scan(0);now[0]=T+260
+                traffic(-27000,-500);scan(0);now[0]=T+(3060 if eight else 260)
                 return
             a=now[0]-T;now[0]+=round(1000*delta);b=now[0]-T
-            if a<3000<=b:
+            if not eight and a<3000<=b:
                 traffic(2900,2900)
                 if not cut:
                     quotes(3000,full[8:9] if mode=='short' else full[8:])
@@ -67,7 +68,7 @@ def run(module,mode):
                 if a<t<=b:traffic(t,t)
         try:
             scan(-58813);scan(-35000,False);traffic(-62000,-29000)
-            s=(calibration.Observed if cut else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
+            s=(calibration.Observed if cut or eight else ready.Gated)(home/lib.DB,home/'Reports',lambda:now[0],advance,lambda:now[0]/1000)
             ops=[]
             with main.Local(s) as server,subprocess.Popen(['node',str(Path(__file__).with_name('panel_ready.cjs')),mode],
                     text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf8') as js:
@@ -107,8 +108,10 @@ def run(module,mode):
                 finally:
                     if js.poll() is None:js.kill()
             result=json.loads(s.output.read_bytes())
-            q=result['gate']['before_pages']
             assert server.done and not result['confirmed_furnaces'] and result['ev_usd'] is None
+            if eight:
+                return result,msg['pages'],ops
+            q=result['gate']['before_pages']
             if cut:
                 assert w.db.execute('pragma quick_check').fetchone()==('ok',)
                 assert not result['execution_verified']
