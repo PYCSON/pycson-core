@@ -90,6 +90,17 @@ async function pass(n){
       const preview=process.argv[6]||'';
       if(preview.startsWith('cut_prefix_')){
         const k=preview.slice('cut_prefix_'.length);
+        if(k.startsWith('qty')){
+          const slot=Number(k.slice(3,4));
+          if(j===slot){
+            if(i>=4)x.real_num=x.num;
+            if(['qty0spare','qty0lower','qty0wear','qty0swap','qty0tie'].includes(k)&&i===5)x.real_num=0;
+            if(k==='qty0lower'&&i===5)x.user_id=items[4].user_id;
+            if(k==='qty0wear'&&i===5)x.specific=[{type:'wear',values:[0.22,0.27]}];
+            if(['qty0swap','qty0tie'].includes(k)&&i===5)x.price=items[4].price;
+            if(k==='qty0fee'&&i===5)x.real_num=0;
+          }
+        }
         if(k==='repeat'&&j===0&&i>=4)x.user_id=items[0].user_id;
         if(k==='frozen'&&j===1&&i>=4)x.frozen_num=1;
         if(k==='wear'&&j===1)x.specific=[{type:'wear',values:[0.15,0.16]}];
@@ -101,6 +112,7 @@ async function pass(n){
         if(k==='rescue'&&j===3)x.price=(490-i).toFixed(2);
         if(['last','twin'].includes(k)&&j===3)x.price=(80-i).toFixed(2);
         x.fee=(Math.ceil(Number(x.price)*1.5)/100).toFixed(2);
+        if(k==='qty0fee'&&j===0&&i===5)x.fee='0.00';
         if(k==='shapes'&&j===0){
           if(i===1)delete x.user_id;
           if(i>1)x.user_id=[null,' ',125,'?'][i-2];
@@ -133,9 +145,12 @@ async function pass(n){
     for(const [i,x] of items.entries()){
       const bad=trial&&i===4,own=bad&&(mode==='own'||mode==='buyer_own');
       let left=x.num-x.real_num-x.frozen_num;
+      if(process.argv[6]==='cut_prefix_qty0swap'&&j===0&&i>=4)left=i===4?1:0;
       if(bad&&mode==='total')left=x.num;
       const attributes={'data-goodsid':String(g),'data-orderid':x.id,'data-price':x.price,
         'data-buyerid':String(user_infos[x.user_id]?.user_id??''),'data-remain-num':String(left)};
+      if(process.argv[6]==='cut_prefix_qty0buyer'&&j===0&&i===4)attributes['data-buyerid']='wrong_buyer';
+      if(process.argv[6]==='cut_prefix_qty0stale'&&j===0&&i===4)attributes['data-remain-num']='1';
       if(own){delete attributes['data-buyerid'];delete attributes['data-goodsid']}
       if(bad&&mode==='wrongGoods')attributes['data-goodsid']='123';
       if(bad&&(mode==='wrongBuyer'||mode==='buyer_wrongBuyer'))attributes['data-buyerid']='other_account';
@@ -145,7 +160,7 @@ async function pass(n){
       const button={offsetWidth:78,offsetHeight:32,click:()=>{throw Error('never click')},
         classList:{contains:x=>x===(own?'cancel-buy-order':'btn-supply-sell')},
         hasAttribute:k=>Object.hasOwn(attributes,k),getAttribute:k=>attributes[k]??null};
-      const omit=mode==='old'||(trial&&mode==='lost')||(mode==='noButtonsAfterB'&&n>0);
+      const omit=process.argv[6]==='cut_prefix_qty0price'&&j===0||mode==='old'||(trial&&mode==='lost')||(mode==='noButtonsAfterB'&&n>0);
       rows.splice(1,0,tr(['','G','','n/a',String(left),'¥'+x.price,own?'终止求购':'供应'],omit?[]:[button]));
     }
     if(jointMode)require('./joint_cases.js').column(jointMode,rows,n,j,T);
@@ -156,7 +171,7 @@ async function pass(n){
     const document={querySelector:()=>null,querySelectorAll:k=>k.startsWith('script#')&&textContent?[{textContent}]:k==='table'?[{rows,offsetWidth:640,offsetHeight:460}]:[]};
     const performance={timeOrigin:s-200,now:()=>470,getEntriesByType:()=>[{
       name:location.origin+'/api/market/goods/buy_order?game=csgo&goods_id='+g,
-      initiatorType:'xmlhttprequest',startTime:200,responseEnd:300,workerStart:0,transferSize:trial&&mode==='cached'?0:4000}]};
+      initiatorType:'xmlhttprequest',startTime:200,responseEnd:300,workerStart:0,transferSize:(trial&&mode==='cached'||j===0&&process.argv[6]==='cut_prefix_qty0cache')?0:4000}]};
     const expr='('+proof.rendered.toString()+')('+g+','+JSON.stringify([s-225,s,s+100])+')';
     const dom=JSON.parse(JSON.stringify(vm.runInNewContext(expr,{document,location,performance,URL})));
     if(wire)wire.push({raw,dom});

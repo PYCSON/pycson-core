@@ -1,0 +1,1190 @@
+{
+  "baseline": {
+    "cases": {
+      "qty0": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0buyer": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0cache": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0fee": {
+        "CD": 2,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          2.974748
+        ]
+      },
+      "qty0lower": {
+        "CD": 2,
+        "check": null,
+        "field_stage": true,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          2.974748
+        ]
+      },
+      "qty0price": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0spare": {
+        "CD": 2,
+        "check": null,
+        "field_stage": true,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          2.974748
+        ]
+      },
+      "qty0stale": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0swap": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0tie": {
+        "CD": 2,
+        "check": null,
+        "field_stage": true,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ]
+      },
+      "qty0wear": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_ten",
+        "stress": null
+      },
+      "qty1": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty2": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty3": {
+        "CD": 0,
+        "check": null,
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      }
+    },
+    "pages": 104,
+    "real_windows": 0,
+    "synthetic": true
+  },
+  "current": {
+    "cases": {
+      "qty0": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "execution_verified": false,
+          "lost_fifth": 1,
+          "lost_fifth_with_terms": 1,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                6,
+                4,
+                6,
+                4
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 2
+            }
+          ],
+          "status": "bounded",
+          "unread": 3
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 1,
+        "paired": 0,
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "qty0buyer": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "execution_verified": false,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "goods": 968397,
+              "status": "buyer_conflict"
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "unresolved",
+          "unread": 0
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0cache": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "execution_verified": false,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "goods": 968397,
+              "status": "time_unbound"
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "unresolved",
+          "unread": 0
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0fee": {
+        "CD": 2,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "execution_verified": false,
+          "lost_fifth": 0,
+          "lost_fifth_with_terms": 1,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                6,
+                5,
+                5,
+                4
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 1
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "bounded",
+          "unread": 0
+        },
+        "field_stage": false,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          2.974748
+        ]
+      },
+      "qty0lower": {
+        "CD": 2,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "execution_verified": false,
+          "lost_fifth": 0,
+          "lost_fifth_with_terms": 0,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 1
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "bounded",
+          "unread": 0
+        },
+        "field_stage": true,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          2.974748
+        ]
+      },
+      "qty0price": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "execution_verified": false,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "goods": 968397,
+              "status": "price_only"
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "unresolved",
+          "unread": 0
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0spare": {
+        "CD": 2,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "execution_verified": false,
+          "lost_fifth": 0,
+          "lost_fifth_with_terms": 0,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                6,
+                5,
+                6,
+                5
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 1
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "bounded",
+          "unread": 0
+        },
+        "field_stage": true,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          2.974748
+        ]
+      },
+      "qty0stale": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "execution_verified": false,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "goods": 968397,
+              "status": "partial_keys"
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "unresolved",
+          "unread": 0
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0swap": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "execution_verified": false,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "goods": 968397,
+              "status": "remain_conflict"
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "unresolved",
+          "unread": 0
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      },
+      "qty0tie": {
+        "CD": 2,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "execution_verified": false,
+          "lost_fifth": 0,
+          "lost_fifth_with_terms": 0,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                6,
+                5,
+                6,
+                5
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 1
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            }
+          ],
+          "status": "bounded",
+          "unread": 0
+        },
+        "field_stage": true,
+        "locked_mills": 29999,
+        "pages": 16,
+        "paired": 1,
+        "stop": "D_observed",
+        "stress": [
+          3.305964,
+          3.162593,
+          3.017759
+        ]
+      },
+      "qty0wear": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "execution_verified": false,
+          "lost_fifth": 1,
+          "lost_fifth_with_terms": 1,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                5,
+                4,
+                5,
+                4
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 1
+            }
+          ],
+          "status": "bounded",
+          "unread": 3
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 1,
+        "paired": 0,
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "qty1": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "execution_verified": false,
+          "lost_fifth": 1,
+          "lost_fifth_with_terms": 1,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "max_ids": [
+                6,
+                4,
+                6,
+                4
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 2
+            }
+          ],
+          "status": "bounded",
+          "unread": 2
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 2,
+        "paired": 0,
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "qty2": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "execution_verified": false,
+          "lost_fifth": 1,
+          "lost_fifth_with_terms": 1,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "max_ids": [
+                6,
+                4,
+                6,
+                4
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 2
+            }
+          ],
+          "status": "bounded",
+          "unread": 1
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 3,
+        "paired": 0,
+        "stop": "prefix_bound",
+        "stress": null
+      },
+      "qty3": {
+        "CD": 0,
+        "check": {
+          "added_windows": 0,
+          "common": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "execution_verified": false,
+          "lost_fifth": 1,
+          "lost_fifth_with_terms": 1,
+          "page_ms_from_release": [
+            [
+              400,
+              500
+            ],
+            [
+              1845,
+              1945
+            ],
+            [
+              3290,
+              3390
+            ],
+            [
+              4735,
+              4835
+            ]
+          ],
+          "pages": [
+            {
+              "cancel": 0,
+              "goods": 968397,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 968438,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773774,
+              "max_ids": [
+                6,
+                6,
+                6,
+                6
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 0
+            },
+            {
+              "cancel": 0,
+              "goods": 773764,
+              "max_ids": [
+                6,
+                4,
+                6,
+                4
+              ],
+              "status": "matched",
+              "supply": 6,
+              "zero": 2
+            }
+          ],
+          "status": "bounded",
+          "unread": 0
+        },
+        "field_stage": false,
+        "locked_mills": null,
+        "pages": 4,
+        "paired": 0,
+        "stop": "no_common_five",
+        "stress": null
+      }
+    },
+    "pages": 95,
+    "real_windows": 0,
+    "synthetic": true
+  }
+}
