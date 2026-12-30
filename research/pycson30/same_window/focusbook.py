@@ -106,6 +106,10 @@ def assess(db,seq):
     if groups:
         check(start<=groups[0][1]<=groups[-1][2]<=stop)
         report.update(first_groups=groups,material_scope='previous_ids_rechecked')
+        if 'link_counts' in route:
+            reads,opens=route['link_counts']
+            check(type(reads)is int and type(opens)is int and 1<=opens<=reads<=9)
+            report['bid_link']=dict(requests=reads,connections=opens,reused=reads-opens)
     if route['round']<2 or seq<4:return report
     frames,key=cue.material_hash(db,seq-1)
     a,prior,b=frames
@@ -119,6 +123,8 @@ def assess(db,seq):
     if groups:
         check('first_groups' not in prev and focusgroups.split(prev['focus4'])==[g[0] for g in groups])
     report.update(ask_start_ms=b[2],ask_end_ms=b[3])
+    if 'bid_link' in report:
+        report['bid_link']['margin_ms']=b[2]+30000-stop
     # Reserve one second for the documented public response cache.
     if not (b[3]-a[2]<=150000 and b[3]+1000<start<=stop<=b[2]+30000):
         return dict(report,status='clock_or_cache')

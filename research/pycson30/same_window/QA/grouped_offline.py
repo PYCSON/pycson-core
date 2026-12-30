@@ -6,7 +6,7 @@ from focus319_offline import (Sim,sale,INPUTS,OUTPUTS,bid,app,monitor,base,journ
                               catalog,patch,ExitStack,tempfile,json,unittest)
 
 
-def simulate(case):
+def simulate(case,transport=None):
     clock=Sim(4)
     lots=[sale(i+1,name=INPUTS[0 if i%2 else 1],price=3000+i,
                float=(.16 if i%2 else .4)+i*.00001) for i in range(12)]
@@ -53,7 +53,8 @@ def simulate(case):
         st.enter_context(patch.object(app.Focus,'pair_enabled',True))
         for m in (monitor,base,journal):st.enter_context(patch.object(m,'time',clock))
         st.enter_context(patch.object(base.speed,'mass_info',mass))
-        st.enter_context(patch.object(base.wx,'request_once',response))
+        if transport is None:st.enter_context(patch.object(base.wx,'request_once',response))
+        else:transport(st,clock,response)
         log=journal.Journal(root,True,60)
         log.activity=clock.bus.activity=stream319.Activity(catalog.KNOWN)
         try:
@@ -73,6 +74,7 @@ def simulate(case):
             assert report['last_grouped']==q
             assert 'first_groups' not in qs[3]
         u=q.get('pair4',{})
+        if transport is not None:transport.link=q.get('bid_link')
         return dict(trigger=qs[1]['depth'],depth=q['depth'],status=u.get('status',q['status']),
                     elapsed=q['bid_end_ms']-q['ask_start_ms'],mid=u.get('midpoint',{}).get('base',{}).get('held'),
                     orders=u.get('original_orders'),pressure='pressure_only' in u,

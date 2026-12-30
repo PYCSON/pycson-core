@@ -150,7 +150,16 @@ class Focus(feed.Feed):
         return book
 
     def bids(self):
-        data=super().bids()
+        # Keep the material anchor on its own request. Scope reuse to the
+        # following seven paced reads so even a cancelled round closes it.
+        wx=feed.base.wx
+        if self.pair_enabled and self.groups and hasattr(wx,'read_window'):
+            with wx.read_window() as link:
+                data=super().bids()
+            if link['reads']:
+                data['scope319']['link_counts']=[link['reads'],link['opens']]
+        else:
+            data=super().bids()
         current,counts=self._pending_wear
         prior,previous=getattr(self,'_wear_prior',(None,{}))
         details=focuswear.sweep(current,previous)

@@ -88,6 +88,25 @@ class Pace:
             errors+=1
             self.pause((5,15)[errors-1],f'{stage} · 暂时连接失败，重试 {errors}/2')
 
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+_window=ContextVar('read_window',default=None)
+
+
+@contextmanager
+def read_window():
+    """One synchronous group of reads. No cached rows, retries or cross-round socket."""
+    require(_window.get() is None)
+    state={'conn':None,'opens':0,'reads':0}
+    token=_window.set(state)
+    try:
+        yield state
+    finally:
+        _window.reset(token)
+        if state['conn'] is not None:state['conn'].close()
+
+
 class TimedPage(list):
     """Request clock and two freshness fields only. Never retain request headers."""
     __slots__=('stamp',)
@@ -106,7 +125,15 @@ def request_once(key,params=None,ids=None,lookup=None):
         require(0<len(ids)<=1000 and all(isinstance(x,str) and x.isdigit() for x in ids))
         method,path='POST','/v1/check-availability'
         query={'api':key};body=json.dumps({'item_ids':ids}).encode('ascii')
-    c=http.client.HTTPSConnection('api.waxpeer.com',context=ssl.create_default_context(),timeout=35)
+    window=_window.get() if lookup is None else None
+    c=None
+    if window is not None:
+        window['reads']+=1
+        c,window['conn']=window['conn'],None
+    if c is None:
+        c=http.client.HTTPSConnection('api.waxpeer.com',context=ssl.create_default_context(),timeout=35)
+        if window is not None:window['opens']+=1
+    keep=False
     try:
         started,ticks=time.time_ns(),time.monotonic_ns()
         c.request(method,path+'?'+urllib.parse.urlencode(query,doseq=True),body=body,
@@ -127,6 +154,12 @@ def request_once(key,params=None,ids=None,lookup=None):
             return result
         rows=v.get('items' if ids is not None else 'orders')
         require(type(rows)==list and all(type(r)==dict for r in rows))
+        if window is not None:
+            # Never carry an incomplete response over to another request.
+            require(r.isclosed() and r.length in (None,0))
+            if not r.will_close and c.sock is not None:
+                window['conn']=c
+                keep=True
         if path in ('/v2/buy-orders','/v1/check-availability'):
             last,spent=time.time_ns(),time.monotonic_ns()-ticks
             result=TimedPage(rows)
@@ -140,7 +173,8 @@ def request_once(key,params=None,ids=None,lookup=None):
                 pass
             return result
         return rows
-    finally:c.close()
+    finally:
+        if not keep:c.close()
 def read(key,names,own,pace,stage,*,first_page=None):
     rows=[]
     for offset in range(0,10001 if own else 2001,100):
