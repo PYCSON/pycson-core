@@ -7,6 +7,7 @@ import exposure,ten
 import verify as v
 from verify import check
 
+RULE='first_book_net_6'
 BASE=exposure.b.bounds(exposure.PR)
 TRANS=tuple(exposure.b.mapping(exposure.PR).values())
 
@@ -96,7 +97,12 @@ def evaluate(info,chosen,pool,previous_ok):
     used={r.bucket for r in chosen}
     spare=[r for r in pool if r.bucket not in used]
     check(len(spare)<=150)
+    use_net='selection_rule' in info
+    if use_net:check(info['selection_rule']==RULE)
+    fixed=sum(t.cost for t in chosen)
     best=None
+    frontier={}
+    eligible=0
     for r,s in combinations(spare,2):
         if r.bucket==s.bucket or r.base and s.base:continue
         gallery=sum(t.family==0 for t in (*chosen,r,s))
@@ -105,8 +111,25 @@ def evaluate(info,chosen,pool,previous_ok):
         i=bisect_right(starts,x)-1
         if i<0 or x>=candidates[i][1]:continue
         rank=(r.cost+s.cost,sorted((r.key,s.key)))
-        if best is None or rank<best[0]:best=(rank,x,candidates[i][2],gallery,r,s)
+        option=(rank,x,candidates[i][2],gallery,r,s)
+        if best is None or rank<best[0]:best=option
+        if use_net:
+            eligible+=1
+            # Within one first-book band and family count, revenue and
+            # concentration are constant. Purchase cost increases strictly,
+            # including below the minimum funding amount.
+            key=i,gallery
+            if key not in frontier or rank<frontier[key][0]:frontier[key]=option
     if best is None:return dict(out,status='outer_only')
+    if use_net:
+        cheapest=best
+        def decision(option):
+            rank,_,book,g,_,_=option
+            return policy(book['prices'],g,fixed+rank[0]),rank
+        best=min(frontier.values(),key=decision)
+        out['selection']=dict(rule=RULE,compatible_pairs=eligible,
+                              scored_groups=len(frontier),changed=best[0]!=cheapest[0],
+                              cheapest_two_mills=cheapest[0][0],cheapest_gallery=cheapest[3])
     _,x,band,gallery,r,s=best
     out.update(status='pair_selected',normalized_mean=str(x),gallery=gallery,
                base_count=8+int(r.base)+int(s.base),depth=band['depth'],
@@ -125,7 +148,7 @@ def purchase_cost(cost):
 def cash(p,sale):
     return F('.99')*(F(p,1000)*F(100-sale,100)*F('.985')*F('.99')-F('.99'))
 
-def pressure(prices,g,cost,sale):
+def exact(prices,g,cost,sale):
     """3.27 pressure assumptions. Each list is already grouped by buyer."""
     check(1<=g<=9 and len(prices)==4 and sale in (2,6))
     check(all(len(b)==5 and b==sorted(b,reverse=True) and
@@ -140,9 +163,21 @@ def pressure(prices,g,cost,sale):
                                          for w,y in zip(weights,net)))
     price_line=lambda a:a[0]>=1 and a[1]>0 and a[2]>=0
     line=lambda a:ok and price_line(a)
+    return base,stress,ok,line(base),line(stress)
+
+
+def policy(prices,g,cost):
+    # No later quote, availability or fill count enters this ordering.
+    base,stress,ok,line,stressed=exact(prices,g,cost,6)
+    stage=ok and base[1]>=-1
+    return (not stressed,not line,not stage,not ok,-base[1],-base[2],-base[0])
+
+
+def pressure(prices,g,cost,sale):
+    base,stress,ok,line,stressed=exact(prices,g,cost,sale)
     out=lambda seq:[round(float(y),6) for y in seq]
     result=dict(sale_pct=sale,controls=ok,net234=out(base),stress234=out(stress),
-                stage=ok and base[1]>=-1,line=line(base),stress_line=line(stress))
+                stage=ok and base[1]>=-1,line=line,stress_line=stressed)
     return result
 
 

@@ -184,6 +184,9 @@ class Focus(feed.Feed):
         data['scope319'].update(adaptive=False,early='',focus4=data.pop('trace'),
                                 wear4=dict(details,counts=counts,prior=prior))
         if self.pair_enabled:
+            # Persist the decision rule in new paired scans only. Replaying an
+            # earlier session must not silently change the original ten.
+            data['scope319']['wear4']['selection_rule']=focuswear.RULE
             data['scope319']['pair4']=self._pair
             if self.groups:
                 data['scope319']['first_groups']=self.trace
