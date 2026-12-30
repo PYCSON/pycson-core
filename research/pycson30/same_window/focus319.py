@@ -21,7 +21,7 @@ def bind(j,bus):
     row=j.db.execute('select v from setting where k=?',(feed.CURSOR,)).fetchone()
     pos=int(row[0]) if row else 0
     if not 0<=pos<10**12:raise feed.journal.UserError('原进度异常，停止。')
-    return SimpleNamespace(Feed=partial(Focus,start=pos,bus=bus,sid=j.sid))
+    return SimpleNamespace(Feed=partial(Focus,item_alias=j.alias,start=pos,bus=bus,sid=j.sid))
 
 
 focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values())==audit.OUTPUTS)
@@ -30,26 +30,42 @@ focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values(
 class Focus(feed.Feed):
     pair_enabled=False
 
+    def __init__(self,*args,item_alias=None,**kwargs):
+        self.item_alias=item_alias
+        super().__init__(*args,**kwargs)
+
+    def public_head(self,names,stage):
+        wx=feed.base.wx
+        page=self.call(self._key,stage,dict(name=names,skip=0))
+        if len(page)>100 or any(type(r.get('id')) is not int or r['id']<=0
+                                or r.get('game')!='csgo' or r.get('name') not in names for r in page):
+            raise wx.Problem('SCHEMA')
+        if len({r['id'] for r in page})!=len(page):raise wx.Problem('ORDER_DUPLICATE')
+        return page
+
     def paired_page(self,names,public,own,left,bounds):
-        import focuspair
+        import focuspair,focusmid
         wx=feed.base.wx
         now=feed.base.time.time
         ms=feed.journal.ms
         if not self.completed or len(self.material)<8:return dict(status='no_anchor')
         if not focuswear.sweep(left,{})['bands']:return dict(status='first_short')
-        # Two more paced calls at minimum. No retry, no second budget.
+        # Three more paced calls at minimum. No retry, no second budget.
         if (sum(self._pages.values())+2>feed.MAX_BID_CALLS or self._pages[True]>=5
-            or now()+2*feed.base._GAP>=self.open_start+30):
+            or now()+3*feed.base._GAP>=self.open_start+30):
             return dict(status='budget')
+        self._wait()
+        begin=ms(now())
+        raw=self._request('原材料中点复核',ids=[r['id'] for r in self.material])
+        finish=ms(now())
+        if now()+2*feed.base._GAP>=self.open_start+30:return dict(status='budget')
+        mid=focusmid.capture(self.material,raw,self.item_alias,ms(self.open_start),begin,finish)
         self._wait()
         start=ms(now())
         if start<=bounds[1]+1000:return dict(status='clock_or_cache')
-        second=self.call(self._key,'原四品复读',dict(name=names,skip=0))
+        second=self.public_head(names,'原四品复读')
         end=ms(now())
         if end>ms(self.open_start)+30000:return dict(status='late')
-        if len(second)>100 or any(type(r.get('id')) is not int or r['id']<=0
-                                  or r.get('name') not in names for r in second):
-            raise wx.Problem('SCHEMA')
         own2=wx.read(self._key,names,True,self,'复核本人')
         initial={r['id'] for r in own}
         excluded=initial|{r['id'] for r in own2}
@@ -58,7 +74,7 @@ class Focus(feed.Feed):
         accepted=[]
         stats=audit.first_page(second,excluded,accepted)
         right,_=focuswear.page(accepted,self._wear_salt)
-        return dict(focuspair.compare(left,right),bounds=[*bounds,start,end],second_page=stats)
+        return dict(focuspair.compare(left,right),bounds=[*bounds,start,end],second_page=stats,midpoint=mid)
 
     def profile(self):
         self.active=('SCla',.415,audit.INPUTS,audit.OUTPUTS)
@@ -73,7 +89,8 @@ class Focus(feed.Feed):
         wx=feed.base.wx
         names=list(audit.OUTPUTS)
         begin=feed.journal.ms(feed.base.time.time())
-        public=wx.read(self._key,names,False,self,'四品求购')
+        public=(self.public_head(names,'四品求购首页') if self.pair_enabled
+                else wx.read(self._key,names,False,self,'四品求购'))
         finish=feed.journal.ms(feed.base.time.time())
         own=wx.read(self._key,names,True,self,'排除本人') if public else []
         accepted=[]
@@ -92,6 +109,7 @@ class Focus(feed.Feed):
         if len({r['id'] for r in public})!=len(public):raise wx.Problem('ORDER_DUPLICATE')
         book=feed.base._depth(rows,own,names)
         if self.pair_enabled:
+            if len(public)==100:book['truncated']=dict.fromkeys(names,True)
             self._pair=self.paired_page(names,public,own,self._pending_wear[0],(begin,finish))
         book['trace']=stats
         return book
@@ -135,7 +153,7 @@ class Replay(study.Replay):
                 except (audit.cue.Stop,ValueError,KeyError,TypeError,OverflowError):
                     q=dict(session=row,scan=seq,status='unknown')
                 if q is None:continue
-                if q.get('pair4',{}).get('status')=='original_twice':
+                if q.get('pair4',{}).get('status')=='original_twice' and 'midpoint' in q['pair4']:
                     if not paired:paired=q
                     if not paired_ten and q['pair4']['support']=='ten':paired_ten=q
                 current=q

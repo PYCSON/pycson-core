@@ -23,6 +23,7 @@ class TestDesktop(unittest.TestCase):
         lots=[sale(i+1,name=INPUTS[0 if i%2 else 1],price=3000+i,
                    float=(.16 if i%2 else .4)+i*.00001) for i in range(12)]
         calls=[]
+        checks=[]
         def mass(key,d):
             self.assertEqual(tuple(d.values()),INPUTS)
             if (mode.startswith('wear_') or pair) and mode not in ('wear_outer','pair_outer') and clock.now>=1700000120:
@@ -30,7 +31,23 @@ class TestDesktop(unittest.TestCase):
                 if mode!='wear_9':lots[-2]['price']=2900
             return {n:dict(listings=[x for x in lots if x['name']==n]) for n in d.values()}
         def response(key,params,ids,lookup):
-            if ids is not None:return lots
+            if ids is not None:
+                checks.append(clock.now)
+                if len(checks)!=5:return lots
+                self.assertEqual(set(ids),{r['item_id'] for r in lots})
+                # Silent change only, with no event in the stream. No material
+                # references are mutated. Index 9 is an eligible spare.
+                rows=[dict(r) for r in lots]
+                if mode=='pair_absent':rows.pop(0)
+                if mode=='pair_fill':rows.pop(10)
+                if mode=='pair_spare':rows.pop(9)
+                if mode=='pair_rise':rows[0]['price']+=1
+                if mode=='pair_drop':rows[0]['price']-=100
+                if mode=='pair_hold':rows[0]['delivery']='hold'
+                if mode=='pair_float':rows[0]['float']+=.0001
+                if mode=='pair_duplicate':rows.append(rows[0])
+                if mode=='pair_seed':rows[0]['paint_seed']+=1
+                return rows[::-1]
             self.assertEqual(tuple(params['name']),OUTPUTS)
             calls.append(clock.now)
             if pair and params.get('own') and mode=='pair_self' and len(calls)==10:
@@ -73,6 +90,10 @@ class TestDesktop(unittest.TestCase):
                     if mode=='pair_missing':del rows[4]['by']
                     if mode=='pair_condition':rows[4]['filters']={'float_max':.23}
                     if mode=='pair_six':rows.append(dict(rows[4],id=804,price=39000,by='abcdef01-1234-4321-abcd-123456789012'))
+            if mode=='pair_full':
+                rows.extend(dict(rows[0],id=1000+i,price=31000-i) for i in range(280))
+                rows.sort(key=lambda r:-r['price'])
+                return rows[params['skip']:params['skip']+100]
             if mode=='short':rows=rows[5:]
             return rows
         with tempfile.TemporaryDirectory() as folder,ExitStack() as st:
@@ -92,7 +113,12 @@ class TestDesktop(unittest.TestCase):
                 self.assertTrue(all(b-a>=4 for a,b in zip(calls,calls[1:])))
                 bids=[x['data'] for x in events if x['kind']=='bids']
                 self.assertEqual([x['scope319']['round'] for x in bids],[1,2,3])
-                self.assertEqual([x['calls'] for x in bids],[2,4,4] if double else [2]*3)
+                self.assertEqual([x['calls'] for x in bids],[2,5,5] if double else [2]*3)
+                self.assertEqual(len(checks),5 if double else 3)
+                if double:
+                    self.assertEqual(checks[-1]-calls[-4],8)
+                    self.assertEqual(calls[-2]-checks[-1],4)
+                if mode=='pair_full':self.assertTrue(all(bids[-1]['truncated'].values()))
                 if mode in ('pair_loss','pair_supp'):
                     events.append(dict(kind='removed',id='1' if mode=='pair_loss' else '11',
                                    name=INPUTS[1],mills=3000,delivery='instant',ts=bids[-1]['started']+6))
@@ -119,6 +145,7 @@ class TestDesktop(unittest.TestCase):
             self.assertNotIn('offline-fixture',report)
             q=json.loads(report)['latest']
             if pair:
+                self.assertNotIn('states',report)
                 info=json.loads(report)
                 if mode=='pair_loss':
                     self.assertEqual(q['status'],'original_lost')
@@ -133,7 +160,10 @@ class TestDesktop(unittest.TestCase):
                 self.assertEqual('first_pair_ten' in info,u['status']=='original_twice' and u['support']=='ten')
                 if u['status']=='original_twice' and u['support']=='ten':
                     self.assertEqual(u['original_orders'],[5]*4)
-                    self.assertEqual(u['cache_clearance_ms'],7000)
+                    self.assertEqual(u['cache_clearance_ms'],11000)
+                    self.assertEqual(u['midpoint']['second_cache_margin_ms'],3000)
+                    self.assertEqual(u['midpoint']['base']['held'],8)
+                    self.assertEqual(u['midpoint']['supplements']['held'],2)
                     self.assertEqual(u['pressure_only'],q['wear_screen']['pressure_only'])
                 else:self.assertNotIn('pressure_only',u)
                 return q
@@ -193,6 +223,25 @@ class TestDesktop(unittest.TestCase):
                 if mode=='six':self.assertEqual(u['original_accounts'],[4,5,5,5])
                 if mode in ('ok','wear'):self.assertEqual(u['support'],'ten')
                 if mode=='missing':self.assertEqual(u['second_page'][0]['before_missing'],1)
+
+    def test_midpoint(self):
+        for mode in ('absent','fill','spare','rise','drop','hold','float','duplicate','seed','full'):
+            with self.subTest(mode=mode):
+                q=self.run_case('pair_'+mode)
+                self.assertEqual(q['retained'],8)
+                self.assertEqual(q['wear_screen']['status'],'ten_screen')
+                u=q['pair4']
+                self.assertEqual(u['original_orders'],[5]*4)
+                if mode in ('drop','spare','full'):
+                    self.assertEqual(u['status'],'original_twice')
+                    if mode=='full':self.assertTrue(q['first_page_full'])
+                    if mode=='drop':
+                        self.assertEqual(u['midpoint']['base']['lower_at_original_cost'],1)
+                        self.assertEqual(q['wear_screen']['face_mills'],29828)
+                else:
+                    self.assertEqual(u['book_status'],'original_twice')
+                    self.assertEqual(u['status'],'mid_supplement_short' if mode=='fill' else 'mid_base_short')
+                    self.assertNotIn('pressure_only',u)
 
     def test_routes(self):
         for mode in ('short','ok','replace','conflict','decline','own','condition','filled','missing','merged','null','loss','gap'):

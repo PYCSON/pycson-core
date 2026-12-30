@@ -152,8 +152,13 @@ def assess(db,seq):
     if lost:return dict(report,status='original_lost')
     if 'wear4' in route:
         import focuswear
-        report['wear_screen']=focuswear.screen(db,pin,stop,report,route,chosen,lots)
+        selected=[]
+        report['wear_screen']=focuswear.screen(db,pin,stop,report,route,chosen,lots,selected=selected)
         if 'pair4' in route:
             import focuspair
             report['pair4']=focuspair.assess(route['pair4'],start,stop,chosen,report['wear_screen'])
+            if 'midpoint' in route['pair4']:
+                import focusmid
+                keys=join.read_frame('asks',b[5],b[6])
+                focusmid.gate(report['pair4'],route['pair4']['midpoint'],b[2],keys,chosen,selected)
     return dict(report,status='screen_only' if min(depth)>=5 else 'depth_unproven')

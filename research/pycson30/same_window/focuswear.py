@@ -140,7 +140,7 @@ def pressure(prices,g,cost,sale):
     return result
 
 
-def screen(db,pin,stop,report,route,chosen,lots):
+def screen(db,pin,stop,report,route,chosen,lots,*,selected=None):
     info=route['wear4']
     repeat_ok='previous_start_ms' in report and info.get('prior')==[
         report.get('previous_start_ms'),report.get('previous_end_ms')]
@@ -149,6 +149,7 @@ def screen(db,pin,stop,report,route,chosen,lots):
     out,pair,band=result
     lost=ten.losses(db,pin,pin.end,stop,pair)
     if lost:return dict(out,status='supplement_lost',lost=len(lost))
+    if selected is not None:selected.extend(pair)
     return dict(out,status='ten_screen',top5_mills=band['prices'],
                 min_remaining=band['min_remaining'],
                 pressure_only=[pressure(band['prices'],out['gallery'],out['face_mills'],sale)
