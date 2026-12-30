@@ -174,4 +174,6 @@ def assess(db,seq):
                 import focusmid
                 keys=join.read_frame('asks',b[5],b[6])
                 focusmid.gate(report['pair4'],route['pair4']['midpoint'],b[2],keys,chosen,selected)
+            import focusflow
+            focusflow.attach(report)
     return dict(report,status='screen_only' if min(depth)>=5 else 'depth_unproven')

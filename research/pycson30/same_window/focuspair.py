@@ -3,6 +3,7 @@ from fractions import Fraction as F
 from itertools import pairwise
 import focusbook
 import focuswear
+import focusflow
 from verify import check
 
 
@@ -27,22 +28,14 @@ def compare(left,right):
         second=ladder(right,a)
         same=[]
         terms=[]
-        fills=[]
+        trace=focusflow.trace(first,second,left,right)
+        fills=[sum(cell is not None and cell[1]<cell[2] for cell in row)
+               for row in trace['counts']]
         for p,q in zip(first,second):
             same.append(len(p.keys()&q.keys()))
             terms.append(sum(q.get(u)==(price,k) and left[k]==right[k]
                              for u,(price,k) in p.items()))
-            # Filled counts changing on an otherwise unchanged eligible
-            # order are activity evidence only, never a settlement receipt.
-            advanced=0
-            for u,(price,k) in p.items():
-                if q.get(u)!=(price,k):continue
-                old,new=left[k],right[k]
-                if (old[:4]==new[:4] and old[5]==new[5] and
-                    old[6][::2]==new[6][::2] and old[6][1]<new[6][1]):
-                    advanced+=1
-            fills.append(advanced)
-        bands.append(dict(increased_filled=fills,lo=str(a),hi=str(b),second_top=list(map(len,second)),
+        bands.append(dict(fill_trace=trace,increased_filled=fills,lo=str(a),hi=str(b),second_top=list(map(len,second)),
             original_accounts=same,original_orders=terms,
             distinct_across_four=len(set().union(*first)),
             first_prices=[[p for p,k in d.values()] for d in first],
@@ -79,7 +72,7 @@ def assess(info,start,stop,chosen,wear,groups=None):
         check(focuswear.BASE[0]<=lo<hi<=focuswear.BASE[1])
         x=F(wear['normalized_mean']) if ten else max(low,lo)
         if not lo<=x<hi or x>low+F(1,5):continue
-        check(set(band)=={'lo','hi','second_top','original_accounts','original_orders',
+        check(set(band)-{'fill_trace'}=={'lo','hi','second_top','original_accounts','original_orders',
                           'distinct_across_four','first_prices','min_remaining','increased_filled'})
         check(all(len(band[k])==4 and all(type(v) is int and 0<=v<=5 for v in band[k])
                   for k in ('second_top','original_accounts','original_orders','increased_filled')))

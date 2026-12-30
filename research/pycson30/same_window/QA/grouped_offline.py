@@ -22,7 +22,7 @@ def simulate(case,transport=None):
             fresh=[dict(r) for r in lots]
             if t>=120:
                 for r in fresh[-2:]:r['price']=2900
-            if case=='missing' and 135<=t<150:fresh.pop(0)
+            if case in ('missing','flow_lost') and 135<=t<150:fresh.pop(0)
             return fresh
         names=params['name']
         assert params['skip']==0
@@ -46,6 +46,18 @@ def simulate(case,transport=None):
                     if case=='replace' and 139<=t<160:oid=900
                 r=bid(oid,name=n,by=user,price=51000-i*5000-k,allow_trade_locked=False)
                 if i==3 and k==4 and case=='condition':r['filters']={'paint_seeds':[19]}
+                if case.startswith('flow_') and 139<=t<160:
+                    target=0 if case=='flow_best' else 4
+                    if k==target and (case!='flow_partial' or i!=3):
+                        r['filled']=8
+                        if i==3:
+                            if case=='flow_replaced':r['id']=987
+                            if case=='flow_empty':r['filled']=9
+                            if case=='flow_price':r['price']-=1
+                            if case=='flow_amount':r['amount']=10
+                            if case=='flow_lock':r['allow_trade_locked']=True
+                            if case=='flow_anonymous':r['by']=None
+                            if case=='flow_filter':r['filters']={'float_max':.8}
                 rows.append(r)
         return rows[:100]
     with tempfile.TemporaryDirectory() as folder,ExitStack() as st:
@@ -75,7 +87,11 @@ def simulate(case,transport=None):
             assert 'first_groups' not in qs[3]
         u=q.get('pair4',{})
         if transport is not None:transport.link=q.get('bid_link')
-        return dict(trigger=qs[1]['depth'],depth=q['depth'],status=u.get('status',q['status']),
+        assert 'fill_trace' not in raw
+        return dict(active=u.get('flow4'),strict=u.get('status'),
+                    first_flow=report.get('first_flow4',{}).get('scan'),
+                    first_flow_ten=report.get('first_flow_ten',{}).get('scan'),
+                    original_increases=u.get('increased_filled'),trigger=qs[1]['depth'],depth=q['depth'],status=u.get('status',q['status']),
                     elapsed=q['bid_end_ms']-q['ask_start_ms'],mid=u.get('midpoint',{}).get('base',{}).get('held'),
                     orders=u.get('original_orders'),pressure='pressure_only' in u,
                     first_groups=q.get('first_groups'),second_groups=u.get('second_groups'),

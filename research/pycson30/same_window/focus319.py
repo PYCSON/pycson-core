@@ -177,13 +177,13 @@ class Replay(study.Replay):
         super().__init__(folder)
         self.last=None
         self.candidate=None
-        self.wear=self.paired=self.paired_ten=self.grouped=None
+        self.wear=self.paired=self.paired_ten=self.grouped=self.flow=self.flow_ten=None
 
     def observe(self):
         if not self.path.exists():return
         with audit.cue.read(self.path) as db:
             row=db.execute('select max(sid) from session').fetchone()[0]
-            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=None
+            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=self.flow=self.flow_ten=None
             pos=self.last['scan'] if self.last else 0
             if self.last and self.last['status']=='waiting_traffic':pos-=1
             scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
@@ -194,12 +194,17 @@ class Replay(study.Replay):
             paired=self.paired
             paired_ten=self.paired_ten
             grouped=self.grouped
+            flow,flow_ten=self.flow,self.flow_ten
             for seq, in scans:
                 try:
                     q=audit.assess(db,seq)
                 except (audit.cue.Stop,ValueError,KeyError,TypeError,OverflowError):
                     q=dict(session=row,scan=seq,status='unknown')
                 if q is None:continue
+                progress=q.get('pair4',{}).get('flow4',{})
+                if progress.get('status')=='four_moving':
+                    if not flow:flow=q
+                    if not flow_ten and 'pressure_only' in progress:flow_ten=q
                 if q.get("first_groups"):grouped=q
                 if q.get('pair4',{}).get('status')=='original_twice' and 'midpoint' in q['pair4']:
                     if not paired:paired=q
@@ -214,12 +219,15 @@ class Replay(study.Replay):
         tmp=dest.with_suffix('.writing')
         report=dict(latest=current,first_screen=candidate,first_wear_ten=wear,independent_samples_asserted=0,
                     fee_scenarios_bps=[200,600],withdrawal_verified=False)
+        if flow:report['first_flow4']=flow
+        if flow_ten:report['first_flow_ten']=flow_ten
         if paired_ten:report['first_pair_ten']=paired_ten
         if paired:report['first_pair4']=paired
         if grouped:report["last_grouped"]=grouped
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
         tmp.replace(dest)
         self.paired_ten=paired_ten
+        self.flow,self.flow_ten=flow,flow_ten
         self.grouped=grouped
         self.last,self.candidate,self.wear,self.paired=current,candidate,wear,paired
 
