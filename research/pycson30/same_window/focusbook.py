@@ -128,6 +128,11 @@ def assess(db,seq):
     # Reserve one second for the documented public response cache.
     if not (b[3]-a[2]<=150000 and b[3]+1000<start<=stop<=b[2]+30000):
         return dict(report,status='clock_or_cache')
+    if 'recheck' in route:
+        import focusrecheck
+        report['recheck']=focusrecheck.audit(db,frames,prev,route)
+        report['recheck']['margin_ms']=b[2]+30000-stop
+        report['material_scope']='previous_ids_rechecked'
     pin=cue.Pin(seq-1,sid,b[3],key)
     marker=db.execute("""select min(ms) from health h join session s on s.sid=h.sid
         where h.sid=? and kind='traffic' and value>0 and ms>? and ms<=s.heartbeat_ms""",
@@ -167,7 +172,7 @@ def assess(db,seq):
         import focuswear
         selected=[]
         report['wear_screen']=focuswear.screen(db,pin,stop,report,route,chosen,lots,selected=selected)
-        if groups and 'arrivals' in route:
+        if (groups or 'recheck' in route) and 'arrivals' in route:
             import focusarrival
             report['material_scope']='previous_and_new_ids_rechecked'
             report['arrivals']=focusarrival.report(route['arrivals'],frames,chosen,selected,join.read_frame)

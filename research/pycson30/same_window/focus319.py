@@ -34,6 +34,7 @@ class Focus(feed.Feed):
     triple_enabled=False
     floor_enabled=False
     close_enabled=False
+    recheck_enabled=False
 
     def spacing(self):
         if self.triple_enabled and self.pair_enabled and len(self.groups or ())==3:
@@ -57,6 +58,7 @@ class Focus(feed.Feed):
 
     def asks(self):
         data=super().asks()
+        if self.recheck_enabled:self.ask_calls=data["calls"]
         if self.hints:
             self.hints.reset(None if self.groups else data['ended'],self.open_epoch)
         return data
@@ -65,7 +67,14 @@ class Focus(feed.Feed):
         self.arrivals=None
         self.groups=getattr(self,'next_groups',None) if self.pair_enabled else None
         self.next_groups=None
-        if not self.groups:return super()._ask_sample()
+        self.recheck=0
+        pending=getattr(self,'pending_recheck',None)
+        self.pending_recheck=None
+        if self.recheck_enabled and not self.groups:
+            import focusrecheck
+            self.recheck=focusrecheck.step(pending,feed.base.time.time(),self.epoch())
+            if self.recheck:self.previous_ms=feed.journal.ms(pending[1])
+        if not self.groups and not self.recheck:return super()._ask_sample()
         # Spend the discovery slot on a second group. Reuse IDs only. The
         # first call in this bracket MUST return fresh price and item data.
         refs={r['id']:dict(name=r['name'],paint_seed=r['seed'],paint_index=r['paint'])
@@ -237,6 +246,18 @@ class Focus(feed.Feed):
                 cap=focusgroups.capacity(current)
                 self.next_groups,change=focusgroups.route(scope['focus4'],details,cap)
                 if change:scope['capacity4']=cap
+        if self.recheck_enabled:
+            import focusrecheck
+            span=feed.journal.ms(data['ended'])-feed.journal.ms(self.open_start)
+            if self.recheck:
+                data['scope319']['recheck']=[self.recheck,self.previous_ms]
+                if self.arrivals:data['scope319']['arrivals']=self.arrivals
+            # Arm only after both sides of a normal round completed. The next
+            # attempt consumes the arm even on failure or a reconnect.
+            if (not self.groups and not self.next_groups and len(self.material)>=8
+                and self.open_epoch==self.epoch() and self.recheck<3
+                and focusrecheck.slow(span,self.ask_calls+data['calls'])):
+                self.pending_recheck=(self.recheck,self.open_start,self.open_epoch)
         return data
 
 
@@ -343,11 +364,13 @@ class Research(panel.Research):
 
 
 if __name__=='__main__':
-    if sys.argv[1:] in (['--pair'],['--triple'],['--floor'],['--close']):
+    if sys.argv[1:] in (['--pair'],['--triple'],['--floor'],['--close'],['--recheck']):
         Focus.pair_enabled=True
-        Focus.close_enabled=sys.argv[1:]==['--close']
+        Focus.recheck_enabled=sys.argv[1:]==['--recheck']
+        Focus.close_enabled=Focus.recheck_enabled or sys.argv[1:]==['--close']
         Focus.floor_enabled=Focus.close_enabled or sys.argv[1:]==['--floor']
         Focus.triple_enabled=Focus.floor_enabled or sys.argv[1:]==['--triple']
         Research.version='3.19 四品同窗双读'+(' · 三组' if Focus.triple_enabled else '')
         if Focus.close_enabled:Research.version+=' · 末次复核'
+        if Focus.recheck_enabled:Research.version+=' · 逐件起查'
     panel.ui.main(Research)
