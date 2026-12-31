@@ -11,7 +11,7 @@ lines.on('line',line=>{
   else{
     const ctx={performance:{timeOrigin:origin},location:new URL(url),getComputedStyle:()=>({visibility:'visible'}),URLSearchParams};
     if(arg.rows){
-      const lines=arg.rows.map(r=>group('td',[cell(arg.title),cell('PRIVATE'),cell('x '+r.surplusQuantity),cell('¥'+r.purchasePrice),cell('供应')]));
+      const lines=arg.rows.map(r=>group('td',[cell(arg.title),cell(r.userName??'PRIVATE'),cell('x '+r.surplusQuantity),cell('¥'+r.purchasePrice),cell('供应')]));
       const head=group('th',['饰品','买家','数量','求购单价','操作'].map(cell));
       ctx.document={querySelectorAll:s=>s==='[role=tabpanel]'?[group('tr',[head,...lines])]:
         s==='[role=tab][aria-selected=true]'?[cell('当前求购')]:[]};

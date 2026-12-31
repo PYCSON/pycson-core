@@ -1,6 +1,6 @@
 'use strict';
 // This function is serialized as fixed source. Never interpolate response or user data.
-function monumentTable(product=3){
+function monumentTable(product=3,withLabels=false){
   const target=['109917','109937','50146','2137'][product];
   const title=['格洛克 18 型','M4A1消音版','AWP','法玛斯'][product]+'（StatTrak™） | '+
     ['大金牙','蒸汽波','野火','纪念碑'][product]+' (久经沙场)';
@@ -21,13 +21,20 @@ function monumentTable(product=3){
     const c=select(row,'td');
     if(c.length!==5||c[0].innerText.trim()!==title||
        c[4].innerText.trim()!=='供应')return null;
-    // Deliberately skip cell 1, including its text, images and links.
+    // The extension never reads the buyer column.
     const n=/^x\s*([1-9]\d{0,2})$/.exec(c[2].innerText.trim());
     const p=/^¥\s*(0|[1-9]\d{0,7})(?:\.(\d{1,2}))?$/.exec(c[3].innerText.trim());
     if(!n||!p)return null;
     pairs.push([Number(p[1]+(p[2]||'').padEnd(2,'0')),Number(n[1])]);
   }
-  return {origin:Math.floor(performance.timeOrigin),pairs};
+  const view={origin:Math.floor(performance.timeOrigin),pairs};
+  if(withLabels){
+    // Desktop only. Read text only for actual collisions. No profile lookups.
+    const keys=pairs.map(x=>x.join('/'));
+    view.labels=keys.map((k,i)=>keys.indexOf(k)===keys.lastIndexOf(k)?null:
+      select(rows[i],'td')[1].innerText.trim().slice(0,129));
+  }
+  return view;
 }
 
 const Display=(()=>{

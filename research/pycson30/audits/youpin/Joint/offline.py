@@ -67,6 +67,31 @@ def offer(i,scenario,reading=1):
         if scenario=='partial_band':
             data[0]['userId']=data[4]['userId']
             data[0]['maxAbrade']=0.16
+    if i in (1,2) and scenario=='dual_rank':
+        for j in range(i+1):
+            data.append(dict(data[0],userName='PRIVATE'+str(j),purchasePrice=900,
+                             userId=84000010+j,purchaseNo=str(8800000000000000010+j)))
+        if reading==2:
+            data.reverse()
+    if i==2 and scenario.startswith('join_'):
+        for k,r in enumerate(data):
+            r['userName']='PRIVATE'+str(k)
+            if k<3:
+                r['purchasePrice']=900
+        if scenario=='join_collision':
+            data[0]['userName']=data[1]['userName']
+        if scenario=='join_repeat':
+            data[0]['userId']=data[1]['userId']
+        if scenario=='join_missing':
+            del data[0]['userId']
+        if scenario=='join_band':
+            data[0]['maxAbrade']=0.16
+        if reading==2:
+            if scenario=='join_switch':
+                data[0]['userId']=84000097
+            if scenario=='join_replace':
+                data[0]['purchaseNo']='8800000000000000099'
+            data.reverse()
     if i==3 and scenario.startswith('balance_'):
         if scenario=='balance_same':
             data.append(dict(data[0],purchaseNo='8800000000000000017',purchasePrice=900))
@@ -117,7 +142,7 @@ def offer(i,scenario,reading=1):
     <tbody><tr><td>...</td></tr></tbody></table></div><script>
     fetch("{PC}",{{method:"POST",body:JSON.stringify({request})}}).then(r=>r.json()).then(b=>{{
     document.querySelector('tbody').innerHTML=b.data.purchaseOrderResponseList.map(r=>
-    '<tr><td>{title}</td><td>PRIVATE</td><td>x '+r.surplusQuantity+'</td><td>¥'+r.purchasePrice+'</td><td>供应</td></tr>').join('');
+    '<tr><td>{title}</td><td>'+(r.userName??'PRIVATE')+'</td><td>x '+r.surplusQuantity+'</td><td>¥'+r.purchasePrice+'</td><td>供应</td></tr>').join('');
     }})</script>'''
     return html,body
 
@@ -178,7 +203,9 @@ async def simulate(browser,case):
         await ctx.close()
 
 
-CASES={**{'balance_'+s:'no_numeric_overlap' for s in
+CASES={'dual_rank':'conditional_candidates','join_ok':'ties_only','join_collision':'ties_only',
+       **{'join_'+s:'no_numeric_overlap' for s in ('repeat','switch','replace','missing','band')},
+       **{'balance_'+s:'no_numeric_overlap' for s in
           ('down','edit','owner','terms','same','wear','out')},
        'balance_rank':'conditional_candidates','separate':'conditional_candidates','stacked':'conditional_candidates',
        'partial_band':'conditional_candidates','ok':'conditional_candidates','gap':'no_whole_order_support',
@@ -191,12 +218,35 @@ CASES={**{'balance_'+s:'no_numeric_overlap' for s in
 
 def check_diagnostic(case,z):
     assert z['status']==CASES[case], z
-    assert not any(w in json.dumps(z) for w in ('pendingRanks','pendingSensitivity','whole_band','purchasePrice'))
+    assert not any(w in json.dumps(z) for w in ('pendingRanks','pendingTies','pendingSensitivity','tie_ranks','labels','whole_band','purchasePrice'))
     if 'ten' in z and 'unique' in z['ten']:
         bounds=z['ten']['rank_limit']
         assert bounds['supported_pairs']==z['ten']['unique']['joint_support']
         if not bounds['supported_pairs']:
             assert bounds['limits']=={}
+        tie=z['ten']['with_ties']
+        assert bounds['supported_pairs']<=tie['joint_support']<=z['ten']['grouped']['joint_support']
+        assert tie['rank_limit']['supported_pairs']==tie['joint_support']
+        if case=='dual_rank':
+            assert [r['stats']['closed_tie_rows'] for r in z['four']['items']]==[0,2,3,0]
+            assert tie['extra_pairs']==0 and tie['repriced_pairs']==28
+            assert bounds['limits']['stage']['gross234_cny']==[857,856,855]
+            stage=tie['rank_limit']['limits']['stage']
+            g=stage['gallery']
+            expected=[round((10*a+g*b+(10-g)*c)/20,5)
+                      for a,b,c in zip([857,856,855],[859,858,857],[900,859,858])]
+            assert stage['gross234_cny']==expected
+            print('dual rank control',g,bounds['limits']['stage']['gross234_cny'],expected,flush=True)
+        elif case.startswith('join_'):
+            assert all(r[2]['tie_matched_rows']==(0 if case=='join_collision' else 3) for r in z['reads'])
+            assert z['four']['items'][2]['stats']['closed_tie_rows']==(3 if case=='join_ok' else 0)
+            assert not bounds['supported_pairs']
+            assert tie['extra_pairs']==(28 if case=='join_ok' else 0)
+            assert tie['best_min_depth']==(5 if case=='join_ok' else 2)
+            print('tied control',case,z['ten']['unique']['best_min_depth'],
+                  tie['best_min_depth'],tie['extra_pairs'],flush=True)
+        else:
+            assert not tie['extra_pairs'] and not tie['repriced_pairs']
         alt=z['ten']['with_decrease']
         assert alt['rank_limit']['supported_pairs']==alt['joint_support']
         if case.startswith('balance_'):

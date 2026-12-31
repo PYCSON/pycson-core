@@ -63,7 +63,13 @@ const PC = (() => {
   }
   // Only the purchaseNo/userId path is supported by the specific PC reader.
   // Text may indicate a restriction. Never substitute it for numeric endpoints.
-  function nativeFields(r){
+  // Ephemeral equality check, never a user key. Refuse masking or truncation.
+  function label(s){
+    if(typeof s!=='string'||s.length>128||!s.trim()||
+       /[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069*＊…]|\.\.\./u.test(s))return null;
+    return s.trim();
+  }
+  function nativeFields(r,withLabels=false){
     if(!price(r)||!has(r,'purchasePrice')||!has(r,'surplusQuantity')||qty(r)!=='positive_field')return null;
     const surplus=count(r.surplusQuantity),total=count(r.purchaseNum),done=count(r.supplyQuantity);
     const partial=total!==null&&done!==null&&done>0&&total===surplus+done;
@@ -74,10 +80,10 @@ const PC = (() => {
     const limits=band==='range_fields'?[UU.fixed(r.minAbrade,9),UU.fixed(r.maxAbrade,9)]:null;
     // A second, diagnostic-only path requires three reconciled counters.
     const counters=total!==null&&done!==null&&!has(r,'quantity')?{total,done}:null;
-    return {surplus,counters,partial,band,text,limits,fen:UU.fixed(r.purchasePrice,2),signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
+    return {label:withLabels?label(r.userName):null,surplus,counters,partial,band,text,limits,fen:UU.fixed(r.purchasePrice,2),signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
   }
   const inc=(d,k)=>d[k]=(d[k]||0)+1;
-  function read(body,request,clock){
+  function read(body,request,clock,withLabels=false){
     check(obj(body)&&body.success!==false&&!body.error);
     for(const k of ['code','Code'])if(has(body,k))check([0,200,'0','200'].includes(body[k]));
     const box=one(body,['data','Data']);
@@ -133,7 +139,7 @@ const PC = (() => {
         const full=price(r)&&qty(r)==='positive_field'&&wear(r)==='range_fields'&&!request.custom;
         // Compare selected fields exactly. Never interpret field presence as eligibility.
         const terms=JSON.stringify(known.map(k=>[field(r,k)!==undefined,field(r,k)]));
-        const native=report.pc_source&&o==='purchaseNo'&&b==='userId'?nativeFields(r):null;
+        const native=report.pc_source&&o==='purchaseNo'&&b==='userId'?nativeFields(r,withLabels):null;
         map.set(n,{u,terms,full,index,native});
         users.add(u);if(full)complete.add(u);
       }
@@ -146,7 +152,7 @@ const PC = (() => {
       const raw=list.map(r=>{
         const total=count(r.purchaseNum),filled=count(r.supplyQuantity);
         const amount=one(r,['purchasePrice','unitPrice']);
-        return {fen:price(r)?Math.round(Number(amount)*100):null,
+        return {label:withLabels?label(r.userName):null,fen:price(r)?Math.round(Number(amount)*100):null,
           purchaseNum:total,quantity:count(r.quantity),
           surplusQuantity:nativeFields(r)?.surplus??null,
           difference:total!==null&&filled!==null&&total>=filled?total-filled:null,
@@ -157,12 +163,32 @@ const PC = (() => {
     priv.set(report,maps);
     return report;
   }
+  function tiedRows(raw,v){
+    if(!Array.isArray(v.labels)||v.labels.length!==raw.length)return [];
+    const shown=new Map(),source=new Map();
+    function add(map,key,value){
+      if(!map.has(key))map.set(key,[]);
+      map.get(key).push(value);
+    }
+    v.pairs.forEach(([p,n],i)=>add(shown,p+'/'+n,label(v.labels[i])));
+    raw.forEach((r,i)=>add(source,r.fen+'/'+r.surplusQuantity,i));
+    const sizes=raw.map(()=>0);
+    for(const [key,indices] of source){
+      const names=shown.get(key),n=indices.length;
+      if(n<2||names?.length!==n||new Set(names).size!==n||names.includes(null))continue;
+      const remaining=new Set(names);
+      if(indices.every(i=>remaining.delete(raw[i].label)))for(const i of indices)sizes[i]=n;
+    }
+    return sizes;
+  }
   function align(page,v,at,after){
     const tmp=display.get(page);
     if(!tmp?.raw)return;
     const m=Display.match(tmp.raw,v,page.clock,at,after);
+    if(m.fits?.surplusQuantity)m.tie=tiedRows(tmp.raw,v);
     display.set(page,m);
     page.table={status:m.status};
+    if(m.tie&&Array.isArray(v.labels))page.table.tie_matched_rows=m.tie.filter(Boolean).length;
     if(m.fits)Object.assign(page.table,{at:m.at,document_start:m.origin,
       unique_rows:m.unique,partial_rows:m.partial,models:Object.keys(m.fits)});
   }
@@ -174,7 +200,7 @@ const PC = (() => {
       !Object.hasOwn(view.fits,'purchaseNum');
     const rejectsTotal=screen&&(contradicts(a,left)||contradicts(b,right));
     const stable=new Set(),visible=new Set(),numeric=new Set(),textOnly=new Set(),partial=new Set();
-    const unique=[],grouped=[],decreases=[];
+    const unique=[],grouped=[],decreases=[],ties=new Map();
     let lower=0,higher=0,changed=0;
     for(const [n,p] of first||[]){
       const q=next?.get(n),x=p.native,y=q?.native;
@@ -199,6 +225,12 @@ const PC = (() => {
       // A tie is not evidence of a specific display row. Keep the two bounds separate.
       const span=screen&&x.limits?UU.band(a.product,...x.limits):null;
       if(span)grouped.push({span,code:p.u});
+      if(targets&&span&&x.label&&x.label===y.label&&left.tie[p.index]>1&&
+         left.tie[p.index]===right.tie[q.index]){
+        const key=x.fen+'/'+x.surplus;
+        if(!ties.has(key))ties.set(key,{size:left.tie[p.index],entries:[]});
+        ties.get(key).entries.push({span,code:p.u,fen:x.fen});
+      }
       if(!screen||!left.fits.surplusQuantity[p.index]||!right.fits.surplusQuantity[q.index])continue;
       if(span)unique.push({span,code:p.u,fen:x.fen});
       visible.add(p.u);
@@ -209,7 +241,10 @@ const PC = (() => {
     // A sweep may join adjacent intervals with different fifth users.
     // Require one unchanged order per user to cover the whole uncertainty band.
     // An account's high bid outside this ten's wear band cannot price its lower, valid bid.
-    const whole={unique:[],grouped:[],ranks:[],with_decrease:[],sensitivity:[]};
+    // A partial match is not enough, even if the rest of the page agrees.
+    const closed=[...ties.values()].filter(({size,entries})=>
+      size===entries.length&&new Set(entries.map(e=>e.code)).size===size);
+    const whole={unique:[],grouped:[],ranks:[],with_ties:[],tie_ranks:[],with_decrease:[],sensitivity:[]};
     const ladder=best=>best.size<5?null:[...best.values()].sort((a,b)=>b-a).slice(2,5);
     if(targets&&screen)for(const [low,high] of targets){
       const covers=({span:[l,h]})=>UU.cmp(l,low)<=0&&UU.cmp(high,h)<0;
@@ -220,13 +255,20 @@ const PC = (() => {
       whole.grouped.push(new Set(grouped.filter(covers).map(e=>e.code)).size);
       // Drop strongest buyer, then take residual ranks two through four.
       whole.ranks.push(ladder(best));
+      const joined=new Map(best);
+      for(const {entries} of closed)if(entries.every(covers)){
+        for(const e of entries)joined.set(e.code,Math.max(joined.get(e.code)??0,e.fen));
+      }
+      whole.with_ties.push(joined.size);
+      whole.tie_ranks.push(ladder(joined));
       // Add to the SAME map, so a second order cannot add a second buyer.
       for(const entry of decreases)if(covers(entry))
         best.set(entry.code,Math.max(best.get(entry.code)??0,entry.fen));
       whole.with_decrease.push(best.size);
       whole.sensitivity.push(ladder(best));
     }
-    return {...(targets&&screen?{whole_band:whole,reconciled_decrease_rows:decreases.length}:{}),
+    return {...(targets&&screen?{whole_band:whole,closed_tie_rows:closed.reduce((n,t)=>n+t.size,0),
+      reconciled_decrease_rows:decreases.length}:{}),
       five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
       path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
       changed_other_rows:changed,display_matched:screen,display_rejects_purchaseNum:rejectsTotal,

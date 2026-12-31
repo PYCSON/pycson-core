@@ -185,7 +185,7 @@ function displayRun(first,second,render=(rows)=>rows.map(r=>[Math.round(+r.purch
   const e=environment(),req=e.PC.bind(event());
   const pages=[first,second].map((rows,i)=>{
     const t=base+1000+3000*i;
-    const p=e.PC.read(msg(rows),req,clock(t));
+    const p=e.PC.read(msg(rows),req,clock(t),true);
     const v={origin:t-700,pairs:render(rows,i).reverse()};
     adjust(v,i);
     e.PC.align(p,v,t+300,base+i*1300);
@@ -431,4 +431,55 @@ test('no credit for unreconciled counts, edits, echoed ids, ambiguous or exhaust
     if(!r.display_matched)a.equal(r.whole_band,undefined);
     a.deepEqual(r.whole_band?.ranks,r.whole_band?.sensitivity);
   }
+});
+
+function tiedControl(edit=()=>{},screen=()=>{}){
+  const b=nativeBook().map((r,i)=>({...r,surplusQuantity:1,userName:'PRIVATE'+i,
+    purchasePrice:i<3?90:40+i,minAbrade:0.15,maxAbrade:0.38}));
+  const c=structuredClone(b);
+  edit(b,c);
+  c.reverse();
+  const z=displayRun(b,c,shownSurplus,(v,i)=>{
+    v.labels=(i?c:b).map(r=>r.userName).reverse();
+    screen(v,i);
+  },[[[40,100],[41,100]]]);
+  a(!/PRIVATE|9701234|900000000000/.test(JSON.stringify(z)));
+  a.equal(z.pair.verified_buyers,0);a(!z.pair.locked);a.equal(z.pair.ev,null);
+  return z.pair.pc_surplus;
+}
+test('tied rows require exact sets regardless of display and raw ordering',()=>{
+  const r=tiedControl(undefined,(v,i)=>{if(i)[v.labels[0],v.labels[1]]=[v.labels[1],v.labels[0]]});
+  a.equal(r.closed_tie_rows,3);
+  a.deepEqual(r.whole_band.unique,[3]);
+  a.deepEqual(r.whole_band.with_ties,[6]);
+  a.deepEqual(r.whole_band.tie_ranks,[[9000,4500,4400]]);
+  a.deepEqual(r.whole_band.sensitivity,[null]);
+});
+test('one invalid label, swapped account binding or changed terms veto the entire group',()=>{
+  for(const label of ['',null,4,'PRIVATE1','OTHER','x*','x…','x...','x\u200b','x\u202e','x'.repeat(129)]){
+    const r=tiedControl(undefined,(v,i)=>{if(i)v.labels[0]=label});
+    a.equal(r.closed_tie_rows,0);
+  }
+  for(const edit of [
+    (b,c)=>{[c[0].userName,c[1].userName]=[c[1].userName,c[0].userName]},
+    (b,c)=>{c[1].unknownCondition=true},
+    (b,c)=>{c[0].purchaseNo=c[1].purchaseNo},
+    (b,c)=>{c[0].surplusQuantity=2},
+    (b,c)=>{for(const rows of [b,c])rows[0].userName='x*'}
+  ])a.equal(tiedControl(edit).closed_tie_rows,0);
+});
+test('account dedup across tied and ordinary groups changes price, never adds a sixth buyer',()=>{
+  const r=tiedControl((b,c)=>{for(const rows of [b,c])rows[5].userId=rows[0].userId});
+  a.deepEqual(r.whole_band.with_ties,[5]);
+  a.deepEqual(r.whole_band.tie_ranks,[[9000,4400,4300]]);
+  const s=tiedControl((b,c)=>{for(const rows of [b,c])rows[0].maxAbrade=0.16});
+  a.deepEqual(s.whole_band.with_ties,[3]);
+});
+test('desktop reads buyer text only for ties, extension never does',()=>{
+  const scope=table([[4000,1],[4000,1],[4000,2]],55,(_,rows)=>{
+    for(const j of [0,1])rows[j].querySelectorAll('td')[1]={...rows[j],innerText:'PRIVATE'+j};
+  });
+  const read=mode=>JSON.parse(JSON.stringify(vm.runInNewContext(src('display')+'\nmonumentTable(3,'+mode+')',{...scope})));
+  a.deepEqual(read(true).labels,['PRIVATE0','PRIVATE1',null]);
+  a.equal(read(false).labels,undefined);
 });

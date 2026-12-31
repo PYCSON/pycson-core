@@ -152,7 +152,7 @@ async def book(page, i, local, begin):
     clock = dict(startedDateTime=math.floor(tm['startTime']), time=math.ceil(tm['responseEnd'])+1,
                  response=dict(headers=[h for h in await rsp.headers_array()
                                         if h['name'].lower() in ('age','date')]))
-    handle = await page.wait_for_function('i=>{'+TABLE+'\nreturn monumentTable(i)}',
+    handle = await page.wait_for_function('i=>{'+TABLE+'\nreturn monumentTable(i,true)}',
                                           arg=i, polling=80, timeout=2800)
     table = await handle.json_value()
     at = now()
@@ -215,7 +215,10 @@ async def once(browser, context, *, debug_fixture=False):
             report, targets = supplements(history, pins, purchases)
             audit = await local.evaluate('b=>finishBatch(b)', dict(begin=begin, targets=targets))
             ranks = audit.pop('pendingRanks', None)
-            sensitivity = audit.pop('pendingSensitivity', None)
+            alternatives = [
+                ('with_ties', audit.pop('pendingTies', None), 'conditional_tied_label_join_only_zero_exit_fees'),
+                ('with_decrease', audit.pop('pendingSensitivity', None),
+                 'hypothetical_reconciled_decrease_included_zero_exit_fees')]
             out['four'] = audit
             check('unique' in audit, audit['status'])
             out['ten'] = report
@@ -226,17 +229,20 @@ async def once(browser, context, *, debug_fixture=False):
                 limits = evaluate(purchases, ranks)
                 check(limits['supported_pairs'] == report['unique']['joint_support'], 'rank_mismatch')
                 report['rank_limit'] = limits
-                check(sensitivity is not None, 'missing_sensitivity')
-                alt = evaluate(purchases, sensitivity)
-                alt['scope'] = 'hypothetical_reconciled_decrease_included_zero_exit_fees'
-                check(alt['supported_pairs'] == report['with_decrease']['joint_support']
-                      >= limits['supported_pairs'], 'sensitivity_mismatch')
-                check(all(b is not None for a, b in zip(ranks, sensitivity) if a is not None),
-                      'lost_stable_pair')
-                report['with_decrease'].update(
-                    extra_pairs=alt['supported_pairs']-limits['supported_pairs'],
-                    repriced_pairs=sum(a is not None and a != b for a, b in zip(ranks, sensitivity)),
-                    rank_limit=alt)
+                for mode, sensitivity, scope in alternatives:
+                    check(sensitivity is not None, 'missing_sensitivity')
+                    alt = evaluate(purchases, sensitivity)
+                    alt['scope'] = scope
+                    check(alt['supported_pairs'] == report[mode]['joint_support']
+                          >= limits['supported_pairs'], 'sensitivity_mismatch')
+                    check(all(b is not None for a, b in zip(ranks, sensitivity) if a is not None),
+                          'lost_stable_pair')
+                    if mode == 'with_ties':
+                        check(alt['supported_pairs'] <= report['grouped']['joint_support'], 'tie_overflow')
+                    report[mode].update(
+                        extra_pairs=alt['supported_pairs']-limits['supported_pairs'],
+                        repriced_pairs=sum(a is not None and a != b for a, b in zip(ranks, sensitivity)),
+                        rank_limit=alt)
             out['outer_unique'] = clip(audit['unique'],pins)
             out['outer_grouped'] = clip(audit['grouped'],pins)
             if not out['outer_grouped']:
