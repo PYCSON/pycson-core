@@ -5,6 +5,7 @@ from collections import Counter
 from fractions import Fraction as F
 import json
 import math
+from itertools import combinations
 from pathlib import Path
 import time
 
@@ -66,6 +67,31 @@ def clip(bands, pins):
         if x < y:
             out.append([str(x),str(y)])
     return out
+
+
+def supplements(history, pins):
+    """First-read pairs only. Preserve listing, price, wear, and delivery on both rechecks."""
+    pinned = {r[0] for rows in pins for r in rows}
+    keep = []
+    for i in range(2):
+        common = None
+        for read in history:
+            counts = Counter(r[1] for r in read[i])
+            valid = {tuple(r) for r in read[i] if r[3] and counts[r[1]] == 1 and r[0] not in pinned}
+            common = valid if common is None else common & valid
+        keep.extend((i, r[1]) for r in sorted(common))
+    n = len(keep)
+    report = dict(retained_extras=n, pairs=n*(n-1)//2)
+    if report['pairs'] > 512:
+        return dict(report, status='too_many_pairs'), None
+    base = [(i, r[1]) for i, rows in enumerate(pins) for r in rows]
+    targets = []
+    for pair in combinations(keep, 2):
+        # Normalized mean in units of 1/200000. Enclose +/- one display tick.
+        ten = base + list(pair)
+        endpoints = [[sum((w+sign)*(5,2)[i] for i,w in ten), 200000] for sign in (-1,1)]
+        targets.append(endpoints)
+    return dict(report, status='evaluated' if targets else 'no_pair'), targets
 
 
 def sequence(phases, begin):
@@ -152,6 +178,7 @@ async def once(browser, context, *, debug_fixture=False):
         begin = out['begin'] = now()
         mono = time.monotonic()
         pins = None
+        history = []
         async def run():
             nonlocal pins
             for j in range(5):
@@ -170,18 +197,34 @@ async def once(browser, context, *, debug_fixture=False):
                     await parallel(p.close() for p in exits[j//2])
                 else:
                     seen = anchor(values,pins)
+                    history.append(values)
                     out['checks'].append(list(map(len,seen)))
                     check(list(map(len,seen))==[2,6], 'originals_changed')
                     if pins is None:
                         pins = seen
                 sequence(out['stages'],begin)
                 check(abs((time.monotonic()-mono)*1000-(now()-begin)) < 100, 'clock_step')
-            audit = out['four'] = await local.evaluate('b=>finishBatch(b)',begin)
+            report, targets = supplements(history, pins)
+            audit = out['four'] = await local.evaluate('b=>finishBatch(b)', dict(begin=begin, targets=targets))
             check('unique' in audit, audit['status'])
+            out['ten'] = report
+            if targets is not None:
+                check('ten' in audit, 'missing_ten_counts')
+                report.update(audit.pop('ten'))
             out['outer_unique'] = clip(audit['unique'],pins)
             out['outer_grouped'] = clip(audit['grouped'],pins)
-            out['status'] = ('conditional_candidates' if out['outer_unique'] else
-                             'ties_only' if out['outer_grouped'] else 'no_numeric_overlap')
+            if not out['outer_grouped']:
+                out['status'] = 'no_numeric_overlap'
+            elif targets is None:
+                out['status'] = 'too_many_pairs'
+            elif not targets:
+                out['status'] = 'no_retained_pair'
+            elif report['unique']['joint_support']:
+                out['status'] = 'conditional_candidates'
+            elif report['grouped']['joint_support']:
+                out['status'] = 'ties_only'
+            else:
+                out['status'] = 'no_whole_order_support'
         await asyncio.wait_for(run(),30)
     except Stop as exc:
         out['status'] = str(exc)

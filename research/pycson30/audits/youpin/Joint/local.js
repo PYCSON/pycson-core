@@ -18,13 +18,27 @@ function accept({i,request,body,clock,table,at,begin}){
     text_only_positive:p.pc_source?.text_only_rows??null,
     user:p.shapes.userId,wear:p.wear,quantity:p.quantity};
 }
-function finishBatch(begin){
+function finishBatch({begin,targets}){
   const items=batch.map((pages,i)=>{
     if(pages.length!==2)throw Error('reads');
-    const pair=PC.compare(...pages);
+    const pair=PC.compare(...pages,targets);
     const r=Four.digest(i,{reason:'two_reads',pages,pair});
     pages.forEach(PC.forget);
     return r;
   });
-  return Four.evaluate(items,begin);
+  const result=Four.evaluate(items,begin);
+  const counts=items.map(item=>item.stats?.whole_band);
+  for(const item of items)if(item.stats)delete item.stats.whole_band;
+  if(result.unique&&targets&&counts.every(Boolean)){
+    result.ten={};
+    for(const mode of ['unique','grouped']){
+      const depths=targets.map((_,j)=>counts.map(row=>row[mode][j]));
+      result.ten[mode]={
+        product_support:[0,1,2,3].map(i=>depths.filter(r=>r[i]>=5).length),
+        joint_support:depths.filter(r=>r.every(n=>n>=5)).length,
+        best_min_depth:depths.reduce((n,r)=>Math.max(n,Math.min(...r)),0)
+      };
+    }
+  }
+  return result;
 }

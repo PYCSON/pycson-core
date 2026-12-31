@@ -163,7 +163,7 @@ const PC = (() => {
     if(m.fits)Object.assign(page.table,{at:m.at,document_start:m.origin,
       unique_rows:m.unique,partial_rows:m.partial,models:Object.keys(m.fits)});
   }
-  function nativePair(a,b,left,right,models){
+  function nativePair(a,b,left,right,models,targets){
     const path='purchaseNo/userId',first=priv.get(a).get(path),next=priv.get(b).get(path);
     const screen=models.includes('surplusQuantity');
     // A missing total or supply count cannot falsify the total model.
@@ -194,14 +194,23 @@ const PC = (() => {
       if(x.band==='range_fields')numeric.add(p.u);
       if(x.band==='missing'&&x.text)textOnly.add(p.u);
     }
-    return {five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
+    // A sweep may join adjacent intervals with different fifth users.
+    // Require one unchanged order per user to cover the whole uncertainty band.
+    const depth=rows=>targets.map(([low,high])=>{
+      const users=new Set();
+      for(const {span:[l,h],code} of rows)
+        if(UU.cmp(l,low)<=0&&UU.cmp(high,h)<0)users.add(code);
+      return users.size;
+    });
+    return {...(targets&&screen?{whole_band:{unique:depth(unique),grouped:depth(grouped)}}:{}),
+      five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
       path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
       changed_other_rows:changed,display_matched:screen,display_rejects_purchaseNum:rejectsTotal,
       partial_display_codes:screen?partial.size:null,
       unique_display_codes:screen?visible.size:null,numeric_range_codes:screen?numeric.size:null,
       text_without_range_codes:screen?textOnly.size:null};
   }
-  function compare(a,b){
+  function compare(a,b,targets=null){
     const x=a.clock,y=b.clock;
     const result={status:'time_unproven',links:[],verified_buyers:0,eligible_windows:0,locked:false,ev:null};
     if(!x||!y||x.end>=y.start||y.end-x.start>30000||y.date<=x.date||
@@ -214,7 +223,7 @@ const PC = (() => {
     const models=bound?Object.keys(left.fits).filter(k=>right.fits[k]):[];
     if(a.table||b.table)result.table_models=models;
     if(a.pc_source&&b.pc_source&&!a.filtered_or_extra&&!b.filtered_or_extra)
-      result.pc_surplus=nativePair(a,b,left,right,models);
+      result.pc_surplus=nativePair(a,b,left,right,models,targets);
     for(const [path,first] of priv.get(a)){
       const next=priv.get(b).get(path),same=new Set(),full=new Set();
       const joined=new Map(models.map(k=>[k,new Set()]));

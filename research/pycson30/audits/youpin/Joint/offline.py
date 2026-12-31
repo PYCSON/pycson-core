@@ -32,6 +32,8 @@ def wax(i,change):
     html = f'<h1>{title}</h1><div class="sale-rows-list">'
     for k in range(8):
         n = str(70000000000+i*10+k)
+        if change=='extras' and k>=[2,6][i]:
+            n = str(71000000000+i*10+k)
         if change=='replace' and k==0:
             n = str(79999999999-i)
         price='3.98' if change=='reprice' and k==0 else '4.99'
@@ -58,6 +60,14 @@ def offer(i,scenario):
                purchasePrice=855+k,surplusQuantity=1,minAbrade=0.15,maxAbrade=0.38)
           for k in range(5)]
     if i==1:
+        if scenario=='gap':
+            for r in data:
+                r.update(minAbrade=0.249,maxAbrade=0.252)
+        if scenario=='relay':
+            # Fifth account changes precisely at .24705 after guarding.
+            data.append(dict(data[4],userId=84000005,purchaseNo='8800000000000000005',
+                             purchasePrice=860,minAbrade=0.24655,maxAbrade=0.24775))
+            data[4]['maxAbrade']=0.24755
         if scenario=='ties':
             data[0]['purchasePrice']=856
         if scenario=='repeat':
@@ -140,7 +150,8 @@ async def simulate(browser,case):
         await ctx.close()
 
 
-CASES={'ok':'conditional_candidates','replace':'originals_changed',
+CASES={'ok':'conditional_candidates','gap':'no_whole_order_support',
+       'extras':'no_retained_pair','relay':'no_whole_order_support','replace':'originals_changed',
        'reprice':'originals_changed','delay':'originals_changed','ties':'ties_only',
        'repeat':'no_numeric_overlap','unreachable':'no_numeric_overlap',
        'anonymous':'no_numeric_overlap','stale':'unbound','text_only':'no_numeric_overlap',
@@ -149,6 +160,17 @@ CASES={'ok':'conditional_candidates','replace':'originals_changed',
 
 def check_diagnostic(case,z):
     assert z['status']==CASES[case], z
+    if case in ('ok','gap','extras','relay','ties','repeat','anonymous','text_only'):
+        t=z['ten']
+        assert t['pairs']==(0 if case=='extras' else 28), t
+        assert t['unique']['joint_support']==(28 if case=='ok' else 0), t
+        assert t['grouped']['joint_support']==(28 if case in ('ok','ties') else 0), t
+        if case=='relay':
+            assert t['unique']['best_min_depth']==4 and z['outer_unique'], z
+        if case=='gap':
+            assert t['unique']['product_support']==[28,0,28,28], t
+        if case=='extras':
+            assert t['status']=='no_pair', t
     if case in ('extra','filtered'):
         assert len(z['reads'])==1 and len(z['reads'][0])==4 and 'four' not in z
         assert [p['filtered_or_extra'] for p in z['reads'][0]]==[False,True,False,False]
