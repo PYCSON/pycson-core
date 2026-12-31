@@ -174,13 +174,18 @@ def assess(db,seq):
         if 'pair4' in route:
             import focuspair
             report['pair4']=focuspair.assess(route['pair4'],start,stop,chosen,report['wear_screen'],groups)
+            keys=join.read_frame('asks',b[5],b[6])
+            diagnostic=None
             if 'midpoint' in route['pair4']:
                 import focusmid
-                keys=join.read_frame('asks',b[5],b[6])
                 focusmid.gate(report['pair4'],route['pair4']['midpoint'],b[2],keys,chosen,selected)
             if 'first_curve' in route['wear4']:
                 import focusfloor
-                focusfloor.attach(db,pin,stop,report,route,chosen,lots,join.read_frame('asks',b[5],b[6]))
+                diagnostic=focusfloor.attach(db,pin,stop,report,route,chosen,lots,keys)
             import focusflow
             focusflow.attach(report)
+            if 'require_close' in route:
+                import focusclose
+                check(route['require_close'] is True and not (selected and diagnostic))
+                focusclose.gate(report,route['pair4'].get('closing'),keys,chosen,selected or diagnostic or ())
     return dict(report,status='screen_only' if min(depth)>=5 else 'depth_unproven')

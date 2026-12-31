@@ -46,6 +46,13 @@ def verify(mid,bounds,anchor,keys,base,pair):
     _,before,after,_=bounds
     if not (mid['anchor']==anchor and before<mid['begin']<=mid['end']<after-1000):
         return dict(status='clock_or_cache')
+    proof=review_states(mid,keys,base,pair)
+    if 'end' in proof:
+        proof.update(second_cache_margin_ms=after-mid['end']-1000,continuous_presence_proven=False)
+    return proof
+
+
+def review_states(mid,keys,base,pair):
     states=mid['states']
     if set(states)!=set(keys):return dict(status='anchor_mismatch')
     check(all(t in ('same','lower','absent','duplicate','title','delivery','wear','paint','price')
@@ -60,8 +67,7 @@ def verify(mid,bounds,anchor,keys,base,pair):
     extra=review(pair)
     status=('base_short' if first['held']!=8 else
             'supplement_short' if extra['held']!=len(pair) else 'visible')
-    return dict(status=status,base=first,supplements=extra,begin=mid['begin'],end=mid['end'],
-                second_cache_margin_ms=after-mid['end']-1000,continuous_presence_proven=False)
+    return dict(status=status,base=first,supplements=extra,begin=mid['begin'],end=mid['end'])
 
 
 def gate(result,mid,anchor,keys,chosen,pair):

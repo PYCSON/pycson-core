@@ -33,6 +33,7 @@ class Focus(feed.Feed):
     pair_enabled=False
     triple_enabled=False
     floor_enabled=False
+    close_enabled=False
 
     def spacing(self):
         if self.triple_enabled and self.pair_enabled and len(self.groups or ())==3:
@@ -138,6 +139,16 @@ class Focus(feed.Feed):
         if self.floor_enabled and comparison['status']=='read_twice':
             import focusfloor
             comparison['retention']=focusfloor.curve(right,left)
+        if self.close_enabled and comparison['status']=='read_twice':
+            # Keep the original spacing, including time spent on own-order pages.
+            # Only a completed check inside the original 30 s counts.
+            if now()+self.spacing()<self.open_start+30:
+                self._wait()
+                tail=ms(now())
+                if end<tail<ms(self.open_start)+30000:
+                    raw=self._request('复读后原件核验',ids=[r['id'] for r in self.material])
+                    comparison['closing']=focusmid.capture(
+                        self.material,raw,self.item_alias,ms(self.open_start),tail,ms(now()))
         return dict(comparison,bounds=[*bounds,start,end],second_page=stats,midpoint=mid,
                     second_groups=trace if self.groups else None)
 
@@ -214,6 +225,7 @@ class Focus(feed.Feed):
             if self.floor_enabled and not details.get('conflict'):
                 import focusfloor
                 data['scope319']['wear4']['first_curve']=focusfloor.curve(current)
+            if self.close_enabled:data['scope319']['require_close']=True
             data['scope319']['pair4']=self._pair
             if self.groups:
                 data['scope319']['first_groups']=self.trace
@@ -312,8 +324,12 @@ def display(report,backlog=False,wide=True):
     if Focus.pair_enabled:
         label='原单复见' if q.get('pair4',{}).get('status')=='original_twice' else '双读待核验'
     detail=q.get('wear_screen',{}).get('status','未核对')
+    held=f"原八件留存 {q.get('retained','未知')}"
+    closing=q.get('pair4',{}).get('closing')
+    if closing:
+        held=f"末次原底料 {closing.get('base',{}).get('held','未知')}/8  {closing['status']}"
     return label,(f"含限磨单的十件初筛   {detail}   下列账号数仅计无条件单。\n"
-                  f"四品首屏账号组   {depth}    原八件留存 {q.get('retained','未知')}    {q['status']}\n"
+                  f"四品首屏账号组   {depth}    {held}    {q['status']}\n"
                   "顺序为 Gold Toof、Vaporwave、Wildfire、Commemoration。仅初筛。下方为原研究估值。\n"+text)
 
 
@@ -327,9 +343,11 @@ class Research(panel.Research):
 
 
 if __name__=='__main__':
-    if sys.argv[1:] in (['--pair'],['--triple'],['--floor']):
+    if sys.argv[1:] in (['--pair'],['--triple'],['--floor'],['--close']):
         Focus.pair_enabled=True
-        Focus.floor_enabled=sys.argv[1:]==['--floor']
+        Focus.close_enabled=sys.argv[1:]==['--close']
+        Focus.floor_enabled=Focus.close_enabled or sys.argv[1:]==['--floor']
         Focus.triple_enabled=Focus.floor_enabled or sys.argv[1:]==['--triple']
         Research.version='3.19 四品同窗双读'+(' · 三组' if Focus.triple_enabled else '')
+        if Focus.close_enabled:Research.version+=' · 末次复核'
     panel.ui.main(Research)

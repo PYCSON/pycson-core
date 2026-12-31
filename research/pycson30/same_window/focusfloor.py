@@ -109,3 +109,4 @@ def attach(db,pin,stop,report,route,chosen,lots,keys):
     second,same=index(raw['retention'],2)(F(result['x']))
     check(all(n<=min(5,a,b) for n,a,b in zip(same,result['first'],second)))
     result.update(second=second,unchanged_top5=same,missing_again=shortage(second))
+    return pair
