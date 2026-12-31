@@ -1,0 +1,137 @@
+"""Local Chromium + synthetic network/DOM. All requests fulfilled or aborted in memory."""
+import asyncio
+from email.utils import formatdate
+import json
+import argparse
+import time
+from collections import Counter
+
+from observe import WAX, UU, PC, Stop, once, sequence, anchor
+
+
+def check_safety():
+    for times,reason in [([[[101,102],[101,103]],[[103,104]]*4],'stage_overlap'),
+                         ([[[101,102],[101,30101]]],'outside_30s')]:
+        try:
+            sequence(times,100)
+        except Stop as e:
+            assert str(e)==reason
+        else:
+            raise AssertionError(reason)
+    try:
+        anchor([[['1',2000,500,True]]*2,[]])
+    except Stop as e:
+        assert str(e)=='duplicate_listing'
+    else:
+        raise AssertionError('listing')
+    return ['stage_overlap','outside_30s','duplicate_listing']
+
+
+def wax(i,change):
+    title=['StatTrak™ AUG | Death by Puppy (Field-Tested)','StatTrak™ UMP-45 | Neo-Noir (Well-Worn)'][i]
+    html = f'<h1>{title}</h1><div class="sale-rows-list">'
+    for k in range(8):
+        n = str(70000000000+i*10+k)
+        if change=='replace' and k==0:
+            n = str(79999999999-i)
+        price='3.98' if change=='reprice' and k==0 else '4.99'
+        minutes='5m' if change=='delay' and k==0 else '1m'
+        html+=f'''<div class="sale-order-row"><a href="{WAX[i]}?id={n}"></a>
+        <div>{['FT','WW'][i]}</div><div>0.{[2010,3910][i]+k}</div>
+        <div>${price}</div><div>{minutes}</div><button aria-label="Add to cart"></button></div>'''
+    return html+'</div>'
+
+
+def offer(i,scenario):
+    id_=int(UU[i].split('=')[-1])
+    title=['格洛克 18 型','M4A1消音版','AWP','法玛斯'][i]+'（StatTrak™） | '+['大金牙','蒸汽波','野火','纪念碑'][i]+' (久经沙场)'
+    data=[dict(templateId=id_,userId=84000000+k,purchaseNo=str(8800000000000000000+k),
+               purchasePrice=855+k,surplusQuantity=1,minAbrade=0.15,maxAbrade=0.38)
+          for k in range(5)]
+    if i==1:
+        if scenario=='ties':
+            data[0]['purchasePrice']=856
+        if scenario=='repeat':
+            data[0]['userId']=84000001
+        if scenario=='unreachable':
+            for r in data:
+                r['maxAbrade']=0.20
+        if scenario=='anonymous':
+            for r in data:
+                del r['userId']
+    body={'data':{'purchaseOrderResponseList':data}}
+    request=json.dumps(dict(templateId=id_,pageIndex=1,pageSize=30))
+    html=f'''<div role="tab" aria-selected="true">当前求购</div><div role="tabpanel">
+    <table><thead><tr><th>饰品</th><th>买家</th><th>数量</th><th>求购单价</th><th>操作</th></tr></thead>
+    <tbody><tr><td>...</td></tr></tbody></table></div><script>
+    fetch("{PC}",{{method:"POST",body:JSON.stringify({request})}}).then(r=>r.json()).then(b=>{{
+    document.querySelector('tbody').innerHTML=b.data.purchaseOrderResponseList.map(r=>
+    '<tr><td>{title}</td><td>PRIVATE</td><td>x 1</td><td>¥'+r.purchasePrice+'</td><td>供应</td></tr>').join('');
+    }})</script>'''
+    return html,body
+
+
+async def simulate(browser,case):
+    ctx=await browser.new_context(service_workers='block')
+    cnt=Counter()
+    async def fixture(route):
+        req=route.request
+        u=req.url
+        cnt[u]+=1
+        if u in WAX:
+            j=cnt[u]
+            change=case if (j==2 and case!='delay') or (j==3 and case=='delay') else ''
+            html=wax(WAX.index(u),change)
+        elif u in UU:
+            if cnt[u]==2:
+                await asyncio.sleep(1.05)
+            html=offer(UU.index(u),case)[0]
+        elif u==PC:
+            i=UU.index(req.frame.url)
+            await route.fulfill(json=offer(i,case)[1],headers={
+                'Access-Control-Allow-Origin':'https://www.youpin898.com',
+                'date':formatdate(time.time(),usegmt=True),'age':'300' if case=='stale' else '0'})
+            return
+        else:
+            await route.abort()
+            return
+        await route.fulfill(content_type='text/html; charset=utf-8',body=html)
+    await ctx.route('**/*',fixture)
+    try:
+        z=await once(browser,ctx)
+        print(case,z['status'],z['checks'],cnt[PC],flush=True)
+        assert all(x not in json.dumps(z) for x in ('PRIVATE','7000000000','880000000000','8400000'))
+        assert z['ev'] is None and z['locked'] is False and not z['verified_buyers']
+        if case in ('replace','reprice','stale'):
+            assert cnt[PC]==4
+        else:
+            assert cnt[PC]==8
+        if case=='unreachable':
+            assert z['four']['unique'] and not z['outer_unique']
+        return z['status']
+    finally:
+        await ctx.close()
+
+
+async def main():
+    from playwright.async_api import async_playwright
+    print('SYNTHETIC ONLY',check_safety())
+    async with async_playwright() as pw:
+        parser=argparse.ArgumentParser()
+        parser.add_argument("--browser", choices=["msedge","chrome","chromium"],default="msedge")
+        browser=await pw.chromium.launch(channel=parser.parse_args().browser)
+        print('Chromium',browser.version)
+        try:
+            for case,expected in [('ok','conditional_candidates'),('replace','originals_changed'),
+                                  ('reprice','originals_changed'),('delay','originals_changed'),
+                                  ('ties','ties_only'),('repeat','no_numeric_overlap'),
+                                  ('unreachable','no_numeric_overlap'),('anonymous','no_numeric_overlap'),
+                                  ('stale','unbound')]:
+                assert await simulate(browser,case)==expected,case
+        finally:
+            await browser.close()
+    print('PASS')
+
+
+if __name__=='__main__':
+    asyncio.run(main())

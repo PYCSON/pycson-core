@@ -1,0 +1,218 @@
+"""One public, anonymous browser observation. No order submission or API replay."""
+import argparse
+import asyncio
+from collections import Counter
+from fractions import Fraction as F
+import json
+import math
+from pathlib import Path
+import time
+
+HERE = Path(__file__).resolve().parent
+WAX = ['https://waxpeer.com/'+s+'/item' for s in (
+    'stattrak-aug-death-by-puppy-field-tested', 'stattrak-ump-45-neo-noir-well-worn')]
+UU = ['https://www.youpin898.com/market/goods-list?gameId=730&listType=20&templateId='+s
+      for s in ('109917', '109937', '50146', '2137')]
+PC = 'https://api.youpin898.com/api/youpin/bff/trade/purchase/order/getTemplatePurchaseOrderListPC'
+WAX_JS = (HERE/'wax.js').read_text(encoding='utf8')
+TABLE = (HERE.parent/'Panel/display.js').read_text(encoding='utf8').split('const Display=')[0]
+LOCAL = '\n'.join((HERE.parent/'Panel'/f).read_text(encoding='utf8')
+                  for f in ('audit.js', 'display.js', 'pc.js', 'four.js')) + '\n' + (HERE/'local.js').read_text(encoding='utf8')
+
+
+def now():
+    return time.time_ns()//1000000
+
+
+class Stop(Exception):
+    pass
+
+
+def check(condition, reason):
+    if not condition:
+        raise Stop(reason)
+
+
+def anchor(books, saved=None):
+    ids = [r[0] for book in books for r in book]
+    check(len(ids) == len(set(ids)), 'duplicate_listing')
+    result = []
+    for i, n in enumerate((2, 6)):
+        counts = Counter(row[1] for row in books[i])
+        valid = sorted((r for r in books[i] if r[3] and counts[r[1]] == 1), key=lambda r:r[1])
+        # Never select a substitute, even if cheaper.
+        if saved is None:
+            check(len(valid) >= n, 'short_anchor')
+            result.append(valid[:n])
+        else:
+            result.append([r for r in saved[i] if r in valid])
+    return result
+
+
+def outer(pins):
+    # Conditional relaxation only: +/- one unit of displayed wear. Both missing
+    # items may take any normalized wear between minimum allowed and 1.
+    def total(delta):
+        return sum(F(max(w+delta, (1500,3800)[i]), (4000,10000)[i])
+                   for i, rows in enumerate(pins) for _,w,*_ in rows)
+    return (total(-1)+2*F(3,8))/10, (total(1)+2)/10
+
+
+def clip(bands, pins):
+    lo, hi = outer(pins)
+    out = []
+    for a,b in bands:
+        x,y = max(F(*a),lo),min(F(*b),hi)
+        if x < y:
+            out.append([str(x),str(y)])
+    return out
+
+
+def sequence(phases, begin):
+    last = begin
+    for phase, n in zip(phases, (2,4,2,4,2)):
+        check(len(phase)==n and all(last < a <= b for a,b in phase), 'stage_overlap')
+        last = max(b for a,b in phase)
+        check(last-begin <= 30000, 'outside_30s')
+
+
+async def navigate(page, url):
+    response = await (page.reload(wait_until='domcontentloaded') if page.url == url else
+                      page.goto(url, wait_until='domcontentloaded'))
+    check(response and response.status == 200 and response.url == page.url == url, 'navigation')
+    check(not await page.locator('iframe[src*="captcha" i]:visible, input[type=password]:visible').count(),
+          'access_prompt')
+
+
+async def material(page, i):
+    await navigate(page, WAX[i])
+    handle = await page.wait_for_function(WAX_JS, arg=i, polling=80, timeout=6000)
+    data = await handle.json_value()
+    rows = data['rows']
+    check(page.url==WAX[i] and len(rows)<=200 and all(
+        len(r)==4 and type(r[0]) is str and r[0].isascii() and r[0].isdigit()
+        and 1<=len(r[0])<=25 and type(r[1]) is int and (1500,3800)[i]<=r[1]<(3800,4500)[i]
+        and type(r[2]) is int and 0<r[2]<100000000 and type(r[3]) is bool
+        for r in rows), 'material_shape')
+    return [data['origin'],now()], rows
+
+
+async def book(page, i, local, begin):
+    # A new page per read prevents late events crossing into another round.
+    matches = []
+    def observe(request):
+        if request.method == 'POST' and request.url == PC:
+            matches.append(request)
+    page.on('request', observe)
+    async with page.expect_response(lambda r:r.url==PC and r.request.method=='POST', timeout=15000) as event:
+        await navigate(page, UU[i])
+    rsp = await event.value
+    check(rsp.status==200 and not rsp.from_service_worker and
+          rsp.headers.get('content-type','').split(';')[0].lower()=='application/json', 'access_or_format')
+    req = rsp.request
+    check(req.frame==page.main_frame and not req.redirected_from, 'request_origin')
+    payload = await rsp.body()
+    await rsp.finished()
+    check(len(payload)<=524288 and req.post_data and len(req.post_data)<8192, 'unbound_body')
+    tm = req.timing
+    check(tm['responseEnd'] >= 0 and tm['startTime']>0, 'missing_time')
+    clock = dict(startedDateTime=math.floor(tm['startTime']), time=math.ceil(tm['responseEnd'])+1,
+                 response=dict(headers=[h for h in await rsp.headers_array()
+                                        if h['name'].lower() in ('age','date')]))
+    handle = await page.wait_for_function('i=>{'+TABLE+'\nreturn monumentTable(i)}',
+                                          arg=i, polling=80, timeout=2800)
+    table = await handle.json_value()
+    at = now()
+    check(len(matches)==1 and matches[0]==req and page.url==UU[i], 'ambiguous_request')
+    request = dict(method='POST',url=PC,postData=dict(text=req.post_data))
+    summary = await local.evaluate('x=>accept(x)', dict(i=i,request=request,body=payload.decode('utf8'),
+                                   clock=clock,table=table,at=at,begin=begin))
+    return [table['origin'],at],summary
+
+
+async def parallel(tasks):
+    group = [asyncio.create_task(t) for t in tasks]
+    try:
+        return await asyncio.gather(*group)
+    finally:
+        for t in group:
+            t.cancel()
+        await asyncio.gather(*group,return_exceptions=True)
+
+
+async def once(browser, context):
+    out = dict(format='eight_four_1', stages=[], checks=[], reads=[], verified_buyers=0,
+               eligible_windows=0, locked=False, ev=None, fees_verified=False)
+    isolated = await browser.new_context(offline=True)
+    try:
+        local = await isolated.new_page()
+        await local.add_script_tag(content=LOCAL)
+        mats = [await context.new_page() for _ in WAX]
+        exits = [[await context.new_page() for _ in UU] for _ in range(2)]
+        begin = out['begin'] = now()
+        mono = time.monotonic()
+        pins = None
+        async def run():
+            nonlocal pins
+            for j in range(5):
+                await asyncio.sleep(0.025)
+                if j%2:
+                    results = await parallel(book(p,i,local,begin) for i,p in enumerate(exits[j//2]))
+                else:
+                    results = await parallel(material(p,i) for i,p in enumerate(mats))
+                out['stages'].append([r[0] for r in results])
+                values = [r[1] for r in results]
+                if j%2:
+                    out['reads'].append(values)
+                    check(all(r['clock'] for r in values), 'unbound')
+                    check(all(r['match']=='matched' for r in values), 'display_unbound')
+                    await parallel(p.close() for p in exits[j//2])
+                else:
+                    seen = anchor(values,pins)
+                    out['checks'].append(list(map(len,seen)))
+                    check(list(map(len,seen))==[2,6], 'originals_changed')
+                    if pins is None:
+                        pins = seen
+                sequence(out['stages'],begin)
+                check(abs((time.monotonic()-mono)*1000-(now()-begin)) < 100, 'clock_step')
+            audit = out['four'] = await local.evaluate('b=>finishBatch(b)',begin)
+            check('unique' in audit, audit['status'])
+            out['outer_unique'] = clip(audit['unique'],pins)
+            out['outer_grouped'] = clip(audit['grouped'],pins)
+            out['status'] = ('conditional_candidates' if out['outer_unique'] else
+                             'ties_only' if out['outer_grouped'] else 'no_numeric_overlap')
+        await asyncio.wait_for(run(),30)
+    except Stop as exc:
+        out['status'] = str(exc)
+    except asyncio.TimeoutError:
+        out['status'] = 'outside_30s'
+    except Exception as exc:
+        # Never serialize exception text, responses, URLs with identifiers or credentials.
+        out['status'] = 'page_timeout' if type(exc).__name__=='TimeoutError' else 'unsupported'
+    finally:
+        await isolated.close()
+    return out
+
+
+async def main(channel):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(channel=channel,headless=False)
+        try:
+            ctx = await browser.new_context(accept_downloads=False,viewport={'width':1440,'height':940})
+            data = await once(browser,ctx)
+        finally:
+            await browser.close()
+    dest = HERE/('eight_four_'+str(time.time_ns())+'.json')
+    with dest.open('x',encoding='utf8') as f:
+        json.dump(data,f,indent=2)
+    print(data['status'],dest.name)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--browser',choices=['msedge','chrome','chromium'],default='msedge')
+    try:
+        asyncio.run(main(parser.parse_args().browser))
+    except Exception:
+        raise SystemExit('Browser unavailable. Check local Python, Playwright and browser installation.')
