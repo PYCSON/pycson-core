@@ -43,7 +43,7 @@ def compare(left,right):
     return dict(status='read_twice',bands=bands)
 
 
-def assess(info,start,stop,chosen,wear,groups=None):
+def assess(info,start,stop,chosen,wear,groups=None,*,anchor_x=None):
     result=dict(status=info['status'],execution_verified=False,verified_buyers=0,
                 fee_verified=False,independent_samples_added=0,net_ev_usd=None)
     if info['status']!='read_twice':
@@ -69,11 +69,14 @@ def assess(info,start,stop,chosen,wear,groups=None):
     low=sum(r.wear for r in chosen)/10
     floor=F(wear.get('min_mean',low))
     if 'min_mean' in wear and not info['bands']:return dict(result,status='first_short')
-    if 'min_mean' in wear and not ten:return dict(result,status=wear['status'])
+    if anchor_x is not None:
+        check(wear['status']=='outer_only' and floor<=anchor_x<=low+F(1,5))
+    elif 'min_mean' in wear and not ten:return dict(result,status=wear['status'])
     for band in info['bands']:
         lo,hi=F(band['lo']),F(band['hi'])
         check(focuswear.BASE[0]<=lo<hi<=focuswear.BASE[1])
         x=F(wear['normalized_mean']) if ten else max(floor,lo)
+        if anchor_x is not None:x=anchor_x
         if not lo<=x<hi or x>low+F(1,5):continue
         check(set(band)-{'fill_trace'}=={'lo','hi','second_top','original_accounts','original_orders',
                           'distinct_across_four','first_prices','min_remaining','increased_filled'})

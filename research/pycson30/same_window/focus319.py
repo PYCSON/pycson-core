@@ -266,13 +266,13 @@ class Replay(study.Replay):
         super().__init__(folder)
         self.last=None
         self.candidate=None
-        self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=self.near=None
+        self.anchor8=self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=self.near=None
 
     def observe(self):
         if not self.path.exists():return
         with audit.cue.read(self.path) as db:
             row=db.execute('select max(sid) from session').fetchone()[0]
-            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=self.near=None
+            if self.last and self.last['session']!=row:self.last=self.candidate=self.anchor8=self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=self.near=None
             pos=self.last['scan'] if self.last else 0
             if self.last and self.last['status']=='waiting_traffic':pos-=1
             scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
@@ -280,6 +280,7 @@ class Replay(study.Replay):
             current=self.last
             candidate=self.candidate
             wear=self.wear
+            anchor=self.anchor8
             near=self.near
             paired=self.paired
             paired_ten=self.paired_ten
@@ -292,6 +293,7 @@ class Replay(study.Replay):
                 except (audit.cue.Stop,ValueError,KeyError,TypeError,OverflowError):
                     q=dict(session=row,scan=seq,status='unknown')
                 if q is None:continue
+                if not anchor and q.get("anchor8",{}).get("status")=="same_five":anchor=q
                 if (not near and q.get('b_depth',{}).get('missing_total')==1
                     and 'unchanged_top5' in q['b_depth']):near=q
                 progress=q.get('pair4',{}).get('flow4',{})
@@ -315,6 +317,8 @@ class Replay(study.Replay):
         report=dict(latest=current,first_screen=candidate,first_wear_ten=wear,independent_samples_asserted=0,
                     fee_scenarios_bps=[200,600],withdrawal_verified=False)
         if near:report["first_near4"]=near
+        if anchor:report["first_anchor8"]=anchor
+        self.anchor8=anchor
         self.near=near
         if arrival_ten:report['first_arrival_ten']=arrival_ten
         if flow:report['first_flow4']=flow

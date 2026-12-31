@@ -193,4 +193,6 @@ def assess(db,seq):
                 import focusclose
                 check(route['require_close'] is True and not (selected and diagnostic))
                 focusclose.gate(report,route['pair4'].get('closing'),keys,chosen,selected or diagnostic or ())
+                import anchor8
+                anchor8.attach(report,route,chosen)
     return dict(report,status='screen_only' if min(depth)>=5 else 'depth_unproven')

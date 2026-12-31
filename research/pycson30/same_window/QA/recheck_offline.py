@@ -3,13 +3,14 @@ from focus319_offline import (Sim,sale,INPUTS,OUTPUTS,bid,app,monitor,base,journ
                               stream319,catalog,patch,ExitStack,tempfile,json,Path)
 
 
-def simulate(case,enabled):
+def simulate(case,enabled,*,probe=None):
     rounds=5 if case=='chain' else 2
     clock=Sim(rounds)
     lots=[sale(i+1,name=INPUTS[i%2],price=3100+i,float=(.4 if i%2 else .16)+i*.00001)
           for i in range(10)]
     extra=[sale(710001+i,name=INPUTS[0],price=2600+i,float=.165+i*.001) for i in range(2)]
     if case=='one':extra=extra[:1]
+    if probe:probe.setup(lots,extra)
     trace=[[] for _ in range(rounds)]
     gap={'fast':.2,'missed':.6,'edge':.85,'late':.88}.get(case,.6)
     def tick(kind):
@@ -36,6 +37,7 @@ def simulate(case,enabled):
                 if case=='rise' and m==3:rows[-1]['price']+=1
                 if case=='limited' and m==3:raise base.wx.Limited(405)
                 if case=='cut':rows[8]['price']=2600
+            if probe:probe.material(j,m,rows)
             return rows
         assert tuple(params['name'])==OUTPUTS
         if params.get('own'):
@@ -55,6 +57,7 @@ def simulate(case,enabled):
                     if case=='exhausted':row['filled']=row['amount']
                     if case=='condition':row['filters']={'float_max':.23}
                 rows.append(row)
+        if probe:probe.book(j,n,rows)
         return rows
     wait=clock.wait
     def hints(s):
@@ -93,6 +96,9 @@ def simulate(case,enabled):
         raw=(root/'Reports'/'focus4_1.json').read_text('utf8')
         assert all(k not in raw for k in ('abcdef01','710001','710002','offline-fixture','"states"'))
         report=json.loads(raw)
+        if probe:
+            probe.report=report
+            probe.replay(root,report['latest'])
         assert not q['execution_verified'] and not q['fee_verified'] and q['net_ev_usd'] is None
         u=q.get('pair4',{})
         w=q.get('wear_screen',{})
