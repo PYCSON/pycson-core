@@ -4,6 +4,7 @@
   const begin=Date.now(), pages=[];
   const record={format:'uu_pc_pair_3',pages,reason:null,verified_buyers:0,eligible_windows:0,locked:false,ev:null};
   let busy=false,done=false;
+  const team=el('joint')?Four.attach(el,()=>!done&&!busy&&!pages.length):null;
   const show=()=>el('status').textContent=(done?'已停止':'等候求购页')+' '+pages.length+'/2\n'+JSON.stringify(record,null,2);
   const timer=setTimeout(()=>stop('timeout'),120000);
   function stop(reason){
@@ -11,6 +12,7 @@
     done=true;record.reason=reason;
     clearTimeout(timer);net.removeListener(receive);
     pages.forEach(PC.forget);
+    if(team)team.finish(record);
     el('product').disabled=el('stop').disabled=true;
     el('save').disabled=false;show();
   }
@@ -23,6 +25,7 @@
     if(h.content.size>524288)return stop('size');
     let request,clock=null;
     try{request=PC.bind(r)}catch{return stop('request_unbound')}
+    if(team)team.seal();
     if(request.product!==Number(el('product').value))return stop('other_template');
     el('product').disabled=true;
     try{clock=UU.stamp(r,Date.now(),begin)}catch{}
@@ -40,16 +43,17 @@
           busy=false;
           if(Date.now()>=begin+120000)return stop('timeout');
           try{
-            if(request.product===3)PC.align(page,v,Date.now(),pages[0]===page?begin:pages[0].table?.at??begin);
+            PC.align(page,v,Date.now(),pages[0]===page?begin:pages[0].table?.at??begin);
             if(pages.length===2){
               record.pair=PC.compare(...pages);
               return stop('two_reads');
             }
+            if(team)team.first();
             show();
           }catch{stop('unsupported_or_error')}
         }
         const win=chrome.devtools.inspectedWindow;
-        if(request.product===3&&clock&&win)Display.observe(win,()=>!done,finish);
+        if(clock&&win)Display.observe(win,()=>!done,finish,request.product);
         else finish(null);
       }catch{return stop('unsupported_or_error')}
     });

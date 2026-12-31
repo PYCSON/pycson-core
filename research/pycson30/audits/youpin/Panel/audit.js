@@ -180,7 +180,7 @@ function stamp(r,now,start){
  const d=hdr('date'),t=Date.parse(d[0]),age=hdr('age');
  if(!Number.isFinite(a)||a<start||!Number.isFinite(r.time)||r.time<0||b>now+50||now-b>2000||b-a>30000||
     d.length!==1||!Number.isFinite(t)||new Date(t).toUTCString()!==d[0]||t<a-5999||t>b+5000||
-    age.length>1||age.some(x=>x!=='0')||[r,r.response].some(x=>x._fromCache||x._fromDiskCache||x._fromServiceWorker))return null;
+    age.length>1||age.some(x=>x!=='0')||[r,r.response].some(x=>x._fromCache||x._fromDiskCache||x._fromServiceWorker||x._fetchedViaServiceWorker||x._responseCacheStorageCacheName||x._serviceWorkerResponseSource))return null;
  return {start:a,end:b,date:t}
 }
 function route(r){
@@ -190,6 +190,6 @@ function route(r){
  return /^https:\/\/(?:api|www)\.youpin898\.com\/api\/(?:(?:market|commodity|goods|v[1-9]|homepage|es|template|csgo|public|order)\/){0,5}(?:get)?(?:purchase(?:order)?|buyorder|wantedorder)\/?(?:paged?|page)?list(?:\?(?:templateId|pageIndex|pageSize|pageNum)=\d+(?:&(?:templateId|pageIndex|pageSize|pageNum)=\d+)*)?$/i.test(q.url)
  && !/(?:my|private|account|user|profile|member|wallet|own|seller|buyer|tradehistory|personal|mine|auth|inventory|customer)/i.test(q.url)
 }
-return {combine,compare,forget,stamp,route,inspect,parse,base,band,cmp,names,paths}
+return {combine,compare,forget,stamp,route,inspect,parse,base,band,cmp,names,paths,fixed,sweep,overlap}
 })();
 if(typeof module==='object')module.exports=UU;

@@ -160,7 +160,7 @@ test('panel launch wiring, no remote connections or special extension permission
   const pages=[];vm.runInNewContext(src('devtools'),{chrome:{devtools:{panels:{create:(name,icon,p)=>pages.push(p)}}}});
   a.deepEqual(pages,['panel.html','pc.html']);
   const page=fs.readFileSync(__dirname+'/../Panel/pc.html','utf8');
-  a.deepEqual([...page.matchAll(/<script src="(.*?)"/g)].map(m=>m[1]),['audit.js','display.js','pc.js','pcpanel.js']);
+  a.deepEqual([...page.matchAll(/<script src="(.*?)"/g)].map(m=>m[1]),['audit.js','display.js','pc.js','four.js','pcpanel.js']);
   a(!/\bfetch\(|XMLHttpRequest|WebSocket|\.getHAR\(/.test(src('pc')+src('pcpanel')));
 });
 

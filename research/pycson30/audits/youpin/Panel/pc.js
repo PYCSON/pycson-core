@@ -71,7 +71,8 @@ const PC = (() => {
     const text=typeof r.abradeText==='string'&&r.abradeText.trim().length>0;
     // Retain no new columns in the export. Do not silently ignore an unknown term change.
     const fixed=Object.keys(r).filter(k=>!['surplusQuantity','supplyQuantity','userName'].includes(k)).sort();
-    return {surplus,partial,band,text,signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
+    const limits=band==='range_fields'?[UU.fixed(r.minAbrade,9),UU.fixed(r.maxAbrade,9)]:null;
+    return {surplus,partial,band,text,limits,signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
   }
   const inc=(d,k)=>d[k]=(d[k]||0)+1;
   function read(body,request,clock){
@@ -138,7 +139,7 @@ const PC = (() => {
         report.links.push({order:o,buyer:b,linked_rows:map.size,distinct:users.size,with_fields:complete.size});
       }
     }
-    if(product===3){
+    {
       const raw=list.map(r=>{
         const total=count(r.purchaseNum),filled=count(r.supplyQuantity);
         const amount=one(r,['purchasePrice','unitPrice']);
@@ -170,6 +171,7 @@ const PC = (() => {
       !Object.hasOwn(view.fits,'purchaseNum');
     const rejectsTotal=screen&&(contradicts(a,left)||contradicts(b,right));
     const stable=new Set(),visible=new Set(),numeric=new Set(),textOnly=new Set(),partial=new Set();
+    const unique=[],grouped=[];
     let lower=0,higher=0,changed=0;
     for(const [n,p] of first||[]){
       const q=next?.get(n),x=p.native,y=q?.native;
@@ -182,13 +184,18 @@ const PC = (() => {
       }
       if(p.terms!==q.terms){changed++;continue}
       stable.add(p.u);
+      // A tie is not evidence of a specific display row. Keep the two bounds separate.
+      const span=screen&&x.limits?UU.band(a.product,...x.limits):null;
+      if(span)grouped.push({span,code:p.u});
       if(!screen||!left.fits.surplusQuantity[p.index]||!right.fits.surplusQuantity[q.index])continue;
+      if(span)unique.push({span,code:p.u});
       visible.add(p.u);
       if(x.partial&&y.partial)partial.add(p.u);
       if(x.band==='range_fields')numeric.add(p.u);
       if(x.band==='missing'&&x.text)textOnly.add(p.u);
     }
-    return {path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
+    return {five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
+      path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
       changed_other_rows:changed,display_matched:screen,display_rejects_purchaseNum:rejectsTotal,
       partial_display_codes:screen?partial.size:null,
       unique_display_codes:screen?visible.size:null,numeric_range_codes:screen?numeric.size:null,

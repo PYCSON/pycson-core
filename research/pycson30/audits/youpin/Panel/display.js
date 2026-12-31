@@ -1,9 +1,12 @@
 'use strict';
 // This function is serialized as fixed source. Never interpolate response or user data.
-function monumentTable(){
+function monumentTable(product=3){
+  const target=['109917','109937','50146','2137'][product];
+  const title=['格洛克 18 型','M4A1消音版','AWP','法玛斯'][product]+'（StatTrak™） | '+
+    ['大金牙','蒸汽波','野火','纪念碑'][product]+' (久经沙场)';
   if(location.origin!=='https://www.youpin898.com'||location.pathname!=='/market/goods-list')return null;
   const q=new URLSearchParams(location.search);
-  if([...q].length!==3||q.get('templateId')!=='2137'||q.get('gameId')!=='730'||q.get('listType')!=='20')return null;
+  if([...q].length!==3||q.get('templateId')!==target||q.get('gameId')!=='730'||q.get('listType')!=='20')return null;
   const visible=x=>x.getBoundingClientRect().height>0&&getComputedStyle(x).visibility==='visible';
   const select=(root,s)=>[...root.querySelectorAll(s)].filter(visible);
   const tabs=select(document,'[role=tab][aria-selected=true]');
@@ -16,7 +19,7 @@ function monumentTable(){
   const pairs=[];
   for(const row of rows){
     const c=select(row,'td');
-    if(c.length!==5||c[0].innerText.trim()!=='法玛斯（StatTrak™） | 纪念碑 (久经沙场)'||
+    if(c.length!==5||c[0].innerText.trim()!==title||
        c[4].innerText.trim()!=='供应')return null;
     // Deliberately skip cell 1, including its text, images and links.
     const n=/^x\s*([1-9]\d{0,2})$/.exec(c[2].innerText.trim());
@@ -61,8 +64,9 @@ const Display=(()=>{
       partial:raw.filter(r=>r.difference!==null&&r.difference<r.purchaseNum).length};
   }
   // A short local wait for rendering, never a refresh or a retry of a market request.
-  const expression='('+monumentTable.toString()+')()';
-  function observe(win,active,finish){
+  const expressions=[0,1,2,3].map(i=>'('+monumentTable.toString()+')('+i+')');
+  function observe(win,active,finish,product=3){
+    const expression=expressions[product];
     let pending=true;
     const close=v=>{if(pending&&active()){pending=false;clearTimeout(limit);finish(v)}};
     const limit=setTimeout(()=>close(null),2400);
