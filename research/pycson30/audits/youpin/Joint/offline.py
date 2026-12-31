@@ -59,6 +59,14 @@ def offer(i,scenario):
     data=[dict(templateId=id_,userId=84000000+k,purchaseNo=str(8800000000000000000+k),
                purchasePrice=855+k,surplusQuantity=1,minAbrade=0.15,maxAbrade=0.38)
           for k in range(5)]
+    if scenario in ('separate','stacked','partial_band'):
+        data=[dict(data[0], userId=84000000+k, purchaseNo=str(8800000000000000000+i*100+k),
+                   purchasePrice=p) for k,p in enumerate((420,410,400,390,300,200,100))]
+        if scenario=='stacked':
+            data[1]['userId']=data[2]['userId']=data[0]['userId']
+        if scenario=='partial_band':
+            data[0]['userId']=data[4]['userId']
+            data[0]['maxAbrade']=0.16
     if i==1:
         if scenario=='gap':
             for r in data:
@@ -150,7 +158,8 @@ async def simulate(browser,case):
         await ctx.close()
 
 
-CASES={'ok':'conditional_candidates','gap':'no_whole_order_support',
+CASES={'separate':'conditional_candidates','stacked':'conditional_candidates',
+       'partial_band':'conditional_candidates','ok':'conditional_candidates','gap':'no_whole_order_support',
        'extras':'no_retained_pair','relay':'no_whole_order_support','replace':'originals_changed',
        'reprice':'originals_changed','delay':'originals_changed','ties':'ties_only',
        'repeat':'no_numeric_overlap','unreachable':'no_numeric_overlap',
@@ -160,6 +169,20 @@ CASES={'ok':'conditional_candidates','gap':'no_whole_order_support',
 
 def check_diagnostic(case,z):
     assert z['status']==CASES[case], z
+    assert not any(w in json.dumps(z) for w in ('pendingRanks','whole_band','purchasePrice'))
+    if 'ten' in z and 'unique' in z['ten']:
+        bounds=z['ten']['rank_limit']
+        assert bounds['supported_pairs']==z['ten']['unique']['joint_support']
+        if not bounds['supported_pairs']:
+            assert bounds['limits']=={}
+    if case in ('separate','stacked','partial_band'):
+        expected={'separate':[400,390,300],'stacked':[300,200,100],'partial_band':[390,300,200]}
+        limits=bounds['limits']
+        assert bounds['supported_pairs']==28 and limits['stage']['purchase_cents']==4990
+        assert limits['stage']['gross234_cny']==expected[case], bounds
+        assert (limits['stage']['fx_approx']>7)==(case=='separate')
+        print('synthetic price comparison',case,limits['stage']['gross234_cny'],
+              limits['stage']['fx_approx'],flush=True)
     if case in ('ok','gap','extras','relay','ties','repeat','anonymous','text_only'):
         t=z['ten']
         assert t['pairs']==(0 if case=='extras' else 28), t

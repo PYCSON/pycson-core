@@ -72,7 +72,7 @@ const PC = (() => {
     // Retain no new columns in the export. Do not silently ignore an unknown term change.
     const fixed=Object.keys(r).filter(k=>!['surplusQuantity','supplyQuantity','userName'].includes(k)).sort();
     const limits=band==='range_fields'?[UU.fixed(r.minAbrade,9),UU.fixed(r.maxAbrade,9)]:null;
-    return {surplus,partial,band,text,limits,signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
+    return {surplus,partial,band,text,limits,fen:UU.fixed(r.purchasePrice,2),signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
   }
   const inc=(d,k)=>d[k]=(d[k]||0)+1;
   function read(body,request,clock){
@@ -188,7 +188,7 @@ const PC = (() => {
       const span=screen&&x.limits?UU.band(a.product,...x.limits):null;
       if(span)grouped.push({span,code:p.u});
       if(!screen||!left.fits.surplusQuantity[p.index]||!right.fits.surplusQuantity[q.index])continue;
-      if(span)unique.push({span,code:p.u});
+      if(span)unique.push({span,code:p.u,fen:x.fen});
       visible.add(p.u);
       if(x.partial&&y.partial)partial.add(p.u);
       if(x.band==='range_fields')numeric.add(p.u);
@@ -196,13 +196,19 @@ const PC = (() => {
     }
     // A sweep may join adjacent intervals with different fifth users.
     // Require one unchanged order per user to cover the whole uncertainty band.
-    const depth=rows=>targets.map(([low,high])=>{
-      const users=new Set();
-      for(const {span:[l,h],code} of rows)
-        if(UU.cmp(l,low)<=0&&UU.cmp(high,h)<0)users.add(code);
-      return users.size;
-    });
-    return {...(targets&&screen?{whole_band:{unique:depth(unique),grouped:depth(grouped)}}:{}),
+    // An account's high bid outside this ten's wear band cannot price its lower, valid bid.
+    const whole={unique:[],grouped:[],ranks:[]};
+    if(targets&&screen)for(const [low,high] of targets){
+      const covers=({span:[l,h]})=>UU.cmp(l,low)<=0&&UU.cmp(high,h)<0;
+      const best=new Map();
+      for(const entry of unique)if(covers(entry))
+        best.set(entry.code,Math.max(best.get(entry.code)??0,entry.fen));
+      whole.unique.push(best.size);
+      whole.grouped.push(new Set(grouped.filter(covers).map(e=>e.code)).size);
+      // Drop strongest buyer, then take residual ranks two through four.
+      whole.ranks.push(best.size<5?null:[...best.values()].sort((a,b)=>b-a).slice(2,5));
+    }
+    return {...(targets&&screen?{whole_band:whole}:{}),
       five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
       path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
       changed_other_rows:changed,display_matched:screen,display_rejects_purchaseNum:rejectsTotal,

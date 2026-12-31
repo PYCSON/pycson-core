@@ -30,6 +30,11 @@ function finishBatch({begin,targets}){
   const counts=items.map(item=>item.stats?.whole_band);
   for(const item of items)if(item.stats)delete item.stats.whole_band;
   if(result.unique&&targets&&counts.every(Boolean)){
+    // Transient local handoff only. Python removes this before constructing any output.
+    result.pendingRanks=targets.map((_,j)=>{
+      const rows=counts.map(x=>x.ranks[j]);
+      return rows.every(Boolean)?rows:null;
+    });
     result.ten={};
     for(const mode of ['unique','grouped']){
       const depths=targets.map((_,j)=>counts.map(row=>row[mode][j]));

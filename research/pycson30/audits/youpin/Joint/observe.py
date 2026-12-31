@@ -9,6 +9,11 @@ from itertools import combinations
 from pathlib import Path
 import time
 
+if __package__:
+    from .rank_limit import evaluate
+else:
+    from rank_limit import evaluate
+
 HERE = Path(__file__).resolve().parent
 WAX = ['https://waxpeer.com/'+s+'/item' for s in (
     'stattrak-aug-death-by-puppy-field-tested', 'stattrak-ump-45-neo-noir-well-worn')]
@@ -69,7 +74,7 @@ def clip(bands, pins):
     return out
 
 
-def supplements(history, pins):
+def supplements(history, pins, purchases=None):
     """First-read pairs only. Preserve listing, price, wear, and delivery on both rechecks."""
     pinned = {r[0] for rows in pins for r in rows}
     keep = []
@@ -79,18 +84,20 @@ def supplements(history, pins):
             counts = Counter(r[1] for r in read[i])
             valid = {tuple(r) for r in read[i] if r[3] and counts[r[1]] == 1 and r[0] not in pinned}
             common = valid if common is None else common & valid
-        keep.extend((i, r[1]) for r in sorted(common))
+        keep.extend((i, r[1], r[2]) for r in sorted(common))
     n = len(keep)
     report = dict(retained_extras=n, pairs=n*(n-1)//2)
     if report['pairs'] > 512:
         return dict(report, status='too_many_pairs'), None
-    base = [(i, r[1]) for i, rows in enumerate(pins) for r in rows]
+    base = [(i, r[1], r[2]) for i, rows in enumerate(pins) for r in rows]
     targets = []
     for pair in combinations(keep, 2):
         # Normalized mean in units of 1/200000. Enclose +/- one display tick.
         ten = base + list(pair)
-        endpoints = [[sum((w+sign)*(5,2)[i] for i,w in ten), 200000] for sign in (-1,1)]
+        endpoints = [[sum((w+sign)*(5,2)[i] for i,w,_ in ten), 200000] for sign in (-1,1)]
         targets.append(endpoints)
+        if purchases is not None:
+            purchases.append((sum(i for i,_,_ in ten), sum(p for _,_,p in ten)))
     return dict(report, status='evaluated' if targets else 'no_pair'), targets
 
 
@@ -204,13 +211,20 @@ async def once(browser, context, *, debug_fixture=False):
                         pins = seen
                 sequence(out['stages'],begin)
                 check(abs((time.monotonic()-mono)*1000-(now()-begin)) < 100, 'clock_step')
-            report, targets = supplements(history, pins)
-            audit = out['four'] = await local.evaluate('b=>finishBatch(b)', dict(begin=begin, targets=targets))
+            purchases = []
+            report, targets = supplements(history, pins, purchases)
+            audit = await local.evaluate('b=>finishBatch(b)', dict(begin=begin, targets=targets))
+            ranks = audit.pop('pendingRanks', None)
+            out['four'] = audit
             check('unique' in audit, audit['status'])
             out['ten'] = report
             if targets is not None:
                 check('ten' in audit, 'missing_ten_counts')
                 report.update(audit.pop('ten'))
+                check(ranks is not None, 'missing_ranks')
+                limits = evaluate(purchases, ranks)
+                check(limits['supported_pairs'] == report['unique']['joint_support'], 'rank_mismatch')
+                report['rank_limit'] = limits
             out['outer_unique'] = clip(audit['unique'],pins)
             out['outer_grouped'] = clip(audit['grouped'],pins)
             if not out['outer_grouped']:
