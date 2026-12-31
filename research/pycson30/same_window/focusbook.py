@@ -178,6 +178,9 @@ def assess(db,seq):
                 import focusmid
                 keys=join.read_frame('asks',b[5],b[6])
                 focusmid.gate(report['pair4'],route['pair4']['midpoint'],b[2],keys,chosen,selected)
+            if 'first_curve' in route['wear4']:
+                import focusfloor
+                focusfloor.attach(db,pin,stop,report,route,chosen,lots,join.read_frame('asks',b[5],b[6]))
             import focusflow
             focusflow.attach(report)
     return dict(report,status='screen_only' if min(depth)>=5 else 'depth_unproven')

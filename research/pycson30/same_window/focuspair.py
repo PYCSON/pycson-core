@@ -67,10 +67,13 @@ def assess(info,start,stop,chosen,wear,groups=None):
     # A missing first order never permits switching to another band.
     ten=wear['status']=='ten_screen'
     low=sum(r.wear for r in chosen)/10
+    floor=F(wear.get('min_mean',low))
+    if 'min_mean' in wear and not info['bands']:return dict(result,status='first_short')
+    if 'min_mean' in wear and not ten:return dict(result,status=wear['status'])
     for band in info['bands']:
         lo,hi=F(band['lo']),F(band['hi'])
         check(focuswear.BASE[0]<=lo<hi<=focuswear.BASE[1])
-        x=F(wear['normalized_mean']) if ten else max(low,lo)
+        x=F(wear['normalized_mean']) if ten else max(floor,lo)
         if not lo<=x<hi or x>low+F(1,5):continue
         check(set(band)-{'fill_trace'}=={'lo','hi','second_top','original_accounts','original_orders',
                           'distinct_across_four','first_prices','min_remaining','increased_filled'})

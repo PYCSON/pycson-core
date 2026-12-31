@@ -89,10 +89,15 @@ def evaluate(info,chosen,pool,previous_ok):
     check(len(info["bands"])<=1001)
     candidates=[]
     total=sum(r.wear for r in chosen)
+    lower=total/10
+    if 'first_curve' in info:
+        import focusfloor
+        lower=focusfloor.minimum(chosen)
+        out['min_mean']=str(lower)
     for d in info['bands']:
         a,b=F(d['lo']),F(d['hi'])
         check(BASE[0]<=a<b<=BASE[1] and len(d['depth'])==4 and min(d['depth'])>=5)
-        if total<10*b and total+2>=10*a:candidates.append((a,b,d))
+        if lower<b and total+2>=10*a:candidates.append((a,b,d))
     if not candidates:return dict(out,status='no_shared_support')
     starts=[a for a,b,d in candidates]
     used={r.bucket for r in chosen}

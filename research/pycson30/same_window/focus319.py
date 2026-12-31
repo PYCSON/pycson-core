@@ -32,6 +32,7 @@ focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values(
 class Focus(feed.Feed):
     pair_enabled=False
     triple_enabled=False
+    floor_enabled=False
 
     def spacing(self):
         if self.triple_enabled and self.pair_enabled and len(self.groups or ())==3:
@@ -105,7 +106,10 @@ class Focus(feed.Feed):
         now=feed.base.time.time
         ms=feed.journal.ms
         if not self.completed or len(self.material)<8:return dict(status='no_anchor')
-        if not focuswear.sweep(left,{})['bands']:return dict(status='first_short')
+        if not focuswear.sweep(left,{})['bands']:
+            import focusfloor
+            if not self.floor_enabled or not focusfloor.probe_needed(focusfloor.curve(left)):
+                return dict(status='first_short')
         extra=len(self.groups or [None])-1
         if (sum(self._pages.values())+2+extra>feed.MAX_BID_CALLS or self._pages[True]>=5
             or now()+(3+extra)*self.spacing()>=self.open_start+30):
@@ -130,7 +134,11 @@ class Focus(feed.Feed):
         accepted=[]
         stats=focusgroups.classify(pages,excluded,accepted)
         right,_=focuswear.page(accepted,self._wear_salt)
-        return dict(focuspair.compare(left,right),bounds=[*bounds,start,end],second_page=stats,midpoint=mid,
+        comparison=focuspair.compare(left,right)
+        if self.floor_enabled and comparison['status']=='read_twice':
+            import focusfloor
+            comparison['retention']=focusfloor.curve(right,left)
+        return dict(comparison,bounds=[*bounds,start,end],second_page=stats,midpoint=mid,
                     second_groups=trace if self.groups else None)
 
     def profile(self):
@@ -203,6 +211,9 @@ class Focus(feed.Feed):
             # Persist the decision rule in new paired scans only. Replaying an
             # earlier session must not silently change the original ten.
             data['scope319']['wear4']['selection_rule']=focuswear.RULE
+            if self.floor_enabled and not details.get('conflict'):
+                import focusfloor
+                data['scope319']['wear4']['first_curve']=focusfloor.curve(current)
             data['scope319']['pair4']=self._pair
             if self.groups:
                 data['scope319']['first_groups']=self.trace
@@ -222,13 +233,13 @@ class Replay(study.Replay):
         super().__init__(folder)
         self.last=None
         self.candidate=None
-        self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=None
+        self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=self.near=None
 
     def observe(self):
         if not self.path.exists():return
         with audit.cue.read(self.path) as db:
             row=db.execute('select max(sid) from session').fetchone()[0]
-            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=None
+            if self.last and self.last['session']!=row:self.last=self.candidate=self.wear=self.paired=self.paired_ten=self.grouped=self.arrival_ten=self.flow=self.flow_ten=self.near=None
             pos=self.last['scan'] if self.last else 0
             if self.last and self.last['status']=='waiting_traffic':pos-=1
             scans=db.execute("select seq from scan where sid=? and kind='bids' and seq>? order by seq limit 8",
@@ -236,6 +247,7 @@ class Replay(study.Replay):
             current=self.last
             candidate=self.candidate
             wear=self.wear
+            near=self.near
             paired=self.paired
             paired_ten=self.paired_ten
             grouped=self.grouped
@@ -247,6 +259,8 @@ class Replay(study.Replay):
                 except (audit.cue.Stop,ValueError,KeyError,TypeError,OverflowError):
                     q=dict(session=row,scan=seq,status='unknown')
                 if q is None:continue
+                if (not near and q.get('b_depth',{}).get('missing_total')==1
+                    and 'unchanged_top5' in q['b_depth']):near=q
                 progress=q.get('pair4',{}).get('flow4',{})
                 if progress.get('status')=='four_moving':
                     if not flow:flow=q
@@ -267,6 +281,8 @@ class Replay(study.Replay):
         tmp=dest.with_suffix('.writing')
         report=dict(latest=current,first_screen=candidate,first_wear_ten=wear,independent_samples_asserted=0,
                     fee_scenarios_bps=[200,600],withdrawal_verified=False)
+        if near:report["first_near4"]=near
+        self.near=near
         if arrival_ten:report['first_arrival_ten']=arrival_ten
         if flow:report['first_flow4']=flow
         if flow_ten:report['first_flow_ten']=flow_ten
@@ -311,8 +327,9 @@ class Research(panel.Research):
 
 
 if __name__=='__main__':
-    if sys.argv[1:] in (['--pair'],['--triple']):
+    if sys.argv[1:] in (['--pair'],['--triple'],['--floor']):
         Focus.pair_enabled=True
-        Focus.triple_enabled=sys.argv[1:]==['--triple']
+        Focus.floor_enabled=sys.argv[1:]==['--floor']
+        Focus.triple_enabled=Focus.floor_enabled or sys.argv[1:]==['--triple']
         Research.version='3.19 四品同窗双读'+(' · 三组' if Focus.triple_enabled else '')
     panel.ui.main(Research)
