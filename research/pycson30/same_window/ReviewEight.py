@@ -14,7 +14,8 @@ def review(folder, session, scan):
         report=focusbook.assess(db,scan)
         check(report and report['session']==session and report['scan']==scan)
         return dict(session=session,scan=scan,observation='replay_only',independent_samples_added=0,
-                    anchor8=report.get('anchor8'),retained=report.get('retained'),
+                    anchor8=report.get('anchor8'),page5=report.get('page5'),
+                    retained=report.get('retained'),
                     pair_status=report.get('pair4',{}).get('status',report['status']))
 
 

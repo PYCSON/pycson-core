@@ -17,15 +17,20 @@ def ladder(page,x):
     return [dict(sorted(d.items(),key=lambda t:-t[1][0])[:5]) for d in books]
 
 
-def compare(left,right):
+def compare(left,right,*,page_check=False):
     if any(left[k][:2]!=right[k][:2] for k in left.keys()&right.keys()):
         return dict(status='order_conflict')
     cuts=sorted({*focuswear.BASE,*(x for page in (left,right) for r in page.values() for x in r[2])})
     bands=[]
+    held={}
     for a,b in pairwise(cuts):
         first=ladder(left,a)
         if min(map(len,first))<5:continue
         second=ladder(right,a)
+        if page_check:
+            import pagehold
+            proof=pagehold.observe(first,second,left,right)
+            if proof:held[str(a)]=proof
         same=[]
         terms=[]
         trace=focusflow.trace(first,second,left,right)
@@ -40,7 +45,9 @@ def compare(left,right):
             distinct_across_four=len(set().union(*first)),
             first_prices=[[p for p,k in d.values()] for d in first],
             min_remaining=min(left[k][4] for d in first for p,k in d.values())))
-    return dict(status='read_twice',bands=bands)
+    result=dict(status='read_twice',bands=bands)
+    if held:result['page5']=held
+    return result
 
 
 def assess(info,start,stop,chosen,wear,groups=None,*,anchor_x=None):
