@@ -1,0 +1,145 @@
+'use strict';
+// One target and two observations. Only aggregate statistics may leave this closure.
+const PC = (() => {
+  const template = ['109917','109937','50146','2137'];
+  const url = 'https://api.youpin898.com/api/youpin/bff/trade/purchase/order/getTemplatePurchaseOrderListPC';
+  const order = ['purchaseNo','orderNo','purchaseOrderNo','purchaseOrderId','orderId','id'];
+  const buyers = ['userId','buyerId','buyerUserId','purchaseUserId','user_id','buyer_id','buyer.userId','userInfo.userId'];
+  const remaining = ['remainingQuantity','remainingCount','remainNum','remainingNum','surplusNum','residueNum'];
+  const known = [...order,...buyers,...remaining,'templateId','commodityTemplateId','purchaseNum','supplyQuantity',
+    'purchasePrice','unitPrice','minAbrade','maxAbrade','typeId','status','autoAccept','conditions','quantity'];
+  const priv = new WeakMap();
+  const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const has = (x,k) => obj(x) && Object.hasOwn(x,k);
+  const field = (r,p) => p.split('.').reduce((x,k)=>has(x,k)?x[k]:undefined,r);
+  const id = x => (typeof x==='string' && /^[1-9]\d{0,24}$/.test(x)) ||
+    (Number.isSafeInteger(x) && x>0) ? String(x) : null;
+  const check = b => {if(!b) throw Error('shape')};
+  const one = (r,keys) => {
+    const present=keys.filter(k=>has(r,k));
+    return present.length===1?r[present[0]]:undefined;
+  };
+  const route = r => r?.request?.method==='POST' && r.request.url===url;
+  function bind(r){
+    check(route(r));
+    const s=r.request.postData?.text;
+    check(typeof s==='string' && s.length<8192);
+    const b=UU.parse(s), product=template.indexOf(id(b.templateId));
+    check(product>=0 && id(b.pageIndex)==='1' && id(b.pageSize) && +b.pageSize<=200);
+    // No request data retained except product index, page size and filter state.
+    const custom=Object.keys(b).some(k=>!['templateId','pageIndex','pageSize','minAbrade','maxAbrade','typeId'].includes(k))
+      || [['minAbrade',0],['maxAbrade',1],['typeId',-1]].some(([k,v])=>has(b,k)&&String(b[k])!==String(v));
+    return {product,size:+b.pageSize,custom};
+  }
+  function shape(v){
+    if(v===undefined)return 'missing';
+    if(v===null)return 'null';
+    if(typeof v==='string'&&!v.trim())return 'blank';
+    return id(v)?'numeric_code':'other';
+  }
+  function count(n){
+    return /^(0|[1-9]\d{0,2})$/.test(typeof n==='string'||Number.isSafeInteger(n)?String(n):'!')?Number(n):null;
+  }
+  function qty(r){
+    const total=count(r.purchaseNum),done=count(r.supplyQuantity);
+    const present=remaining.filter(k=>has(r,k));
+    if(present.length>1)return 'ambiguous';
+    if(has(r,'purchaseNum')&&total===null||has(r,'supplyQuantity')&&done===null||
+       done!==null&&total!==null&&done>total)return 'invalid';
+    if(!present.length)return done!==null&&total!==null?'difference_only':total!==null?'total_only':'missing';
+    const n=count(r[present[0]]);
+    if(n===null||total!==null&&(n>total||done!==null&&n+done!==total))return 'invalid';
+    return n?'positive_field':'zero';
+  }
+  function wear(r){
+    if(!has(r,'minAbrade')&&!has(r,'maxAbrade'))return 'missing';
+    const xs=[r.minAbrade,r.maxAbrade];
+    if(!xs.every(x=>['string','number'].includes(typeof x)&&/^(0(\.\d{1,9})?|1(\.0{1,9})?)$/.test(String(x))))return 'unresolved';
+    return +xs[0]<+xs[1]?'range_fields':'invalid';
+  }
+  function price(r){
+    const x=one(r,['purchasePrice','unitPrice']);
+    return ['string','number'].includes(typeof x)&&/^(0|[1-9]\d{0,7})(\.\d{1,2})?$/.test(String(x))&&+x>0;
+  }
+  const inc=(d,k)=>d[k]=(d[k]||0)+1;
+  function read(body,request,clock){
+    check(obj(body)&&body.success!==false&&!body.error);
+    for(const k of ['code','Code'])if(has(body,k))check([0,200,'0','200'].includes(body[k]));
+    const box=one(body,['data','Data']);
+    const list=one(box,['purchaseOrderResponseList','response']);
+    check(Array.isArray(list)&&list.length>0&&list.length<=request.size&&list.every(obj));
+    const product=request.product, target=template[product];
+    check(target && [box,...list].every(r=>
+      ['templateId','commodityTemplateId'].every(k=>!has(r,k)||id(r[k])===target)&&
+      ['marketHashName','market_hash_name'].every(k=>!has(r,k)||r[k]===UU.names[product])));
+    const report={product,clock,filtered_or_extra:request.custom,rows:list.length,
+      priced:0,row_template:0,unknown_fields_on_rows:0,quantity:{},wear:{},present:{},shapes:{},distinct:{},links:[]};
+    const freq={},allOrders=new Set(),maps=new Map();
+    for(const k of order){
+      const f=freq[k]=new Map();
+      for(const r of list){
+        const v=id(r[k]);
+        if(v){f.set(v,(f.get(v)||0)+1);allOrders.add(v)}
+      }
+    }
+    for(const r of list){
+      if(price(r))report.priced++;
+      if(has(r,'templateId')||has(r,'commodityTemplateId'))report.row_template++;
+      if(Object.keys(r).some(k=>!known.includes(k)))report.unknown_fields_on_rows++;
+      inc(report.quantity,qty(r));inc(report.wear,wear(r));
+      for(const k of known)if(field(r,k)!==undefined)inc(report.present,k);
+    }
+    for(const k of [...order,...buyers]){
+      const types=report.shapes[k]={},seen=new Set();
+      for(const r of list){
+        const v=field(r,k),code=id(v);
+        if(buyers.includes(k)&&allOrders.has(code)){inc(types,'order_echo');continue}
+        inc(types,shape(v));
+        if(code)seen.add(code);
+      }
+      report.distinct[k]=seen.size;
+    }
+    for(const o of order)for(const b of buyers){
+      const map=new Map(),users=new Set(),complete=new Set();
+      for(const r of list){
+        const n=id(r[o]),u=id(field(r,b));
+        if(!n||!u||allOrders.has(u)||freq[o].get(n)!==1)continue;
+        const full=price(r)&&qty(r)==='positive_field'&&wear(r)==='range_fields'&&!request.custom;
+        // Compare selected fields exactly. Never interpret field presence as eligibility.
+        const terms=JSON.stringify(known.map(k=>[field(r,k)!==undefined,field(r,k)]));
+        map.set(n,{u,terms,full});
+        users.add(u);if(full)complete.add(u);
+      }
+      if(map.size){
+        maps.set(o+'/'+b,map);
+        report.links.push({order:o,buyer:b,linked_rows:map.size,distinct:users.size,with_fields:complete.size});
+      }
+    }
+    priv.set(report,maps);
+    return report;
+  }
+  function compare(a,b){
+    const x=a.clock,y=b.clock;
+    const result={status:'time_unproven',links:[],verified_buyers:0,eligible_windows:0,locked:false,ev:null};
+    if(!x||!y||x.end>=y.start||y.end-x.start>30000||y.date<=x.date||
+      Math.max(-5000,x.date-x.end,y.date-y.end)>Math.min(5000,x.date+999-x.start,y.date+999-y.start))return result;
+    check(a.product===b.product&&priv.has(a)&&priv.has(b));
+    result.status='timed_fields_only';
+    for(const [path,first] of priv.get(a)){
+      const next=priv.get(b).get(path),same=new Set(),full=new Set();
+      let rebound=0,matched=0,changed=0;
+      for(const [n,p] of first){
+        const q=next?.get(n);
+        if(!q)continue;
+        matched++;
+        if(p.u!==q.u){rebound++;continue}
+        same.add(p.u);
+        if(p.terms!==q.terms){changed++;continue}
+        if(p.full&&q.full)full.add(p.u);
+      }
+      result.links.push({path,matched,rebound,changed,repeat_codes:same.size,repeat_with_fields:full.size});
+    }
+    return result;
+  }
+  return {route,bind,read,compare,forget:p=>priv.delete(p)};
+})();
