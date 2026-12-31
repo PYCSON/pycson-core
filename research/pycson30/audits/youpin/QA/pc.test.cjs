@@ -181,7 +181,7 @@ function table(pairs,origin,alter=()=>{}){
   alter(scope,rows);
   return scope;
 }
-function displayRun(first,second,render=(rows)=>rows.map(r=>[Math.round(+r.purchasePrice*100),r.remainingQuantity]),adjust=()=>{}){
+function displayRun(first,second,render=(rows)=>rows.map(r=>[Math.round(+r.purchasePrice*100),r.remainingQuantity]),adjust=()=>{},targets=null){
   const e=environment(),req=e.PC.bind(event());
   const pages=[first,second].map((rows,i)=>{
     const t=base+1000+3000*i;
@@ -191,7 +191,7 @@ function displayRun(first,second,render=(rows)=>rows.map(r=>[Math.round(+r.purch
     e.PC.align(p,v,t+300,base+i*1300);
     return p;
   });
-  return JSON.parse(JSON.stringify({pages,pair:e.PC.compare(...pages)}));
+  return JSON.parse(JSON.stringify({pages,pair:e.PC.compare(...pages,targets)}));
 }
 function distinct(){
   return make().map((r,i)=>({...r,purchasePrice:String(40+i),quantity:8}));
@@ -286,7 +286,7 @@ test('PC surplus field connects five distinct repeat codes without inferring bou
   const b=nativeBook();b[0].userId=b[1].userId;
   const c=structuredClone(b).reverse();c[0].userName='OTHER_SECRET';
   const {pages,pair}=nativeRun(b,c);
-  a.deepEqual(pages[0].pc_source,{positive_rows:6,partial_rows:0,text_only_rows:6});
+  a.deepEqual(pages[0].pc_source,{positive_rows:6,reconciled_rows:0,partial_rows:0,text_only_rows:6});
   a.equal(pair.links[0].repeat_with_fields,0);
   a.equal(pair.pc_surplus.stable_positive_codes,5);
   a.equal(pair.pc_surplus.unique_display_codes,5);
@@ -387,4 +387,48 @@ test('128 independently enumerated surplus joins with repeated ids, ties and qua
     if(users.size>=5)above++;else below++;
   }
   a(above&&below)
+});
+
+function deltaControl(edit=()=>{}){
+  const b=nativeBook().map(r=>({...r,surplusQuantity:3,purchaseNum:3,supplyQuantity:0,
+    minAbrade:0.15,maxAbrade:0.38}));
+  const c=structuredClone(b);
+  c[5].surplusQuantity=2;c[5].supplyQuantity=1;
+  edit(b,c);
+  const targets=[[[40,100],[41,100]]];
+  const z=displayRun(b,c.reverse(),shownSurplus,undefined,targets).pair;
+  a.equal(z.verified_buyers,0);a.equal(z.eligible_windows,0);a(!z.locked);a.equal(z.ev,null);
+  return z.pc_surplus;
+}
+test('reconciled decrease affects only the hypothetical ladder, even with a repeat user',()=>{
+  for(const same of [false,true]){
+    const r=deltaControl((b,c)=>{
+      if(same)b[5].userId=c[5].userId=b[0].userId;
+    });
+    a.equal(r.reconciled_decrease_rows,1);
+    a.deepEqual(r.whole_band.unique,[5]);
+    a.deepEqual(r.whole_band.with_decrease,[same?5:6]);
+    a.deepEqual(r.whole_band.ranks,[[4200,4100,4000]]);
+    a.deepEqual(r.whole_band.sensitivity,[[4300,4200,4100]]);
+  }
+});
+test('no credit for unreconciled counts, edits, echoed ids, ambiguous or exhausted supply',()=>{
+  for(const edit of [
+    (b,c)=>delete c[5].supplyQuantity,
+    (b,c)=>delete b[5].purchaseNum,
+    (b,c)=>{b[5].quantity=c[5].quantity=3},
+    (b,c)=>{c[5].supplyQuantity=0;c[5].purchaseNum=2},
+    (b,c)=>{c[5].supplyQuantity=0},
+    (b,c)=>{c[5].purchasePrice='49'},
+    (b,c)=>{c[5].userId=b[1].purchaseNo},
+    (b,c)=>{c[5].surplusQuantity=0;c[5].supplyQuantity=3},
+    (b,c)=>{b[3].purchasePrice=c[3].purchasePrice=b[5].purchasePrice},
+    (b,c)=>{c[5].status='changed'},
+    (b,c)=>{b[5].surplusQuantity=1;b[5].supplyQuantity=2}
+  ]){
+    const r=deltaControl(edit);
+    a.equal(r.reconciled_decrease_rows,r.display_matched?0:undefined,String(edit));
+    if(!r.display_matched)a.equal(r.whole_band,undefined);
+    a.deepEqual(r.whole_band?.ranks,r.whole_band?.sensitivity);
+  }
 });

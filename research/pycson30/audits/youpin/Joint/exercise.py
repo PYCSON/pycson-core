@@ -58,7 +58,7 @@ class Page:
             i=UU.index(url)
             if j==2:
                 await asyncio.sleep(1.02)
-            html,b=offer(i,case)
+            html,b=offer(i,case,j)
             self.content=json.dumps(b).encode()
             self.data=dict(rows=b['data']['purchaseOrderResponseList'],title=html.split('<tr><td>')[-1].split('</td>')[0])
             self.request=SimpleNamespace(url=PC,method='POST',frame=self,redirected_from=None,

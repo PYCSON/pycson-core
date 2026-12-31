@@ -16,6 +16,7 @@ function accept({i,request,body,clock,table,at,begin}){
     filtered_or_extra:binding.custom,order:p.shapes.purchaseNo,
     linked_rows:link?.linked_rows??0,linked_accounts:link?.distinct??0,
     text_only_positive:p.pc_source?.text_only_rows??null,
+    reconciled_positive:p.pc_source?.reconciled_rows??null,
     user:p.shapes.userId,wear:p.wear,quantity:p.quantity};
 }
 function finishBatch({begin,targets}){
@@ -31,12 +32,14 @@ function finishBatch({begin,targets}){
   for(const item of items)if(item.stats)delete item.stats.whole_band;
   if(result.unique&&targets&&counts.every(Boolean)){
     // Transient local handoff only. Python removes this before constructing any output.
-    result.pendingRanks=targets.map((_,j)=>{
-      const rows=counts.map(x=>x.ranks[j]);
+    const ladders=key=>targets.map((_,j)=>{
+      const rows=counts.map(x=>x[key][j]);
       return rows.every(Boolean)?rows:null;
     });
+    result.pendingRanks=ladders('ranks');
+    result.pendingSensitivity=ladders('sensitivity');
     result.ten={};
-    for(const mode of ['unique','grouped']){
+    for(const mode of ['unique','grouped','with_decrease']){
       const depths=targets.map((_,j)=>counts.map(row=>row[mode][j]));
       result.ten[mode]={
         product_support:[0,1,2,3].map(i=>depths.filter(r=>r[i]>=5).length),

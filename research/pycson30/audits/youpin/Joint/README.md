@@ -69,3 +69,14 @@ ten.rank_limit.supported_pairs 应与 unique.joint_support 相同。limits 为�
 fx_ratio 为精确分子分母，inclusive 指临界值是否取等。fx_approx 仅供阅读。仅对已核到的候选原单集合有效。超界能排除该集合，未超界不能确认成交。未借用其他平台费率。[旧收费页](https://h5.youpin898.com/pc/chargeStandard.html)列出 CS:GO，不能直接据此确认当前 CS2 求购的卖方结算。标记 ev 仍为空，锁定和已验证人数均不变。
 
 本目录运行 python -B exercise.py 和 python -B -m unittest -v test_rank_limit。18 个模拟流程和 3 项边界通过，另有 5 项计算测试，含 200 组精确阈值对照。separate 和 stacked 的七笔报价及材料完全相同，仅把前三笔改成同一账号，两者均有五人以上，撤首后第三席毛价由 390 变为 200。partial_band 使用同账号高价不相容、低价相容的对照，结果为 300。均为合成。实页只取得展示行，未将其代入账号核验。
+
+## 余量下降时的第五个账号
+
+2027-01-01。原判据继续要求余量不变。新增独立对照，回答若同一原单在两遍之间减少但仍有正余量，四品深度和撤首报价会否改变。未增加页面请求。仅用于定位下一批真实数据的缺口，不解释为已成交。未取得原站对计数字段的完整定义。
+
+- reads 每品每遍的 reconciled_positive 统计可算清三项数量的正余量报价行，要求 purchaseNum 等于 supplyQuantity 加 surplusQuantity，并排除并存的 quantity。空值指缺对应的原单列表。零可能意味着缺字段，不能推断没有部分成交。
+- four.items 每品 stats.reconciled_decrease_rows 只统计同一 purchaseNo、userId、总量、价格与其余条件不变，已供量增加恰好等于余量减少、末读余量仍正的行。两遍均须整页吻合、价量逐行唯一对应，并有数值磨损与四品共同档位相交。显示名不作身份依据。该计数未筛到具体十件、未去重。缺少双读或全页对照时不可用。
+- ten.with_decrease 是条件对照。在每一组原十件的误差全段上，将上述行与不变行合并后按每品账号取最高合格价。extra_pairs 只计原本不足五人、加入后四品全够的补料对。repriced_pairs 只计原本已够五人且至少一品撤首后三席报价发生变化的对。rank_limit 复用零退出费用的临界值计算。不得把这里的账号或价格补给主判据。
+- 主判据 ten.unique、ten.rank_limit、顶层状态、确认人数与锁炉不受对照影响。原单状态、未解析条件、资金、费率等仍须复核。即便三项数量完全对上也无法排除编辑、撤单或中间中断。重复读数或补料对不构成独立样本。
+
+本目录运行 python -B exercise.py。上级目录运行 node --test QA/*.test.cjs 和 python -B -m unittest -v Joint.test_rank_limit test_display_pool test_visible_bound。合成 balance_down 将一品第五人余量由 3 改为 2，已供由 0 改为 1。主判据四人，对照五人。balance_rank 保持原五人并加入同账号更高的变动报价，仅对照报价变化。改总量、换人、改条件、重号、磨损变化或不相容均不补足第五人。未获得真实逐单证据时不推断发生率。

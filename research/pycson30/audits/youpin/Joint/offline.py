@@ -53,7 +53,7 @@ def request_body(i,scenario):
     return json.dumps(data)
 
 
-def offer(i,scenario):
+def offer(i,scenario,reading=1):
     id_=int(UU[i].split('=')[-1])
     title=['格洛克 18 型','M4A1消音版','AWP','法玛斯'][i]+'（StatTrak™） | '+['大金牙','蒸汽波','野火','纪念碑'][i]+' (久经沙场)'
     data=[dict(templateId=id_,userId=84000000+k,purchaseNo=str(8800000000000000000+k),
@@ -67,6 +67,26 @@ def offer(i,scenario):
         if scenario=='partial_band':
             data[0]['userId']=data[4]['userId']
             data[0]['maxAbrade']=0.16
+    if i==3 and scenario.startswith('balance_'):
+        if scenario=='balance_same':
+            data.append(dict(data[0],purchaseNo='8800000000000000017',purchasePrice=900))
+            data[0]['userId']=data[1]['userId']
+            data[-1]['userId']=data[1]['userId']
+        if scenario=='balance_rank':
+            data.append(dict(data[0],purchaseNo='8800000000000000018',purchasePrice=900))
+        row=data[-1]
+        row.update(purchaseNum=3,supplyQuantity=reading-1,surplusQuantity=4-reading)
+        if reading==2:
+            if scenario=='balance_edit':
+                row.update(purchaseNum=2,supplyQuantity=0)
+            if scenario=='balance_owner':
+                row['userId']=84000097
+            if scenario=='balance_terms':
+                row['unknownCondition']='PRIVATE'
+            if scenario=='balance_wear':
+                row['maxAbrade']=0.16
+        if scenario=='balance_out':
+            row['maxAbrade']=0.16
     if i==1:
         if scenario=='gap':
             for r in data:
@@ -97,7 +117,7 @@ def offer(i,scenario):
     <tbody><tr><td>...</td></tr></tbody></table></div><script>
     fetch("{PC}",{{method:"POST",body:JSON.stringify({request})}}).then(r=>r.json()).then(b=>{{
     document.querySelector('tbody').innerHTML=b.data.purchaseOrderResponseList.map(r=>
-    '<tr><td>{title}</td><td>PRIVATE</td><td>x 1</td><td>¥'+r.purchasePrice+'</td><td>供应</td></tr>').join('');
+    '<tr><td>{title}</td><td>PRIVATE</td><td>x '+r.surplusQuantity+'</td><td>¥'+r.purchasePrice+'</td><td>供应</td></tr>').join('');
     }})</script>'''
     return html,body
 
@@ -124,7 +144,7 @@ async def simulate(browser,case):
             html=offer(UU.index(u),case)[0]
         elif u==PC:
             i=UU.index(req.frame.url)
-            await route.fulfill(json=offer(i,case)[1],headers={
+            await route.fulfill(json=offer(i,case,cnt[req.frame.url])[1],headers={
                 'Access-Control-Allow-Origin':'https://www.youpin898.com',
                 'date':formatdate(time.time(),usegmt=True),'age':'300' if case=='stale' else '0'})
             return
@@ -158,7 +178,9 @@ async def simulate(browser,case):
         await ctx.close()
 
 
-CASES={'separate':'conditional_candidates','stacked':'conditional_candidates',
+CASES={**{'balance_'+s:'no_numeric_overlap' for s in
+          ('down','edit','owner','terms','same','wear','out')},
+       'balance_rank':'conditional_candidates','separate':'conditional_candidates','stacked':'conditional_candidates',
        'partial_band':'conditional_candidates','ok':'conditional_candidates','gap':'no_whole_order_support',
        'extras':'no_retained_pair','relay':'no_whole_order_support','replace':'originals_changed',
        'reprice':'originals_changed','delay':'originals_changed','ties':'ties_only',
@@ -169,12 +191,29 @@ CASES={'separate':'conditional_candidates','stacked':'conditional_candidates',
 
 def check_diagnostic(case,z):
     assert z['status']==CASES[case], z
-    assert not any(w in json.dumps(z) for w in ('pendingRanks','whole_band','purchasePrice'))
+    assert not any(w in json.dumps(z) for w in ('pendingRanks','pendingSensitivity','whole_band','purchasePrice'))
     if 'ten' in z and 'unique' in z['ten']:
         bounds=z['ten']['rank_limit']
         assert bounds['supported_pairs']==z['ten']['unique']['joint_support']
         if not bounds['supported_pairs']:
             assert bounds['limits']=={}
+        alt=z['ten']['with_decrease']
+        assert alt['rank_limit']['supported_pairs']==alt['joint_support']
+        if case.startswith('balance_'):
+            primary=z['ten']['unique']
+            assert all(group[3]['reconciled_positive']==1 for group in z['reads'])
+            assert all(group[0]['reconciled_positive']==0 for group in z['reads'])
+            assert primary['joint_support']==(28 if case=='balance_rank' else 0)
+            assert alt['extra_pairs']==(28 if case=='balance_down' else 0)
+            assert alt['repriced_pairs']==(28 if case=='balance_rank' else 0)
+            assert alt['best_min_depth']==(5 if case in ('balance_down','balance_rank') else 4)
+            if case=='balance_rank':
+                assert bounds['limits']['stage']['gross234_cny'][1]==856
+                assert alt['rank_limit']['limits']['stage']['gross234_cny'][1]==856.20
+            print('balance control',case,primary['best_min_depth'],alt['best_min_depth'],
+                  alt['extra_pairs'],alt['repriced_pairs'],flush=True)
+        else:
+            assert not alt['extra_pairs'] and not alt['repriced_pairs']
     if case in ('separate','stacked','partial_band'):
         expected={'separate':[400,390,300],'stacked':[300,200,100],'partial_band':[390,300,200]}
         limits=bounds['limits']

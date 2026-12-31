@@ -72,7 +72,9 @@ const PC = (() => {
     // Retain no new columns in the export. Do not silently ignore an unknown term change.
     const fixed=Object.keys(r).filter(k=>!['surplusQuantity','supplyQuantity','userName'].includes(k)).sort();
     const limits=band==='range_fields'?[UU.fixed(r.minAbrade,9),UU.fixed(r.maxAbrade,9)]:null;
-    return {surplus,partial,band,text,limits,fen:UU.fixed(r.purchasePrice,2),signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
+    // A second, diagnostic-only path requires three reconciled counters.
+    const counters=total!==null&&done!==null&&!has(r,'quantity')?{total,done}:null;
+    return {surplus,counters,partial,band,text,limits,fen:UU.fixed(r.purchasePrice,2),signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
   }
   const inc=(d,k)=>d[k]=(d[k]||0)+1;
   function read(body,request,clock){
@@ -88,11 +90,12 @@ const PC = (() => {
     const report={product,clock,filtered_or_extra:request.custom,rows:list.length,
       priced:0,row_template:0,unknown_fields_on_rows:0,quantity:{},wear:{},present:{},shapes:{},distinct:{},links:[]};
     if(has(box,'purchaseOrderResponseList')){
-      report.pc_source={positive_rows:0,partial_rows:0,text_only_rows:0};
+      report.pc_source={positive_rows:0,reconciled_rows:0,partial_rows:0,text_only_rows:0};
       for(const r of list){
         const f=nativeFields(r);
         if(!f)continue;
         report.pc_source.positive_rows++;
+        if(f.counters)report.pc_source.reconciled_rows++;
         if(f.partial)report.pc_source.partial_rows++;
         if(f.band==='missing'&&f.text)report.pc_source.text_only_rows++;
       }
@@ -171,7 +174,7 @@ const PC = (() => {
       !Object.hasOwn(view.fits,'purchaseNum');
     const rejectsTotal=screen&&(contradicts(a,left)||contradicts(b,right));
     const stable=new Set(),visible=new Set(),numeric=new Set(),textOnly=new Set(),partial=new Set();
-    const unique=[],grouped=[];
+    const unique=[],grouped=[],decreases=[];
     let lower=0,higher=0,changed=0;
     for(const [n,p] of first||[]){
       const q=next?.get(n),x=p.native,y=q?.native;
@@ -180,6 +183,15 @@ const PC = (() => {
       // A smaller count may also be an edit, never evidence of a fill.
       if(x.surplus!==y.surplus){
         if(x.surplus>y.surplus)lower++;else higher++;
+        // Both observations must independently explain the rendered table.
+        // Never treat a smaller balance as trade evidence or as a stable row.
+        if(targets&&screen&&x.limits&&x.counters&&y.counters&&
+           x.counters.total===y.counters.total&&x.surplus>y.surplus&&
+           x.surplus-y.surplus===y.counters.done-x.counters.done&&
+           left.fits.surplusQuantity[p.index]&&right.fits.surplusQuantity[q.index]){
+          const span=UU.band(a.product,...x.limits);
+          if(span)decreases.push({span,code:p.u,fen:x.fen});
+        }
         continue;
       }
       if(p.terms!==q.terms){changed++;continue}
@@ -197,7 +209,8 @@ const PC = (() => {
     // A sweep may join adjacent intervals with different fifth users.
     // Require one unchanged order per user to cover the whole uncertainty band.
     // An account's high bid outside this ten's wear band cannot price its lower, valid bid.
-    const whole={unique:[],grouped:[],ranks:[]};
+    const whole={unique:[],grouped:[],ranks:[],with_decrease:[],sensitivity:[]};
+    const ladder=best=>best.size<5?null:[...best.values()].sort((a,b)=>b-a).slice(2,5);
     if(targets&&screen)for(const [low,high] of targets){
       const covers=({span:[l,h]})=>UU.cmp(l,low)<=0&&UU.cmp(high,h)<0;
       const best=new Map();
@@ -206,9 +219,14 @@ const PC = (() => {
       whole.unique.push(best.size);
       whole.grouped.push(new Set(grouped.filter(covers).map(e=>e.code)).size);
       // Drop strongest buyer, then take residual ranks two through four.
-      whole.ranks.push(best.size<5?null:[...best.values()].sort((a,b)=>b-a).slice(2,5));
+      whole.ranks.push(ladder(best));
+      // Add to the SAME map, so a second order cannot add a second buyer.
+      for(const entry of decreases)if(covers(entry))
+        best.set(entry.code,Math.max(best.get(entry.code)??0,entry.fen));
+      whole.with_decrease.push(best.size);
+      whole.sensitivity.push(ladder(best));
     }
-    return {...(targets&&screen?{whole_band:whole}:{}),
+    return {...(targets&&screen?{whole_band:whole,reconciled_decrease_rows:decreases.length}:{}),
       five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
       path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
       changed_other_rows:changed,display_matched:screen,display_rejects_purchaseNum:rejectsTotal,
