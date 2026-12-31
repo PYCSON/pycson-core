@@ -85,7 +85,8 @@ def evaluate(info,chosen,pool,previous_ok):
     if info.get('conflict'):return dict(status='order_conflict')
     out=dict(closest=info['closest'],evidence=info['counts'],ten_locked=False,
              net_ev_usd=None,verified_buyers=0)
-    check(len(info['bands'])<=801)
+    # A three-head read (300) can follow a two-head read (200).
+    check(len(info["bands"])<=1001)
     candidates=[]
     total=sum(r.wear for r in chosen)
     for d in info['bands']:

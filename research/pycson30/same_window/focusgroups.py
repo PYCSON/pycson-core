@@ -64,7 +64,24 @@ def balanced(public,need):
     return max(choices,key=lambda groups:tuple(map(rank,groups)))
 
 
+def third_head(stats,trace):
+    """Two distinct leaders leave at most four rows per head for other titles."""
+    if not trace or len(trace)!=2:return None
+    audit(stats,trace)
+    leaders=[i for i,s in enumerate(stats) if s['public']>=96]
+    if len(leaders)!=2:return None
+    if any(sum(stats[i]['public'] for i in g)!=100 for g,_,_ in trace):return None
+    return [[i for i in range(4) if i not in leaders],*[[i] for i in leaders]]
+
+
 def trigger(prev,groups,frame=None,names=None):
+    if len(groups)==3:
+        stats=prev['focus4']
+        plan=third_head(stats,prev.get('first_groups'))
+        check(plan and plan==[g[0] for g in groups])
+        return dict(reason='two_dominant',public=[s['public'] for s in stats],
+                    plain_accounts=[s['accounts'] for s in stats],quiet_ms=3000)
+
     check('first_groups' not in prev)
     stats=prev['focus4']
     raw=split(stats)
@@ -111,8 +128,8 @@ def audit(stats,trace):
     if trace is None:
         book.validate(stats)
         return sum(s['public'] for s in stats)==100
-    check(type(trace) is list and len(trace)==2)
-    book.validate(stats,limit=200)
+    check(type(trace) is list and len(trace) in (2,3))
+    book.validate(stats,limit=100*len(trace))
     ids=[]
     full=False
     last=None

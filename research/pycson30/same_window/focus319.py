@@ -31,6 +31,22 @@ focuswear.check(tuple(focuswear.v.profile_info(focuswear.exposure.PR)[0].values(
 
 class Focus(feed.Feed):
     pair_enabled=False
+    triple_enabled=False
+
+    def spacing(self):
+        if self.triple_enabled and self.pair_enabled and len(self.groups or ())==3:
+            return 3.0
+        return feed.base._GAP
+
+    def _request(self,stage,**kwargs):
+        # This desktop sets _ready after a successful serial read. Never
+        # shorten an exception path, Retry-After, or a longer cooldown.
+        result=super()._request(stage,**kwargs)
+        if self.spacing()==3.0 and feed.base._GAP==4.0:
+            now=feed.base.time.monotonic()
+            if self._ready<=now+4.0:self._ready=now+3.0
+        return result
+
 
     def __init__(self,*args,item_alias=None,hints=None,**kwargs):
         self.hints=hints
@@ -90,15 +106,15 @@ class Focus(feed.Feed):
         ms=feed.journal.ms
         if not self.completed or len(self.material)<8:return dict(status='no_anchor')
         if not focuswear.sweep(left,{})['bands']:return dict(status='first_short')
-        extra=1 if self.groups else 0
+        extra=len(self.groups or [None])-1
         if (sum(self._pages.values())+2+extra>feed.MAX_BID_CALLS or self._pages[True]>=5
-            or now()+(3+extra)*feed.base._GAP>=self.open_start+30):
+            or now()+(3+extra)*self.spacing()>=self.open_start+30):
             return dict(status='budget')
         self._wait()
         begin=ms(now())
         raw=self._request('原材料中点复核',ids=[r['id'] for r in self.material])
         finish=ms(now())
-        if now()+(2+extra)*feed.base._GAP>=self.open_start+30:return dict(status='budget')
+        if now()+(2+extra)*self.spacing()>=self.open_start+30:return dict(status='budget')
         mid=focusmid.capture(self.material,raw,self.item_alias,ms(self.open_start),begin,finish)
         self._wait()
         start=ms(now())
@@ -162,7 +178,7 @@ class Focus(feed.Feed):
 
     def bids(self):
         # Keep the material anchor on its own request. Scope reuse to the
-        # following seven paced reads so even a cancelled round closes it.
+        # following paced reads so even a cancelled round closes it.
         wx=feed.base.wx
         if self.pair_enabled and self.groups and hasattr(wx,'read_window'):
             with wx.read_window() as link:
@@ -190,6 +206,8 @@ class Focus(feed.Feed):
             data['scope319']['pair4']=self._pair
             if self.groups:
                 data['scope319']['first_groups']=self.trace
+                if self.triple_enabled and len(self.material)>=8 and not details.get('conflict'):
+                    self.next_groups=focusgroups.third_head(stats,self.trace)
                 if self.arrivals:data['scope319']['arrivals']=self.arrivals
             elif len(self.material)>=8:
                 scope=data['scope319']
@@ -293,7 +311,8 @@ class Research(panel.Research):
 
 
 if __name__=='__main__':
-    if sys.argv[1:]==['--pair']:
+    if sys.argv[1:] in (['--pair'],['--triple']):
         Focus.pair_enabled=True
-        Research.version='3.19 四品同窗双读'
+        Focus.triple_enabled=sys.argv[1:]==['--triple']
+        Research.version='3.19 四品同窗双读'+(' · 三组' if Focus.triple_enabled else '')
     panel.ui.main(Research)
