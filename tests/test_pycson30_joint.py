@@ -21,4 +21,7 @@ class JointChromeTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('ok conditional_candidates', result.stdout)
         self.assertIn('anonymous no_numeric_overlap', result.stdout)
+        self.assertIn('text_only no_numeric_overlap', result.stdout)
+        self.assertIn('filtered filtered_or_extra', result.stdout)
+        self.assertIn('extra filtered_or_extra', result.stdout)
         self.assertTrue(result.stdout.strip().endswith('PASS'))

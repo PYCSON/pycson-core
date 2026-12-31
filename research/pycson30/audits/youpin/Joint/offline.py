@@ -42,6 +42,15 @@ def wax(i,change):
     return html+'</div>'
 
 
+def request_body(i,scenario):
+    data=dict(templateId=int(UU[i].split('=')[-1]),pageIndex=1,pageSize=30)
+    if i==1 and scenario=='filtered':
+        data['minAbrade']=0.20
+    if i==1 and scenario=='extra':
+        data['unrecognized']='PRIVATE'
+    return json.dumps(data)
+
+
 def offer(i,scenario):
     id_=int(UU[i].split('=')[-1])
     title=['格洛克 18 型','M4A1消音版','AWP','法玛斯'][i]+'（StatTrak™） | '+['大金牙','蒸汽波','野火','纪念碑'][i]+' (久经沙场)'
@@ -56,11 +65,15 @@ def offer(i,scenario):
         if scenario=='unreachable':
             for r in data:
                 r['maxAbrade']=0.20
+        if scenario=='text_only':
+            for r in data:
+                del r['minAbrade'],r['maxAbrade']
+                r['abradeText']='PRIVATE'
         if scenario=='anonymous':
             for r in data:
                 del r['userId']
     body={'data':{'purchaseOrderResponseList':data}}
-    request=json.dumps(dict(templateId=id_,pageIndex=1,pageSize=30))
+    request=request_body(i,scenario)
     html=f'''<div role="tab" aria-selected="true">当前求购</div><div role="tabpanel">
     <table><thead><tr><th>饰品</th><th>买家</th><th>数量</th><th>求购单价</th><th>操作</th></tr></thead>
     <tbody><tr><td>...</td></tr></tbody></table></div><script>
@@ -77,7 +90,7 @@ async def simulate(browser,case):
     cnt=Counter()
     # A browser request must be fulfilled by this fixture or aborted. Never
     # forward any navigation, even an unexpected background resource.
-    if case not in ('ok','replace','reprice','delay','ties','repeat','unreachable','anonymous','stale'):
+    if case not in CASES:
         raise ValueError('unknown offline case')
     async def fixture(route):
         req=route.request
@@ -115,7 +128,8 @@ async def simulate(browser,case):
             assert z['outer_unique'] and not z['eligible_windows'], z
         assert all(x not in json.dumps(z) for x in ('PRIVATE','7000000000','880000000000','8400000'))
         assert z['ev'] is None and z['locked'] is False and not z['verified_buyers']
-        if case in ('replace','reprice','stale'):
+        check_diagnostic(case,z)
+        if case in ('replace','reprice','stale','filtered','extra'):
             assert cnt[PC]==4, z
         else:
             assert cnt[PC]==8, z
@@ -124,6 +138,29 @@ async def simulate(browser,case):
         return z['status']
     finally:
         await ctx.close()
+
+
+CASES={'ok':'conditional_candidates','replace':'originals_changed',
+       'reprice':'originals_changed','delay':'originals_changed','ties':'ties_only',
+       'repeat':'no_numeric_overlap','unreachable':'no_numeric_overlap',
+       'anonymous':'no_numeric_overlap','stale':'unbound','text_only':'no_numeric_overlap',
+       'filtered':'filtered_or_extra','extra':'filtered_or_extra'}
+
+
+def check_diagnostic(case,z):
+    assert z['status']==CASES[case], z
+    if case in ('extra','filtered'):
+        assert len(z['reads'])==1 and len(z['reads'][0])==4 and 'four' not in z
+        assert [p['filtered_or_extra'] for p in z['reads'][0]]==[False,True,False,False]
+        assert z['reads'][0][1]['linked_accounts']==5
+    if case=='text_only':
+        assert all(r[1]['text_only_positive']==5 for r in z['reads'])
+        stats=z['four']['items'][1]['stats']
+        assert stats['text_without_range_codes']==5 and stats['numeric_range_codes']==0
+    if case in ('anonymous','repeat','ok'):
+        expected={'anonymous':0,'repeat':4,'ok':5}[case]
+        assert all(r[1]['linked_accounts']==expected for r in z['reads'])
+    assert 'PRIVATE' not in json.dumps(z)
 
 
 async def main():
@@ -135,12 +172,9 @@ async def main():
         browser=await pw.chromium.launch(channel=parser.parse_args().browser)
         print('Chromium',browser.version)
         try:
-            for case,expected in [('ok','conditional_candidates'),('replace','originals_changed'),
-                                  ('reprice','originals_changed'),('delay','originals_changed'),
-                                  ('ties','ties_only'),('repeat','no_numeric_overlap'),
-                                  ('unreachable','no_numeric_overlap'),('anonymous','no_numeric_overlap'),
-                                  ('stale','unbound')]:
-                assert await simulate(browser,case)==expected,case
+            for case,expected in CASES.items():
+                status=await simulate(browser,case)
+                assert status==expected,case
         finally:
             await browser.close()
     print('PASS')

@@ -4,7 +4,7 @@ import json
 from email.utils import formatdate
 from types import SimpleNamespace
 from collections import Counter
-from offline import wax, offer, check_safety
+from offline import wax, offer, check_safety, CASES, check_diagnostic, request_body
 from observe import WAX, UU, PC, HERE, once, now
 
 
@@ -63,7 +63,7 @@ class Page:
             self.data=dict(rows=b['data']['purchaseOrderResponseList'],title=html.split('<tr><td>')[-1].split('</td>')[0])
             self.request=SimpleNamespace(url=PC,method='POST',frame=self,redirected_from=None,
                 timing=dict(startTime=now(),responseEnd=0),
-                post_data=json.dumps(dict(templateId=int(url.split('=')[-1]),pageIndex=1,pageSize=30)))
+                post_data=request_body(i,case))
             self.status=200
             self.from_service_worker=False
             self.headers={'content-type':'application/json'}
@@ -120,16 +120,12 @@ class Mock:
 
 async def run():
     print('SIMULATION ONLY',check_safety(),flush=True)
-    for case,expect in [('ok','conditional_candidates'),('replace','originals_changed'),
-                        ('reprice','originals_changed'),('delay','originals_changed'),
-                        ('ties','ties_only'),('repeat','no_numeric_overlap'),
-                        ('unreachable','no_numeric_overlap'),('anonymous','no_numeric_overlap'),
-                        ('stale','unbound')]:
+    for case,expect in CASES.items():
         ctx=Mock(case)
         z=await once(ctx,ctx)
         print(case,z['status'],z['checks'],sum(ctx.cnt.values()),flush=True)
-        assert z['status']==expect, z
-        assert sum(ctx.cnt.values())==dict(replace=8,reprice=8,stale=6).get(case,14)
+        check_diagnostic(case,z)
+        assert sum(ctx.cnt.values())==dict(replace=8,reprice=8,stale=6,filtered=6,extra=6).get(case,14)
         if case=='unreachable':
             assert z['four']['unique'] and not z['outer_unique']
         assert not z['verified_buyers'] and z['ev'] is None and not z['locked']

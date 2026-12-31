@@ -164,6 +164,7 @@ async def once(browser, context, *, debug_fixture=False):
                 values = [r[1] for r in results]
                 if j%2:
                     out['reads'].append(values)
+                    check(not any(r['filtered_or_extra'] for r in values), 'filtered_or_extra')
                     check(all(r['clock'] for r in values), 'unbound')
                     check(all(r['match']=='matched' for r in values), 'display_unbound')
                     await parallel(p.close() for p in exits[j//2])

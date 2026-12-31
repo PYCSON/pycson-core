@@ -40,7 +40,7 @@ corrects. Data: [`by_day.csv`](research/pycson-scan/results/backtest_351_days/by
 |---|---|
 | Scale | 16,877 skin / wear / quality combinations on 3 marketplaces; 351-day backtest |
 | Algorithm | Contract selection as a bounded knapsack, solved exactly. Whole-market solve 114 s → 18.7 s on one core with identical output |
-| Validation | 178 core tests and 106 research tests, run on every push. The fast solver is checked against brute force, the two engines against each other, and the numbers in this README against the shipped result files |
+| Validation | 179 core tests and 106 research tests, run on every push. The fast solver is checked against brute force, the two engines against each other, and the numbers in this README against the shipped result files |
 | Result | Mostly negative: everyday edges are under ¥20 a contract, and float thresholds are already priced at about 1.2× the model's value. The one large opportunity was a short window after a rule change |
 
 More: [research overview](research/pycson-scan/README.md) · [findings](research/pycson-scan/docs/FINDINGS.md) ·
@@ -116,7 +116,7 @@ WHERE recency_rank = 1;
 
 ## Engineering practices
 
-- Standard library only at runtime. `pytest` is the only development dependency of the core.
+- Standard library only at runtime. The development extra installs `pytest` and Playwright for the [offline Chrome check](research/pycson30/audits/youpin/Joint/README.md).
 - CI runs the secret scanner, the core tests and the demo on Python 3.12 and 3.13, and the research
   tests on Python 3.13.
 - A pre-commit hook runs the secret scanner (`scripts/secret_scan.py`) so credentials cannot enter Git history.
@@ -142,7 +142,7 @@ exits. There is no background polling and no automated trading.
 
 ```bash
 pip install -e ".[dev]"
-pytest                                             # core: 178 tests, under a second
+pytest                                             # core: 179 tests, including offline Chrome when installed
 cd research/pycson-scan
 pip install -r requirements-dev.txt
 python -m pytest -q                                # research: 106 tests, about a minute
