@@ -12,6 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
     "pytest>=8,<9",
+    "playwright>=1.51,<2",
 ]
 
 [project.scripts]

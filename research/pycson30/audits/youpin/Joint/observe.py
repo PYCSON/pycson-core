@@ -140,7 +140,7 @@ async def parallel(tasks):
         await asyncio.gather(*group,return_exceptions=True)
 
 
-async def once(browser, context):
+async def once(browser, context, *, debug_fixture=False):
     out = dict(format='eight_four_1', stages=[], checks=[], reads=[], verified_buyers=0,
                eligible_windows=0, locked=False, ev=None, fees_verified=False)
     isolated = await browser.new_context(offline=True)
@@ -187,6 +187,8 @@ async def once(browser, context):
     except asyncio.TimeoutError:
         out['status'] = 'outside_30s'
     except Exception as exc:
+        if debug_fixture:
+            raise
         # Never serialize exception text, responses, URLs with identifiers or credentials.
         out['status'] = 'page_timeout' if type(exc).__name__=='TimeoutError' else 'unsupported'
     finally:

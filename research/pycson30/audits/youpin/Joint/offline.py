@@ -72,8 +72,13 @@ def offer(i,scenario):
 
 
 async def simulate(browser,case):
-    ctx=await browser.new_context(service_workers='block')
+    ctx=await browser.new_context(service_workers='block', accept_downloads=False,
+                                  viewport={'width':1440,'height':940})
     cnt=Counter()
+    # A browser request must be fulfilled by this fixture or aborted. Never
+    # forward any navigation, even an unexpected background resource.
+    if case not in ('ok','replace','reprice','delay','ties','repeat','unreachable','anonymous','stale'):
+        raise ValueError('unknown offline case')
     async def fixture(route):
         req=route.request
         u=req.url
@@ -97,15 +102,23 @@ async def simulate(browser,case):
             return
         await route.fulfill(content_type='text/html; charset=utf-8',body=html)
     await ctx.route('**/*',fixture)
+    await ctx.set_offline(True)
     try:
-        z=await once(browser,ctx)
+        z=await once(browser,ctx,debug_fixture=True)
         print(case,z['status'],z['checks'],cnt[PC],flush=True)
+        if case=='ok':
+            assert z['checks']==[[2,6]]*3 and len(z['stages'])==5, z
+            assert len(z['reads'])==2 and all(len(group)==4 for group in z['reads']), z
+            assert all(r['positive']==5 and r['clock'] and r['match']=='matched'
+                       for group in z['reads'] for r in group), z
+            assert all(x['stats']['unique_display_codes']==5 for x in z['four']['items']), z
+            assert z['outer_unique'] and not z['eligible_windows'], z
         assert all(x not in json.dumps(z) for x in ('PRIVATE','7000000000','880000000000','8400000'))
         assert z['ev'] is None and z['locked'] is False and not z['verified_buyers']
         if case in ('replace','reprice','stale'):
-            assert cnt[PC]==4
+            assert cnt[PC]==4, z
         else:
-            assert cnt[PC]==8
+            assert cnt[PC]==8, z
         if case=='unreachable':
             assert z['four']['unique'] and not z['outer_unique']
         return z['status']
