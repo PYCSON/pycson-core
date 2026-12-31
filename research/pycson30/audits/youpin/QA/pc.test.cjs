@@ -22,14 +22,14 @@ function environment(){
     chrome:{devtools:{network:{onRequestFinished:{addListener(fn){cb=fn},removeListener(){cb=null}}}}},
     Date:class extends Date{static now(){return now}},setTimeout(){},clearTimeout(){},
     URL:{createObjectURL(){return 'blob:local'}},Blob:class{constructor([s]){exported=s}}});
-  for(const n of ['audit','pc','pcpanel'])vm.runInContext(src(n),scope);
+  for(const n of ['audit','display','pc','pcpanel'])vm.runInContext(src(n),scope);
   const send=(e,body=msg(make()))=>{
     now=Date.parse(e.startedDateTime)+140;
     e.getContent=f=>{reads++;f(JSON.stringify(body),'')};
     if(cb)cb(e);
     a(!/PRIVATE_LABEL|432\.17|9701234|9000000000000|youpin898|OTHER_SECRET/.test(els.status.textContent));
   };
-  return {send,reads:()=>reads,finish(){
+  return {send,window:w=>{scope.chrome.devtools.inspectedWindow=w},reads:()=>reads,finish(){
     if(cb)els.stop.onclick();
     a(!els.save.disabled);els.save.onclick();
     a(!/PRIVATE_LABEL|432\.17|9701234|9000000000000|youpin898|OTHER_SECRET/.test(exported));
@@ -160,6 +160,115 @@ test('panel launch wiring, no remote connections or special extension permission
   const pages=[];vm.runInNewContext(src('devtools'),{chrome:{devtools:{panels:{create:(name,icon,p)=>pages.push(p)}}}});
   a.deepEqual(pages,['panel.html','pc.html']);
   const page=fs.readFileSync(__dirname+'/../Panel/pc.html','utf8');
-  a.deepEqual([...page.matchAll(/<script src="(.*?)"/g)].map(m=>m[1]),['audit.js','pc.js','pcpanel.js']);
+  a.deepEqual([...page.matchAll(/<script src="(.*?)"/g)].map(m=>m[1]),['audit.js','display.js','pc.js','pcpanel.js']);
   a(!/\bfetch\(|XMLHttpRequest|WebSocket|\.getHAR\(/.test(src('pc')+src('pcpanel')));
+});
+
+function table(pairs,origin,alter=()=>{}){
+  const shown={getBoundingClientRect:()=>({height:12})};
+  const group=(k,arr)=>({...shown,querySelectorAll:s=>s===k?arr:[]});
+  const cell=innerText=>({...shown,innerText});
+  const header=group('th',['饰品','买家','数量','求购单价','操作'].map(cell));
+  const rows=pairs.map(([fen,n])=>{
+    const buyer={...shown,get innerText(){throw Error('display name read')}};
+    return group('td',[cell('法玛斯（StatTrak™） | 纪念碑 (久经沙场)'),buyer,
+      cell('x\n'+n),cell('¥'+fen/100),cell('供应')]);
+  });
+  const scope={location:new URL('https://www.youpin898.com/market/goods-list?gameId=730&listType=20&templateId=2137'),
+    URLSearchParams,performance:{timeOrigin:origin},getComputedStyle:()=>({visibility:'visible'}),
+    document:{querySelectorAll:s=>s==='[role=tabpanel]'?[group('tr',[header,...rows])]:
+      s==='[role=tab][aria-selected=true]'?[cell('当前求购')]:[]}};
+  alter(scope,rows);
+  return scope;
+}
+function displayRun(first,second,render=(rows)=>rows.map(r=>[Math.round(+r.purchasePrice*100),r.remainingQuantity]),adjust=()=>{}){
+  const e=environment(),req=e.PC.bind(event());
+  const pages=[first,second].map((rows,i)=>{
+    const t=base+1000+3000*i;
+    const p=e.PC.read(msg(rows),req,clock(t));
+    const v={origin:t-700,pairs:render(rows,i).reverse()};
+    adjust(v,i);
+    e.PC.align(p,v,t+300,base+i*1300);
+    return p;
+  });
+  return JSON.parse(JSON.stringify({pages,pair:e.PC.compare(...pages)}));
+}
+function distinct(){
+  return make().map((r,i)=>({...r,purchasePrice:String(40+i),quantity:8}));
+}
+test('rendered quantity can distinguish total from remaining, not distinguish two equal formulas',()=>{
+  const b=distinct(),z=displayRun(b,b.slice().reverse());
+  a.deepEqual(z.pair.table_models,['difference','explicit']);
+  a.deepEqual(z.pair.links[0].unique_display_by_model,{difference:6,explicit:6});
+  a.equal(z.pages[0].table.partial_rows,6);
+  a.equal(z.pair.verified_buyers,0);
+  a.deepEqual(displayRun(b,b,rows=>rows.map(x=>[+x.purchasePrice*100,3])).pair.table_models,['purchaseNum']);
+  a.deepEqual(displayRun(b,b,rows=>rows.map(x=>[+x.purchasePrice*100,8])).pair.table_models,['quantity']);
+  b.forEach(x=>{x.supplyQuantity=0;x.remainingQuantity=3});
+  a.deepEqual(displayRun(b,b).pair.table_models,['purchaseNum','difference','explicit']);
+});
+test('six repeated codes, two tied rows reduce unique alignment below five',()=>{
+  const b=distinct();b[0].purchasePrice=b[1].purchasePrice;
+  const z=displayRun(b,b);
+  a.equal(z.pair.links[0].repeat_with_fields,6);
+  a.deepEqual(z.pair.links[0].unique_display_by_model,{difference:4,explicit:4});
+  b[1].remainingQuantity=2;b[1].supplyQuantity=1;b[2].userId=b[3].userId;
+  a.equal(displayRun(b,b).pair.links[0].unique_display_by_model.explicit,5);
+});
+test('no row-wise switching, inter-page borrowing or incomplete page',()=>{
+  const b=distinct();
+  for(const fn of [v=>v.pairs.pop(),v=>v.pairs[0][1]=3,(v,i)=>{if(i)v.pairs.forEach(r=>r[1]=3)},
+    v=>v.pairs[1][0]++,v=>v.pairs[0][1]=0,v=>v.pairs[2][1]='1']){
+    const z=displayRun(b,b,undefined,fn);
+    a.deepEqual(z.pair.table_models,[]);a(!z.pair.links[0].unique_display_by_model)
+  }
+});
+test('reject prior document, old table, future navigation, or responses without clocks',()=>{
+  const b=distinct(),e=environment();
+  for(const origin of [base,base+1299,base+1300,base+4001]){
+    a.deepEqual(displayRun(b,b,undefined,(v,i)=>{if(i)v.origin=origin}).pair.table_models,[]);
+  }
+  for(const [c,at] of [[null,2000],[clock(1000),1124],[clock(1000),4126]]){
+    const p=e.PC.read(msg(b),e.PC.bind(event()),c);
+    e.PC.align(p,{origin:100,pairs:b.map(r=>[100*r.purchasePrice,1])},at,5);
+    a.equal(p.table.status,'unbound')
+  }
+});
+test('display match alone cannot establish quantity or identify changed orders',()=>{
+  const b=distinct(),c=structuredClone(b);
+  delete b[0].remainingQuantity;delete c[0].remainingQuantity;
+  c[1].purchaseNo='12345';c[2].userId=7;c[3].maxAbrade=0.25;
+  const z=displayRun(b,c,rows=>rows.map(r=>[100*r.purchasePrice,1]));
+  a.deepEqual(z.pair.table_models,['difference']);
+  a.equal(z.pair.links[0].unique_display_by_model.difference,2);
+  a(!z.pair.locked);a.equal(z.pair.ev,null)
+});
+test('page function skips buyer cell, rejects changed product, login, quantity or columns',()=>{
+  const f=ctx=>vm.runInNewContext(src('display')+'\nmonumentTable()',ctx);
+  a.deepEqual(JSON.parse(JSON.stringify(f(table([[14025,7]],55)))),{origin:55,pairs:[[14025,7]]});
+  for(const fn of [s=>s.location.search+='&templateId=2137',s=>s.location.hostname='elsewhere.invalid',
+    (s,r)=>r[0].querySelectorAll('td')[0].innerText='普通',
+    (s,r)=>r[0].querySelectorAll('td')[2].innerText='x 0',
+    (s,r)=>r[0].querySelectorAll('td')[4].innerText='登录',
+    (s,r)=>r[0].querySelectorAll('td').pop()])a.equal(f(table([[1234,2]],55,fn)),null)
+});
+test('fixed expression in both DevTools events, no screen or response values exported',()=>{
+  const e=environment();
+  const b=distinct();let calls=[];
+  e.window({eval(expr,cb){
+    calls.push(expr);
+    cb(vm.runInNewContext(expr,table(b.map(r=>[+r.purchasePrice*100,1]),base+calls.length*1000-500)));
+  }});
+  e.send(event(),msg(b));e.send(event(3000),msg(b));
+  const z=e.finish();
+  a.equal(calls.length,2);a.equal(calls[0],calls[1]);a(!calls[0].includes('970123400'));
+  a.deepEqual(z.pair.links[0].unique_display_by_model,{difference:6,explicit:6});
+  a(!/4000,1|purchasePrice":"/.test(JSON.stringify(z)));
+});
+test('late result after manual stop cannot change or revive the first capture',()=>{
+  const e=environment();let callback;
+  e.window({eval(expr,cb){callback=cb}});
+  e.send(event());const before=e.finish();
+  callback({origin:base+100,pairs:[]});e.send(event(3000));
+  a.deepEqual(before,e.finish());a.equal(e.reads(),1);a.equal(before.reason,'manual')
 });

@@ -8,7 +8,7 @@ const PC = (() => {
   const remaining = ['remainingQuantity','remainingCount','remainNum','remainingNum','surplusNum','residueNum'];
   const known = [...order,...buyers,...remaining,'templateId','commodityTemplateId','purchaseNum','supplyQuantity',
     'purchasePrice','unitPrice','minAbrade','maxAbrade','typeId','status','autoAccept','conditions','quantity'];
-  const priv = new WeakMap();
+  const priv = new WeakMap(), display = new WeakMap();
   const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
   const has = (x,k) => obj(x) && Object.hasOwn(x,k);
   const field = (r,p) => p.split('.').reduce((x,k)=>has(x,k)?x[k]:undefined,r);
@@ -101,13 +101,13 @@ const PC = (() => {
     }
     for(const o of order)for(const b of buyers){
       const map=new Map(),users=new Set(),complete=new Set();
-      for(const r of list){
+      for(const [index,r] of list.entries()){
         const n=id(r[o]),u=id(field(r,b));
         if(!n||!u||allOrders.has(u)||freq[o].get(n)!==1)continue;
         const full=price(r)&&qty(r)==='positive_field'&&wear(r)==='range_fields'&&!request.custom;
         // Compare selected fields exactly. Never interpret field presence as eligibility.
         const terms=JSON.stringify(known.map(k=>[field(r,k)!==undefined,field(r,k)]));
-        map.set(n,{u,terms,full});
+        map.set(n,{u,terms,full,index});
         users.add(u);if(full)complete.add(u);
       }
       if(map.size){
@@ -115,8 +115,28 @@ const PC = (() => {
         report.links.push({order:o,buyer:b,linked_rows:map.size,distinct:users.size,with_fields:complete.size});
       }
     }
+    if(product===3){
+      const raw=list.map(r=>{
+        const total=count(r.purchaseNum),filled=count(r.supplyQuantity);
+        const amount=one(r,['purchasePrice','unitPrice']);
+        return {fen:price(r)?Math.round(Number(amount)*100):null,
+          purchaseNum:total,quantity:count(r.quantity),
+          difference:total!==null&&filled!==null&&total>=filled?total-filled:null,
+          explicit:qty(r)==='positive_field'?count(one(r,remaining)):null};
+      });
+      display.set(report,{raw});
+    }
     priv.set(report,maps);
     return report;
+  }
+  function align(page,v,at,after){
+    const tmp=display.get(page);
+    if(!tmp?.raw)return;
+    const m=Display.match(tmp.raw,v,page.clock,at,after);
+    display.set(page,m);
+    page.table={status:m.status};
+    if(m.fits)Object.assign(page.table,{at:m.at,document_start:m.origin,
+      unique_rows:m.unique,partial_rows:m.partial,models:Object.keys(m.fits)});
   }
   function compare(a,b){
     const x=a.clock,y=b.clock;
@@ -125,8 +145,14 @@ const PC = (() => {
       Math.max(-5000,x.date-x.end,y.date-y.end)>Math.min(5000,x.date+999-x.start,y.date+999-y.start))return result;
     check(a.product===b.product&&priv.has(a)&&priv.has(b));
     result.status='timed_fields_only';
+    const left=display.get(a),right=display.get(b);
+    const bound=left?.fits&&right?.fits&&left.at<right.origin&&right.at-x.start<=30000&&
+      !a.filtered_or_extra&&!b.filtered_or_extra;
+    const models=bound?Object.keys(left.fits).filter(k=>right.fits[k]):[];
+    if(a.table||b.table)result.table_models=models;
     for(const [path,first] of priv.get(a)){
       const next=priv.get(b).get(path),same=new Set(),full=new Set();
+      const joined=new Map(models.map(k=>[k,new Set()]));
       let rebound=0,matched=0,changed=0;
       for(const [n,p] of first){
         const q=next?.get(n);
@@ -135,11 +161,15 @@ const PC = (() => {
         if(p.u!==q.u){rebound++;continue}
         same.add(p.u);
         if(p.terms!==q.terms){changed++;continue}
-        if(p.full&&q.full)full.add(p.u);
+        if(p.full&&q.full){
+          full.add(p.u);
+          for(const [k,seen] of joined)if(left.fits[k][p.index]&&right.fits[k][q.index])seen.add(p.u);
+        }
       }
-      result.links.push({path,matched,rebound,changed,repeat_codes:same.size,repeat_with_fields:full.size});
+      result.links.push({path,matched,rebound,changed,repeat_codes:same.size,repeat_with_fields:full.size,
+        ...(models.length?{unique_display_by_model:Object.fromEntries([...joined].map(([k,v])=>[k,v.size]))}:{})});
     }
     return result;
   }
-  return {route,bind,read,compare,forget:p=>priv.delete(p)};
+  return {route,bind,read,align,compare,forget:p=>{priv.delete(p);display.delete(p)}};
 })();

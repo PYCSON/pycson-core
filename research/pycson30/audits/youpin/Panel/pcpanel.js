@@ -2,7 +2,7 @@
 (()=>{
   const el=id=>document.getElementById(id), net=chrome.devtools.network.onRequestFinished;
   const begin=Date.now(), pages=[];
-  const record={format:'uu_pc_pair_1',pages,reason:null,verified_buyers:0,eligible_windows:0,locked:false,ev:null};
+  const record={format:'uu_pc_pair_2',pages,reason:null,verified_buyers:0,eligible_windows:0,locked:false,ev:null};
   let busy=false,done=false;
   const show=()=>el('status').textContent=(done?'已停止':'等候求购页')+' '+pages.length+'/2\n'+JSON.stringify(record,null,2);
   const timer=setTimeout(()=>stop('timeout'),120000);
@@ -29,17 +29,29 @@
     busy=true;
     r.getContent((text,encoding)=>{
       if(done)return;
-      busy=false;
+
       if(Date.now()>=begin+120000)return stop('timeout');
       if(encoding||typeof text!=='string'||text.length>524288)return stop('encoding_size');
       try{
-        pages.push(PC.read(UU.parse(text),request,clock));
-        if(pages.length===2){
-          record.pair=PC.compare(...pages);
-          return stop('two_reads');
+        const page=PC.read(UU.parse(text),request,clock);
+        pages.push(page);
+        function finish(v){
+          if(done)return;
+          busy=false;
+          if(Date.now()>=begin+120000)return stop('timeout');
+          try{
+            if(request.product===3)PC.align(page,v,Date.now(),pages[0]===page?begin:pages[0].table?.at??begin);
+            if(pages.length===2){
+              record.pair=PC.compare(...pages);
+              return stop('two_reads');
+            }
+            show();
+          }catch{stop('unsupported_or_error')}
         }
+        const win=chrome.devtools.inspectedWindow;
+        if(request.product===3&&clock&&win)Display.observe(win,()=>!done,finish);
+        else finish(null);
       }catch{return stop('unsupported_or_error')}
-      show();
     });
   }
   el('stop').onclick=()=>stop('manual');
