@@ -5,9 +5,9 @@ const PC = (() => {
   const url = 'https://api.youpin898.com/api/youpin/bff/trade/purchase/order/getTemplatePurchaseOrderListPC';
   const order = ['purchaseNo','orderNo','purchaseOrderNo','purchaseOrderId','orderId','id'];
   const buyers = ['userId','buyerId','buyerUserId','purchaseUserId','user_id','buyer_id','buyer.userId','userInfo.userId'];
-  const remaining = ['remainingQuantity','remainingCount','remainNum','remainingNum','surplusNum','residueNum'];
+  const remaining = ['surplusQuantity','remainingQuantity','remainingCount','remainNum','remainingNum','surplusNum','residueNum'];
   const known = [...order,...buyers,...remaining,'templateId','commodityTemplateId','purchaseNum','supplyQuantity',
-    'purchasePrice','unitPrice','minAbrade','maxAbrade','typeId','status','autoAccept','conditions','quantity'];
+    'purchasePrice','unitPrice','minAbrade','maxAbrade','typeId','status','autoAccept','autoReceived','abradeText','fadeText','conditions','quantity'];
   const priv = new WeakMap(), display = new WeakMap();
   const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
   const has = (x,k) => obj(x) && Object.hasOwn(x,k);
@@ -61,6 +61,18 @@ const PC = (() => {
     const x=one(r,['purchasePrice','unitPrice']);
     return ['string','number'].includes(typeof x)&&/^(0|[1-9]\d{0,7})(\.\d{1,2})?$/.test(String(x))&&+x>0;
   }
+  // Only the purchaseNo/userId path is supported by the specific PC reader.
+  // Text may indicate a restriction. Never substitute it for numeric endpoints.
+  function nativeFields(r){
+    if(!price(r)||!has(r,'purchasePrice')||!has(r,'surplusQuantity')||qty(r)!=='positive_field')return null;
+    const surplus=count(r.surplusQuantity),total=count(r.purchaseNum),done=count(r.supplyQuantity);
+    const partial=total!==null&&done!==null&&done>0&&total===surplus+done;
+    const band=wear(r);
+    const text=typeof r.abradeText==='string'&&r.abradeText.trim().length>0;
+    // Retain no new columns in the export. Do not silently ignore an unknown term change.
+    const fixed=Object.keys(r).filter(k=>!['surplusQuantity','supplyQuantity','userName'].includes(k)).sort();
+    return {surplus,partial,band,text,signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
+  }
   const inc=(d,k)=>d[k]=(d[k]||0)+1;
   function read(body,request,clock){
     check(obj(body)&&body.success!==false&&!body.error);
@@ -74,6 +86,16 @@ const PC = (() => {
       ['marketHashName','market_hash_name'].every(k=>!has(r,k)||r[k]===UU.names[product])));
     const report={product,clock,filtered_or_extra:request.custom,rows:list.length,
       priced:0,row_template:0,unknown_fields_on_rows:0,quantity:{},wear:{},present:{},shapes:{},distinct:{},links:[]};
+    if(has(box,'purchaseOrderResponseList')){
+      report.pc_source={positive_rows:0,partial_rows:0,text_only_rows:0};
+      for(const r of list){
+        const f=nativeFields(r);
+        if(!f)continue;
+        report.pc_source.positive_rows++;
+        if(f.partial)report.pc_source.partial_rows++;
+        if(f.band==='missing'&&f.text)report.pc_source.text_only_rows++;
+      }
+    }
     const freq={},allOrders=new Set(),maps=new Map();
     for(const k of order){
       const f=freq[k]=new Map();
@@ -107,7 +129,8 @@ const PC = (() => {
         const full=price(r)&&qty(r)==='positive_field'&&wear(r)==='range_fields'&&!request.custom;
         // Compare selected fields exactly. Never interpret field presence as eligibility.
         const terms=JSON.stringify(known.map(k=>[field(r,k)!==undefined,field(r,k)]));
-        map.set(n,{u,terms,full,index});
+        const native=report.pc_source&&o==='purchaseNo'&&b==='userId'?nativeFields(r):null;
+        map.set(n,{u,terms,full,index,native});
         users.add(u);if(full)complete.add(u);
       }
       if(map.size){
@@ -121,6 +144,7 @@ const PC = (() => {
         const amount=one(r,['purchasePrice','unitPrice']);
         return {fen:price(r)?Math.round(Number(amount)*100):null,
           purchaseNum:total,quantity:count(r.quantity),
+          surplusQuantity:nativeFields(r)?.surplus??null,
           difference:total!==null&&filled!==null&&total>=filled?total-filled:null,
           explicit:qty(r)==='positive_field'?count(one(r,remaining)):null};
       });
@@ -138,6 +162,38 @@ const PC = (() => {
     if(m.fits)Object.assign(page.table,{at:m.at,document_start:m.origin,
       unique_rows:m.unique,partial_rows:m.partial,models:Object.keys(m.fits)});
   }
+  function nativePair(a,b,left,right,models){
+    const path='purchaseNo/userId',first=priv.get(a).get(path),next=priv.get(b).get(path);
+    const screen=models.includes('surplusQuantity');
+    // A missing total or supply count cannot falsify the total model.
+    const contradicts=(page,view)=>page.pc_source.partial_rows>0&&view.totalAvailable&&
+      !Object.hasOwn(view.fits,'purchaseNum');
+    const rejectsTotal=screen&&(contradicts(a,left)||contradicts(b,right));
+    const stable=new Set(),visible=new Set(),numeric=new Set(),textOnly=new Set(),partial=new Set();
+    let lower=0,higher=0,changed=0;
+    for(const [n,p] of first||[]){
+      const q=next?.get(n),x=p.native,y=q?.native;
+      if(!x||!y||p.u!==q.u)continue;
+      if(x.signature!==y.signature){changed++;continue}
+      // A smaller count may also be an edit, never evidence of a fill.
+      if(x.surplus!==y.surplus){
+        if(x.surplus>y.surplus)lower++;else higher++;
+        continue;
+      }
+      if(p.terms!==q.terms){changed++;continue}
+      stable.add(p.u);
+      if(!screen||!left.fits.surplusQuantity[p.index]||!right.fits.surplusQuantity[q.index])continue;
+      visible.add(p.u);
+      if(x.partial&&y.partial)partial.add(p.u);
+      if(x.band==='range_fields')numeric.add(p.u);
+      if(x.band==='missing'&&x.text)textOnly.add(p.u);
+    }
+    return {path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
+      changed_other_rows:changed,display_matched:screen,display_rejects_purchaseNum:rejectsTotal,
+      partial_display_codes:screen?partial.size:null,
+      unique_display_codes:screen?visible.size:null,numeric_range_codes:screen?numeric.size:null,
+      text_without_range_codes:screen?textOnly.size:null};
+  }
   function compare(a,b){
     const x=a.clock,y=b.clock;
     const result={status:'time_unproven',links:[],verified_buyers:0,eligible_windows:0,locked:false,ev:null};
@@ -150,6 +206,8 @@ const PC = (() => {
       !a.filtered_or_extra&&!b.filtered_or_extra;
     const models=bound?Object.keys(left.fits).filter(k=>right.fits[k]):[];
     if(a.table||b.table)result.table_models=models;
+    if(a.pc_source&&b.pc_source&&!a.filtered_or_extra&&!b.filtered_or_extra)
+      result.pc_surplus=nativePair(a,b,left,right,models);
     for(const [path,first] of priv.get(a)){
       const next=priv.get(b).get(path),same=new Set(),full=new Set();
       const joined=new Map(models.map(k=>[k,new Set()]));

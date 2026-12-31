@@ -28,7 +28,7 @@ function monumentTable(){
 }
 
 const Display=(()=>{
-  const models=['purchaseNum','quantity','difference','explicit'];
+  const models=['purchaseNum','quantity','difference','explicit','surplusQuantity'];
   const counts=rows=>{
     const m=new Map();
     for(const [p,n] of rows){
@@ -56,6 +56,7 @@ const Display=(()=>{
     }
     const found=Object.keys(fits);
     return {status:found.length?'matched':'no_model',fits,origin:v.origin,at,
+      totalAvailable:raw.every(r=>Number.isSafeInteger(r.purchaseNum)&&r.purchaseNum>0),
       unique:[...shown.values()].filter(n=>n===1).length,
       partial:raw.filter(r=>r.difference!==null&&r.difference<r.purchaseNum).length};
   }

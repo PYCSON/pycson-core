@@ -39,3 +39,35 @@ uu_pc_pair_2 新增以下结果。
 - 本目录运行 `node --test QA/*.test.cjs`。53 项离线通过。合成双读中六个原单账号均复见，两单同价同量时仅四个可唯一对齐。相同价格不同数量可以区分，换人、替单、旧页面、拼模型、缺行及停用后的回调均不能补位。浏览器页面脚本和事件为离线模拟，未在真实 Chrome 扩展内取得原站响应。
 
 下一项只验证一组新纪念碑双读在出现部分供应时，能否排除总量解释，并让同一账号字段下至少五张不同买家的原单逐行对应显式正余量。未通过前不计算十件收益。
+
+## 电脑端求购的 surplusQuantity 与原单
+
+2026-12-31。新增真实合格窗口 0。针对上一版把数量判成缺失的具体结构，入口仍是 PYCSON PC。保持原采集器与旧库。仅检查已获正常查看权限的响应，遇验证或权限提示立即停止。
+
+### 字段依据与边界
+
+- [公开读取实现的请求与列表](https://github.com/Bowen389/fable-ML/blob/9d2df555e5317bba2a31400f4ca19a55161293a9/integrations/up/monitor.py#L106-L119) 使用相同电脑端路径和 purchaseOrderResponseList。[逐行读取](https://github.com/Bowen389/fable-ML/blob/9d2df555e5317bba2a31400f4ca19a55161293a9/integrations/up/monitor.py#L179-L187) 将 purchaseNo、userId、purchasePrice、surplusQuantity、可选 abradeText 关联。[按账号分组](https://github.com/Bowen389/fable-ML/blob/9d2df555e5317bba2a31400f4ca19a55161293a9/integrations/up/monitor.py#L217-L220) 支持把 userId 当作待验买家字段。该工具的价格门槛不用于认定有效买家。
+- 另一份[电脑端读取实现](https://github.com/i4cobus/cs2-cross-market-arbitrage-analyzer/blob/28f07b51bb3e75d4a6a18f87bc0a12e27aa34021/app/uu_client.py#L242-L260)也用 [surplusQuantity 统计报价数量](https://github.com/i4cobus/cs2-cross-market-arbitrage-analyzer/blob/28f07b51bb3e75d4a6a18f87bc0a12e27aa34021/app/uu_client.py#L369-L388)。[其测试](https://github.com/i4cobus/cs2-cross-market-arbitrage-analyzer/blob/28f07b51bb3e75d4a6a18f87bc0a12e27aa34021/tests/test_uu_client.py#L50-L64)只有价量，不提供买家证据。
+- 两处都是实现线索，未运行第三方软件，未取得原站字段契约。没有证据说明电脑端列表必给 purchaseNum、supplyQuantity、数值磨损上下限或任何实收保证。不得把其他接口的字段补进来。求购数量下降也可能是改量。没有推出卖方费用、资金或可成交性。
+
+### 如何判读 uu_pc_pair_3
+
+1. pages[].pc_source 仅对应 purchaseOrderResponseList。positive_rows 要求 purchasePrice 有效且 surplusQuantity 为 1 至 999 的整数或规范整数字符串。多个余量字段、与已给总量或已供量矛盾时拒绝。partial_rows 还要求同一行有正的已供量且加余量等于总量。text_only_rows 指缺少两个数值磨损字段但有非空磨损文字的行。原 shapes、quantity、wear 统计仍保留。
+2. pair.pc_surplus 只在两遍时间检查通过、请求未附加过滤且均为上述列表时生成。只取 purchaseNo/userId，沿用正整数字段、长号字符串保护、重复单号与单号回显排除。stable_positive_codes 统计同单同号、价量未变的去重账号候选。除显示名外其他字段有变化也排除，易变的附加字段可能导致少计。lower_rows 与 higher_rows 只诊断余量方向，不能算成交。该统计与旧的通用路径分别看，不能相加。
+3. 纪念碑两遍显示全表均与 surplusQuantity 对齐时才计 unique_display_codes。无从对照时为 null。两遍都需要价量组合各自唯一。partial_display_codes 还须两遍都满足部分供应算式。numeric_range_codes 和 text_without_range_codes 是可重叠的账号集合，仅说明字段覆盖。文字不是无限制的证明。explicit 与 surplusQuantity 可能引用同一个字段，不能当两份证据。
+4. display_rejects_purchaseNum 只在两遍满足显示对照且至少一遍整页有总量、存在部分供应算式、整页总量模型不符合时为真。只排除这两页采用同一 purchaseNum 显示模型。false 也可能是缺字段。不能因此证明真实余量或验收五名买家。费用未知、未见原件时序、没有共同磨损与后续复核，一律不锁炉。
+
+### 复核入口
+
+在本目录运行 `node --test QA/*.test.cjs` 和 `node QA/compare-surplus.cjs`。复现旧版时以仓库根目录执行以下命令，只读取本项目固定历史版本。
+
+```sh
+previous=$(mktemp) || exit 1
+git show 1a9b6e7a0195e5f6d1af6e3af41def4158cbd7f4:research/pycson30/audits/youpin/Panel/pc.js > "$previous"
+node research/pycson30/audits/youpin/QA/compare-surplus.cjs "$previous"
+rm -f "$previous"
+```
+
+62 项离线通过，新增 128 组独立逐行枚举。合成六行五账号，旧版六行余量缺失，新版六行读到正值，五账号可唯一对照。仅有磨损文字时两版均零确认。仅在另加完整部分供应字段的合成对照中排除了总量模型。未用旧行情，未在真实扩展联调。
+
+下一项只验真实纪念碑双读，确认同一路径有无五个可复见且与页面正余量一一对应的候选账号，并分清磨损是数值区间还是仅文字。

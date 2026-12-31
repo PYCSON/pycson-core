@@ -272,3 +272,119 @@ test('late result after manual stop cannot change or revive the first capture',(
   callback({origin:base+100,pairs:[]});e.send(event(3000));
   a.deepEqual(before,e.finish());a.equal(e.reads(),1);a.equal(before.reason,'manual')
 });
+
+// Source-shaped synthetic rows: the PC implementation reads surplusQuantity, not
+// surplusNum.  No market records.  A wear label is deliberately not a range.
+function nativeBook(){
+  return distinct().map(({purchaseNo,userId,purchasePrice,userName},i)=>({
+    purchaseNo,userId,purchasePrice,userName,surplusQuantity:i+1,abradeText:'PRIVATE_TERMS'
+  }));
+}
+const shownSurplus=rows=>rows.map(r=>[100*Number(r.purchasePrice),Number(r.surplusQuantity)]);
+const nativeRun=(b,c=b)=>displayRun(b,c,shownSurplus);
+test('PC surplus field connects five distinct repeat codes without inferring bounds from wear labels',()=>{
+  const b=nativeBook();b[0].userId=b[1].userId;
+  const c=structuredClone(b).reverse();c[0].userName='OTHER_SECRET';
+  const {pages,pair}=nativeRun(b,c);
+  a.deepEqual(pages[0].pc_source,{positive_rows:6,partial_rows:0,text_only_rows:6});
+  a.equal(pair.links[0].repeat_with_fields,0);
+  a.equal(pair.pc_surplus.stable_positive_codes,5);
+  a.equal(pair.pc_surplus.unique_display_codes,5);
+  a.equal(pair.pc_surplus.numeric_range_codes,0);
+  a.equal(pair.pc_surplus.text_without_range_codes,5);
+  a(!pair.pc_surplus.display_rejects_purchaseNum);
+  a.equal(pair.verified_buyers,0);a(!pair.locked);a.equal(pair.ev,null);
+  a(!/PRIVATE_|OTHER_SECRET|9701234|900000000000/.test(JSON.stringify({pages,pair})));
+});
+test('complete total and consistent positive supply distinguish the total hypothesis',()=>{
+  const b=nativeBook().map(x=>({...x,purchaseNum:x.surplusQuantity+1,supplyQuantity:1,
+    minAbrade:0.15,maxAbrade:0.38}));
+  const z=nativeRun(b);
+  a(z.pair.pc_surplus.display_rejects_purchaseNum);
+  a.equal(z.pair.pc_surplus.partial_display_codes,6);
+  a.equal(z.pair.pc_surplus.numeric_range_codes,6);
+  a.equal(z.pair.links[0].repeat_with_fields,6);
+  a.equal(z.pair.verified_buyers,0);
+  const showTotal=rows=>rows.map(r=>[100*r.purchasePrice,r.purchaseNum]);
+  const total=displayRun(b,b,showTotal).pair.pc_surplus;
+  a(!total.display_matched);a.equal(total.unique_display_codes,null);
+  delete b[0].purchaseNum;
+  a(!nativeRun(b).pair.pc_surplus.display_rejects_purchaseNum);
+  b.forEach(x=>{x.supplyQuantity=0;x.purchaseNum=x.surplusQuantity});
+  a(!nativeRun(b).pair.pc_surplus.display_rejects_purchaseNum);
+});
+test('one fewer, one higher and four stable are separate; never infer trades',()=>{
+  const b=nativeBook(),c=structuredClone(b);
+  c[1].surplusQuantity--;c[2].surplusQuantity++;
+  const z=nativeRun(b,c).pair.pc_surplus;
+  a.equal(z.lower_rows,1);a.equal(z.higher_rows,1);a.equal(z.unique_display_codes,4);
+});
+test('changes in text, terms, price and unrecognized restrictions invalidate the original',()=>{
+  const b=nativeBook(),c=structuredClone(b);
+  c[0].abradeText='OTHER_SECRET';c[1].autoReceived=true;c[2].fadeText='x';
+  c[3].unknownCriterion='x';c[4].purchasePrice='99';
+  const z=nativeRun(b,c).pair.pc_surplus;
+  a.equal(z.changed_other_rows,5);a.equal(z.unique_display_codes,1);
+});
+test('no surplus fallback for generic aliases, malformed counts, zeros or inconsistent totals',()=>{
+  const b=nativeBook();
+  b[0].remainingQuantity=1;b[1].surplusQuantity=0;b[2].surplusQuantity=true;
+  b[3].purchaseNum=5;b[3].supplyQuantity=2;b[4].surplusQuantity='1000';
+  b[5].surplusNum=b[5].surplusQuantity;delete b[5].surplusQuantity;
+  const z=nativeRun(b);
+  a.equal(z.pages[0].pc_source.positive_rows,0);
+  a.equal(z.pair.pc_surplus.stable_positive_codes,0);
+  a.equal(z.pair.pc_surplus.unique_display_codes,null);
+});
+test('identical prices and counts, echoed order, missing user or changed owner never establish five',()=>{
+  const b=nativeBook();
+  b[0].purchasePrice=b[1].purchasePrice;b[0].surplusQuantity=b[1].surplusQuantity;
+  b[2].userId=b[3].purchaseNo;b[3].userId=null;b[3].buyerId=12;
+  const c=structuredClone(b);c[4].userId=123;
+  const z=nativeRun(b,c).pair.pc_surplus;
+  a.equal(z.stable_positive_codes,3);a.equal(z.unique_display_codes,1);
+});
+test('PC source stays separate from generic response list, filtered request, cache or missing table',()=>{
+  for(const kind of ['other','extra','cached','no_table']){
+    const e=environment(),b=nativeBook(),r=event(5000,kind==='extra'?{typeId:4}:{});
+    if(kind==='cached')r.response._fromCache=true;
+    e.send(event(),msg(b));e.send(r,kind==='other'?{data:{response:b}}:msg(b));
+    const v=e.finish();
+    if(kind==='no_table'){
+      a.equal(v.pair.pc_surplus.stable_positive_codes,6);a.equal(v.pair.pc_surplus.unique_display_codes,null);
+    }else a.equal(v.pair.pc_surplus,undefined);
+  }
+});
+test('real panel callback simulation keeps only aggregate counts for long order strings and partial rows',()=>{
+  const e=environment();let calls=0;
+  const b=nativeBook().map(r=>({...r,purchaseNum:r.surplusQuantity+1,supplyQuantity:1}));
+  e.window({eval(expr,cb){cb(vm.runInNewContext(expr,table(shownSurplus(b),base+500+2000*calls++)))}});
+  e.send(event(),msg(b));e.send(event(3000),msg(b.slice().reverse()));
+  const z=e.finish();
+  a.equal(z.format,'uu_pc_pair_3');a.equal(z.pair.pc_surplus.partial_display_codes,6);
+  a(z.pair.pc_surplus.display_rejects_purchaseNum);
+  a(!JSON.stringify(z).includes('PRIVATE_TERMS'));
+});
+test('128 independently enumerated surplus joins with repeated ids, ties and quantity edits',()=>{
+  let seed=8901,below=0,above=0;
+  function pick(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n}
+  for(let turn=0;turn<128;turn++){
+    const b=nativeBook();
+    if(pick(3)===0)b[2].userId=b[1].userId;
+    if(pick(3)===0){b[0].purchasePrice=b[1].purchasePrice;b[0].surplusQuantity=b[1].surplusQuantity}
+    const c=structuredClone(b).reverse();
+    if(pick(2))c[pick(6)].surplusQuantity++;
+    if(pick(3)===0)c[pick(6)].userId=14;
+    if(pick(3)===0)c.push({...c[pick(6)]});
+    const unique=(xs,x)=>xs.filter(r=>x.purchasePrice===r.purchasePrice&&x.surplusQuantity===r.surplusQuantity).length===1;
+    const users=new Set();
+    for(const x of b){
+      const matches=c.filter(r=>r.purchaseNo===x.purchaseNo);
+      if(matches.length===1&&JSON.stringify(matches[0])===JSON.stringify(x)&&unique(b,x)&&unique(c,x))users.add(x.userId);
+    }
+    const z=nativeRun(b,c);
+    a.equal(z.pair.pc_surplus.unique_display_codes,users.size);
+    if(users.size>=5)above++;else below++;
+  }
+  a(above&&below)
+});

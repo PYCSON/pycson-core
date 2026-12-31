@@ -2,7 +2,7 @@
 (()=>{
   const el=id=>document.getElementById(id), net=chrome.devtools.network.onRequestFinished;
   const begin=Date.now(), pages=[];
-  const record={format:'uu_pc_pair_2',pages,reason:null,verified_buyers:0,eligible_windows:0,locked:false,ev:null};
+  const record={format:'uu_pc_pair_3',pages,reason:null,verified_buyers:0,eligible_windows:0,locked:false,ev:null};
   let busy=false,done=false;
   const show=()=>el('status').textContent=(done?'已停止':'等候求购页')+' '+pages.length+'/2\n'+JSON.stringify(record,null,2);
   const timer=setTimeout(()=>stop('timeout'),120000);
