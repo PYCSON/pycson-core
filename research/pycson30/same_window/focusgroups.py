@@ -18,6 +18,37 @@ def split(stats,wear=None):
                                 for i,n in enumerate(closest)))
     need=[max(0,5-n) for n in closest]
     if not any(need):return None
+    return balanced(public,need)
+
+
+def capacity(current):
+    """Optimistic upper bound per title, never used as executable depth."""
+    return [len({r[1] for r in current.values() if r[0]==i}) for i in range(4)]
+
+
+def room(group,public,need):
+    return 100-sum(public[i]+need[i] for i in group)
+
+
+def route(stats,wear,cap):
+    """Change the raw split only if its prefix cannot fit even ideal new rows."""
+    raw=split(stats)
+    if not raw or not wear or wear.get('conflict'):
+        return split(stats,wear),None
+    public=[s['public'] for s in stats]
+    check(type(cap) is list and len(cap)==4 and all(
+        type(n) is int and s['accounts']<=n<=min(s['before_uuid'],s['accounts']+s['conditional'])
+        for s,n in zip(stats,cap)))
+    need=[max(0,5-n) for n in cap]
+    slack=[room(g,public,need) for g in raw]
+    if min(slack)>=0:return raw,None
+    plan=balanced(public,need)
+    spare=[room(g,public,need) for g in plan]
+    if min(spare)<0:return raw,None
+    return plan,dict(prefix_account_ceiling=cap,old_groups=raw,old_slack=slack,new_slack=spare)
+
+
+def balanced(public,need):
     # Each title belongs to one head only. Maximize the worst nominal
     # spare slots per missing buyer, assuming prior row counts persist.
     # This scheduling heuristic implies nothing about available buyers.
@@ -38,11 +69,18 @@ def trigger(prev,groups,frame=None,names=None):
     stats=prev['focus4']
     raw=split(stats)
     wear=prev.get('wear4')
-    expected=raw or split(stats,wear)
+    change=None
+    if 'capacity4' in prev:
+        expected,change=route(stats,wear,prev['capacity4'])
+        check(change is not None)
+    else:
+        expected=raw or split(stats,wear)
     check(expected and expected==[g[0] for g in groups])
     result=dict(reason='row_short' if raw else 'eligible_short',
                 public=[s['public'] for s in stats],
                 plain_accounts=[s['accounts'] for s in stats])
+    if change:
+        result.update(change,reason='prefix_short')
     if not raw:
         result.update(closest=wear['closest'],first_page=stats)
         if wear['bands']:

@@ -192,7 +192,10 @@ class Focus(feed.Feed):
                 data['scope319']['first_groups']=self.trace
                 if self.arrivals:data['scope319']['arrivals']=self.arrivals
             elif len(self.material)>=8:
-                self.next_groups=focusgroups.split(data['scope319']['focus4'],details)
+                scope=data['scope319']
+                cap=focusgroups.capacity(current)
+                self.next_groups,change=focusgroups.route(scope['focus4'],details,cap)
+                if change:scope['capacity4']=cap
         return data
 
 
