@@ -8,6 +8,14 @@ import unittest
 
 
 class JointChromeTest(unittest.TestCase):
+    def test_page_list_offline(self):
+        folder = Path(__file__).resolve().parents[1] / 'research/pycson30/audits/youpin'
+        result = subprocess.run(
+            [sys.executable, '-B', '-m', 'unittest', 'Joint.test_page_list'],
+            cwd=folder, capture_output=True, text=True, timeout=55,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_joint_chrome_offline(self):
         # Use installed Chrome. The standard Linux runner must not silently skip.
         required = sys.platform == 'linux' and os.environ.get('GITHUB_ACTIONS') == 'true'

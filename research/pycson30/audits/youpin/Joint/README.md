@@ -98,3 +98,21 @@ fx_ratio 为精确分子分母，inclusive 指临界值是否取等。fx_approx 
 - residual234 分别从原单按价排第三、四、五行的价位向上含全部同价行，计算 rows 和 accounts。tied_shared_accounts 指其中属于同价同量并列组且还在该范围内另一价量组出现的账号数。shortfall 是维持该席原单价位还缺的账号数。drop_fen 为本品每个账号保留一张最高单后该席低了多少分，人数不足时为空，原单行数不足时整席为空。该损失包含所有重复账号，不能全部归因于并列组。
 - ten.grouped.rank_limit 对同一对补料放宽单行文字对照，仍须整页价量一致、同号同账号复见、单条数值磨损覆盖原十件全段。按品逐账号取相容最高价，撤首取余下第二至四席。逐对检查 with_ties 的每席不高于该对照。未纳入文字限制、有效状态、资金和退出费用，适用范围只限本批复见字段。不能据此确认买方或锁炉。ten.unique、with_ties 和主判据保持原义。
 - 本目录 python -B exercise.py 的 prefix_clean 与 prefix_repeat 具有相同的价量和并列组内账号数，后一组与更高档共用账号，第三席下降。prefix_text 保留账号诊断但不提供全段价格。上级目录 node --test QA/*.test.cjs 覆盖六张原单的全部 203 种账号划分与临界同价。数字仅为合成对照。
+
+## PageList 匿名求购双读
+
+2027-01-01。新入口仅查询指定四种计数器久经商品的求购首页。与旧 PC 监听完全分开，禁止两者拼单、混用时间或累计为独立样本。本轮未得到可解析的实站响应，新增合格同窗 0。
+
+**来源与限制**　第三方只读实现给出了[匿名请求与固定路径](https://github.com/cs2juece/CS2TradeMonitor/blob/41d52fdb7997e023e6c431a7173baa9d8b00806e/CS2TradeMonitor.YouPinPrivacyAudit/PublicApi/YouPinPublicAuditClient.cs#L155-L162)、[四个请求字段](https://github.com/cs2juece/CS2TradeMonitor/blob/41d52fdb7997e023e6c431a7173baa9d8b00806e/CS2TradeMonitor.YouPinPrivacyAudit/PublicApi/YouPinPublicAuditClient.cs#L230-L234)和[求购行的读取字段](https://github.com/cs2juece/CS2TradeMonitor/blob/41d52fdb7997e023e6c431a7173baa9d8b00806e/CS2TradeMonitor.YouPinPrivacyAudit/PublicApi/YouPinPurchasePageReader.cs#L180-L226)。它读取 responseList 中的 userId、purchasePrice、surplusQuantity、abradeText 等，所列字段没有 purchaseNo 和磨损数值上下限。读取字段清单不等于服务端返回全貌，不能断言原单号存在或不存在。这是第三方代码线索，未获官方字段保证。只测试无需登录的正常读取。不得在站点要求登录、验证、限流或拒绝时继续尝试其他通道。
+
+**运行**　与 Observe.cmd 二选一。独立解压后，Joint 目录内以下两种方式任选其一，结果只写本地 page_list_*.json。禁止将本机结果提交仓库。
+
+- 只核来源可用 Python 3.10+ 执行 `python -B page_list.py`。只读蒸汽波，最多两次。此模式没有原料，永远不构成同窗。
+- 实测用 PageList.cmd 或 `python -B page_list.py --joint`，Chrome 加 `--browser chrome`。材料沿用上文 Playwright、原八件和三查。两次退出均先查蒸汽波再查其余三品。四品共至多八次 HTTPS 列表查询，固定第一页、页长 100、最高价筛选关闭。采用[第三方间隔参考](https://github.com/cs2juece/CS2TradeMonitor/blob/41d52fdb7997e023e6c431a7173baa9d8b00806e/CS2TradeMonitor.YouPinPrivacyAudit/PublicApi/YouPinAnonymousJsonTransport.cs)，串行间隔至少两秒，30 秒内须完成五段。不接受重定向，无 Cookie、密钥、登录、重试或补查。请求异常、访问限制、无可核账号或原件变动即停。中断不是零买家。
+- 请求起止时间与 HTTP Date 须容许同一时差，范围 ±5 秒，复读 Date 严格前进，拒绝正 Age 和已识别的缓存命中。不能排除源站陈旧或中途撤回。浏览器材料仍只证明三个时点可见。
+
+**诊断**　reads 的 product 依次编码为 0 大金牙、1 蒸汽波、2 野火、3 纪念碑。repeat 按编码升序。user 与 filtered_user 为价量校验前后，explicit_positive 核剩余件数并在给出时核对总量和已供。filtered_wear 区分额外字段、文字条件、缺少数值、无效区间和有数值的行。未识别附加字段、非空磨损或渐变文字均不进入数值计算。报告不保留响应、昵称、订单和账号代号。
+
+- repeat_accounts 要求同账号、整行内容两次一致。缺原单号时只能说明相同报价复见。order_accounts 另需行内商品绑定、两遍同一唯一正整数 purchaseNo 和正整数 userId。排除账号回显订单号。numeric_accounts 还需明确数值区间。均只是字段候选。high_ 前缀限定到首读通过价量检查的第四高行价及以上，含所有并列行，不足四行则为 null。
+- ten 在相同原八件与复见补料上逐对检查，先要求每张原单完整覆盖含误差与保护的区间，再对同账号取最高价。m4_high_four_pairs 为蒸汽波高位仍有四个账号的补料对数，high_four_and_all_five 还需四品各五个。conditional_limit 是同原件每品撤首后的第二到第四席零退出费条件界限，支持数只按四品五人计算。结果不含已核实的退出成本、结算汇率、资金或交付确认。不能据此锁炉。
+- 合成验收在上一级运行 `python -B -m unittest -v Joint.test_page_list`。投影仅有账号与条件文字时不能生成原单价格。保留五个账号仍可能丢掉第四个高位账号。后续只检验一次全新五段批次能否在该来源同时取得同号同账号、有效余量与磨损限制。
