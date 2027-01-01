@@ -141,3 +141,29 @@ test('same product in two panels aborts, cannot substitute another product',asyn
     a.equal(lead.output().status,'duplicate_product');
   }finally{pool.forEach(c=>c.close())}
 });
+
+test('unchanged unresolved terms veto fifth account across both reads and all four products',()=>{
+  for(const [reason,patch] of [
+    ['terms',{conditions:{pattern:'PRIVATE'}}],['terms',{conditions:[]}],
+    ['terms',{fadeText:'PRIVATE'}],['terms',{abradeText:'PRIVATE'}],
+    ['account',{buyerId:98654322}],['account',{buyerUserId:null}],
+    ['account',{userInfo:{userId:3}}],['account',{buyer:{userId:'3'}}],
+    ['product',{commodityName:names[1]}],['quantity',{quantity:1}],
+    ['other',{status:0}],['other',{typeId:7}],['other',{PRIVATE:true}],
+    ['other',{autoReceived:true,autoAccept:0}]
+  ]){
+    const z=join(batch((b,i)=>{if(i===0)Object.assign(b[0],patch)}));
+    a.equal(z.status,'no_common_numeric_support');
+    const counts=z.items[0].stats.numeric_screen;
+    a.equal(counts.before_accounts,5);a.equal(counts.after_accounts,4);
+    a.equal(counts.blocked_rows[reason],1);
+    a(!/PRIVATE|9865432|900000000000/.test(JSON.stringify(z)));
+  }
+});
+test('consistent extra identifiers do not multiply accounts and empty text adds no restriction',()=>{
+  const z=join(batch((b,i)=>b.forEach(r=>Object.assign(r,{buyerId:String(r.userId),
+    buyer:{userId:r.userId},commodityName:names[i],abradeText:'',fadeText:null,autoReceived:1}))));
+  a.equal(z.status,'unique_range_candidates');
+  for(const x of z.items)a.equal(x.stats.numeric_screen.after_accounts,5);
+  a(!z.locked);a.equal(z.verified_buyers,0);
+});

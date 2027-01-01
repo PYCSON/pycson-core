@@ -69,7 +69,35 @@ const PC = (() => {
        /[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069*＊…]|\.\.\./u.test(s))return null;
     return s.trim();
   }
-  function nativeFields(r,withLabels=false){
+  // Consistency across reads does not establish that the terms are understood.
+  // Only the native purchaseNo/userId projection is used to price a candidate.
+  const supported=new Set(['purchaseNo','userId','purchasePrice','surplusQuantity','purchaseNum',
+    'supplyQuantity','minAbrade','maxAbrade','userName','templateId','commodityTemplateId',
+    'marketHashName','market_hash_name','commodityName','autoReceived','autoAccept',
+    'abradeText','fadeText','conditions','buyer','userInfo',...buyers.filter(k=>!k.includes('.'))]);
+  const titles=['格洛克 18 型','M4A1消音版','AWP','法玛斯'].map((n,i)=>
+    n+'（StatTrak™） | '+['大金牙','蒸汽波','野火','纪念碑'][i]+' (久经沙场)');
+  function blocker(r,product){
+    const u=id(r.userId);
+    for(const k of buyers){
+      const v=field(r,k);
+      if(v!==undefined&&id(v)!==u)return 'account';
+    }
+    for(const k of ['buyer','userInfo'])if(has(r,k)){
+      if(!obj(r[k])||id(r[k].userId)!==u)return 'account';
+      if(Object.keys(r[k]).some(name=>name!=='userId'))return 'other';
+    }
+    if(has(r,'commodityName')&&![titles[product],UU.names[product]].includes(r.commodityName))return 'product';
+    if(has(r,'quantity'))return 'quantity';
+    for(const k of ['abradeText','fadeText','conditions'])
+      if(has(r,k)&&r[k]!==null&&r[k]!=='')return 'terms';
+    for(const k of ['autoReceived','autoAccept'])
+      if(has(r,k)&&![true,false,0,1].includes(r[k]))return 'other';
+    if(has(r,'autoReceived')&&has(r,'autoAccept')&&!!r.autoReceived!==!!r.autoAccept)return 'other';
+    if(Object.keys(r).some(k=>!supported.has(k)))return 'other';
+    return null;
+  }
+  function nativeFields(r,product,withLabels=false){
     if(!price(r)||!has(r,'purchasePrice')||!has(r,'surplusQuantity')||qty(r)!=='positive_field')return null;
     const surplus=count(r.surplusQuantity),total=count(r.purchaseNum),done=count(r.supplyQuantity);
     const partial=total!==null&&done!==null&&done>0&&total===surplus+done;
@@ -80,7 +108,7 @@ const PC = (() => {
     const limits=band==='range_fields'?[UU.fixed(r.minAbrade,9),UU.fixed(r.maxAbrade,9)]:null;
     // A second, diagnostic-only path requires three reconciled counters.
     const counters=total!==null&&done!==null&&!has(r,'quantity')?{total,done}:null;
-    return {label:withLabels?label(r.userName):null,surplus,counters,partial,band,text,limits,fen:UU.fixed(r.purchasePrice,2),signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
+    return {block:blocker(r,product),label:withLabels?label(r.userName):null,surplus,counters,partial,band,text,limits,fen:UU.fixed(r.purchasePrice,2),signature:JSON.stringify(fixed.map(k=>[k,r[k]]))};
   }
   const inc=(d,k)=>d[k]=(d[k]||0)+1;
   function read(body,request,clock,withLabels=false){
@@ -98,7 +126,7 @@ const PC = (() => {
     if(has(box,'purchaseOrderResponseList')){
       report.pc_source={positive_rows:0,reconciled_rows:0,partial_rows:0,text_only_rows:0};
       for(const r of list){
-        const f=nativeFields(r);
+        const f=nativeFields(r,product);
         if(!f)continue;
         report.pc_source.positive_rows++;
         if(f.counters)report.pc_source.reconciled_rows++;
@@ -139,7 +167,7 @@ const PC = (() => {
         const full=price(r)&&qty(r)==='positive_field'&&wear(r)==='range_fields'&&!request.custom;
         // Compare selected fields exactly. Never interpret field presence as eligibility.
         const terms=JSON.stringify(known.map(k=>[field(r,k)!==undefined,field(r,k)]));
-        const native=report.pc_source&&o==='purchaseNo'&&b==='userId'?nativeFields(r,withLabels):null;
+        const native=report.pc_source&&o==='purchaseNo'&&b==='userId'?nativeFields(r,product,withLabels):null;
         map.set(n,{u,terms,full,index,native});
         users.add(u);if(full)complete.add(u);
       }
@@ -154,7 +182,7 @@ const PC = (() => {
         const amount=one(r,['purchasePrice','unitPrice']);
         return {label:withLabels?label(r.userName):null,fen:price(r)?Math.round(Number(amount)*100):null,
           purchaseNum:total,quantity:count(r.quantity),
-          surplusQuantity:nativeFields(r)?.surplus??null,
+          surplusQuantity:nativeFields(r,product)?.surplus??null,
           difference:total!==null&&filled!==null&&total>=filled?total-filled:null,
           explicit:qty(r)==='positive_field'?count(one(r,remaining)):null};
       });
@@ -234,6 +262,7 @@ const PC = (() => {
     const rejectsTotal=screen&&(contradicts(a,left)||contradicts(b,right));
     const stable=new Set(),visible=new Set(),numeric=new Set(),textOnly=new Set(),partial=new Set();
     const unique=[],grouped=[],decreases=[],ties=new Map(),repeated=[];
+    const blocked={},before=new Set(),after=new Set();
     let lower=0,higher=0,changed=0;
     for(const [n,p] of first||[]){
       const q=next?.get(n),x=p.native,y=q?.native;
@@ -244,7 +273,7 @@ const PC = (() => {
         if(x.surplus>y.surplus)lower++;else higher++;
         // Both observations must independently explain the rendered table.
         // Never treat a smaller balance as trade evidence or as a stable row.
-        if(targets&&screen&&x.limits&&x.counters&&y.counters&&
+        if(targets&&screen&&!x.block&&!y.block&&x.limits&&x.counters&&y.counters&&
            x.counters.total===y.counters.total&&x.surplus>y.surplus&&
            x.surplus-y.surplus===y.counters.done-x.counters.done&&
            left.fits.surplusQuantity[p.index]&&right.fits.surplusQuantity[q.index]){
@@ -254,10 +283,17 @@ const PC = (() => {
         continue;
       }
       if(p.terms!==q.terms){changed++;continue}
+      const reason=x.block||y.block;
+      if(screen&&x.limits){
+        before.add(p.u);
+        if(reason)inc(blocked,reason);
+        else after.add(p.u);
+      }
+      if(reason==='account')continue;
       stable.add(p.u);
       if(targets&&screen)repeated.push({code:p.u,fen:x.fen,key:x.fen+'/'+x.surplus});
       // A tie is not evidence of a specific display row. Keep the two bounds separate.
-      const span=screen&&x.limits?UU.band(a.product,...x.limits):null;
+      const span=screen&&!reason&&x.limits?UU.band(a.product,...x.limits):null;
       if(span)grouped.push({span,code:p.u,fen:x.fen});
       if(targets&&span&&x.label&&x.label===y.label&&left.tie[p.index]>1&&
          left.tie[p.index]===right.tie[q.index]){
@@ -311,6 +347,8 @@ const PC = (() => {
       closed_tie_rows:closed.reduce((n,t)=>n+t.size,0),
       reconciled_decrease_rows:decreases.length}:{}),
       five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
+      numeric_screen:screen?{before_accounts:before.size,after_accounts:after.size,
+        blocked_rows:blocked}:null,
       path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,
       changed_other_rows:changed,display_matched:screen,display_rejects_purchaseNum:rejectsTotal,
       partial_display_codes:screen?partial.size:null,

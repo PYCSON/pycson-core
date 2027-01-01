@@ -59,6 +59,15 @@ def offer(i,scenario,reading=1):
     data=[dict(templateId=id_,userId=84000000+k,purchaseNo=str(8800000000000000000+k),
                purchasePrice=855+k,surplusQuantity=1,minAbrade=0.15,maxAbrade=0.38)
           for k in range(5)]
+    # Both reads carry the same unresolved condition or inconsistent account.
+    if i==0 and scenario=='condition_gold':
+        data[-1]['conditions']={'pattern':'PRIVATE'}
+    if i==0 and scenario=='unknown_gold':
+        data[-1]['unrecognizedConstraint']='PRIVATE'
+    if i==2 and scenario=='conflict_fire':
+        data[-1]['buyerId']=data[0]['userId']
+    if i==2 and scenario=='text_fire':
+        data[-1]['abradeText']='PRIVATE'
     if scenario in ('separate','stacked','partial_band'):
         data=[dict(data[0], userId=84000000+k, purchaseNo=str(8800000000000000000+i*100+k),
                    purchasePrice=p) for k,p in enumerate((420,410,400,390,300,200,100))]
@@ -216,7 +225,9 @@ async def simulate(browser,case):
         await ctx.close()
 
 
-CASES={'prefix_clean':'ties_only','prefix_repeat':'ties_only','prefix_text':'no_numeric_overlap',
+BLOCKS={'condition_gold':(0,'terms'),'unknown_gold':(0,'other'),
+        'text_fire':(2,'terms'),'conflict_fire':(2,'account')}
+CASES={**{s:'no_numeric_overlap' for s in BLOCKS},'prefix_clean':'ties_only','prefix_repeat':'ties_only','prefix_text':'no_numeric_overlap',
        'dual_rank':'conditional_candidates','join_ok':'ties_only','join_collision':'ties_only',
        **{'join_'+s:'no_numeric_overlap' for s in ('repeat','switch','replace','missing','band')},
        **{'balance_'+s:'no_numeric_overlap' for s in
@@ -232,6 +243,15 @@ CASES={'prefix_clean':'ties_only','prefix_repeat':'ties_only','prefix_text':'no_
 
 def check_diagnostic(case,z):
     assert z['status']==CASES[case], z
+    if case in BLOCKS:
+        i,reason=BLOCKS[case]
+        stats=z['four']['items'][i]['stats']
+        assert stats['numeric_screen']==dict(before_accounts=5,after_accounts=4,blocked_rows={reason:1})
+        assert z['ten']['pairs']==28
+        for mode in ('unique','grouped','with_ties','with_decrease'):
+            assert not z['ten'][mode]['joint_support']
+            assert z['ten'][mode]['best_min_depth']==4
+        assert not z['ten']['rank_limit']['supported_pairs']
     if case=='ok':
         watches=z['material_watch']
         assert len(watches)==2 and len(watches[1]['samples'])>=3

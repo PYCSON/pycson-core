@@ -390,7 +390,7 @@ test('128 independently enumerated surplus joins with repeated ids, ties and qua
 });
 
 function deltaControl(edit=()=>{}){
-  const b=nativeBook().map(r=>({...r,surplusQuantity:3,purchaseNum:3,supplyQuantity:0,
+  const b=nativeBook().map(r=>({...r,abradeText:null,surplusQuantity:3,purchaseNum:3,supplyQuantity:0,
     minAbrade:0.15,maxAbrade:0.38}));
   const c=structuredClone(b);
   c[5].surplusQuantity=2;c[5].supplyQuantity=1;
@@ -434,7 +434,7 @@ test('no credit for unreconciled counts, edits, echoed ids, ambiguous or exhaust
 });
 
 function tiedControl(edit=()=>{},screen=()=>{}){
-  const b=nativeBook().map((r,i)=>({...r,surplusQuantity:1,userName:'PRIVATE'+i,
+  const b=nativeBook().map((r,i)=>({...r,abradeText:'',surplusQuantity:1,userName:'PRIVATE'+i,
     purchasePrice:i<3?90:40+i,minAbrade:0.15,maxAbrade:0.38}));
   const c=structuredClone(b);
   edit(b,c);
@@ -537,4 +537,25 @@ test('check all 203 six-order ownership partitions including cutoff ties against
     count++;
   }
   a.equal(count,203);
+});
+
+test('unchanged restrictions never reappear via tied or reconciled-decrease sensitivity',()=>{
+  for(const patch of [{conditions:'PRIVATE'},{fadeText:'x'},{buyerId:1},{extra:1}]){
+    const tied=tiedControl((b,c)=>{for(const r of [b,c])Object.assign(r[1],patch)});
+    a.equal(tied.closed_tie_rows,0);
+    a.deepEqual(tied.whole_band.with_ties,[3]);
+    a.deepEqual(tied.whole_band.tie_ranks,[null]);
+    const d=deltaControl((b,c)=>{for(const r of [b,c])Object.assign(r[5],patch)});
+    a.equal(d.reconciled_decrease_rows,0);
+    a.deepEqual(d.whole_band.sensitivity,d.whole_band.ranks);
+  }
+});
+test('filter individual restrictions before taking the highest price per account',()=>{
+  const b=nativeBook().map(r=>({...r,abradeText:null,minAbrade:0.15,maxAbrade:0.38}));
+  b[5].userId=b[0].userId;
+  b[5].conditions='PRIVATE';
+  const r=displayRun(b,structuredClone(b),shownSurplus,undefined,[[[40,100],[41,100]]]).pair.pc_surplus;
+  a.deepEqual(r.numeric_screen,{before_accounts:5,after_accounts:5,blocked_rows:{terms:1}});
+  a.deepEqual(r.whole_band.ranks,[[4200,4100,4000]]);
+  a.deepEqual(r.whole_band.group_ranks,r.whole_band.ranks);
 });
