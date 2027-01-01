@@ -154,13 +154,86 @@ class PageListTest(unittest.TestCase):
         async def material(_,i):
             now=p.obs.now()
             return [now,now],materials()[i]
-        with patch.object(p,'fetch',read),patch.object(p.obs,'material',material):
+        async def frame(_,i,origin):
+            return materials()[i]
+        with patch.object(p,'fetch',read),patch.object(p.obs,'material',material), \
+                patch.object(p.obs,'watch_frame',frame):
             out=asyncio.run(p.run([None,None]))
         self.assertEqual(calls,[1,0,2,3]*2)
         self.assertEqual(out['status'],'joint_diagnostic',out)
         self.assertEqual(out['checks'],[[2,6]]*3)
         self.assertEqual(out['ten']['high_four_and_all_five'],1)
+        for j,w in enumerate(out['material_watch']):
+            self.assertTrue(w['completed'])
+            self.assertGreater(len(w['samples']),4)
+            for a,b in out['stages'][2*j+1]:
+                self.assertLess(w['samples'][0][1],a)
+                self.assertGreater(w['samples'][-1][0],b)
         self.assertEqual(out['eligible_windows'],0)
         self.assertFalse(out['locked'])
         for s in ('923456789012','812345678901','commodityName','userId','purchaseNo'):
             self.assertNotIn(s,json.dumps(out))
+
+
+class WatchTests(unittest.TestCase):
+    def exercise(self,change):
+        # One interruption only while the simulated request is in flight.
+        history=[materials()]
+        pins=p.obs.anchor(history[0])
+        active=False
+        released=False
+        async def wave():
+            nonlocal active,released
+            try:
+                active=True
+                await asyncio.sleep(.32)
+                return 'done'
+            finally:
+                active=False
+                released=True
+        async def sample(_,i,origin):
+            rows=materials()[i]
+            if active and i==1:
+                change(rows)
+            return rows
+        out={}
+        try:
+            with patch.object(p.obs,'watch_frame',sample):
+                result=asyncio.run(p.obs.watched([None,None],pins,history,out,[[1,2],[3,4]],wave))
+            self.assertEqual(result,'done')
+        finally:
+            self.assertTrue(released)
+            self.assertFalse(active)
+            self.assertTrue(all(len(r)==4 for r in out['material_watch'][0]['samples']))
+        self.assertTrue(out['material_watch'][0]['completed'])
+        return p.obs.supplements(history+[materials(),materials()],pins)[0]['pairs']
+
+    def test_returning_listing(self):
+        for change in (lambda r:r.pop(0),lambda r:r[0].__setitem__(0,'9001'),
+                       lambda r:r[0].__setitem__(1,4141),lambda r:r[0].__setitem__(2,501),
+                       lambda r:r[0].__setitem__(3,False),lambda r:r[-1].__setitem__(1,r[0][1])):
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(p.obs.Stop,'originals_interrupted'):
+                    self.exercise(change)
+
+    def test_restored_extra(self):
+        self.assertEqual(self.exercise(lambda r:None),1)
+        self.assertEqual(self.exercise(lambda r:r.pop()),0)
+
+    def test_stale_document(self):
+        class Frame:
+            async def evaluate(self,*args):
+                return {'origin':2,'rows':materials()[0]}
+        with self.assertRaisesRegex(p.obs.Stop,'material_document_changed'):
+            asyncio.run(p.obs.watch_frame(Frame(),0,1))
+
+    def test_blind_gap_and_backward_clock(self):
+        async def wave():
+            self.fail('must not start a book')
+        async def frame(_,i,origin):
+            return materials()[i]
+        for end,reason in [(1002,'watch_gap'),(0,'clock_step')]:
+            with patch.object(p.obs,'watch_frame',frame),patch.object(p.obs,'now',side_effect=[1,end]):
+                with self.assertRaisesRegex(p.obs.Stop,reason):
+                    asyncio.run(p.obs.watched([None,None],p.obs.anchor(materials()),[],{},
+                                              [[1,2],[3,4]],wave))

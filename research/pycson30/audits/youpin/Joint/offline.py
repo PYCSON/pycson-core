@@ -232,6 +232,16 @@ CASES={'prefix_clean':'ties_only','prefix_repeat':'ties_only','prefix_text':'no_
 
 def check_diagnostic(case,z):
     assert z['status']==CASES[case], z
+    if case=='ok':
+        watches=z['material_watch']
+        assert len(watches)==2 and len(watches[1]['samples'])>=3
+        for wave,stage in zip(watches,z['stages'][1::2]):
+            a,b=wave['wave_ms']
+            samples=wave['samples']
+            assert samples[0][1]<a<=b<samples[-1][0]
+            assert all(a<=start<=end<=b for start,end in stage)
+            assert wave['completed'] and wave['max_gap_ms']<=1000
+            assert all(r[2:]==[2,6] for r in samples)
     assert not any(w in json.dumps(z) for w in ('pendingRanks','pendingTies','pendingGroups','group_ranks','pendingSensitivity','tie_ranks','labels','whole_band','purchasePrice'))
     if 'ten' in z and 'unique' in z['ten']:
         bounds=z['ten']['rank_limit']

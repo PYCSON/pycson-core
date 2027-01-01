@@ -242,28 +242,34 @@ async def run(pages=None):
                 pins=pins or found
                 history.append(rows)
             else:
-                for i in order:
-                    if last is not None:
-                        await asyncio.sleep(max(0,2-(time.monotonic()-last)))
-                    last=time.monotonic()
-                    start=timing()
-                    entry=dict(product=i,start=start)
-                    out['reads'].append(entry)
-                    date,body=await asyncio.to_thread(fetch,i)
-                    end=timing()
-                    entry['end']=end
-                    stamps.append([start,end])
-                    report,private=decode(i,body)
-                    entry.update(report)
-                    t=entry['date_ms']=server_time(date)
-                    offset[0]=max(offset[0],t-end)
-                    offset[1]=min(offset[1],t+999-start)
-                    check(offset[0]<=offset[1],'date_conflict')
-                    if i in previous:
-                        check(previous[i][0][0]<t,'date_not_advanced')
-                    previous.setdefault(i,[]).append((t,private))
-                    if not entry['accounts']:
-                        raise obs.Stop('no_account_rows')
+                async def wave():
+                    nonlocal last
+                    for i in order:
+                        if last is not None:
+                            await asyncio.sleep(max(0,2-(time.monotonic()-last)))
+                        last=time.monotonic()
+                        start=timing()
+                        entry=dict(product=i,start=start)
+                        out['reads'].append(entry)
+                        date,body=await asyncio.to_thread(fetch,i)
+                        end=timing()
+                        entry['end']=end
+                        stamps.append([start,end])
+                        report,private=decode(i,body)
+                        entry.update(report)
+                        t=entry['date_ms']=server_time(date)
+                        offset[0]=max(offset[0],t-end)
+                        offset[1]=min(offset[1],t+999-start)
+                        check(offset[0]<=offset[1],'date_conflict')
+                        if i in previous:
+                            check(previous[i][0][0]<t,'date_not_advanced')
+                        previous.setdefault(i,[]).append((t,private))
+                        if not entry['accounts']:
+                            raise obs.Stop('no_account_rows')
+                if full:
+                    await obs.watched(pages,pins,history,out,out['stages'][-2],wave)
+                else:
+                    await wave()
             timing()
             if full:
                 obs.sequence(out['stages'],out['begin'])

@@ -121,13 +121,72 @@ async def material(page, i):
     await navigate(page, WAX[i])
     handle = await page.wait_for_function(WAX_JS, arg=i, polling=80, timeout=6000)
     data = await handle.json_value()
+    return [data['origin'],now()], validate_rows(data,page,i)
+
+
+def validate_rows(data,page,i):
+    check(isinstance(data,dict) and type(data.get('rows')) is list,'material_shape')
     rows = data['rows']
     check(page.url==WAX[i] and len(rows)<=200 and all(
         len(r)==4 and type(r[0]) is str and r[0].isascii() and r[0].isdigit()
         and 1<=len(r[0])<=25 and type(r[1]) is int and (1500,3800)[i]<=r[1]<(3800,4500)[i]
         and type(r[2]) is int and 0<r[2]<100000000 and type(r[3]) is bool
         for r in rows), 'material_shape')
-    return [data['origin'],now()], rows
+    return rows
+
+
+async def watch_frame(page,i,origin):
+    # Read the same document locally. No navigation or resubmission of listing identifiers.
+    data = await page.evaluate(WAX_JS,i)
+    check(data and data.get('origin')==origin,'material_document_changed')
+    return validate_rows(data,page,i)
+
+
+async def watched(pages,pins,history,out,opening,operation):
+    """Surround a whole wave, including waits for the network and between reads."""
+    origins = [a for a,_ in opening]
+    report = dict(samples=[], max_gap_ms=0, completed=False)
+    out.setdefault('material_watch',[]).append(report)
+    check(len(pages)==len(origins)==2,'watch_pages')
+
+    async def sample():
+        a=now()
+        books=await parallel(watch_frame(page,i,origins[i]) for i,page in enumerate(pages))
+        b=now()
+        samples=report['samples']
+        # Each page was read somewhere within [a,b]. Bound the largest possible gap.
+        previous=samples[-1][0] if samples else a
+        check(a >= (samples[-1][1] if samples else a) and b>=a,'clock_step')
+        report['max_gap_ms']=max(report['max_gap_ms'],b-previous)
+        counts=list(map(len,anchor(books,pins)))
+        samples.append([a,b,*counts])
+        check(counts==[2,6],'originals_interrupted')
+        check(report['max_gap_ms']<=1000,'watch_gap')
+        # Apply the extra checks to supplements too, including wear collisions.
+        history.append(books)
+
+    await sample()
+    await asyncio.sleep(.005)
+    start=now()
+    check(start>report['samples'][-1][1],'watch_overlap')
+    task=asyncio.create_task(operation())
+    try:
+        while True:
+            done,_=await asyncio.wait([task],timeout=.2)
+            if done:
+                result=task.result()
+                break
+            await sample()
+        end=now()
+        await asyncio.sleep(.005)
+        await sample()
+        check(report['samples'][-1][0]>end>=start,'watch_overlap')
+        report.update(wave_ms=[start,end],completed=True)
+        return result
+    finally:
+        if not task.done():
+            task.cancel()
+        await asyncio.gather(task,return_exceptions=True)
 
 
 async def book(page, i, local, begin):
@@ -191,7 +250,11 @@ async def once(browser, context, *, debug_fixture=False):
             for j in range(5):
                 await asyncio.sleep(0.025)
                 if j%2:
-                    results = await parallel(book(p,i,local,begin) for i,p in enumerate(exits[j//2]))
+                    async def wave():
+                        return await parallel(book(p,i,local,begin) for i,p in enumerate(exits[j//2]))
+                    results = await watched(mats,pins,history,out,out['stages'][-1],wave)
+                    before,*_,after=out['material_watch'][-1]['samples']
+                    check(all(before[1]<a<=b<after[0] for (a,b),_ in results),'watch_overlap')
                 else:
                     results = await parallel(material(p,i) for i,p in enumerate(mats))
                 out['stages'].append([r[0] for r in results])

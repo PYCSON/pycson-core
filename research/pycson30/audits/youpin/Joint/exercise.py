@@ -81,6 +81,9 @@ class Page:
     async def body(self):
         return self.content
 
+    async def evaluate(self,code,arg):
+        return await (await self.wait_for_function(code,arg)).json_value()
+
     async def wait_for_function(self,code,arg,**kw):
         data=await self.ctx.send(op='table',code=code,arg=dict(self.data,i=arg),
                                   html=self.html,url=self.url,origin=self.origin)
