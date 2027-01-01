@@ -192,6 +192,39 @@ const PC = (() => {
     if(m.fits)Object.assign(page.table,{at:m.at,document_start:m.origin,
       unique_rows:m.unique,partial_rows:m.partial,models:Object.keys(m.fits)});
   }
+  // Diagnose ownership BEFORE testing wear. Unknown accounts never enter.
+  // Count every row at the cutoff, including equal prices with different quantities.
+  function accountPressure(rows,firstCount,secondCount){
+    const desc=(a,b)=>b-a;
+    const prices=rows.map(r=>r.fen).sort(desc),best=new Map();
+    for(const {code,fen} of rows)best.set(code,Math.max(fen,best.get(code)??0));
+    const levels=[...best.values()].sort(desc);
+    const seats=[3,4,5].map(rank=>{
+      if(prices.length<rank)return null;
+      const cutoff=prices[rank-1],prefix=rows.filter(e=>e.fen>=cutoff);
+      const accounts=new Set(prefix.map(e=>e.code));
+      const groups=new Map();
+      for(const {code,key} of prefix){
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(code);
+      }
+      const tied=new Set(),seen=new Set(),shared=new Set();
+      for(const ids of groups.values()){
+        for(const id of new Set(ids)){
+          if(ids.length>1)tied.add(id);
+          if(seen.has(id))shared.add(id);
+          seen.add(id);
+        }
+      }
+      return {rows:prefix.length,accounts:accounts.size,
+        tied_shared_accounts:[...tied].filter(id=>shared.has(id)).length,
+        shortfall:Math.max(0,rank-accounts.size),
+        drop_fen:levels.length<rank?null:cutoff-levels[rank-1]};
+    });
+    return {scope:'repeat_order_codes_before_wear_not_eligible',rows:rows.length,
+      unmatched:[firstCount-rows.length,secondCount-rows.length],accounts:best.size,
+      residual234:seats};
+  }
   function nativePair(a,b,left,right,models,targets){
     const path='purchaseNo/userId',first=priv.get(a).get(path),next=priv.get(b).get(path);
     const screen=models.includes('surplusQuantity');
@@ -200,7 +233,7 @@ const PC = (() => {
       !Object.hasOwn(view.fits,'purchaseNum');
     const rejectsTotal=screen&&(contradicts(a,left)||contradicts(b,right));
     const stable=new Set(),visible=new Set(),numeric=new Set(),textOnly=new Set(),partial=new Set();
-    const unique=[],grouped=[],decreases=[],ties=new Map();
+    const unique=[],grouped=[],decreases=[],ties=new Map(),repeated=[];
     let lower=0,higher=0,changed=0;
     for(const [n,p] of first||[]){
       const q=next?.get(n),x=p.native,y=q?.native;
@@ -222,9 +255,10 @@ const PC = (() => {
       }
       if(p.terms!==q.terms){changed++;continue}
       stable.add(p.u);
+      if(targets&&screen)repeated.push({code:p.u,fen:x.fen,key:x.fen+'/'+x.surplus});
       // A tie is not evidence of a specific display row. Keep the two bounds separate.
       const span=screen&&x.limits?UU.band(a.product,...x.limits):null;
-      if(span)grouped.push({span,code:p.u});
+      if(span)grouped.push({span,code:p.u,fen:x.fen});
       if(targets&&span&&x.label&&x.label===y.label&&left.tie[p.index]>1&&
          left.tie[p.index]===right.tie[q.index]){
         const key=x.fen+'/'+x.surplus;
@@ -244,7 +278,7 @@ const PC = (() => {
     // A partial match is not enough, even if the rest of the page agrees.
     const closed=[...ties.values()].filter(({size,entries})=>
       size===entries.length&&new Set(entries.map(e=>e.code)).size===size);
-    const whole={unique:[],grouped:[],ranks:[],with_ties:[],tie_ranks:[],with_decrease:[],sensitivity:[]};
+    const whole={unique:[],grouped:[],group_ranks:[],ranks:[],with_ties:[],tie_ranks:[],with_decrease:[],sensitivity:[]};
     const ladder=best=>best.size<5?null:[...best.values()].sort((a,b)=>b-a).slice(2,5);
     if(targets&&screen)for(const [low,high] of targets){
       const covers=({span:[l,h]})=>UU.cmp(l,low)<=0&&UU.cmp(high,h)<0;
@@ -252,7 +286,12 @@ const PC = (() => {
       for(const entry of unique)if(covers(entry))
         best.set(entry.code,Math.max(best.get(entry.code)??0,entry.fen));
       whole.unique.push(best.size);
-      whole.grouped.push(new Set(grouped.filter(covers).map(e=>e.code)).size);
+      // Relax only display-row assignment. Keep order, account and full-band checks.
+      const pooled=new Map();
+      for(const e of grouped)if(covers(e))
+        pooled.set(e.code,Math.max(pooled.get(e.code)??0,e.fen));
+      whole.grouped.push(pooled.size);
+      whole.group_ranks.push(ladder(pooled));
       // Drop strongest buyer, then take residual ranks two through four.
       whole.ranks.push(ladder(best));
       const joined=new Map(best);
@@ -267,7 +306,9 @@ const PC = (() => {
       whole.with_decrease.push(best.size);
       whole.sensitivity.push(ladder(best));
     }
-    return {...(targets&&screen?{whole_band:whole,closed_tie_rows:closed.reduce((n,t)=>n+t.size,0),
+    return {...(targets&&screen?{whole_band:whole,
+      account_pressure:accountPressure(repeated,a.rows,b.rows),
+      closed_tie_rows:closed.reduce((n,t)=>n+t.size,0),
       reconciled_decrease_rows:decreases.length}:{}),
       five_ranges:screen?{unique:UU.sweep(unique),grouped:UU.sweep(grouped)}:null,
       path,stable_positive_codes:stable.size,lower_rows:lower,higher_rows:higher,

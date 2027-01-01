@@ -216,6 +216,7 @@ async def once(browser, context, *, debug_fixture=False):
             audit = await local.evaluate('b=>finishBatch(b)', dict(begin=begin, targets=targets))
             ranks = audit.pop('pendingRanks', None)
             alternatives = [
+                ('grouped', audit.pop('pendingGroups', None), 'repeat_accounts_group_only_zero_exit_fees'),
                 ('with_ties', audit.pop('pendingTies', None), 'conditional_tied_label_join_only_zero_exit_fees'),
                 ('with_decrease', audit.pop('pendingSensitivity', None),
                  'hypothetical_reconciled_decrease_included_zero_exit_fees')]
@@ -229,6 +230,7 @@ async def once(browser, context, *, debug_fixture=False):
                 limits = evaluate(purchases, ranks)
                 check(limits['supported_pairs'] == report['unique']['joint_support'], 'rank_mismatch')
                 report['rank_limit'] = limits
+                grouped = alternatives[0][1]
                 for mode, sensitivity, scope in alternatives:
                     check(sensitivity is not None, 'missing_sensitivity')
                     alt = evaluate(purchases, sensitivity)
@@ -238,7 +240,10 @@ async def once(browser, context, *, debug_fixture=False):
                     check(all(b is not None for a, b in zip(ranks, sensitivity) if a is not None),
                           'lost_stable_pair')
                     if mode == 'with_ties':
-                        check(alt['supported_pairs'] <= report['grouped']['joint_support'], 'tie_overflow')
+                        # Check the SAME ten and seats, not just aggregate counts.
+                        check(all(g is not None and all(v <= cap for row, upper in zip(t, g)
+                                                       for v, cap in zip(row, upper))
+                                  for t, g in zip(sensitivity, grouped) if t is not None), 'tie_overflow')
                     report[mode].update(
                         extra_pairs=alt['supported_pairs']-limits['supported_pairs'],
                         repriced_pairs=sum(a is not None and a != b for a, b in zip(ranks, sensitivity)),

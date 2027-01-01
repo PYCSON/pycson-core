@@ -67,6 +67,19 @@ def offer(i,scenario,reading=1):
         if scenario=='partial_band':
             data[0]['userId']=data[4]['userId']
             data[0]['maxAbrade']=0.16
+    if i==1 and scenario.startswith('prefix_'):
+        data=[dict(data[0],userName='PRIVATE'+str(k),userId=84000010+k,
+                   purchaseNo=str(8800000000000000010+k),purchasePrice=p)
+              for k,p in enumerate((951,941,941,921,881,861))]
+        if scenario!='prefix_clean':
+            data[1]['userId']=data[0]['userId']
+            data[1]['userName']=data[0]['userName']
+        if scenario=='prefix_text':
+            for r in data:
+                del r['minAbrade'],r['maxAbrade']
+                r['abradeText']='PRIVATE'
+        if reading==2:
+            data.reverse()
     if i in (1,2) and scenario=='dual_rank':
         for j in range(i+1):
             data.append(dict(data[0],userName='PRIVATE'+str(j),purchasePrice=900,
@@ -203,7 +216,8 @@ async def simulate(browser,case):
         await ctx.close()
 
 
-CASES={'dual_rank':'conditional_candidates','join_ok':'ties_only','join_collision':'ties_only',
+CASES={'prefix_clean':'ties_only','prefix_repeat':'ties_only','prefix_text':'no_numeric_overlap',
+       'dual_rank':'conditional_candidates','join_ok':'ties_only','join_collision':'ties_only',
        **{'join_'+s:'no_numeric_overlap' for s in ('repeat','switch','replace','missing','band')},
        **{'balance_'+s:'no_numeric_overlap' for s in
           ('down','edit','owner','terms','same','wear','out')},
@@ -218,7 +232,7 @@ CASES={'dual_rank':'conditional_candidates','join_ok':'ties_only','join_collisio
 
 def check_diagnostic(case,z):
     assert z['status']==CASES[case], z
-    assert not any(w in json.dumps(z) for w in ('pendingRanks','pendingTies','pendingSensitivity','tie_ranks','labels','whole_band','purchasePrice'))
+    assert not any(w in json.dumps(z) for w in ('pendingRanks','pendingTies','pendingGroups','group_ranks','pendingSensitivity','tie_ranks','labels','whole_band','purchasePrice'))
     if 'ten' in z and 'unique' in z['ten']:
         bounds=z['ten']['rank_limit']
         assert bounds['supported_pairs']==z['ten']['unique']['joint_support']
@@ -227,7 +241,23 @@ def check_diagnostic(case,z):
         tie=z['ten']['with_ties']
         assert bounds['supported_pairs']<=tie['joint_support']<=z['ten']['grouped']['joint_support']
         assert tie['rank_limit']['supported_pairs']==tie['joint_support']
-        if case=='dual_rank':
+        relaxed=z['ten']['grouped']
+        assert relaxed['joint_support']==relaxed['rank_limit']['supported_pairs']
+        if case.startswith('prefix_'):
+            stats=z['four']['items'][1]['stats']
+            pressure=stats['account_pressure']
+            repeat=case!='prefix_clean'
+            text_only=case=='prefix_text'
+            assert pressure['rows']==6 and pressure['unmatched']==[0,0]
+            assert pressure['accounts']==6-int(repeat)
+            assert [r['tied_shared_accounts'] for r in pressure['residual234']]==[int(repeat)]*3
+            losses=[r['drop_fen'] for r in pressure['residual234']]
+            assert losses==([2000,4000,2000] if repeat else [0,0,0])
+            assert stats['closed_tie_rows']==(0 if text_only else 2)
+            assert relaxed['joint_support']==tie['joint_support']==(0 if text_only else 28)
+            assert not bounds['supported_pairs']
+            print('prefix control',case,losses,relaxed['joint_support'],flush=True)
+        elif case=='dual_rank':
             assert [r['stats']['closed_tie_rows'] for r in z['four']['items']]==[0,2,3,0]
             assert tie['extra_pairs']==0 and tie['repriced_pairs']==28
             assert bounds['limits']['stage']['gross234_cny']==[857,856,855]
@@ -241,6 +271,8 @@ def check_diagnostic(case,z):
             assert all(r[2]['tie_matched_rows']==(0 if case=='join_collision' else 3) for r in z['reads'])
             assert z['four']['items'][2]['stats']['closed_tie_rows']==(3 if case=='join_ok' else 0)
             assert not bounds['supported_pairs']
+            if case=='join_collision':
+                assert relaxed['extra_pairs']==28 and not tie['extra_pairs']
             assert tie['extra_pairs']==(28 if case=='join_ok' else 0)
             assert tie['best_min_depth']==(5 if case=='join_ok' else 2)
             print('tied control',case,z['ten']['unique']['best_min_depth'],

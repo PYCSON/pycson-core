@@ -483,3 +483,58 @@ test('desktop reads buyer text only for ties, extension never does',()=>{
   a.deepEqual(read(true).labels,['PRIVATE0','PRIVATE1',null]);
   a.equal(read(false).labels,undefined);
 });
+
+test('different users inside a tie can still duplicate higher or lower bids',()=>{
+  for(const k of [3,4,5]){
+    const s=tiedControl((b,c)=>{for(const r of [b,c])r[k].userId=r[0].userId});
+    const p=s.account_pressure;
+    a.equal(s.closed_tie_rows,3);
+    a.equal(p.accounts,5);
+    a.deepEqual(p.residual234.map(t=>t.tied_shared_accounts),[0,+(k===5),+(k>=4)]);
+    a.deepEqual(p.residual234.map(t=>t.drop_fen),[0,k===5?100:0,k>=4?100:0]);
+    a.deepEqual(s.whole_band.group_ranks,s.whole_band.tie_ranks);
+  }
+});
+test('account pressure admits no orphan, rebound or changed order, even at equal prices',()=>{
+  const z=tiedControl((b,c)=>{
+    b[1].userId=c[1].userId=null;
+    c[0].userId=336;
+    c[3].conditions='PRIVATE';
+    c[4].surplusQuantity=2;
+  });
+  a.equal(z.account_pressure.rows,2);
+  a.deepEqual(z.account_pressure.unmatched,[4,4]);
+  a.deepEqual(z.account_pressure.residual234,[null,null,null]);
+  a.deepEqual(z.whole_band.group_ranks,[null]);
+});
+test('check all 203 six-order ownership partitions including cutoff ties against direct enumeration',()=>{
+  function* partitions(xs=[]){
+    if(xs.length===6){yield xs;return}
+    for(let i=0;i<=1+Math.max(-1,...xs);i++)yield* partitions([...xs,i]);
+  }
+  let count=0;
+  for(const owner of partitions()){
+    const prices=[81,82,82,81,77,75],qty=[1,1,1,2,3,3];
+    const s=tiedControl((b,c)=>{
+      for(const rows of [b,c])rows.forEach((r,i)=>{
+        r.userId=8300+owner[i];r.purchasePrice=prices[i];r.surplusQuantity=qty[i];
+      });
+    });
+    const order=prices.map((_,i)=>i).sort((i,j)=>prices[j]-prices[i]);
+    const ids=order.filter((i,j)=>order.findIndex(k=>owner[k]===owner[i])===j);
+    const p=s.account_pressure;
+    a.equal(p.accounts,ids.length);
+    a.deepEqual(s.whole_band.group_ranks,[ids.length<5?null:ids.slice(2,5).map(i=>100*prices[i])]);
+    for(const n of [3,4,5]){
+      const cap=prices[order[n-1]],all=order.filter(i=>prices[i]>=cap);
+      const distinct=ids.filter(i=>prices[i]>=cap);
+      const linked=distinct.filter(i=>owner[1]===owner[i]||owner[2]===owner[i])
+        .filter(i=>all.some(k=>owner[k]===owner[i]&&prices[k]!==82));
+      a.deepEqual(p.residual234[n-3],{rows:all.length,accounts:distinct.length,
+        shortfall:Math.max(0,n-distinct.length),tied_shared_accounts:linked.length,
+        drop_fen:ids.length<n?null:100*(cap-prices[ids[n-1]])});
+    }
+    count++;
+  }
+  a.equal(count,203);
+});

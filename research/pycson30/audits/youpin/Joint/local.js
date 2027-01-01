@@ -38,6 +38,7 @@ function finishBatch({begin,targets}){
       return rows.every(Boolean)?rows:null;
     });
     result.pendingRanks=ladders('ranks');
+    result.pendingGroups=ladders('group_ranks');
     result.pendingTies=ladders('tie_ranks');
     result.pendingSensitivity=ladders('sensitivity');
     result.ten={};
